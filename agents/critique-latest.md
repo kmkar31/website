@@ -1,49 +1,49 @@
-# Critique, 2026-11-28 (after designer cycle 219)
+# Critique, 2026-11-28 (HEAD 4269a9c, current tree)
 
-Method: ran `python3 tools/check.py . agents/shots` (rc=0, zero FAIL; only "images not loaded" sandbox notes). Viewed index phone-light and index desktop-light. Read the tail of LOG.md (about 280 KB, not read in full), the previous critique and user-critique.md. `git status` is clean and the last commit is log-only, so no site change and no regression. Wix images and Google Fonts are blocked in the sandbox (environment limit; the screenshots show fallback serif/mono, so type pairing was not judged).
+Method: ran `python3 tools/check.py . agents/shots` (zero FAIL; only "images not loaded" sandbox notes). Viewed index phone-light, index desktop-dark, snake-robots phone-light, about tablet-light. Read agents/LOG.md (tail and headings), user-critique.md, and grepped the HTML for head tags, hotlinks, fonts and robots/sitemap. Edited no site files. Wix images and Google Fonts are blocked in the sandbox, so serif fonts render as fallbacks and photos are absent (environment limit). Note: the working tree had agents/critique-latest.md in an unmerged state with conflict markers (stash conflict); this file replaces it. The designer should make sure the conflict is resolved (git add) before committing.
 
 ## Sources consulted
-WebFetch of https://web.dev/articles/optimize-cls was refused again (permission request unanswered, not retried). No external source was read this cycle, which is under the brief's three-source minimum; this is an environment limit. Pointers only, not quoted:
-- web.dev, Optimize CLS (width/height on images): https://web.dev/articles/optimize-cls
-- web.dev, Font best practices: https://web.dev/articles/font-best-practices
-- NN/g, UX Portfolios: What Hiring Managers Look For: https://www.nngroup.com/videos/ux-portfolios-hiring/
+Research was blocked. WebFetch of https://web.dev/articles/optimize-cls and https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html returned "permission not answered" and was not retried. No source text was read, so no finding rests on an external source. This misses the three-source minimum in agents/critic.md because of the environment. Pointers only, not read:
+- https://web.dev/articles/optimize-cls
+- https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- https://www.nngroup.com/videos/ux-portfolios-hiring/
 
 ## Scores
-- AI-tell: 2/10, unchanged. Ruled list, "For the record" ledger, struck-through "three weeks to 15 minutes", stamps, "Fig. 1" plate; no gradients, glass, chips, stats strip or card trio. Residual (taste): nine project pages share one skeleton. Tells moved: none.
-- Looks good: 8/10, unchanged (viewed). Paper-and-ink system is coherent. Desktop Home right column is uneven: rows 01-03, 08, 09 have no mark, row 06 stacks a stamp and "Start here".
-- SEO: 7/10, unchanged. Per-page title, description, canonical, OG, JSON-LD, sitemap, robots, 404 present. Weak: one shared OG card, hotlinked images, robots.txt under a project-site subpath (host limit).
-- UX: 6/10, unchanged. Contact, resume, next/previous are findable; gaps are owner content.
-- Fun and personality: 7/10, unchanged.
+- AI-tell: 2/10, unchanged. No gradients, glass, chips, stats strip or card trio. Ruled list, "For the record" ledger, struck-through "three weeks to 15 minutes", stamps, Fig. 1 plates. Residual (taste): nine project pages share one skeleton. Tells moved: none.
+- Looks good: 8/10, unchanged (viewed). Coherent paper-and-ink system in both themes. Weak: desktop Home right column is ragged (rows 01 to 03, 08, 09 have no stamp; row 06 stacks a stamp and "Start here"). Serif fonts were fallbacks, so type pairing is unjudged.
+- SEO: 7/10, unchanged. Unique titles on all 13 pages, canonical, absolute og:image (assets/og.png), JSON-LD, 12-URL sitemap, robots with Sitemap line, 404. Weak: one shared OG card; about.html title is long; robots.txt sits under a project-site subpath (host limit); images unsized.
+- UX: 6/10, unchanged. Below 7, so Major (findings 1 to 3). Contact, resume and next/previous are findable.
+- Fun and personality: 7/10, unchanged. Good touches (99 s stamp, struck-through highlight, "Sheet N of 9"). No new moment.
 
 ## Owner critique (agents/user-critique.md)
-1. Retro, matte, no glossy gradients: met.
-2. Must not look AI-generated: met, AI-tell 2. File unchanged, no new notes.
+1. Retro, matte, no glossy gradients: met (viewed both themes; flat fills, hard shadows).
+2. Must not look AI-generated: met, AI-tell 2. No new notes in the file.
 
 ## Regression check
-No site file changed. No regressions.
+`git log` shows the last cycles are log-only. Current screenshots show no layout breakage, overflow or contrast problem. No regressions found.
 
 ## Ranked findings
-1. Major (UX, credibility). Home subhead gives "MS Mechanical Engineering, Carnegie Mellon University" with no dates or status (viewed, phone and desktop). The ledger "Status" row never renders because `STATUS` is empty. About says 2023 to 2025 and today is 2026-11-28, so a recruiter cannot tell if he has graduated or is available. Owner fact needed.
-2. Major (UX). Two answers to "strongest project": row 01 (snake) leads, "Start here" sits on row 06 (aerobraking), about two phone screens down (viewed). Owner picks the lead.
-3. Major (content). The snake page leads and is the thinnest: no method, result or number, while the blurb says "I implemented". Owner must supply what he did and what happened.
-4. Major (robustness, performance). Nearly all project images are hotlinked from Wix (about 30 references across 11 pages) with no width/height: CLS and link-rot risk. The src-less `<img alt="">` is the lightbox viewer, accepted. Owner must supply local copies.
-5. Major (credibility). Aerobraking's "46 orbits to target" has no baseline and its Method is third person. Raftar's Ferrari comparison has no source. Owner facts.
-6. Minor (consistency, performance). Footer says "no framework" and names DM Serif Display and Source Serif 4, which load from Google Fonts (render-blocking third party). Self-host WOFF2 with `font-display: swap` once files exist.
-7. Minor (UX). Aerobraking is very long on phone with no "My part" box. Add after finding 5.
-8. Minor (visual, taste). Desktop Home right column uneven (row 06). Previously declined; noted only.
-9. Minor (SEO). Shared OG card; Search Console sitemap submission is an owner action.
-10. Minor (content). Tricycle page voice is passive, no subheads. Owner call.
+1. Major (UX, credibility). Home subhead (phone and desktop) says "MS Mechanical Engineering, Carnegie Mellon University" with no dates or status; About says 2023 to 2025, and today is 2026-11-28. A recruiter cannot tell whether he has graduated or is available. The ledger has no Status row. Owner fact needed.
+2. Major (UX). Two answers to "strongest project": row 01 (snake) leads Home, while "Start here" sits on row 06 (aerobraking), about two phone screens down. Owner picks the lead.
+3. Major (content). The snake page is the lead project and the thinnest: on phone it is a question, a one-paragraph "Why snake robots" and a link. No method, result or number, while the blurb says "I implemented". Owner must supply what he did and what happened.
+4. Major (robustness, performance). About 70 Wix hotlinks (wixstatic and filesusr) across 13 pages, including the resume PDF, with no width or height on the img tags I sampled (snake-robots). Risks: CLS, link rot, outage. Needs local copies from the owner; do not guess dimensions. (web.dev CLS guidance not read, blocked.)
+5. Major (credibility). Aerobraking's "46 orbits to target" has no baseline and its Method reads in third person, so his contribution is unclear. Raftar's Ferrari comparison has no source. Owner facts, or cut.
+6. Minor (consistency, performance). Footer says "one stylesheet, no framework" and names the fonts; they load from Google Fonts (third-party, render-blocking CSS). Self-host WOFF2 with `font-display: swap` once files exist.
+7. Minor (UX). Aerobraking is very long on phone with no "My part" summary near the top. Add after finding 5.
+8. Minor (visual, taste). Desktop Home right column ragged (see Scores). Previously declined; noted only.
+9. Minor (SEO). Shared OG card for every page; sitemap submission in Search Console is an owner action.
+10. Minor (content). Tricycle page voice is passive with no subheads. Owner call.
 11. Nit (content). Quadrotor-sysid leads with theory rather than the fitted result. Owner fact.
-12. Nit (UX). Footer contact line is LinkedIn only (GitHub and resume also linked). Owner constraint.
-13. Nit (process). Findings 1 to 5 have repeated for 20+ cycles and recent cycles were log-only. The loop is blocked on owner input and web research is blocked, so this critique adds no new external evidence.
+12. Nit (UX). Footer contact line is LinkedIn only though GitHub and Resume are linked beside it. Owner constraint.
+13. Nit (process). Findings 1 to 5 have repeated for 20+ cycles; the loop is blocked on owner input and web research is blocked. Further cycles add nothing until the owner supplies the facts and files.
 
 ## Good, must not regress
 - Ruled-list Home with "For the record" ledger; no card trio, no stats strip.
-- Struck-through "three weeks to 15 minutes", the 99 s stamp, "Fig. 1" plate, "Sheet N of 9" captions.
+- Struck-through "three weeks to 15 minutes", 99 s stamp, "Fig. 1" plates, "Sheet N of 9" captions.
 - Flat paper tones, ink borders, hard offset shadows in both themes; no blur or gradient.
 - Per-page titles, descriptions, canonical, OG, JSON-LD, sitemap, robots, 404.
-- Next/More-on links; sticky header; reduced-motion block; 3px `:focus-visible` outline; theme-color metas.
+- Next and "More on" links, sticky header, skip link, reduced-motion block, visible focus outline.
 - About page: dated ledger of education and internships with real numbers.
 
 ## Verdict
-The design is finished as far as the repo's own material allows: retro, matte, not generated-looking and technically sound. What holds it back is content only the owner can supply: current status and dates, one lead project with a real method and result for the snake work, first-person attribution and baselines for aerobraking, and local copies of the resume, images and fonts. Until those arrive, more design cycles will repeat this list. Stop the loop or send the owner the facts and files.
+The design is finished as far as the repo's own material allows: retro, matte, authored-looking and technically clean. UX stays at 6 because of content only the owner can supply: current status and dates, one chosen lead project with a real method and result for the snake work, first-person attribution and a baseline for aerobraking, and local copies of the resume, images and fonts. Until those arrive, more design cycles will return this list. Pause the loop or send the owner the questions. External research was blocked, so nothing here is backed by a read source.
