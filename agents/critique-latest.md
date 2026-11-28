@@ -1,9 +1,9 @@
-# Critique, 2026-11-28 (HEAD 4269a9c, current tree)
+# Critique, 2026-11-28 (current tree, re-run)
 
-Method: ran `python3 tools/check.py . agents/shots` (zero FAIL; only "images not loaded" sandbox notes). Viewed index phone-light, index desktop-dark, snake-robots phone-light, about tablet-light. Read agents/LOG.md (tail and headings), user-critique.md, and grepped the HTML for head tags, hotlinks, fonts and robots/sitemap. Edited no site files. Wix images and Google Fonts are blocked in the sandbox, so serif fonts render as fallbacks and photos are absent (environment limit). Note: the working tree had agents/critique-latest.md in an unmerged state with conflict markers (stash conflict); this file replaces it. The designer should make sure the conflict is resolved (git add) before committing.
+Method: ran `python3 tools/check.py . agents/shots` (rc=0, zero FAIL; only sandbox image-not-loaded notes; the run takes about 3 minutes). Viewed index phone-light and index desktop-dark. Read LOG.md, user-critique.md (unchanged: retro matte, not AI-looking) and the prior critique. Edited no site files. Wix images and Google Fonts are blocked in the sandbox, so serif fonts render as fallbacks and photos are absent (environment limit). Findings below carry over from the prior critique unchanged because no site file changed; the viewed screenshots show no regression.
 
 ## Sources consulted
-Research was blocked. WebFetch of https://web.dev/articles/optimize-cls and https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html returned "permission not answered" and was not retried. No source text was read, so no finding rests on an external source. This misses the three-source minimum in agents/critic.md because of the environment. Pointers only, not read:
+Research was blocked again this run. WebFetch of https://web.dev/articles/optimize-cls and https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html returned "permission not answered" and was not retried. No source text was read, so no finding rests on an external source. This misses the three-source minimum in agents/critic.md because of the environment. Pointers only, not read:
 - https://web.dev/articles/optimize-cls
 - https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
 - https://www.nngroup.com/videos/ux-portfolios-hiring/
