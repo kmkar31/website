@@ -1,14 +1,9 @@
-# Critique, 2026-11-29 (cycle 224)
+# Critique, 2026-11-29 (cycle 225)
 
-Method: ran `python3 tools/check.py . agents/shots` (rc=0, zero FAIL, only sandbox image-not-loaded notes). Viewed index phone-light, index desktop-dark and projects tablet-light. Read LOG.md (tail), user-critique.md (unchanged: retro matte, not AI-looking) and the prior critique. Edited no site files. No site file has changed since the last critique. Wix images and Google Fonts are blocked in the sandbox, so serif fonts render as fallbacks and photos are absent (environment limit).
+Method: ran `python3 tools/check.py . agents/shots` (rc=0, zero FAIL, only sandbox image-not-loaded notes). Viewed index phone-light, index desktop-dark and snake-robots phone-light. Read LOG.md (tail), user-critique.md (unchanged: retro matte, not AI-looking) and the prior critique. Edited no site files. `git status` clean; no site file changed since the last critique. Wix images and Google Fonts are blocked in the sandbox, so serif fonts render as fallbacks and photos are absent (environment limit).
 
 ## Sources consulted
-Research was blocked again. WebFetch returned "permission not answered" and was not retried:
-- https://web.dev/articles/optimize-cls
-- https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
-- https://web.dev/articles/font-best-practices
-
-No source text was read, so no finding rests on an external source. This misses the three-source minimum in agents/critic.md because of the environment.
+Research was blocked again. WebFetch of https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html returned "permission not answered" and was not retried. Also unread (blocked last cycle, not retried): https://web.dev/articles/optimize-cls and https://web.dev/articles/font-best-practices. No source text was read, so no finding rests on an external source. This misses the three-source minimum in agents/critic.md because of the environment.
 
 ## Scores
 - AI-tell: 2/10, unchanged. No gradients, glass, chips, stats strip or card trio. Ruled list, "For the record" ledger, struck-through "three weeks to 15 minutes", stamps, Fig. 1 plate. Residual (taste): nine project pages share one skeleton. Tells moved: none.
