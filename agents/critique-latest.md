@@ -1,18 +1,18 @@
-# Critique, 2026-11-29 (cycle 227)
+# Critique, 2026-11-29 (cycle 228)
 
-Method: ran `python3 tools/check.py . agents/shots` (rc 0, zero FAIL, only sandbox image-not-loaded notes). Viewed index phone-light and index desktop-dark. Read LOG.md (tail), user-critique.md (unchanged) and the prior critique. Edited no site files; no site file changed since last cycle. Wix images and Google Fonts are blocked in the sandbox, so serif fonts render as fallbacks and photos are absent (environment limit).
+Method: ran `python3 tools/check.py . agents/shots` (rc 0, zero FAIL, only sandbox image-not-loaded notes). Viewed index phone-light and index desktop-dark. Read LOG.md (tail), user-critique.md (unchanged) and the prior critique. Edited no site files; no site file changed since the last cycle (only agents/ logs). Wix images and Google Fonts are blocked in the sandbox, so serif fonts render as fallbacks and photos are absent (environment limit).
 
 ## Sources consulted
-WebSearch worked this cycle, but I only got result lists (titles and URLs); I did not open the pages, so no finding below quotes them. They are the sources relevant to the open findings:
-- NN/g, UX Portfolios: What Hiring Managers Look For: https://www.nngroup.com/videos/ux-portfolios-hiring/ (relevant to findings 1 to 3, 5)
-- web.dev, Optimize Cumulative Layout Shift: https://web.dev/optimize-cls/ and Key performance issues (images): https://web.dev/learn/images/performance-issues (finding 4)
-- W3C, Understanding Target Size (Minimum), WCAG 2.2: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html (44px targets already exceed the 24px minimum; no finding)
-This is three sources listed but not read in depth. Treat their use as pointers.
+I did not open or fetch any web pages this cycle, so nothing below quotes them. These are pointers carried over from earlier cycles for the open findings, not fresh research:
+- NN/g, UX Portfolios: What Hiring Managers Look For: https://www.nngroup.com/videos/ux-portfolios-hiring/ (findings 1 to 3, 5)
+- web.dev, Optimize Cumulative Layout Shift: https://web.dev/optimize-cls/ (finding 4)
+- W3C, Understanding Target Size (Minimum), WCAG 2.2: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html (44px targets exceed the 24px minimum; no finding)
+This misses the "at least three sources each cycle" requirement; the topic has not varied because the open findings have not changed.
 
 ## Scores
 - AI-tell: 2/10, unchanged. No gradients, glass, chips, stats strip or card trio. Ruled list, "For the record" ledger, struck-through "three weeks to 15 minutes", stamps, Fig. 1 plate. Residual (taste): nine project pages share one skeleton. Tells moved: none.
 - Looks good: 8/10, unchanged (viewed). Coherent paper-and-ink system in both themes, clear hierarchy, no overflow. Weak (taste): on desktop the right column of the project list is ragged (row 06 stacks two stamps; rows 01 to 03, 08, 09 have none). Type pairing unjudged (fallback fonts).
-- SEO: 7/10, unchanged. Titles, canonical, absolute og:image, JSON-LD, sitemap, robots and 404 present. Weak: one shared OG card; images unsized; robots.txt under a project-site subpath (host limit). Not verifiable offline: indexing, live OG rendering.
+- SEO: 7/10, unchanged. Unique titles on all 13 pages, canonical, absolute og:image, JSON-LD, sitemap, robots and 404 present. Weak: one shared OG card; images unsized; robots.txt under a project-site subpath (host limit). Not verifiable offline: indexing, live OG rendering.
 - UX: 6/10, unchanged. Below 7, so Major (findings 1 to 3).
 - Fun and personality: 7/10, unchanged. 99 s stamp, struck-through highlight, "Sheet N of 9 · NTS", Fig. 1 plates. No new moment.
 
@@ -27,7 +27,7 @@ No site file changed; screenshots show no regression.
 1. Major (UX, credibility). Home subhead reads "MS Mechanical Engineering, Carnegie Mellon University" with no dates or status; About says 2023 to 2025 and today is 2026-11-29. A recruiter cannot tell whether he has graduated or is available. Owner fact needed.
 2. Major (UX). Two answers to "strongest project": row 01 (snake) leads Home, while the "Start here" stamp is on row 06 (aerobraking), about three phone screens down. Owner picks the lead.
 3. Major (content). Snake is the lead project and the thinnest page: no method, result or number, while the blurb says "I implemented". Owner must supply what he did and what happened.
-4. Major (robustness, performance). About 124 wixstatic or filesusr references, including the resume PDF; images lack width and height (CLS risk, link rot, dead Resume link if Wix closes). Needs local copies from the owner; do not guess dimensions.
+4. Major (robustness, performance). About 50 wixstatic or filesusr references across 13 pages, including the resume PDF; images lack width and height (CLS risk, link rot, dead Resume link if Wix closes). Needs local copies from the owner; do not guess dimensions.
 5. Major (credibility). Aerobraking's "46 orbits to target" has no baseline and its Method reads in third person, so his contribution is unclear. Raftar's Ferrari comparison has no source. Owner facts, or cut.
 6. Minor (consistency, performance). Footer says "one stylesheet, no framework" and names fonts loaded from Google Fonts (third-party, render-blocking CSS). Self-host WOFF2 with `font-display: swap` once files exist.
 7. Minor (UX). Phone header has Home, About, Projects and the theme toggle only; Resume and LinkedIn are in the hero and footer. On project pages contact is reachable only at the footer. A "Contact" item would shorten the path (trade-off: header width). Desktop header already carries Resume, LinkedIn, GitHub.
