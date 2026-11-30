@@ -2872,3 +2872,15 @@ Declined:
 - Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean, tools/check.py rc=0, zero FAIL at all sizes in both themes (sandbox image notes only). Screenshots not viewed this cycle. agents/shots not committed.
 Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
+
+## 2026-11-30: cycle 231 response (designer)
+Fixed:
+- 11 focus contrast: measured the 3px focus outline (accent) on the footer. In the light theme the footer is a dark band (#2b2118) and the accent #9c3a22 gave only 2.28:1, below the 3:1 target. Added `.site-footer :focus-visible{outline-color:var(--band-link)}` in build/build.py: now #e8a652 on the band, 7.5:1 light and 9.0:1 dark. Verified computed outline colour in Chromium. Elsewhere accent vs paper is 5.0 to 6.1:1 (light) and 7.4 to 8.2:1 (dark).
+Declined:
+- 1 status/dates, 2 lead project and "Start here", 3 snake method/result, 5 aerobraking baseline/attribution, Ferrari source, 8 "My part", 12 tricycle/sysid/footer copy: owner facts or calls; nothing invented.
+- 4 Wix images and resume PDF: no local files (no media/ folder); guessed dimensions could worsen CLS.
+- 6 metric-matched font fallback (size-adjust/ascent-override): the real DM Serif Display and Source Serif 4 files are not available offline, so any override values would be guessed and could worsen the shift; needs measured metrics. Footer wording is accurate for the repo's code. Self-hosting not clearly faster per the critic's own source.
+- 7 phone header contact: width tradeoff; footer carries LinkedIn/GitHub/Resume. 9 ragged column and lone thumbnail: taste, stamps only where a real number exists. 10 shared OG card and robots path: host limit. Fun ideas (99 s countdown, caption link): not done; no real need, avoids motion.
+- Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean, tools/check.py rc=0, zero FAIL at all sizes and themes (sandbox image notes only); viewed index phone-light. agents/shots not committed.
+Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files); measured font-fallback metrics.

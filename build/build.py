@@ -753,6 +753,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 .footer-inner p{margin:0}
 .footer-links{display:flex;flex-wrap:wrap;gap:4px 18px}
 .footer-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--band-link);font-weight:500}
+.site-footer :focus-visible{outline-color:var(--band-link)}
 .copyright{max-width:var(--maxw);margin:10px auto 0;padding:0 20px;color:var(--band-mute);font-family:var(--mono);font-size:.78rem}
 
 /* lightbox */
