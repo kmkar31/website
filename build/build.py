@@ -332,7 +332,7 @@ def page(fname, title, desc, body, active, ld=None):
       <a href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)</a>
     </div>
   </div>
-  <p class="copyright">&copy; Karthik Karumanchi. Set in DM Serif Display and Source Serif 4. Hand-built static pages, one stylesheet, no framework.</p>
+  <p class="copyright">&copy; Karthik Karumanchi. Set in DM Serif Display and Source Serif 4.</p>
 </footer>
 {LIGHTBOX if 'class="zoom"' in body else ""}
 <script src="assets/site.js"></script>

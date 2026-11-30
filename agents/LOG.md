@@ -2897,3 +2897,16 @@ Declined:
 - Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean, tools/check.py rc=0 zero FAIL (sandbox image notes only); viewed about phone-light. agents/shots not committed.
 Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
+
+## 2026-11-30: cycle 233 response (designer)
+Fixed:
+- 12 footer copy: removed "Hand-built static pages, one stylesheet, no framework" (talked about the build, not him). Footer now reads "(c) Karthik Karumanchi. Set in DM Serif Display and Source Serif 4." Sitemap lastmod refreshed by the rebuild (all pages changed), which covers the stale-lastmod note in 10.
+Declined:
+- 1 status/dates, 2 lead project and "Start here", 3 snake method/result, 5 aerobraking baseline/attribution, Ferrari source, 8 "My part", 11 tricycle subheads and sysid lead: owner facts or calls; nothing invented.
+- 4 Wix images, resume PDF, image width/height: no local files; guessed dimensions could worsen CLS.
+- 6 font-metric fallback: real metrics unavailable offline; guessed overrides could worsen shift.
+- 7 phone header contact: width tradeoff; footer has LinkedIn/GitHub/Resume. 11 footer "message me on LinkedIn": LinkedIn is the only contact the owner allows (no email), the links sit directly beneath.
+- 9 ragged column and lone thumbnail: taste, stamps only where a real number exists. 10 per-project OG cards: shared card is a deliberate tradeoff. Fun ideas: not done (99 s countdown already exists on the project page).
+- Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files), tools/check.py rc=0, zero FAIL (sandbox image notes only). Screenshots not viewed this cycle (change is one footer sentence). agents/shots not committed.
+Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
