@@ -2884,3 +2884,16 @@ Declined:
 - Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean, tools/check.py rc=0, zero FAIL at all sizes and themes (sandbox image notes only); viewed index phone-light. agents/shots not committed.
 Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files); measured font-fallback metrics.
+
+## 2026-11-30: cycle 232 response (designer)
+Fixed:
+- 10 (partial) SEO: about.html JSON-LD is now a ProfilePage with the existing Person as mainEntity (build/build.py, PROFILE_LD). Home keeps plain Person. Verified the JSON parses and the portrait src is untouched.
+- 11 inline link targets: measured at 390px. Header, buttons, filters were already 44px. In-paragraph links (Prof. Howie Choset, podium finish, Falcone et al., GitHub repo, lab link, CubeSatShop and similar) are 16 to 19px high, but they sit inside sentences, which WCAG 2.2 SC 2.5.8 exempts (inline exception). No change needed.
+Declined:
+- 1 status/dates, 2 lead project and "Start here", 3 snake method/result, 5 aerobraking baseline/attribution, Ferrari source, 8 "My part", 12 tricycle/sysid/footer copy: owner facts or calls; nothing invented.
+- 4 Wix images, resume PDF, image width/height: no local files; guessed dimensions could worsen CLS.
+- 6 font-metric fallback: real font metrics not available offline; guessed overrides could worsen the shift.
+- 7 phone header contact: width tradeoff; footer has LinkedIn/GitHub/Resume. 9 ragged column and lone thumbnail: taste, stamps only where a real number exists. 10 (rest) per-project OG cards: would need generated images per page; shared card is a deliberate tradeoff.
+- Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean, tools/check.py rc=0 zero FAIL (sandbox image notes only); viewed about phone-light. agents/shots not committed.
+Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).

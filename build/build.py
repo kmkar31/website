@@ -357,6 +357,9 @@ PERSON = {"@context": "https://schema.org", "@type": "Person", "name": "Karthik 
   "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Carnegie Mellon University"}, {"@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Madras"}],
   "sameAs": [LINKEDIN, GITHUB]}
 
+PROFILE_LD = {"@context": "https://schema.org", "@type": "ProfilePage", "url": BASE + "about.html",
+  "mainEntity": {k: v for k, v in PERSON.items() if k != "@context"}}
+
 # ----------------------------------------------------------- home
 home = f"""
 <section class="intro">
@@ -435,7 +438,7 @@ about = f"""
   </div>
 </section>
 """
-page("about.html", "About Karthik Karumanchi: CMU MS, IIT Madras, Seagate intern", "Education and professional experience of Karthik Karumanchi: CMU, IIT Madras, Seagate, York University and Tube Investments.", about, "about", ld=PERSON)
+page("about.html", "About Karthik Karumanchi: CMU MS, IIT Madras, Seagate intern", "Education and professional experience of Karthik Karumanchi: CMU, IIT Madras, Seagate, York University and Tube Investments.", about, "about", ld=PROFILE_LD)
 
 # ----------------------------------------------------------- projects index
 filters = '<button class="filter active" data-filter="all" type="button" aria-pressed="true">All</button>' + "".join(
