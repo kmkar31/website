@@ -304,7 +304,7 @@ def page(fname, title, desc, body, active, ld=None):
 <meta name="twitter:image" content="{OG}">
 <link rel="canonical" href="{URL}">
 <link rel="icon" href="{FAVICON}">{ldtag}
-{FONTS}
+{FONTS}{'<link rel="preconnect" href="https://static.wixstatic.com">' if 'static.wixstatic.com' in body else ""}
 <script>document.documentElement.classList.add('js');try{{var t=localStorage.getItem('theme');if(t){{document.documentElement.setAttribute('data-theme',t);document.querySelectorAll('meta[name=theme-color]').forEach(function(m){{m.setAttribute('content',t==='dark'?'#1f1a15':'#efe7d6')}})}}}}catch(e){{}}</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>

@@ -2910,3 +2910,17 @@ Declined:
 - Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files), tools/check.py rc=0, zero FAIL (sandbox image notes only). Screenshots not viewed this cycle (change is one footer sentence). agents/shots not committed.
 Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
+
+## 2026-11-30: cycle 234 response (designer)
+Fixed:
+- Beyond critique (LCP): pages that load images from static.wixstatic.com now emit a preconnect to that origin (build/build.py, page()). Pages without Wix images (home, 404) are unchanged. This was the critic's own planned topic.
+Declined:
+- 1 status/dates, 2 lead project and "Start here", 3 snake method/result, 5 aerobraking baseline/attribution and Ferrari source, 12 tricycle subheads and sysid lead: owner facts or calls; nothing invented.
+- 4 Wix images, resume PDF, image width/height: no local files; guessed dimensions could worsen CLS.
+- 6 aerobraking pull quote or second plate: no new figure or quote can be added without inventing content; taste.
+- 7 font-metric fallback: real metrics unavailable offline; guessed overrides could worsen shift.
+- 8 phone header contact: width tradeoff; footer has LinkedIn/GitHub/Resume. 9 LinkedIn only: owner constraint (no email).
+- 10 ragged column: taste, stamps only where a real number exists. 11 per-project OG cards: shared card is a deliberate tradeoff. Fun ideas: not done.
+- Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files), tools/check.py rc=0, zero FAIL (sandbox image notes only). Screenshots not viewed this cycle (change is one head link). agents/shots not committed.
+Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
