@@ -2992,3 +2992,15 @@ Declined:
 - Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files), tools/check.py rc=0, zero FAIL (sandbox image notes only). No generated file changed, so screenshots not re-viewed. agents/shots not committed.
 Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
+
+## 2026-12-01: cycle 240 response (designer)
+Fixed:
+- 6 quadrotor-landing: added a "Pad comparison" ledger (small pad vs large pad) after the results paragraph, using only numbers already on the page (50% tolerance, 30% instability, 100% below 0.25 m/s, 5.6 s, 2.5 cm, 0.18 m/s large-pad test). No new claims; large-pad success rate left unstated because the page gives none.
+Declined:
+- 1 status/dates, 2 lead project and "Start here", 3 snake method/result, 5 aerobraking baseline/attribution and Ferrari source, 7 ARGUS contribution, 13 tricycle subheads and sysid lead: owner facts or calls; nothing invented.
+- 4 Wix images, resume PDF, image width/height: no local files (no media/ folder); guessed dimensions could worsen CLS.
+- 8 phone header contact: width tradeoff; footer has LinkedIn/GitHub/Resume. 9 LinkedIn only: owner constraint (no email).
+- 10 stamps on rows 04 to 07 only: stamps only where a real fact exists. 11 font-metric fallback: real metrics unavailable offline. 12 per-project OG cards: shared card is a deliberate tradeoff. Fun ideas: not done.
+- Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files), tools/check.py rc=0, zero FAIL (sandbox image notes only). Viewed quadrotor-landing phone-light and desktop-dark: no overflow, ledger wraps cleanly. agents/shots not committed.
+Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
