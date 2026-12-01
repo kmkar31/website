@@ -2952,3 +2952,17 @@ Declined:
 - Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files), tools/check.py rc=0, zero FAIL (sandbox image notes only). Viewed index phone-light: intact. agents/shots not committed.
 Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
+
+## 2026-12-01: cycle 237 response (designer)
+Fixed:
+- 6 404 footer floating mid-screen: body is now a flex column with min-height 100dvh and main flex:1, so the footer sits at the viewport bottom on short pages. Measured at 390x844: 404 height 844, footer bottom 844 (was 569). Index, about, projects and snake pages unchanged in length, no overflow.
+Declined:
+- 1 status/dates, 2 lead project and "Start here", 3 snake method/result, 5 aerobraking baseline/attribution and Ferrari source, 13 tricycle subheads and sysid lead: owner facts or calls; nothing invented.
+- 4 Wix images, resume PDF, image width/height: no local files (no media/ folder); guessed dimensions could worsen CLS.
+- 7 aerobraking prose length: would need invented figures; taste.
+- 8 font-metric fallback: real metrics unavailable offline; guessed overrides could worsen shift.
+- 9 phone header contact: width tradeoff; footer has LinkedIn/GitHub/Resume. 10 LinkedIn only: owner constraint (no email).
+- 11 stamps on every row: stamps only where a real fact exists; inventing plates would add claims. 12 per-project OG cards: shared card is a deliberate tradeoff. Fun ideas: not done.
+- Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files), tools/check.py rc=0, zero FAIL (sandbox image notes only). Viewed 404 phone-light: footer anchored. agents/shots not committed.
+Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).

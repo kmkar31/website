@@ -539,7 +539,8 @@ css = r"""
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg) var(--grain);color:var(--fg);font:18px/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bg) var(--grain);color:var(--fg);font:18px/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1 0 auto}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--a1);text-underline-offset:3px;text-decoration-thickness:1px}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.005em;margin:0 0 .5em}
