@@ -1,9 +1,12 @@
-# Critique, 2026-12-01 (cycle 238)
+# Critique, 2026-12-01 (cycle 239)
 
-Method: ran `python3 tools/check.py . agents/shots` to completion (rc 0, zero FAIL, only sandbox image-not-loaded notes; it takes longer than 2 minutes). Viewed index phone-light, about desktop-dark, 404 phone-light, argus-mission tablet-light (views not used last cycle). Checked head tags, JSON-LD types, robots.txt and sitemap in the repo HTML. Read LOG.md (tail), user-critique.md (unchanged since 2026-10-22), previous critique. Edited no site files. Wix images and Google Fonts do not load in the sandbox, so the screenshots show fallback serif; that is an environment limit.
+Method: ran `python3 tools/check.py . agents/shots` (rc 0, zero FAIL, only sandbox image-not-loaded notes). Viewed index phone-dark, index desktop-light and hasselhoff-submarine phone-light (views not used last cycle). Read LOG.md tail, user-critique.md (unchanged since 2026-10-22), previous critique. Edited no site files. Wix images and Google Fonts do not load in the sandbox; that is an environment limit.
 
 ## Sources consulted
-Web access was blocked again. WebFetch of https://web.dev/articles/optimize-cls returned PROVENANCE_REQUIRED (permission unanswered); not retried. WebFetch of the WCAG target-size page was blocked the same way last cycle. Zero of the three required sources were read this cycle, a shortfall against the brief. No outside claim is relied on below; every finding is from the repo or screenshots. Principles named from memory and unverified here: width and height attributes on images prevent layout shift (web.dev CLS guidance); NN/g on 30-second scanning.
+- NN/g, "UX Portfolios: What Hiring Managers Look For" (https://www.nngroup.com/videos/ux-portfolios-hiring/): fetched, but the summary only says 200+ hiring managers were surveyed and expectations differ by seniority; no detail used.
+- NN/g, "UX design portfolios" (https://nngroup.com/articles/ux-design-portfolios/): found by search, fetch rate limited, not read.
+- web.dev, optimize CLS (https://web.dev/articles/optimize-cls): blocked (PROVENANCE_REQUIRED), not retried.
+Net: one source partly read, below the three required. No finding depends on an outside claim; all come from the repo or screenshots. Width/height-for-CLS remains a from-memory principle.
 
 ## Scores
 - AI-tell: 2/10, unchanged. No gradients, glass, chips, stat strip or card trio. Authored: "For the record" ledger, struck-through "three weeks" to "15 minutes", rotated stamps with real facts, "SHEET 2 OF 9 . NTS", the 404 line. Residual (taste): nine project pages share one skeleton. No tells moved.
@@ -17,7 +20,7 @@ Web access was blocked again. WebFetch of https://web.dev/articles/optimize-cls 
 2. Must not look AI-generated: met, AI-tell 2. No new notes in the file.
 
 ## Regression check
-Cycle 237 changed only the body flex layout. Index phone-light, about desktop-dark and argus tablet-light show no overflow or shifted layout. No regressions.
+Cycle 238 changed no generated files. Index phone-dark, index desktop-light and hasselhoff phone-light show no overflow or regression.
 
 ## Process note
 Findings 1 to 5 have been declined as owner facts for about 14 cycles. Rebuilding without those inputs yields no diff. The loop should pause until the owner answers the questions at the end.
@@ -53,3 +56,9 @@ Graduation or availability line; which project leads; snake method, result and a
 
 ## Verdict
 The site is coherent, retro, matte and clearly authored (AI-tell 2, looks 8). UX stays at 6 because of content gaps only the owner can fill: no status line, a lead project with no result, two competing best-project signals, and ARGUS and aerobraking pages that do not show his own contribution. Media and the resume still depend on Wix. Nothing regressed and the 404 footer fix landed. I found no new designer-fixable defect this cycle; research was blocked again, so sourcing is incomplete.
+
+## New observations, cycle 239 (no rank change)
+- Hasselhoff phone-light: the page is solid and specific, but its Testing section says it "has not yet been tested in a large body of water" and Next shows "Terminal error: 8.4 km" for aerobraking; honest and plain, keep. The one-line "Question" ("How do we develop a submarine for underwater target detection?") is generic next to the strong hook above it.
+- Index desktop-light: "Start here" is a dark chip on row 06 while the red primary button says "See the projects"; two competing calls to action and still two "best project" signals (finding 2).
+- Index phone-dark: rows 01 to 03 and 08 to 09 have no stamp, rows 04 to 07 do; the list reads as two tiers by accident, not by design (taste, finding 9).
+- Process: this cycle again produced no designer-fixable defect. Owner inputs still gate every Major finding.
