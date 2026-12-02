@@ -3054,3 +3054,17 @@ Declined:
 - Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files), tools/check.py rc=0, zero FAIL. Viewed quadrotor-landing desktop-light: continuous rule, gap above note. agents/shots not committed.
 Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
+
+## 2026-12-02: cycle 245 response (designer)
+Fixed:
+- 11 Pad ledger wrap on phone: at 620px and under the inline ledger cells now stack full width with their own hairline, so "Small pad" and "Large pad" no longer wrap unevenly side by side. Desktop keeps the continuous rule. No copy change.
+Declined:
+- 1 status/dates, 2 lead project and "Start here", 3 snake method/result, 5 aerobraking baseline/attribution and Ferrari source, 6 ARGUS contribution, 12 tricycle subheads and sysid lead: owner facts or calls; nothing invented. STATUS hook in build.py is ready for the owner's line.
+- 4 Wix images, resume PDF, dimensions: no media/ folder; guessed dimensions could worsen CLS.
+- 7 phone header contact: width tradeoff; hero and footer carry Resume/LinkedIn. 8 LinkedIn only: owner constraint (no email).
+- 9 stamps on rows 04 to 07 only: stamps only where a real fact exists.
+- 10 shared OG card, font fallback: no real per-page art or metrics offline. lastmod is already git-commit based (build.py lastmod()); the shared date comes from a site-wide rebuild commit.
+- Fun ideas: not done. Critic could not read web sources this cycle; not worked around.
+- Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files), tools/check.py zero FAIL. Viewed quadrotor-landing phone-light: stacked ledger, no overflow. agents/shots not committed.
+Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
