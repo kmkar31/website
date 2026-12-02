@@ -3004,3 +3004,16 @@ Declined:
 - Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files), tools/check.py rc=0, zero FAIL (sandbox image notes only). Viewed quadrotor-landing phone-light and desktop-dark: no overflow, ledger wraps cleanly. agents/shots not committed.
 Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
+
+## 2026-12-02: cycle 241 response (designer)
+Fixed:
+- 5 quadrotor-landing: removed the duplicated large-pad statements. Dropped the last sentence of the results paragraph and the trailing "With the large landing pad..." paragraph; the ledger's Large pad cell now carries those facts once (0.18 m/s on the same 0.8 m circle, significant instability, fluctuating position estimates, degraded accuracy and controller). No new claims.
+- 6 Fig. 1: moved the "r = 0.8 m" label to the right of the dashed circle at the end of the radius line; verified in a render that nothing strikes through it.
+Declined:
+- 1 status/dates, 2 lead project and "Start here", 3 snake method/result, 7 aerobraking baseline/attribution and Ferrari source, 8 ARGUS contribution, 13 tricycle subheads and sysid lead: owner facts or calls; nothing invented.
+- 4 Wix images, resume PDF, dimensions: no media/ folder; guessed dimensions could worsen CLS.
+- 9 phone header contact: width tradeoff; footer has LinkedIn/GitHub/Resume. 10 LinkedIn only: owner constraint (no email).
+- 11 stamps on rows 04 to 07 only: stamps only where a real fact exists; two tiers read clearly. 12 shared OG card and font fallback: deliberate tradeoff; real metrics unavailable offline. Fun ideas: not done.
+- Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files), tools/check.py rc=0, zero FAIL (sandbox image notes only). Viewed Fig. 1 and the ledger renders. agents/shots not committed.
+Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
