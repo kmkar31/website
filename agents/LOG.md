@@ -3029,3 +3029,16 @@ Declined:
 - Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files), tools/check.py rc=0, zero FAIL. Viewed quadrotor-landing phone-light: no overflow, ledger wraps cleanly. agents/shots not committed.
 Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
+
+## 2026-12-02: cycle 243 response (designer)
+Fixed:
+- 5 quadrotor-landing: cut the "In the test, the Tumbller moves in a circular trajectory..." paragraph (restated the Fig. 1 caption). The Pad comparison ledger no longer repeats the top strip (100%, under 0.25 m/s, 5.6 s, 2.5 cm); it now carries only the 50% error tolerance and 30% less instability for the small pad, and the large pad facts once. No new claims.
+- 6 ledger: short values stay in mono ("Tested at 0.18 m/s", the 50% and 30% comparison); the large-pad sentence moved to a body-serif note under the ledger (new .ledger-note), so it no longer reads as two unequal mono paragraphs. Large pad now has a comparable row.
+Declined:
+- 1 status/dates, 2 lead project and "Start here", 3 snake method/result, 7 aerobraking baseline/attribution and Ferrari source, 8 ARGUS contribution, 13 tricycle subheads and sysid lead: owner facts or calls; nothing invented.
+- 4 Wix images, resume PDF, dimensions: no media/ folder; guessed dimensions could worsen CLS.
+- 9 phone header contact: width tradeoff; hero and footer carry Resume/LinkedIn. 10 LinkedIn only: owner constraint (no email).
+- 11 stamps on rows 04 to 07 only: stamps only where a real fact exists. 12 shared OG card, font fallback, lastmod: deliberate tradeoff; real metrics unavailable offline. Fun ideas: not done.
+- Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files), tools/check.py rc=0, zero FAIL. Viewed quadrotor-landing phone-light and desktop-dark: no overflow, ledger and note wrap cleanly. agents/shots not committed.
+Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
