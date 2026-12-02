@@ -3042,3 +3042,15 @@ Declined:
 - Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files), tools/check.py rc=0, zero FAIL. Viewed quadrotor-landing phone-light and desktop-dark: no overflow, ledger and note wrap cleanly. agents/shots not committed.
 Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
+
+## 2026-12-02: cycle 244 response (designer)
+Fixed:
+- 5 quadrotor-landing Pad comparison: the hairline is now one continuous rule under both columns (border moved from each column to the dl), and the serif note has a 14px gap above it. Root cause: `.prose p{margin:0 0 1.1em}` out-ranked `.ledger-note` and `.ledger-h`, so the note margin was 0; both selectors are now prefixed with `.ledger`. Heading gap in ledgers is now the intended 4px.
+Declined:
+- 1 status/dates, 2 lead project and "Start here", 3 snake method/result, 6 aerobraking baseline/attribution and Ferrari source, 7 ARGUS contribution, 12 tricycle subheads and sysid lead: owner facts or calls; nothing invented.
+- 4 Wix images, resume PDF, dimensions: no media/ folder; guessed dimensions could worsen CLS.
+- 8 phone header contact: width tradeoff; hero and footer carry Resume/LinkedIn. 9 LinkedIn only: owner constraint (no email).
+- 10 stamps on rows 04 to 07 only: stamps only where a real fact exists. 11 shared OG card, font fallback, lastmod: deliberate tradeoff; real metrics unavailable offline. Fun ideas: not done.
+- Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files), tools/check.py rc=0, zero FAIL. Viewed quadrotor-landing desktop-light: continuous rule, gap above note. agents/shots not committed.
+Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files).
