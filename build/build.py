@@ -22,35 +22,43 @@ def fig(src, cap="", alt="", cls=""):
 
 def row(*figs): return '<div class="fig-row">' + "".join(figs) + "</div>"
 
-START_HERE = "aerobraking-drl"  # row marked "Start here": the page with the most substance (46 orbits, 1 km, method, result)
+START_HERE = "aerobraking-drl"  # listed first and marked "Start here": the page with the most substance (46 orbits, 1 km, method, result)
 
 PROJECTS = [
  dict(slug="snake-robots", title="Gait-based Control of Modular Snake Robots",
   q="How do we coordinate the motion of hyper-redundant snake robots while remaining computationally inexpensive?",
   thumb="84da68_68a480733b8146feb7ff1fad23072b9d~mv2.jpg", page_title="Snake Robots",
   desc="Gait-based, compliant controllers for modular snake robots, implemented in CMU's Biorobotics Lab so they can cross unknown terrain.",
-  body=f"""
+  lead=f"""
 {row(fig("84da68_a5113b3b20964268a2cdd86d62ae636d~mv2.png", alt="Photograph of a modular snake robot"), fig("84da68_e3c936de1b1a46ceb67595fe49cd0916~mv2.png", alt="Modular snake robot, second view"), fig("84da68_3757d950eb33495fa760ec4e52ce2fe4~mv2.png", alt="Modular snake robot, third view"))}
+""",
+  body=f"""
 <h2>Why snake robots</h2>
 <p>A snake robot coordinates many joints at once, so it can reach places other machines cannot and conform to irregular terrain.</p>
+<!--plate-->
 <p>Lab research page: <a href="https://biorobotics.ri.cmu.edu/research/BiologicallyInspiredRobots.php" target="_blank" rel="noopener">CMU Biorobotics Lab, biologically inspired robots</a>.</p>
 """),
  dict(slug="argus-mission", title="ARGUS Mission",
   q="How do we localize a satellite's position solely using visual methods?",
   thumb="84da68_dc84e56af31f48c2975157ca1d0a7b58~mv2.jpg", page_title="ARGUS Mission",
   desc="A nanosatellite that finds its own position in low Earth orbit from images of the Earth, avoiding GPS export limits and costly ground stations.",
-  body=f"""
-<p>Localizing a satellite's position in LEO is hard. GPS has export restrictions and large ground stations are expensive. ARGUS aims to use visual based orbit determination, i.e., using images of Earth to identify its position.</p>
+  lead=f"""
 {fig("84da68_d561ef950eb448809236d27460e6052e~mv2.jpg", alt="ARGUS nanosatellite mission figure")}
+""",
+  body=f"""
+<p>Why not use GPS or the ground? GPS has export restrictions, and large ground stations are expensive.</p>
 """),
  dict(slug="quadrotor-landing", title="Quadrotor Landing on an Unstable Mobile Platform",
   q="How do we land aerial vehicles on mobile platforms in the presence of environmental disturbances?",
   thumb="84da68_3767353ce606470db6978bad6b77b7f3~mv2.jpg", page_title="Quadrotor Landing",
   desc="A CrazyFlie quadrotor lands on a moving Tumbller robot using model predictive control and a state machine: 100% success on the small pad below 0.25 m/s.",
+  lead=f"""
+{fig("84da68_3767353ce606470db6978bad6b77b7f3~mv2.jpg", "Tumbller with the small landing pad (left) and the CrazyFlie (right)", "Project hardware: CrazyFlie drone and Tumbller landing platform")}
+""",
   body=f"""
 <p>Existing autopilots can manage stable environments, but they falter in wind and on unstable landing platforms, and then need a human to step in. This project built an algorithm to land a quadrotor (the CrazyFlie) on a two-wheeled platform (the Tumbller) while the latter follows a trajectory, mimicking the difficulties of landing on a ship in rough seas.</p>
-{fig("84da68_3767353ce606470db6978bad6b77b7f3~mv2.jpg", "Tumbller with the small landing pad (left) and the CrazyFlie (right)", "Project hardware: CrazyFlie drone and Tumbller landing platform")}
 <p>The controller divided the CrazyFlie's maneuver into two phases: the search and land phase. Each phase operated an individual high-level model predictive controller to track the landing platform. Selecting the appropriate phase and generating the objectives was handled by a finite state machine. A secondary disturbance-rejection controller was implemented on the Tumbller to implement trajectory-following. The position of the Tumbller during its trajectory was made available to the CrazyFlie via a global positioning system. Since the trajectory was not made known to the CrazyFlie in advance, a "trajectory-prediction" subroutine was built in, allowing the CrazyFlie to make anticipatory maneuvers.</p>
+<!--plate-->
 <p>The control algorithm was tested with two landing pads mounted on the Tumbller, a smaller and a larger one. Results for each are below.</p>
 <aside class="ledger inline-ledger" aria-label="Landing pad comparison"><p class="ledger-h">Pad comparison</p><dl><div><dt>Small pad</dt><dd>50% more error tolerance</dd><dd>30% less platform instability</dd></div><div><dt>Large pad</dt><dd>Tested at 0.18 m/s</dd></div></dl><p class="ledger-note">The small pad&rsquo;s landing results are in the summary at the top of the page. On the large pad, significant platform instability made the position estimates fluctuate, which hurt the CrazyFlie&rsquo;s accuracy and the controller&rsquo;s performance.</p></aside>
 {fig("84da68_c0b0953450704f3ab136ef72e2d63fad~mv2.jpg", "Smaller landing pad (left) and the larger landing pad (right)", "Two landing pads to compare the effect of instability")}
@@ -59,22 +67,27 @@ PROJECTS = [
   q="How do we build an electric racecar that is one-fifth the weight of a Ferrari but matches its 0-60 acceleration time?",
   thumb="84da68_2f4866a7d377424f8b71ef3d12529617~mv2.jpg", page_title="Raftar Formula Racing",
   desc="Raftar Formula Racing, IIT Madras: 40+ students built and raced an electric Formula SAE car; podium at Formula Bharat 2023.",
+  lead=f"""
+{row(fig("84da68_6dc1a48fd9e240f18c13004eedbfb4b1~mv2.webp", alt="Raftar Formula Racing electric car"), fig("84da68_601857af9385447db7042112e16c3e30~mv2.png", alt="Raftar Formula Racing team figure"))}
+""",
   body=f"""
 <p>Raftar Formula Racing is the FSAE team of IIT Madras. A team of 40+ engineering students design, build, test and race an electric formula-style car at Indian and European competitions.</p>
 <p>My part was modeling, designing and manufacturing the suspension and brakes for the RFR23, our institution&rsquo;s first electric racecar. In my senior year I captained the team to a podium finish at Formula Bharat 2023.</p>
 <p>Read more on the <a href="https://www.raftariitm.com/" target="_blank" rel="noopener">Raftar Formula Racing website</a>.</p>
-{row(fig("84da68_6dc1a48fd9e240f18c13004eedbfb4b1~mv2.webp", alt="Raftar Formula Racing electric car"), fig("84da68_601857af9385447db7042112e16c3e30~mv2.png", alt="Raftar Formula Racing team figure"))}
 """),
  dict(slug="hasselhoff-submarine", title="Hasselhoff Submarine",
   q="How do we develop a submarine for underwater target detection?",
   thumb="84da68_c24e062c23de44129b5ec12fadd6e607~mv2.webp", page_title="Hasselhoff Submarine",
   desc="A mini submarine with four BLDC thrusters and a joystick remote: the player has 99 seconds to drive it onto an IR target.",
-  body=f"""
-<p>The Hasselhoff Bot is a small, user-steerable submarine that gives the user 99 seconds to explore an underwater environment in search of an IR beam mounted on the bottom of the tank. It is named for David Hasselhoff's cameo in the 2004 SpongeBob Movie, where he is the last "vehicle" that carries SpongeBob and Patrick back to Bikini Bottom.</p>
+  lead=f"""
 {row(fig("84da68_c24e062c23de44129b5ec12fadd6e607~mv2.webp", alt="The Hasselhoff submarine"), fig("84da68_ffefc35738fe40f5a4bca7df529d1fd3~mv2.webp", alt="Remote controller for the Hasselhoff submarine"))}
 <p class="cap">The submarine and its remote control, side by side.</p>
+""",
+  body=f"""
+<p>The Hasselhoff Bot is a small, user-steerable submarine that gives the user 99 seconds to explore an underwater environment in search of an IR beam mounted on the bottom of the tank. It is named for David Hasselhoff's cameo in the 2004 SpongeBob Movie, where he is the last "vehicle" that carries SpongeBob and Patrick back to Bikini Bottom.</p>
 <h2>User Experience</h2>
 <p>In its welcome state, the submarine spins in place and the remote flashes LEDs waiting for user interaction. When the user interacts with the joystick, the sub is set into drive mode and the user has 99 seconds to reach the target. The user may use the throttle and steering joysticks to control planar motion as well as the target depth knob to control the sub's depth. Once over the target, a blue light illuminates, allowing the user to "land" onto the target. The user is scored on how fast they can maneuver to the goal. Once the landing is done, the sub resurfaces and resumes its welcome state.</p>
+<!--plate-->
 <h2>Testing</h2>
 <p>The submarine was found to be waterproof when submerged in a 50 gal water tank. Within this small tub of water, the submarine was able to run through its states and demo the full user experience. Due to access limitations, the submarine has not yet been tested in a large body of water.</p>
 {fig("84da68_df211b32362e4065ac840ce55d646095f000.jpg", "The sub being driven around in a 50 gal tub, commanded to spin in a circle using only a steering input", "Submarine testing in a tub", "narrow")}
@@ -94,11 +107,14 @@ PROJECTS = [
   q="How do we eliminate the reliance on human decisions during orbital insertions on other planets?",
   thumb="84da68_c839ad691caa43eba5f0fd8c6c2a7b22~mv2.gif", page_title="Aerobraking",
   desc="A PPO agent that picks the burns for an aerobraking orbit insertion; on a physics simulator it reaches the target orbit in 46 orbits.",
+  lead=f"""
+{fig("84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png", "Depiction of an aerobraking maneuver. An initial propulsive maneuver inserts the spacecraft into a high energy elliptical orbit from an interplanetary hyperbolic orbit. Subsequent passages through the atmosphere reduce the spacecraft's energy until a suitable target orbit is reached.", "Aerobraking maneuver definition")}
+""",
   body=f"""
 <h2>The problem</h2>
-<p>Aerobraking is a technique that uses a planet's atmosphere to alter a spacecraft's trajectory from an interplanetary hyperbolic path to a target elliptical orbit. Current methods for conducting aerobraking maneuvers rely on continuous ground station monitoring, which introduces delays due to the vast distances involved in interplanetary travel. To address these challenges, this project implements a reinforcement learning approach for executing lightweight control strategies onboard. Our method trains a Proximal Policy Optimization (PPO) agent to perform aerobraking maneuvers faster and with reduced fuel consumption.</p>
-{fig("84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png", "Depiction of an aerobraking maneuver. An initial propulsive maneuver inserts the spacecraft into a high energy elliptical orbit from an interplanetary hyperbolic orbit. Subsequent passages through the atmosphere reduce the spacecraft's energy until a suitable target orbit is reached.", "Aerobraking maneuver definition")}
+<p>Aerobraking is a technique that uses a planet's atmosphere to alter a spacecraft's trajectory from an interplanetary hyperbolic path to a target elliptical orbit. Current methods for conducting aerobraking maneuvers rely on continuous ground station monitoring, which introduces delays due to the vast distances involved in interplanetary travel. To address these challenges, this project implements a reinforcement learning approach for executing lightweight control strategies onboard. The method here trains a Proximal Policy Optimization (PPO) agent to perform aerobraking maneuvers, with the aim of doing them faster and on less fuel.</p>
 <p>An initial propulsive maneuver moves the spacecraft from a hyperbolic interplanetary trajectory into a high-energy elliptical orbit whose periapsis (the orbit's near point) is in the planet's atmosphere. Repeated passages through the atmosphere (called drag passages) reduce the orbit's energy until a suitable apoapsis radius is reached. Then, additional propulsive maneuvers are executed to bring the periapsis out of the planet's atmosphere and stabilize the orbit. Control inputs are provided as &Delta;V's at the apoapses. These maneuvers raise or lower the periapsis and result in increased or decreased drag effect.</p>
+<!--plate-->
 <h2>Setup</h2>
 <p>This project builds off work done by <a href="http://dx.doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a> to develop an aerobraking agent simulating the Mars Odyssey orbit insertion mission. The spacecraft's state is depicted by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of &Delta;V's that can be applied at each apoapsis. Negative actions lower the periapsis while positive actions raise it.</p>
 <p class="mono-block" role="group" aria-label="Action space"><span>A =</span> [&minus;1.0, &minus;0.5, &minus;0.3, &minus;0.2, &minus;0.1, &minus;0.05, 0, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0]</p>
@@ -110,19 +126,23 @@ PROJECTS = [
 {row(fig("84da68_5c0cf947947a4c6ba2791e7929a9c20f~mv2.png", alt="Equation for the continuous reward, given at every step: a penalty on the normalized distance to the target apoapsis and on the magnitude of the action used", cls="plain"), fig("84da68_01116cd2a7d14a4fa1a629570e846f90~mv2.png", alt="Equation for the terminal reward, given when the episode ends (the three termination conditions listed under Setup)", cls="plain"))}
 <p>The policy was represented by a neural network with 4 hidden layers and 512 hidden neurons per layer. The policy took the current state as input and gave the softmax-probabilities of each action in the action space. An action was randomly sampled weighted by these probabilities and applied on the system. Policy updates were clipped to 0.2 to maintain the sampling assumptions.</p>
 <h2>Result</h2>
-<aside class="ledger inline-ledger" aria-label="Orbit range"><p class="ledger-h">Orbit range</p><dl><div><dt>Initial apoapsis</dt><dd>10038 km</dd></div><div><dt>Target apoapsis</dt><dd>4906 km</dd></div></dl></aside>
+<p class="result-line">On the physics based simulator, the agent&rsquo;s inputs bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
+{fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "The PPO agent&rsquo;s inputs replayed on the physics based simulator.", "PPO agent validation over physics based simulator")}
+<p>To verify the model against the actual physics based simulator, the inputs computed by the agent were fed into the simulator and the output was observed. The neural network model was accurate enough that those inputs still brought the spacecraft to a target orbit.</p>
+<h3>Training</h3>
 <p>After training the PPO agent over 1.1 million steps (where each step is an action applied at the apoapsis, a subsequent drag passage and finally a return to the new apoapsis) with a batch size of 512 steps, the trained agent returned an average episodic reward of +5 with a terminal error of 8.4 km.</p>
 {row(fig("84da68_65c1b9f82d1540bc88334b9aa0353d12~mv2.png", alt="PPO agent episode length over training steps"), fig("84da68_2b92e643d56c4d3b9b831220e5c674b5~mv2.png", alt="PPO agent average episodic return over training steps"))}
 <p class="cap">Average episode length (number of propulsive maneuvers) (left) and the average episodic return (right) over number of training steps. The agent stabilizes around a return of +5 after 200,000 steps of training.</p>
 {fig("84da68_2993bc0429fb432699aadf033f971d08~mv2.png", "Action-use space: the average number of times an action is used across a maneuver. In line with the goal to reduce fuel consumption, the agent mostly uses actions close to 0 (no propulsive maneuvers).", "PPO agent action selection frequency")}
-<p>To verify the model against the actual physics based simulator, the inputs computed by the agent were fed into the simulator and the output was observed. Due to the high accuracy of our NN state-space model, the provided inputs succeeded in bringing the spacecraft to a target orbit.</p>
-{fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "Performance of the PPO agent on the physics based simulator. The agent brings the spacecraft to its target apoapsis radius within 46 orbits.", "PPO agent validation over physics based simulator")}
-{fig("84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png", alt="Comparison of traditional and RL based methods", cls="plain")}
+{fig("84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png", "Comparison of traditional and RL based methods.", "Comparison of traditional and RL based methods", "plain")}
 """),
  dict(slug="tethered-nanosatellite", title="Dynamics and Control of Tethered Nanosatellites",
   q="How do we use satellites to de-orbit space debris and clear up Low-Earth Orbit?",
   thumb="84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", page_title="Tethered Nanosatellite",
   desc="Two CubeSats joined by a 500 m electrodynamic tether that uses Earth's magnetic field to drag debris out of low Earth orbit.",
+  lead=f"""
+{fig("84da68_2cd876c1e7e74e7a8fb302ba48d8acb0~mv2.png", "3U mother satellite (left) and the 1U daughter satellite (right). The daughter satellite is housed within the mother satellite until they are inserted into orbit.", "Mother and daughter nanosatellites")}
+""",
   body=f"""
 <p>Kessler's Syndrome is a phenomenon where the increasing amount of satellite debris in orbit causes a cascading effect rendering orbits unusable. The US Space Surveillance Network reportedly tracks nearly 40,000 objects in orbit, monitoring them for potential threats to ongoing missions. These debris are classified into three categories (cars, hubcaps and shrapnel) based on their size. Cars are the largest and account for less than 1% of all debris.</p>
 <aside class="pull"><b>98%</b> of space debris is shrapnel no larger than 1 cm.</aside>
@@ -131,7 +151,7 @@ PROJECTS = [
 <p>Can we use satellites to de-orbit these "cars" and prevent Kessler's syndrome from occurring? Fuel-based de-orbiting procedures are far too expensive since they require a large amount of propellant to be carried from Earth. As an alternative, electrodynamic tethers (EDTs) use the Earth's magnetic field and properties of its outer atmosphere to deorbit debris. This project aims to demonstrate the use of EDTs in deorbiting space debris.</p>
 {fig("84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", "Electrodynamic tethers work by running a current through a thin strip of metal. This current interacts with the Earth's magnetic field, producing a drag force on the satellite.", "Electrodynamic tethers", "tall")}
 <p>We do so by launching a 3U-1U CubeSat system connected by a thin aluminum tether 500 m long. The 1U satellite has a Spindt array that emits electrons. Earth's ionosphere has free ions which flow into the tether, completing a circuit and causing a current. Due to the Earth's magnetic field, the presence of a current in the tether causes a Lorentz drag force on it, reducing its orbital velocity. As its orbital velocity reduces, it moves closer and closer to the Earth, until it burns up in the atmosphere. Prior to launch, the 1U "daughter" satellite is housed within the 3U "mother" satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
-{fig("84da68_2cd876c1e7e74e7a8fb302ba48d8acb0~mv2.png", "3U mother satellite (left) and the 1U daughter satellite (right). The daughter satellite is housed within the mother satellite until they are inserted into orbit.", "Mother and daughter nanosatellites")}
+<!--plate-->
 <p>Due to the long length of the tether, gravitational variations cause the satellite system to oscillate about the mean point (called libration). This oscillation was damped by implementing B-dot control on the satellite system using magnetorquers. To design the satellite and its onboard electronics, the satellite was simulated in orbit to estimate the solar power incident on the solar panels. The thermal profile was also calculated to protect onboard electronics from failures.</p>
 {fig("84da68_4399a65e25f947b095b6952a01397297~mv2.png", 'A magnetorquer board (source: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/" target="_blank" rel="noopener">CubeSatShop</a>). The boards work by passing currents through solenoids. The solenoids generate magnetic fields which interact with the Earth&rsquo;s field to create torques.', "Magnetorquer board")}
 """),
@@ -139,16 +159,19 @@ PROJECTS = [
   q="How do we build accurate yet lightweight mathematical models for our system?",
   thumb="84da68_723a55c38d2b4c018aaa96108c047e1b~mv2.png", page_title="Grey-box System Identification",
   desc="A physics-based quadrotor model with four unknown coefficients, fitted from hover and sinusoidal-rotation flight tests.",
+  lead=f"""
+{row(fig("84da68_70750168931845fd892e43d1dc83aeea~mv2.png", alt="Thrust coefficient estimation"), fig("84da68_8ee9aca3e5634025b98b8b4e406feff2~mv2.png", alt="Roll coefficient estimation"))}
+<p class="cap">Results of the C<sub>t</sub> and C<sub>roll</sub> identification tests. C<sub>t</sub> is calculated by commanding the drone to hover (thrust = weight) and recording the power inputs to each rotor. C<sub>roll</sub> is computed by commanding a sinusoidal roll angle and calculating the roll acceleration.</p>
+""",
   body=f"""
 <p>The objective of this project is to create a model of a quadrotor that calculates global displacement in the global frame based on local rotation angles and rotor power input. By applying propeller theory, 3D rotation theory, and Lagrangian mechanics, a system model is constructed, requiring the estimation of four constants representing gains along the three rotations and thrust.</p>
 <h2>The model and the tests</h2>
 {row(fig("84da68_b6c64d60aa0c44b19ef20fe814c32e4e~mv2.png", alt="Translational dynamics", cls="plain"), fig("84da68_72654718edb04cd1924bca0ff0f755df~mv2.png", alt="Rotational dynamics", cls="plain"))}
 <p class="cap">Physics-based symbolic system model. V represents the system bus voltage and the P's are individual %PWM inputs to the rotors. The coefficients C<sub>t</sub>, C<sub>roll</sub>, C<sub>pitch</sub> and C<sub>yaw</sub> have to be estimated using data-driven methods.</p>
-{row(fig("84da68_70750168931845fd892e43d1dc83aeea~mv2.png", alt="Thrust coefficient estimation"), fig("84da68_8ee9aca3e5634025b98b8b4e406feff2~mv2.png", alt="Roll coefficient estimation"))}
-<p class="cap">Results of the C<sub>t</sub> and C<sub>roll</sub> identification tests. C<sub>t</sub> is calculated by commanding the drone to hover (thrust = weight) and recording the power inputs to each rotor. C<sub>roll</sub> is computed by commanding a sinusoidal roll angle and calculating the roll acceleration.</p>
 <p>The three rotational coefficients are determined by commanding a sinusoidal rotation along a specific axis and recording the global displacements. The thrust coefficient is obtained by conducting a hover test and measuring the point at which the rotor thrust balances the drone's weight.</p>
 {row(fig("84da68_6ea167d03a7740e7bbd4c7df13191557~mv2.png", alt="Pitch coefficient estimation"), fig("84da68_4e0bfc31b3dd4d1095e207905b2e2d50~mv2.png", alt="Yaw coefficient estimation"))}
 <p class="cap">Results of the C<sub>pitch</sub> and C<sub>yaw</sub> identification tests. Both coefficients are computed by commanding sinusoidal angles and calculating the corresponding accelerations.</p>
+<!--plate-->
 <p>The final system model is obtained as:</p>
 {fig("84da68_39971515bfcb45c592a26725ba55f972~mv2.png", alt="Resultant system model", cls="plain")}
 <h2>Background</h2>
@@ -161,6 +184,9 @@ PROJECTS = [
   q="How do we design a tricycle that can be pedaled using a single leg without causing joint pain?",
   thumb="84da68_05d5033f23aa415484de4567ce426e30~mv2.png", page_title="Assistive Tricycle",
   desc="A tricycle for riders with one working leg, designed for 12 km/h on an elliptical four-bar path, checked with ANSYS FEA.",
+  lead=f"""
+{row(fig("84da68_b99313c890554ddeb385961db61fb0d3~mv2.gif", "Knee ROM with a circular sprocket mechanism", "Circular mechanism knee angle range"), fig("84da68_c2791845e11147b8b6adb5e2f6066969~mv2.gif", "Knee ROM with the proposed elliptical mechanism", "Elliptical mechanism knee angle range"))}
+""",
   body=f"""
 <p>This project aims to design a tricycle to be used by persons with lower-limb disabilities who possess full function in only one leg. To achieve this, specific criteria were established for the tricycle's design:</p>
 <ol>
@@ -173,7 +199,7 @@ PROJECTS = [
 {fig("84da68_6b1eba26356441ba8754b5b6ca57f636~mv2.png", alt="Design mind map")}
 <p>Following a design flowchart analysis, it was determined that the pedaling mechanism design was of utmost importance.</p>
 <p>Utilizing existing Indian anthropometric data and user studies, the maximum knee force and range of motion were determined. Traditional circular sprocket designs were found to exceed the knee's range of motion (ROM), potentially causing discomfort. To mitigate this issue, an elliptical pedaling mechanism employing a four-bar mechanism was devised.</p>
-{row(fig("84da68_b99313c890554ddeb385961db61fb0d3~mv2.gif", "Knee ROM with a circular sprocket mechanism", "Circular mechanism knee angle range"), fig("84da68_c2791845e11147b8b6adb5e2f6066969~mv2.gif", "Knee ROM with the proposed elliptical mechanism", "Elliptical mechanism knee angle range"))}
+<!--plate-->
 <p>Through a grid-search optimization process, link lengths for the four-bar mechanism were fine-tuned while adhering to Grashof's criterion. Ultimately, a sprocket ratio of 2 was chosen, reducing the required force to acceptable levels. Despite a slightly faster cadence compared to circular mechanisms, it remained within user study parameters.</p>
 <p>Moreover, it was discovered that knee range of motion depended not only on seat height but also on horizontal seat position. To accommodate a wide range of users, a dual adjustable seat was developed.</p>
 <p>Given the single-leg pedaling limitation, a flywheel was integrated into the pedaling mechanism to release stored energy during the latter half of the pedaling cycle.</p>
@@ -184,6 +210,7 @@ PROJECTS = [
 <p class="cap">Deformation and stress on the rear sprocket adapter. The sprocket adapter performs three functions: it acts as a rear brake rotor, it transmits power from the rear sprocket to the driveshafts, and it also acts as a flywheel.</p>
 """),
 ]
+PROJECTS.sort(key=lambda p: p["slug"] != START_HERE)  # stable: the rest keep their order
 
 
 # ---------------------------------------------------------------- authored plates (line art drawn from facts already on each page)
@@ -198,12 +225,8 @@ def _orbits():
     return f'<circle cx="240" cy="100" r="30" class="paper"/><circle cx="240" cy="100" r="42" class="dash"/>{es.replace("205","240")}'
 PLATES = {
  "snake-robots": (_snake(), "Schematic of a modular snake robot in a serpentine gait. Module count is illustrative.", "Eight joined modules following a sine-wave body shape"),
- "argus-mission": ('<path d="M-40 250 A330 330 0 0 1 520 250" class="paper"/><rect x="224" y="34" width="32" height="22" class="paper"/><path d="M200 40h24M256 40h24" class="thick"/><path d="M240 56L150 107M240 56L330 107" class="dash"/><path d="M150 107A330 330 0 0 1 330 107" class="acc thick"/><text x="240" y="170" text-anchor="middle">visible patch of Earth</text>',
-   "A nanosatellite in low Earth orbit images the ground below it; the position estimate comes from those images alone, not GPS.", "Satellite looking down at a patch of Earth"),
  "quadrotor-landing": ('<circle cx="240" cy="100" r="70" class="dash"/><circle cx="240" cy="100" r="3" class="fill"/><text x="232" y="122" text-anchor="end">origin</text><rect x="283" y="46" width="30" height="30" class="paper acc" transform="rotate(35 298 61)"/><path d="M80 40l70 38 80 20" class="dash"/><path d="M70 40h20M80 30v20" class="thick"/><text x="20" y="22">start (random)</text><path d="M240 100h70" /><text x="318" y="104">r = 0.8 m</text>',
    "Top view of the test: the Tumbller drives a 0.8 m circle at 0.38 m/s while the CrazyFlie flies from a random start to the origin and then tracks it.", "Circular platform path with a quadrotor approaching from a random start"),
- "raftar-formula-racing": ('<circle cx="120" cy="140" r="34" class="paper"/><circle cx="120" cy="140" r="12"/><circle cx="360" cy="140" r="34" class="paper"/><circle cx="360" cy="140" r="12"/><path d="M60 128H30v-14h70M154 140h172M100 114L190 100 210 70h60l30 38 70 8v12" class="thick"/><path d="M215 70l-8-24h46l-6 24" /><path d="M20 176h440" class="dash"/>',
-   "Side-on sketch of an open-wheel Formula SAE car, the kind the team built.", "Open-wheel race car in side view"),
  "hasselhoff-submarine": ('<rect x="170" y="50" width="140" height="100" rx="40" class="paper"/><circle cx="150" cy="60" r="16" class="acc"/><circle cx="330" cy="60" r="16" class="acc"/><circle cx="150" cy="140" r="16" class="acc"/><circle cx="330" cy="140" r="16" class="acc"/><circle cx="415" cy="100" r="26" class="dash"/><circle cx="415" cy="100" r="10"/><circle cx="415" cy="100" r="2" class="fill"/><path d="M315 100H378" class="dash"/><text x="170" y="176">4 thrusters</text><text x="388" y="148">IR target</text>',
    "Top view: four thrusters drive the hull, and the pilot has 99 seconds to land it on the infrared target.", "Submarine seen from above with four thrusters, heading for a target ring"),
  "aerobraking-drl": (_orbits()+'<text x="352" y="36">46 orbits</text><path d="M240 100H410" class="dash"/>',
@@ -228,8 +251,8 @@ def plate(slug):
 META = {
  "snake-robots": dict(tags=["Robotics", "Controls"], tldr="Compliant, gait-based controllers I implemented on modular snake robots in CMU's Biorobotics Lab so they can cross unknown terrain.",
    results=[("Lab", "CMU Biorobotics Lab"), ("Advisor", "Prof. Howie Choset")]),
- "argus-mission": dict(tags=["Space"], tldr="Can a satellite find its own position in low Earth orbit by looking at the Earth? GPS has export limits and ground stations are costly, so this one uses images.",
-   results=[("Approach", "Visual orbit determination"), ("Orbit", "LEO")]),
+ "argus-mission": dict(tags=["Space"], tldr="A nanosatellite mission that aims to work out where it is in low Earth orbit from pictures of the Earth.",
+   results=[("Approach", "Visual orbit determination"), ("Orbit", "LEO")], no_question=True),
  "quadrotor-landing": dict(tags=["Robotics", "Controls"], tldr="Landed a CrazyFlie on a Tumbller balancing robot driving in a circle, with model predictive control and a state machine.",
    results=[("Landing success", "100% (small pad, under 0.25 m/s)"), ("At top speed", "5.6 s, 2.5 cm error")]),
  "raftar-formula-racing": dict(tags=["Build"], tldr="IIT Madras's electric Formula SAE car, built and raced by 40+ students.",
@@ -363,9 +386,9 @@ PROFILE_LD = {"@context": "https://schema.org", "@type": "ProfilePage", "url": B
 home = f"""
 <section class="intro">
   <h1>Karthik Karumanchi</h1>
-  <p class="subhead">MS Mechanical Engineering, Carnegie Mellon University</p>
+  <p class="subhead">MS Mechanical Engineering, Carnegie Mellon University, 2023&ndash;2025</p>
 <div class="intro-grid"><div class="intro-text">
-  <p class="lede">I work on control of robots and spacecraft. At CMU&rsquo;s Biorobotics Lab, under Prof. Howie Choset, I research compliant control of snake robots. Before that I captained the Formula SAE team at IIT Madras, which finished on the podium at Formula Bharat 2023.</p>
+  <p class="lede">I work on control of robots and spacecraft. Research at CMU: compliant control of snake robots, in the Biorobotics Lab under Prof. Howie Choset. Before CMU I captained the Formula SAE team at IIT Madras, which finished on the podium at Formula Bharat 2023.</p>
   <p class="lede">As an intern at Seagate I built a simulation tool that cut controller design iteration on a batch of 30 drives from <a class="hl" href="about.html#seagate"><span class="strike">three weeks</span> to 15 minutes</a>.</p>
   <div class="actions">
     <a class="btn" href="projects.html">See the projects</a>
@@ -477,19 +500,23 @@ for i, p in enumerate(PROJECTS):
         q = max(cands, key=lambda c: c[:2])[2]
         shared = [t for t in META[q["slug"]]["tags"] if t in m["tags"]]
         related = f'<p class="related"><span>More on {html.escape(shared[0])}</span> <a href="{q["slug"]}.html">{html.escape(q["title"])}</a></p>'
+    question = "" if m.get("no_question") else f'<p class="question"><span>The question</span> {html.escape(p["q"])}</p>'
+    lead = p["lead"].strip().replace(' loading="lazy"', "").replace(' decoding="async"', ' fetchpriority="high" decoding="async"', 1)
+    assert ("<!--plate-->" in p["body"]) == (p["slug"] in PLATES), p["slug"]
+    rest = p["body"].replace("<!--plate-->", plate(p["slug"]) if p["slug"] in PLATES else "")
     body = f"""
 <section class="proj-hero">
   <a class="crumb" href="projects.html">&larr; all projects</a>
   <p class="tags">{' / '.join(m['tags'])}</p>
   <h1>{html.escape(p['title'])}</h1>
   <p class="tldr">{html.escape(m['tldr'])}</p>
-  <p class="question"><span>The question</span> {html.escape(p['q'])}</p>
+  {question}
 </section>
 <section class="section narrow" style="padding-top:0">
   <dl class="facts">{res}</dl>
   <article class="prose project">
-  {plate(p['slug'])}
-  {p['body'].replace(' loading="lazy" decoding="async"', ' fetchpriority="high" decoding="async"', 1)}
+  {lead}
+  {rest}
   </article>
   {related}
   <nav class="pager" aria-label="More projects">
@@ -729,6 +756,12 @@ details.impl h2:first-of-type{margin-top:.8em;border-top:0}
 .facts dd{margin:2px 0 0;font-family:var(--serif);font-size:1.2rem;line-height:1.2}
 .project h2{margin-top:1.8em;padding-top:.3em;border-top:1px solid var(--line)}
 .project figure{margin:1.8em 0}
+.project>:first-child,.project>.fig-row:first-child figure{margin-top:0}
+.project h3{margin:1.6em 0 .4em}
+.project>.fig-row:first-child+p:not(.cap){margin-top:1.6em}
+.result-line{font-size:1.25rem;line-height:1.45;border-left:4px solid var(--a1);padding-left:14px}
+.prose p.result-line{margin-top:.6em}
+.hold-hint{display:block;margin-top:6px;color:var(--muted);font:500 .8rem var(--mono)}
 .project figure img{margin:0 auto;border:1px solid var(--ink)}
 .project figure a.zoom{display:block;min-height:44px;cursor:zoom-in}
 .project figure a.zoom.wait{min-height:220px;background:var(--card);border:1px solid var(--ink)}
@@ -762,9 +795,9 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 .copyright{max-width:var(--maxw);margin:10px auto 0;padding:0 20px;color:var(--band-mute);font-family:var(--mono);font-size:.78rem}
 
 /* lightbox */
-.lightbox{position:fixed;inset:0;z-index:200;background:rgba(20,16,12,.94);display:grid;place-items:center;padding:24px;cursor:zoom-out}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(20,16,12,.94);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:60px 24px;cursor:zoom-out}
 .lightbox[hidden]{display:none}
-.lightbox img{max-height:90vh;max-width:94vw;background:#fff;border:2px solid #efe7d6}
+.lightbox img{max-height:100%;max-width:100%;background:#fff;border:2px solid #efe7d6}
 .lb-close{position:absolute;top:8px;right:12px;width:44px;height:44px;border:0;background:transparent;color:#efe7d6;font-size:2.4rem;cursor:pointer;line-height:1}
 
 @media (prefers-reduced-motion: reduce){
@@ -794,8 +827,8 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .page-head{padding:32px 16px 8px}
   .proj-hero{padding:20px 16px 4px}
   .row,.row.has-thumb{grid-template-columns:1fr;padding:16px 4px}
-  .row.has-thumb{grid-template-columns:80px 1fr}
-  .row.has-thumb .thumb{width:80px;height:60px;grid-row:span 2}
+  .row.has-thumb{grid-template-columns:80px 1fr;align-items:start}
+  .row.has-thumb .thumb{width:80px;height:60px;grid-row:span 2;margin-top:3px}
   .row.has-thumb .tags{grid-column:2}
   .row.plate-row{grid-template-columns:1fr}
   .row .thumb.plate-thumb{width:100%;max-width:300px}
@@ -836,7 +869,7 @@ js = r"""
   var fs=d.querySelectorAll('.filter');
   if(fs.length){
     var rows=d.querySelectorAll('#project-list li'), empty=d.getElementById('empty'), live=d.getElementById('filter-status');
-    fs.forEach(function(b){b.addEventListener('click',function(){
+    function apply(b){
       fs.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-pressed','false');});
       b.classList.add('active');b.setAttribute('aria-pressed','true');
       var f=b.getAttribute('data-filter'), shown=0;
@@ -846,7 +879,20 @@ js = r"""
       });
       empty.hidden=shown>0;
       if(live){live.textContent='Showing '+shown+' of '+rows.length+' projects';}
+    }
+    // the chosen filter lives in the URL (#space), so it can be linked and survives Back
+    function fromHash(){
+      var h=location.hash.slice(1), m=null;
+      fs.forEach(function(b){if(b.getAttribute('data-filter')===h){m=b;}});
+      if(m){apply(m);}else if(!h){apply(fs[0]);}
+    }
+    fs.forEach(function(b){b.addEventListener('click',function(){
+      apply(b);
+      var f=b.getAttribute('data-filter');
+      try{history.replaceState(null,'',f==='all'?location.pathname+location.search:'#'+f)}catch(e){}
     });});
+    if(location.hash){fromHash();}
+    addEventListener('hashchange',fromHash);
   }
 
   // images that fail to load (e.g. a dead hotlink) drop out instead of leaving empty boxes
@@ -879,6 +925,8 @@ js = r"""
     function stop(){if(tm){clearInterval(tm);tm=null;}st.textContent=orig;left=99;}
     function go(){if(tm)return;left=99;tm=setInterval(function(){left=Math.max(0,left-1);st.textContent=left+' seconds';if(left===0){clearInterval(tm);tm=null;}},100);}
     st.setAttribute('aria-label',orig+'. Hold to run the clock.');
+    var hint=d.createElement('span');hint.className='hold-hint';hint.textContent='Hold the stamp to run the clock.';dd.parentNode.appendChild(hint);
+    st.addEventListener('contextmenu',function(e){e.preventDefault();});
     st.addEventListener('pointerdown',go);
     st.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();go();}});
     st.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){stop();}});

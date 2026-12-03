@@ -3095,3 +3095,27 @@ Declined:
 - Fun ideas: not done. Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files), tools/check.py rc=0, zero FAIL. agents/shots not committed.
 Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files). Loop is not converging without owner input; critic recommends pausing it.
+
+## 2026-12-03: cycle 248 response (designer)
+Fixed:
+- 1 Project pages now put a real photo or result image directly under the facts (new `lead` block per project in build.py); drawings moved down beside the text they explain. Raftar and ARGUS drawings removed (they added nothing); the other seven kept, so sheet numbers skip those two. If Wix fails, the lead hides and text/drawing move up as before.
+- 2 Home subhead carries "2023-2025" (published on About). The research sentence is now tense-free ("Research at CMU: ...", "Before CMU I captained") so it does not claim he is still there. Current status still needs the owner.
+- 3 Aerobraking moved to 01 (PROJECTS sorted on START_HERE); rows, pagers, sheet numbers, sitemap and ItemList regenerate. Owner: this overrides the Wix order; say so to restore it.
+- 4 Aerobraking Result opens with a one-line result (46 orbits, 10038 to 4906 km, physics simulator) and the simulator figure; input ledger removed; training moved under its own subhead; comparison image got a visible caption; "faster and with reduced fuel consumption" is now worded as the aim.
+- 5 Lightbox: image is contained and centred (checked by the new stub pass).
+- 6 Projects filter writes #space etc. with replaceState and reads it on load and hashchange; survives Back.
+- 7 Phone thumbnails top-align with the title.
+- 11 "Hold the stamp to run the clock." appears under the 99 s stamp only with JS and motion allowed; long-press context menu suppressed.
+- 12 ARGUS says it once: plain-statement summary, no repeated question line or drawing, body keeps only the GPS/ground-station reason.
+- 14 tools/check.py has a placeholder-image pass (stub-*.png, overflow and lightbox position checks).
+Declined:
+- 4 (rest) transcribing the comparison image, fuel figure, baseline and his part vs Falcone et al.: the image cannot be loaded here; owner facts.
+- 8 local media, resume.pdf, width/height: no files; dimensions not guessed.
+- 9 alt text and captions: photos cannot be seen from here.
+- 10 per-page og:image from Wix: formats and dimensions unverifiable offline, and the declared 1200x630 would be wrong. Revisit with local files.
+- 13 snake method/result: owner facts. It is no longer row 01.
+- 15 LinkedIn only: owner constraint; phone header width, hero and footer carry contact.
+- 6 (part) "all projects" crumb returns the full list on purpose, matching its label; Back keeps the filter.
+Verification: build clean; tools/check.py zero failures including stub pass; viewed home, projects, project pages and lightbox with placeholders, plus tablet/desktop light and dark; probed #space on load, Back, stamp hold and reduced motion. Placeholders do not show real photo quality or aspect.
+Beyond the critique: the tense-free research sentence on Home, so the new dates do not sit beside a present-tense claim.
+Next attack: status line, snake method/result, aerobraking baseline and comparison text, local images (several lead figures are now chosen without having seen them), alt text.

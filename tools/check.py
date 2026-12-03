@@ -10,10 +10,11 @@ under 44px, low text contrast (WCAG AA), missing alt text, images that failed
 to load, missing <h1>, console errors.
 Note: external requests (Wix images, Google Fonts) are blocked on purpose so the
 run is fast; broken images are reported separately and are not layout bugs.
-Screenshots therefore show fallback fonts and empty image boxes until media is
-local.
+A second "stub" pass answers every Wix image request with a grey 1600x900
+placeholder (screenshots stub-*.png) so image layout, order and the lightbox can
+be checked. Placeholders say nothing about photo quality or true aspect ratios.
 """
-import glob, os, sys
+import glob, os, struct, sys, zlib
 from playwright.sync_api import sync_playwright
 
 SITE = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
@@ -37,6 +38,45 @@ JS_CHECKS = """() => {
   document.querySelectorAll('img').forEach(i => { if (!i.hasAttribute('alt')) out.noAlt.push(i.src.slice(-40)); });
   out.brokenImages = [...document.querySelectorAll('img')].filter(i => i.complete && i.naturalWidth === 0).length;
   return out; }"""
+
+def grey_png(w=1600, h=900):
+    chunk = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+    rows = (b"\x00" + b"\x9a" * w) * h
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 0, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b"")
+
+PNG = grey_png()
+
+def stub_route(route):
+    u = route.request.url
+    if u.startswith("file:"): route.continue_()
+    elif u.startswith("https://static.wixstatic.com/"): route.fulfill(status=200, content_type="image/png", body=PNG)
+    else: route.abort()
+
+def stub_pass(b):
+    for vp in ("phone", "desktop"):
+        w, h = VIEWPORTS[vp]
+        ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=(vp == "phone"), is_mobile=(vp == "phone"))
+        ctx.route("**/*", stub_route)
+        pg = ctx.new_page()
+        for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
+            name = os.path.basename(f)[:-5]
+            pg.goto("file://" + f, wait_until="domcontentloaded")
+            pg.evaluate("[...document.images].forEach(i => { i.loading = 'eager'; i.decoding = 'sync'; })")
+            pg.wait_for_function("[...document.images].filter(i => i.getAttribute('src')).every(i => i.complete)")
+            pg.screenshot(path=os.path.join(OUT, f"stub-{name}-{vp}.png"), full_page=True)
+            pg.screenshot(path=os.path.join(OUT, f"stub-{name}-{vp}-fold.png"))
+            flags = []
+            over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            if over > 0: flags.append(f"HORIZONTAL OVERFLOW {over}px")
+            if pg.query_selector(".project a.zoom"):
+                pg.click(".project a.zoom >> nth=0")
+                pg.wait_for_function("(() => { const i = document.querySelector('#lightbox img'); return i.complete && i.naturalWidth > 0 })()")
+                r = pg.evaluate("(() => { const r = document.querySelector('#lightbox img').getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom] })()")
+                if r[0] < 0 or r[1] < 0 or r[2] > w + .5 or r[3] > h + .5 or abs(r[0] - (w - r[2])) > 1: flags.append(f"LIGHTBOX off screen or off centre {[round(v) for v in r]}")
+                if name == "snake-robots": pg.screenshot(path=os.path.join(OUT, f"stub-lightbox-{vp}.png"))
+                pg.keyboard.press("Escape")
+            print(f"[stub/{vp}] {name}: " + ("OK" if not flags else " || ".join(flags)))
+        ctx.close()
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -70,5 +110,6 @@ with sync_playwright() as p:
                 if errs: flags.append("JS errors: " + "; ".join(errs[:2]))
                 print(f"[{vp}/{theme}] {name}: " + ("OK" if not flags else " || ".join(flags)) + (f"  (note: {r['brokenImages']} images not loaded, likely sandbox network)" if r["brokenImages"] else ""))
             ctx.close()
+    stub_pass(b)
     b.close()
 print("screenshots in", OUT)

@@ -16,7 +16,7 @@
   var fs=d.querySelectorAll('.filter');
   if(fs.length){
     var rows=d.querySelectorAll('#project-list li'), empty=d.getElementById('empty'), live=d.getElementById('filter-status');
-    fs.forEach(function(b){b.addEventListener('click',function(){
+    function apply(b){
       fs.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-pressed','false');});
       b.classList.add('active');b.setAttribute('aria-pressed','true');
       var f=b.getAttribute('data-filter'), shown=0;
@@ -26,7 +26,20 @@
       });
       empty.hidden=shown>0;
       if(live){live.textContent='Showing '+shown+' of '+rows.length+' projects';}
+    }
+    // the chosen filter lives in the URL (#space), so it can be linked and survives Back
+    function fromHash(){
+      var h=location.hash.slice(1), m=null;
+      fs.forEach(function(b){if(b.getAttribute('data-filter')===h){m=b;}});
+      if(m){apply(m);}else if(!h){apply(fs[0]);}
+    }
+    fs.forEach(function(b){b.addEventListener('click',function(){
+      apply(b);
+      var f=b.getAttribute('data-filter');
+      try{history.replaceState(null,'',f==='all'?location.pathname+location.search:'#'+f)}catch(e){}
     });});
+    if(location.hash){fromHash();}
+    addEventListener('hashchange',fromHash);
   }
 
   // images that fail to load (e.g. a dead hotlink) drop out instead of leaving empty boxes
@@ -59,6 +72,8 @@
     function stop(){if(tm){clearInterval(tm);tm=null;}st.textContent=orig;left=99;}
     function go(){if(tm)return;left=99;tm=setInterval(function(){left=Math.max(0,left-1);st.textContent=left+' seconds';if(left===0){clearInterval(tm);tm=null;}},100);}
     st.setAttribute('aria-label',orig+'. Hold to run the clock.');
+    var hint=d.createElement('span');hint.className='hold-hint';hint.textContent='Hold the stamp to run the clock.';dd.parentNode.appendChild(hint);
+    st.addEventListener('contextmenu',function(e){e.preventDefault();});
     st.addEventListener('pointerdown',go);
     st.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();go();}});
     st.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){stop();}});
