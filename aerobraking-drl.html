@@ -44,7 +44,7 @@
   <a class="crumb" href="projects.html">&larr; all projects</a>
   <p class="tags">Space / Controls</p>
   <h1>Deep Reinforcement Learning for Aerobraking Maneuvers</h1>
-  <p class="tldr">Trained a PPO agent to pick the burns for an aerobraking orbit insertion, then checked it on a physics simulator: target reached in 46 orbits.</p>
+  <p class="tldr">Trained a PPO agent to pick the burns for an aerobraking orbit insertion, then checked its inputs on a physics simulator.</p>
   <p class="question"><span>The question</span> How do we eliminate the reliance on human decisions during orbital insertions on other planets?</p>
 </section>
 <section class="section narrow" style="padding-top:0">
@@ -53,10 +53,9 @@
   <figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png"><img src="https://static.wixstatic.com/media/84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png" alt="Aerobraking maneuver definition" fetchpriority="high" decoding="async"></a><figcaption>Depiction of an aerobraking maneuver. An initial propulsive maneuver inserts the spacecraft into a high energy elliptical orbit from an interplanetary hyperbolic orbit. Subsequent passages through the atmosphere reduce the spacecraft's energy until a suitable target orbit is reached.</figcaption></figure>
   
 <h2>The problem</h2>
-<p>Aerobraking is a technique that uses a planet's atmosphere to alter a spacecraft's trajectory from an interplanetary hyperbolic path to a target elliptical orbit. Current methods for conducting aerobraking maneuvers rely on continuous ground station monitoring, which introduces delays due to the vast distances involved in interplanetary travel. To address these challenges, this project implements a reinforcement learning approach for executing lightweight control strategies onboard. The method here trains a Proximal Policy Optimization (PPO) agent to perform aerobraking maneuvers, with the aim of doing them faster and on less fuel.</p>
-<p>An initial propulsive maneuver moves the spacecraft from a hyperbolic interplanetary trajectory into a high-energy elliptical orbit whose periapsis (the orbit's near point) is in the planet's atmosphere. Repeated passages through the atmosphere (called drag passages) reduce the orbit's energy until a suitable apoapsis radius is reached. Then, additional propulsive maneuvers are executed to bring the periapsis out of the planet's atmosphere and stabilize the orbit. Control inputs are provided as &Delta;V's at the apoapses. These maneuvers raise or lower the periapsis and result in increased or decreased drag effect.</p>
+<p>Aerobraking uses a planet&rsquo;s atmosphere to bring a spacecraft from a hyperbolic interplanetary path into a target elliptical orbit, one drag passage at a time through the periapsis (the orbit&rsquo;s near point); further burns then lift the periapsis back out. Current methods rely on continuous ground station monitoring, which is slowed by interplanetary distances. This project uses a Proximal Policy Optimization (PPO) agent for lightweight control onboard, aiming to aerobrake faster and on less fuel.</p>
 <h2>Setup</h2>
-<p>This project builds off work done by <a href="http://dx.doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a> to develop an aerobraking agent simulating the Mars Odyssey orbit insertion mission. The spacecraft's state is depicted by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of &Delta;V's that can be applied at each apoapsis. Negative actions lower the periapsis while positive actions raise it.</p>
+<p>This project builds off work done by <a href="http://dx.doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a> to develop an aerobraking agent simulating the Mars Odyssey orbit insertion mission. The spacecraft's state is depicted by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of &Delta;V's that can be applied at each apoapsis. Negative actions lower the periapsis, increasing drag, while positive actions raise it, decreasing drag.</p>
 <p class="mono-block" role="group" aria-label="Action space"><span>A =</span> [&minus;1.0, &minus;0.5, &minus;0.3, &minus;0.2, &minus;0.1, &minus;0.05, 0, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0]</p>
 <p>Every aerobraking episode begins with an initial apoapsis radius of 10038 km. The episode terminates when one of three conditions occurs: (a) the spacecraft attains or surpasses the target apoapsis radius of 4906 km, (b) the periapsis altitude falls below 85 km, below which it is bound to crash into the planet's surface, or (c) the periapsis altitude exceeds 135 km, beyond which atmospheric drag is negligible.</p>
 <figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_145f9899d7964da680e9f15253708b4f~mv2.png"><img src="https://static.wixstatic.com/media/84da68_145f9899d7964da680e9f15253708b4f~mv2.png" alt="Neural network based state-space model" loading="lazy" decoding="async"></a><figcaption>A neural network based system model used to model spacecraft physics. The model was found to be accurate to within 1 km of the physics based model. The red lines represent the physics based model and the green lines represent the NN model.</figcaption></figure>
@@ -80,7 +79,7 @@
   <p class="related"><span>More on Space</span> <a href="tethered-nanosatellite.html">Dynamics and Control of Tethered Nanosatellites</a></p>
   <nav class="pager" aria-label="More projects">
     
-    <a href="snake-robots.html" class="next"><span>Next &rarr;</span><strong>Gait-based Control of Modular Snake Robots</strong><em>Lab: CMU Biorobotics Lab</em></a>
+    <a href="snake-robots.html" class="next"><span>Next &rarr;</span><strong>Gait-based Control of Modular Snake Robots</strong><em>Compliant gaits for crossing unknown terrain</em></a>
   </nav>
 </section>
 

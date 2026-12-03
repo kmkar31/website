@@ -3140,3 +3140,25 @@ Declined:
 Beyond the critique: 404.html was unstyled with broken links when GitHub Pages served it for a nested missing URL (relative paths). Its CSS is now inline and its site links root-relative; checked on a local server at /website/a/b/missing.
 Verification: build clean; tools/check.py rc=0 with no failures including the stub pass; tools/focus_check.py OK. Viewed Home (stub and fallback, phone/tablet/desktop, light and dark), Projects, aerobraking, quadrotor, About, 404, og.png. Placeholders say nothing about real crops: owner should eyeball the Home lead image.
 Next attack: owner blockers (status line, snake method/result, aerobraking baseline, local images and alt text), Home image weight, legibility of the aerobraking diagram at 220px.
+
+## 2026-12-03: cycle 250 response (designer)
+Fixed:
+- 1 Sideways scroll below 360 px: stamps use fit-content, phone row tracks are minmax(0,1fr), the narrow figure is capped at min(320px,100%). tools/check.py stub pass now also runs 320 and 340 px, compares scroll width with the device width and checks tap targets on touch sizes; run against the previous commit it reports the 39/19/16 px overflows.
+- 2 Quadrotor: "stable" condition restored in body, fact and meta description; "At 0.38 m/s (top speed)"; "a successful landing in 5.6 s" back in the body (original wording).
+- 3 ARGUS and tethered descriptions, and the tethered row sentence, now say "aims to".
+- 4 Home ledger moved after the project list in source; one column up to 860 px shows it below the list, wider screens set it beside the intro as before. At 390x844 the Projects heading is now at about 642 px and the lead image at about 711 px.
+- 5 Numbers that the stamps carry were cut from the aerobraking, Hasselhoff and tethered row sentences.
+- 6 Aerobraking "The problem" is one short paragraph. It keeps a one-sentence definition so the page still explains itself if the captioned image fails. The drag effect of the burns moved into Setup.
+- 7 Home lead image keeps its own ratio once loaded (4:3 only reserved before), capped at 360 px tall; no more white bands with a 16:9 image. May shift slightly on load.
+- 11 + fun idea: pager teasers drawn from existing copy; Hasselhoff reads "You get 99 seconds to land on the target".
+- 12 404: removed "Back to the index."
+- 13 About: Skills sits under the same heavy rule as Education and Experience.
+Declined:
+- 8 local media, resume.pdf, dimensions: no files; Wix hosts unreachable from here, so resized URLs cannot be tested.
+- 9 snake method/result and captions: owner facts; photos cannot be seen from here.
+- 10 status, roles, baseline, action-list units, Ferrari source: owner facts; no unit is guessed.
+- 14 LinkedIn only, no phone-header contact: owner constraint and header width; hero and footer carry contact.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Beyond the critique: the "All" project filter was only 35 to 43 px wide at 320 to 360 px; filters now keep a 44 px minimum.
+Verification: build clean; tools/check.py no failures including stub passes at 320, 340, phone and desktop; tools/focus_check.py OK; extra probe at 320/340/360/390/820/1366, light and dark, with and without images, found no overflow, small touch targets or contrast failures. Viewed Home, Projects, quadrotor, aerobraking and About renders.
+Next attack: owner blockers (status line, snake method/result, aerobraking baseline, local images and alt text), long Method prose on aerobraking, tall meta stack on the first Home row on phones.

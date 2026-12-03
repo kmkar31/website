@@ -41,7 +41,7 @@ PROJECTS = [
  dict(slug="argus-mission", title="ARGUS Mission",
   q="How do we localize a satellite's position solely using visual methods?",
   thumb="84da68_dc84e56af31f48c2975157ca1d0a7b58~mv2.jpg", page_title="ARGUS Mission",
-  desc="A nanosatellite that finds its own position in low Earth orbit from images of the Earth, avoiding GPS export limits and costly ground stations.",
+  desc="A nanosatellite mission that aims to find its own position in low Earth orbit from images of the Earth, avoiding GPS export limits and costly ground stations.",
   lead=f"""
 {fig("84da68_d561ef950eb448809236d27460e6052e~mv2.jpg", alt="ARGUS nanosatellite mission figure")}
 """,
@@ -51,7 +51,7 @@ PROJECTS = [
  dict(slug="quadrotor-landing", title="Quadrotor Landing on an Unstable Mobile Platform",
   q="How do we land aerial vehicles on mobile platforms in the presence of environmental disturbances?",
   thumb="84da68_3767353ce606470db6978bad6b77b7f3~mv2.jpg", page_title="Quadrotor Landing",
-  desc="A CrazyFlie quadrotor lands on a moving Tumbller robot using model predictive control and a state machine: 100% success on the small pad below 0.25 m/s.",
+  desc="A CrazyFlie quadrotor lands on a moving Tumbller robot using model predictive control and a state machine: 100% success on the small pad while stable and below 0.25 m/s.",
   lead=f"""
 {fig("84da68_3767353ce606470db6978bad6b77b7f3~mv2.jpg", "Tumbller with the small landing pad (left) and the CrazyFlie (right)", "Project hardware: CrazyFlie drone and Tumbller landing platform")}
 """,
@@ -60,7 +60,8 @@ PROJECTS = [
 <p>The controller divided the CrazyFlie's maneuver into two phases: the search and land phase. Each phase operated an individual high-level model predictive controller to track the landing platform. Selecting the appropriate phase and generating the objectives was handled by a finite state machine. A secondary disturbance-rejection controller was implemented on the Tumbller to implement trajectory-following. The position of the Tumbller during its trajectory was made available to the CrazyFlie via a global positioning system. Since the trajectory was not made known to the CrazyFlie in advance, a "trajectory-prediction" subroutine was built in, allowing the CrazyFlie to make anticipatory maneuvers.</p>
 <!--plate-->
 <p>The control algorithm was tested with two landing pads mounted on the Tumbller, a smaller and a larger one.</p>
-<p>The small pad gave 50% more error tolerance and 30% less platform instability than the large one, and every landing on it succeeded below 0.25 m/s. The large pad was tested at 0.18 m/s on the same 0.8 m circle. Its significant platform instability made the position estimates fluctuate, which hurt the CrazyFlie&rsquo;s accuracy and the controller&rsquo;s performance.</p>
+<p>The small pad gave 50% more error tolerance and 30% less platform instability than the large one. With it, landing success was 100% as long as the platform was stable and moving slower than 0.25 m/s. At its highest speed of 0.38 m/s, the drone completed a successful landing in 5.6 s with a position error of 2.5 cm.</p>
+<p>The large pad was tested at 0.18 m/s on the same 0.8 m circle. Its significant platform instability made the position estimates fluctuate, which hurt the CrazyFlie&rsquo;s accuracy and the controller&rsquo;s performance.</p>
 {fig("84da68_c0b0953450704f3ab136ef72e2d63fad~mv2.jpg", "Smaller landing pad (left) and the larger landing pad (right)", "Two landing pads to compare the effect of instability")}
 """),
  dict(slug="raftar-formula-racing", title="Raftar Formula Racing",
@@ -112,10 +113,9 @@ PROJECTS = [
 """,
   body=f"""
 <h2>The problem</h2>
-<p>Aerobraking is a technique that uses a planet's atmosphere to alter a spacecraft's trajectory from an interplanetary hyperbolic path to a target elliptical orbit. Current methods for conducting aerobraking maneuvers rely on continuous ground station monitoring, which introduces delays due to the vast distances involved in interplanetary travel. To address these challenges, this project implements a reinforcement learning approach for executing lightweight control strategies onboard. The method here trains a Proximal Policy Optimization (PPO) agent to perform aerobraking maneuvers, with the aim of doing them faster and on less fuel.</p>
-<p>An initial propulsive maneuver moves the spacecraft from a hyperbolic interplanetary trajectory into a high-energy elliptical orbit whose periapsis (the orbit's near point) is in the planet's atmosphere. Repeated passages through the atmosphere (called drag passages) reduce the orbit's energy until a suitable apoapsis radius is reached. Then, additional propulsive maneuvers are executed to bring the periapsis out of the planet's atmosphere and stabilize the orbit. Control inputs are provided as &Delta;V's at the apoapses. These maneuvers raise or lower the periapsis and result in increased or decreased drag effect.</p>
+<p>Aerobraking uses a planet&rsquo;s atmosphere to bring a spacecraft from a hyperbolic interplanetary path into a target elliptical orbit, one drag passage at a time through the periapsis (the orbit&rsquo;s near point); further burns then lift the periapsis back out. Current methods rely on continuous ground station monitoring, which is slowed by interplanetary distances. This project uses a Proximal Policy Optimization (PPO) agent for lightweight control onboard, aiming to aerobrake faster and on less fuel.</p>
 <h2>Setup</h2>
-<p>This project builds off work done by <a href="http://dx.doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a> to develop an aerobraking agent simulating the Mars Odyssey orbit insertion mission. The spacecraft's state is depicted by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of &Delta;V's that can be applied at each apoapsis. Negative actions lower the periapsis while positive actions raise it.</p>
+<p>This project builds off work done by <a href="http://dx.doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a> to develop an aerobraking agent simulating the Mars Odyssey orbit insertion mission. The spacecraft's state is depicted by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of &Delta;V's that can be applied at each apoapsis. Negative actions lower the periapsis, increasing drag, while positive actions raise it, decreasing drag.</p>
 <p class="mono-block" role="group" aria-label="Action space"><span>A =</span> [&minus;1.0, &minus;0.5, &minus;0.3, &minus;0.2, &minus;0.1, &minus;0.05, 0, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0]</p>
 <p>Every aerobraking episode begins with an initial apoapsis radius of 10038 km. The episode terminates when one of three conditions occurs: (a) the spacecraft attains or surpasses the target apoapsis radius of 4906 km, (b) the periapsis altitude falls below 85 km, below which it is bound to crash into the planet's surface, or (c) the periapsis altitude exceeds 135 km, beyond which atmospheric drag is negligible.</p>
 {fig("84da68_145f9899d7964da680e9f15253708b4f~mv2.png", "A neural network based system model used to model spacecraft physics. The model was found to be accurate to within 1 km of the physics based model. The red lines represent the physics based model and the green lines represent the NN model.", "Neural network based state-space model")}
@@ -138,7 +138,7 @@ PROJECTS = [
  dict(slug="tethered-nanosatellite", title="Dynamics and Control of Tethered Nanosatellites",
   q="How do we use satellites to de-orbit space debris and clear up Low-Earth Orbit?",
   thumb="84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", page_title="Tethered Nanosatellite",
-  desc="Two CubeSats joined by a 500 m electrodynamic tether that uses Earth's magnetic field to drag debris out of low Earth orbit.",
+  desc="A project that aims to demonstrate deorbiting space debris with two CubeSats joined by a 500 m electrodynamic tether.",
   lead=f"""
 {fig("84da68_2cd876c1e7e74e7a8fb302ba48d8acb0~mv2.png", "3U mother satellite (left) and the 1U daughter satellite (right). The daughter satellite is housed within the mother satellite until they are inserted into orbit.", "Mother and daughter nanosatellites")}
 """,
@@ -248,23 +248,23 @@ def plate(slug):
 
 # ---------------------------------------------------------------- redesign layout
 META = {
- "snake-robots": dict(tags=["Robotics", "Controls"], tldr="Compliant, gait-based controllers I implemented on modular snake robots in CMU's Biorobotics Lab so they can cross unknown terrain.",
+ "snake-robots": dict(teaser="Compliant gaits for crossing unknown terrain", tags=["Robotics", "Controls"], tldr="Compliant, gait-based controllers I implemented on modular snake robots in CMU's Biorobotics Lab so they can cross unknown terrain.",
    results=[("Lab", "CMU Biorobotics Lab"), ("Advisor", "Prof. Howie Choset")]),
- "argus-mission": dict(tags=["Space"], tldr="A nanosatellite mission that aims to work out where it is in low Earth orbit from pictures of the Earth.",
+ "argus-mission": dict(teaser="Aims to find its position from pictures of the Earth", tags=["Space"], tldr="A nanosatellite mission that aims to work out where it is in low Earth orbit from pictures of the Earth.",
    results=[("Approach", "Visual orbit determination"), ("Orbit", "LEO")], no_question=True),
  "quadrotor-landing": dict(tags=["Robotics", "Controls"], tldr="Landed a CrazyFlie on a Tumbller balancing robot driving in a circle, with model predictive control and a state machine.",
-   results=[("Landing success", "100% (small pad, under 0.25 m/s)"), ("At top speed", "5.6 s, 2.5 cm error")]),
- "raftar-formula-racing": dict(tags=["Build"], tldr="IIT Madras's electric Formula SAE car, built and raced by 40+ students.",
+   results=[("Landing success", "100% (small pad, stable, under 0.25 m/s)"), ("At 0.38 m/s (top speed)", "5.6 s, 2.5 cm error")]),
+ "raftar-formula-racing": dict(teaser="Podium, Formula Bharat 2023", tags=["Build"], tldr="IIT Madras's electric Formula SAE car, built and raced by 40+ students.",
    stamp="Podium, Formula Bharat 2023", results=[("Team", "40+ students"), ("Result", "Podium, Formula Bharat 2023")]),
- "hasselhoff-submarine": dict(tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote. Four thrusters and 99 seconds to land on the target.",
+ "hasselhoff-submarine": dict(teaser="You get 99 seconds to land on the target", tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote. Four thrusters, and an infrared target to land on.",
    stamp="Time allowed: 99 s", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
- "aerobraking-drl": dict(tags=["Space", "Controls"], tldr="Trained a PPO agent to pick the burns for an aerobraking orbit insertion, then checked it on a physics simulator: target reached in 46 orbits.",
+ "aerobraking-drl": dict(tags=["Space", "Controls"], tldr="Trained a PPO agent to pick the burns for an aerobraking orbit insertion, then checked its inputs on a physics simulator.",
    stamp="46 orbits to target", results=[("To target", "46 orbits"), ("Training terminal error", "8.4 km"), ("Training", "1.1M steps")]),
- "tethered-nanosatellite": dict(tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether that use Earth's magnetic field to drag debris out of orbit.",
+ "tethered-nanosatellite": dict(teaser="500 m of tether against space debris", tags=["Space", "Controls"], tldr="A project that aims to show two tethered CubeSats using Earth's magnetic field to drag debris out of orbit.",
    stamp="500 m of tether", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
- "quadrotor-sysid": dict(tags=["Controls", "Robotics"], tldr="A physics-based quadrotor model with four unknown constants, which I fitted from hover and sinusoidal-rotation tests.",
+ "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Controls", "Robotics"], tldr="A physics-based quadrotor model with four unknown constants, which I fitted from hover and sinusoidal-rotation tests.",
    results=[("Unknowns", "4 coefficients"), ("Tests", "Hover and sinusoidal rotation")]),
- "assistive-tricycle": dict(tags=["Build"], tldr="A tricycle for riders with one working leg. The pedals follow an elliptical four-bar path so the knee stays within its range of motion.",
+ "assistive-tricycle": dict(teaser="For riders with one working leg", tags=["Build"], tldr="A tricycle for riders with one working leg. The pedals follow an elliptical four-bar path so the knee stays within its range of motion.",
    results=[("Target speed", "12 km/h"), ("Sprocket ratio", "2"), ("Checked with", "ANSYS FEA")]),
 }
 FILTERS = ["Robotics", "Controls", "Space", "Build"]
@@ -383,10 +383,12 @@ PROFILE_LD = {"@context": "https://schema.org", "@type": "ProfilePage", "url": B
 
 # ----------------------------------------------------------- home
 home = f"""
-<section class="intro">
+<div class="home">
+<div class="home-head">
   <h1>Karthik Karumanchi</h1>
   <p class="subhead">MS Mechanical Engineering, Carnegie Mellon University, 2023&ndash;2025</p>
-<div class="intro-grid"><div class="intro-text">
+</div>
+<div class="intro-text">
   <p class="lede">I work on control of robots and spacecraft. My research at CMU, in Prof. Howie Choset&rsquo;s Biorobotics Lab, was on compliant control of <a href="snake-robots.html">snake robots</a>. Before CMU I <a href="raftar-formula-racing.html">captained the Formula SAE team at IIT Madras</a>, which finished on the podium at Formula Bharat 2023.</p>
   <p class="lede">As an intern at Seagate I built a simulation tool that cut controller design iteration on a batch of 30 drives from <a class="hl" href="about.html#seagate"><span class="strike">three weeks</span> to 15 minutes</a>.</p>
   <div class="actions">
@@ -395,15 +397,14 @@ home = f"""
     <a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></span>
   </div>
 </div>
-<aside class="ledger" aria-label="Quick facts"><p class="ledger-h">For the record</p>
-<dl>{f'<div><dt>Status</dt><dd>{STATUS}</dd></div>' if STATUS else ''}<div><dt>Built</dt><dd>Pin-puller for a 3U CubeSat, 2022</dd></div><div><dt>Internships</dt><dd>Seagate, York University, Tube Investments</dd></div><div><dt>Toolbox</dt><dd>MPC, PPO, system ID, STM32, ANSYS</dd></div></dl></aside>
-</div>
-</section>
-
 <section class="section">
   <div class="section-head"><h2>Projects</h2></div>
   <ul class="index">{"".join(row_item(p, first=(i == 0), feature=(i == 0)) for i, p in enumerate(PROJECTS))}</ul>
 </section>
+<!-- after the list in source so phones reach the projects first; the grid sets it beside the intro on wide screens -->
+<aside class="ledger" aria-label="Quick facts"><p class="ledger-h">For the record</p>
+<dl>{f'<div><dt>Status</dt><dd>{STATUS}</dd></div>' if STATUS else ''}<div><dt>Built</dt><dd>Pin-puller for a 3U CubeSat, 2022</dd></div><div><dt>Internships</dt><dd>Seagate, York University, Tube Investments</dd></div><div><dt>Toolbox</dt><dd>MPC, PPO, system ID, STM32, ANSYS</dd></div></dl></aside>
+</div>
 """
 page("index.html", "Karthik Karumanchi | Control of Robots and Spacecraft",
      "Karthik Karumanchi, MS Mechanical Engineering at Carnegie Mellon. Control of robots and spacecraft: snake robots, quadrotor landing, aerobraking.", home, "home", ld=PERSON)
@@ -480,6 +481,7 @@ page("projects.html", "Robotics, controls and space projects | Karthik Karumanch
 
 # ----------------------------------------------------------- project pages
 def first_fact(slug):
+    if "teaser" in META[slug]: return META[slug]["teaser"]
     k, v = META[slug]['results'][0]
     return f'{k}: {v}'
 for i, p in enumerate(PROJECTS):
@@ -529,7 +531,7 @@ for i, p in enumerate(PROJECTS):
              "url": BASE + p["slug"] + ".html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": BASE}})
 
 page("404.html", "Page not found | Karthik Karumanchi", "This page does not exist. Back to the project index.",
-     '<section class="page-head"><h1>That page doesn&rsquo;t exist.</h1><p class="lede" style="margin-top:16px">This page failed to land on the target. Back to the index.</p><p class="actions"><a class="btn" href="index.html">Back home</a></p></section>', "")
+     '<section class="page-head"><h1>That page doesn&rsquo;t exist.</h1><p class="lede" style="margin-top:16px">This page failed to land on the target.</p><p class="actions"><a class="btn" href="index.html">Back home</a></p></section>', "")
 
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE if n == 'index.html' else BASE + n}</loc>{lastmod(n)}</url>\n" for n in PAGES if n != "404.html") + "</urlset>\n")
@@ -616,15 +618,18 @@ h3{font-size:1.3rem}
 .skills li{padding:5px 0;border-bottom:1px solid var(--line);break-inside:avoid}
 
 /* intro (home) */
-.intro{max-width:var(--maxw);margin:0 auto;padding:56px 20px 8px}
-.intro h1{margin-bottom:.15em}
+.home{max-width:var(--maxw);margin:0 auto;padding:56px 20px 0;display:grid;grid-template-columns:minmax(0,1fr) 270px;column-gap:56px;align-items:start}
+.home-head{grid-column:1/-1}
+.home h1{margin-bottom:.15em}
+.intro-text{grid-column:1;grid-row:2;padding-bottom:8px}
+.home>.ledger{grid-column:2;grid-row:2}
+.home>.section{grid-column:1/-1;grid-row:3;width:100%;padding-left:0;padding-right:0}
 .subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:0 0 26px}
 .lede{font-size:1.2rem;max-width:34em;margin:0 0 1em}
 .action-links{display:inline-flex;gap:6px 22px}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
 
 .strike{text-decoration:line-through;text-decoration-thickness:2px}
-.intro-grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px 56px;align-items:start}
 .ledger{border-top:3px solid var(--ink);padding-top:8px;font-family:var(--mono);font-size:.85rem}
 .ledger .ledger-h{margin:0 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
 .ledger dl{margin:0}
@@ -670,7 +675,7 @@ h3{font-size:1.3rem}
 .row .thumb.plate-thumb{display:block;width:220px;height:auto;margin-top:4px;background-color:var(--card);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
 .plate-thumb svg{display:block;width:100%;height:auto;fill:none;stroke:var(--fg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .plate-thumb text{display:none}
-.row .thumb.plate-thumb img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;filter:none}
+.row .thumb.plate-thumb img{display:block;width:100%;height:auto;aspect-ratio:auto 4/3;max-height:360px;object-fit:contain;background:#fff;filter:none}
 .plate-thumb.has-photo svg,.plate-thumb.has-photo::after{display:none}
 .plate-thumb::after{content:attr(data-cap);display:block;padding:5px 8px;border-top:1px solid var(--ink);background:var(--bg);font:500 .75rem var(--mono);letter-spacing:.04em;color:var(--fg)}
 .plate-thumb .paper{fill:var(--card)}.plate-thumb .thick{stroke-width:6}.plate-thumb .acc{stroke:var(--a1)}.plate-thumb .fill{fill:var(--fg)}.plate-thumb .dash{stroke-dasharray:6 6;stroke-width:2}
@@ -688,7 +693,7 @@ details.impl h2:first-of-type{margin-top:.8em;border-top:0}
 .tags .here{display:block;margin:0 0 8px;padding:3px 8px;font:700 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--fg);border:2px solid var(--fg);box-shadow:3px 3px 0 var(--a1);transform:rotate(1deg);width:max-content;max-width:100%}
 .facts div.stamped dd{cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .filter:active{transform:translate(2px,2px)}
-@media (max-width:480px){.filters{flex-wrap:nowrap;gap:6px}.filter{flex:1 1 auto;padding:0 6px;font-size:.85rem}}
+@media (max-width:480px){.filters{flex-wrap:nowrap;gap:6px}.filter{flex:1 1 auto;min-width:44px;padding:0 6px;font-size:.85rem}}
 .row:hover h3{text-decoration:underline;text-decoration-thickness:1px}
 
 /* figure plates: drawn from facts on the page, graph-paper ground like a lab notebook */
@@ -718,12 +723,12 @@ details.impl h2:first-of-type{margin-top:.8em;border-top:0}
 .toc dt a{display:flex;align-items:center;min-height:44px;color:var(--fg);text-decoration:none;font-size:.9rem}
 .toc dt a:hover{color:var(--a1);text-decoration:underline}
 .about-top .portrait{width:100%;max-width:280px;margin-top:.4em;border:1px solid var(--ink)}
-.skill-cols{max-width:760px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.skill-cols{max-width:760px;margin-top:6px;border-top:3px solid var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
 .skill-cols .skill-group{margin-top:1em}
 .stamp{display:inline-block;margin:0 0 6px;padding:2px 6px;border:2px solid var(--a1);color:var(--a1);font:700 .75rem var(--mono);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-1.5deg)}
 .pull{margin:1.4em 0;padding:10px 14px;border-top:3px double var(--ink);border-bottom:3px double var(--ink);font:700 1.1rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.03em}.pull b{color:var(--a1);font-size:1.6em;margin-right:.2em}
 .stamp.s-raftar{transform:none;border-style:double;border-width:4px;padding:1px 6px}
-.tags .stamp{display:block;width:max-content;max-width:100%;white-space:nowrap}
+.tags .stamp{display:block;width:fit-content;max-width:100%;white-space:nowrap}
 @media (max-width:420px){.tags .stamp{white-space:normal}}
 .facts div.stamped dd button{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .facts div.stamped dd{display:inline-block;border:2px solid var(--a1);color:var(--a1);padding:0 8px;transform:rotate(-1.5deg);font-family:var(--mono);font-size:1rem;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
@@ -764,7 +769,7 @@ details.impl h2:first-of-type{margin-top:.8em;border-top:0}
 .project figure a.zoom{display:block;min-height:44px;cursor:zoom-in}
 .project figure a.zoom.wait{min-height:220px;background:var(--card);border:1px solid var(--ink)}
 .project figure.plain img{background:#fff;padding:8px}
-.project figure.narrow img{max-width:320px}
+.project figure.narrow img{max-width:min(320px,100%)}
 .project figure.tall img{max-height:520px;width:auto}
 figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.7em;line-height:1.5}
 .fig-row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:center;margin:1.8em 0 .4em}
@@ -804,7 +809,9 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 }
 
 @media (max-width:860px){
-  .intro-grid{grid-template-columns:1fr}
+  .home{grid-template-columns:minmax(0,1fr)}
+  .intro-text,.home>.ledger,.home>.section{grid-column:1;grid-row:auto}
+  .home>.ledger{margin-bottom:8px}
   .about-top,.about-top.no-portrait{grid-template-columns:1fr}
   .about-top.no-portrait .toc{display:none}
   .about-top .portrait{max-width:240px}
@@ -818,20 +825,21 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .site-header nav{flex:1;justify-content:center;gap:0}
   .site-header nav a{padding:0 12px;font-size:.92rem}
   .header-tools a.icon-btn,.hdr-resume{display:none}
-  .intro{padding:36px 16px 4px}
+  .home{padding:36px 16px 0}
   .lede{font-size:1.08rem}
   .section{padding:32px 16px}
+  .home>.section{padding:32px 0}
   .section.about>h2{margin-top:1.3em}
   .page-head{padding:32px 16px 8px}
   .proj-hero{padding:20px 16px 4px}
-  .row,.row.has-thumb{grid-template-columns:1fr;padding:16px 4px}
-  .row.has-thumb{grid-template-columns:80px 1fr;align-items:start}
+  .row,.row.has-thumb{grid-template-columns:minmax(0,1fr);padding:16px 4px}
+  .row.has-thumb{grid-template-columns:80px minmax(0,1fr);align-items:start}
   .row.has-thumb .thumb{width:80px;height:60px;grid-row:span 2;margin-top:3px}
   .row.has-thumb .tags{grid-column:2}
-  .row.plate-row{grid-template-columns:1fr}
+  .row.plate-row{grid-template-columns:minmax(0,1fr)}
   .row .thumb.plate-thumb{width:100%}
   .header-tools{margin-left:0;padding-left:0;border-left:0}
-  .row.has-thumb.no-thumb{grid-template-columns:1fr}
+  .row.has-thumb.no-thumb{grid-template-columns:minmax(0,1fr)}
   .row.has-thumb.no-thumb .tags{grid-column:1}
   .row .no{display:inline;margin-right:8px}
   .pager{grid-template-columns:1fr}
@@ -842,7 +850,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .section-head{flex-wrap:wrap}
   .footer-inner{flex-direction:column;align-items:flex-start}
 }
-@media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}}
+@media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
 """
 with open(os.path.join(OUT, "assets", "style.css"), "w") as f:
     f.write(css.strip() + "\n")

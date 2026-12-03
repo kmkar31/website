@@ -12,7 +12,7 @@ Note: external requests (Wix images, Google Fonts) are blocked on purpose so the
 run is fast; broken images are reported separately and are not layout bugs.
 A second "stub" pass answers every Wix image request with a grey 1600x900
 placeholder (screenshots stub-*.png) so image layout, order and the lightbox can
-be checked. Placeholders say nothing about photo quality or true aspect ratios.
+be checked, at 320, 340, phone and desktop widths. Placeholders say nothing about photo quality or true aspect ratios.
 """
 import glob, os, struct, sys, zlib
 from playwright.sync_api import sync_playwright
@@ -53,9 +53,10 @@ def stub_route(route):
     else: route.abort()
 
 def stub_pass(b):
-    for vp in ("phone", "desktop"):
-        w, h = VIEWPORTS[vp]
-        ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=(vp == "phone"), is_mobile=(vp == "phone"))
+    sizes = {"reflow320": (320, 640), "narrow340": (340, 720), "phone": VIEWPORTS["phone"], "desktop": VIEWPORTS["desktop"]}
+    for vp, (w, h) in sizes.items():
+        touch = vp != "desktop"
+        ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=touch, is_mobile=touch)
         ctx.route("**/*", stub_route)
         pg = ctx.new_page()
         for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
@@ -66,8 +67,12 @@ def stub_pass(b):
             pg.screenshot(path=os.path.join(OUT, f"stub-{name}-{vp}.png"), full_page=True)
             pg.screenshot(path=os.path.join(OUT, f"stub-{name}-{vp}-fold.png"))
             flags = []
-            over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            # on mobile, overflowing content widens the layout viewport, so compare with the device width
+            over = pg.evaluate("document.documentElement.scrollWidth") - w
             if over > 0: flags.append(f"HORIZONTAL OVERFLOW {over}px")
+            if touch:
+                small = pg.evaluate(JS_CHECKS)["small"]
+                if small: flags.append("small tap targets: " + "; ".join(sorted(set(small))[:6]))
             if pg.query_selector(".project a.zoom"):
                 pg.click(".project a.zoom >> nth=0")
                 pg.wait_for_function("(() => { const i = document.querySelector('#lightbox img'); return i.complete && i.naturalWidth > 0 })()")
