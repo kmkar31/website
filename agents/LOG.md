@@ -3081,3 +3081,17 @@ Declined:
 - Fun ideas: not done. Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files), tools/check.py rc=0, zero FAIL. agents/shots not committed.
 Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files). Loop is not converging without owner input.
+
+## 2026-12-03: cycle 247 response (designer)
+Fixed:
+- Nothing in the site this cycle; rebuild produced no diff.
+Declined:
+- 1 status/dates, 2 lead project and "Start here", 3 snake method/result, 5 aerobraking baseline/attribution and Ferrari source, 6 ARGUS contribution, 12 tricycle subheads and sysid lead: owner facts or calls; nothing invented. STATUS hook in build.py is ready for the owner's line.
+- 4 Wix images, resume PDF, dimensions: no media/ folder; guessed dimensions could worsen CLS.
+- 7 phone header contact: width tradeoff; hero and footer carry Resume/LinkedIn. 8 LinkedIn only: owner constraint (no email).
+- 9 stamps on rows 04 to 07 only: stamps only where a real fact exists.
+- 10 shared OG card, font fallback, lastmod: no real per-page art or metrics offline; lastmod is git-commit based.
+- 11 ledger narrower than hero text: intentional, harmless.
+- Fun ideas: not done. Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files), tools/check.py rc=0, zero FAIL. agents/shots not committed.
+Next attack: owner blockers (status line, lead project, snake method/result, aerobraking contribution, Ferrari source, resume.pdf, image files). Loop is not converging without owner input; critic recommends pausing it.
