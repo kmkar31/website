@@ -12,7 +12,8 @@ Note: external requests (Wix images, Google Fonts) are blocked on purpose so the
 run is fast; broken images are reported separately and are not layout bugs.
 A second "stub" pass answers every Wix image request with a grey 1600x900
 placeholder (screenshots stub-*.png) so image layout, order and the lightbox can
-be checked, at 320, 340, phone, 621 (narrow tablet) and desktop widths. Placeholders say nothing about photo quality or true aspect ratios.
+be checked, at 320, 340, phone, 621 (narrow tablet) and desktop widths.
+A last pass sets a 32px browser default font size and checks for overflow. Placeholders say nothing about photo quality or true aspect ratios.
 """
 import glob, os, struct, sys, zlib
 from playwright.sync_api import sync_playwright
@@ -52,6 +53,27 @@ def stub_route(route):
     elif u.startswith("https://static.wixstatic.com/"): route.fulfill(status=200, content_type="image/png", body=PNG)
     else: route.abort()
 
+def big_font_pass(b):
+    # a reader's 32px default font size (not page zoom) must not cause sideways scroll
+    for vp, (w, h) in {"phone": VIEWPORTS["phone"], "tablet": VIEWPORTS["tablet"], "desktop": VIEWPORTS["desktop"]}.items():
+        ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=(vp == "phone"), is_mobile=(vp == "phone"))
+        ctx.route("**/*", stub_route)
+        pg = ctx.new_page()
+        cdp = ctx.new_cdp_session(pg)
+        cdp.send("Page.enable")
+        cdp.send("Page.setFontSizes", {"fontSizes": {"standard": 32, "fixed": 26}})
+        for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
+            name = os.path.basename(f)[:-5]
+            pg.goto("file://" + f, wait_until="domcontentloaded")
+            size = pg.evaluate("parseFloat(getComputedStyle(document.body).fontSize)")
+            over = pg.evaluate("document.documentElement.scrollWidth") - w
+            pg.screenshot(path=os.path.join(OUT, f"bigfont-{name}-{vp}.png"))
+            flags = []
+            if size < 30: flags.append(f"body text ignores default font size ({size}px)")
+            if over > 0: flags.append(f"HORIZONTAL OVERFLOW {over}px")
+            print(f"[bigfont/{vp}] {name}: " + ("OK" if not flags else " || ".join(flags)))
+        ctx.close()
+
 def stub_pass(b):
     sizes = {"reflow320": (320, 640), "narrow340": (340, 720), "phone": VIEWPORTS["phone"], "narrowtab": (621, 900), "desktop": VIEWPORTS["desktop"]}
     for vp, (w, h) in sizes.items():
@@ -74,12 +96,20 @@ def stub_pass(b):
                 small = pg.evaluate(JS_CHECKS)["small"]
                 if small: flags.append("small tap targets: " + "; ".join(sorted(set(small))[:6]))
             if pg.query_selector(".project a.zoom"):
-                pg.click(".project a.zoom >> nth=0")
-                pg.wait_for_function("(() => { const i = document.querySelector('#lightbox img'); return i.complete && i.naturalWidth > 0 })()")
-                r = pg.evaluate("(() => { const r = document.querySelector('#lightbox img').getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom] })()")
-                if r[0] < 0 or r[1] < 0 or r[2] > w + .5 or r[3] > h + .5 or abs(r[0] - (w - r[2])) > 1: flags.append(f"LIGHTBOX off screen or off centre {[round(v) for v in r]}")
-                if name == "snake-robots": pg.screenshot(path=os.path.join(OUT, f"stub-lightbox-{vp}.png"))
-                pg.keyboard.press("Escape")
+                inline = pg.evaluate("document.querySelector('.project a.zoom img').getBoundingClientRect().width")
+                if w <= 620:
+                    # phones: the tap must follow the link to the full file, not open the overlay
+                    pg.click(".project a.zoom >> nth=0")
+                    pg.wait_for_timeout(200)
+                    if not pg.url.startswith("https://static.wixstatic.com/"): flags.append("phone image tap did not open the full file")
+                else:
+                    pg.click(".project a.zoom >> nth=0")
+                    pg.wait_for_function("(() => { const i = document.querySelector('#lightbox img'); return i.complete && i.naturalWidth > 0 })()")
+                    r = pg.evaluate("(() => { const r = document.querySelector('#lightbox img').getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom] })()")
+                    if r[0] < 0 or r[1] < 0 or r[2] > w + .5 or r[3] > h + .5 or abs(r[0] - (w - r[2])) > 1: flags.append(f"LIGHTBOX off screen or off centre {[round(v) for v in r]}")
+                    if r[2] - r[0] < inline - .5: flags.append(f"LIGHTBOX smaller than inline: {r[2] - r[0]:.0f} < {inline:.0f}")
+                    if name == "snake-robots": pg.screenshot(path=os.path.join(OUT, f"stub-lightbox-{vp}.png"))
+                    pg.keyboard.press("Escape")
             print(f"[stub/{vp}] {name}: " + ("OK" if not flags else " || ".join(flags)))
         ctx.close()
 
@@ -116,5 +146,6 @@ with sync_playwright() as p:
                 print(f"[{vp}/{theme}] {name}: " + ("OK" if not flags else " || ".join(flags)) + (f"  (note: {r['brokenImages']} images not loaded, likely sandbox network)" if r["brokenImages"] else ""))
             ctx.close()
     stub_pass(b)
+    big_font_pass(b)
     b.close()
 print("screenshots in", OUT)

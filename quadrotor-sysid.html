@@ -45,7 +45,6 @@
   <p class="tags">Controls / Robotics</p>
   <h1>Grey-box System Identification of Quadrotors</h1>
   <p class="tldr">A physics-based quadrotor model with four unknown constants, which I fitted from hover and sinusoidal-rotation tests.</p>
-  <p class="question"><span>The question</span> How do we build accurate yet lightweight mathematical models for our system?</p>
 </section>
 <section class="section narrow" style="padding-top:0">
   <dl class="facts"><div><dt>Unknowns</dt><dd>4 coefficients</dd></div><div><dt>Tests</dt><dd>Hover and sinusoidal rotation</dd></div></dl>
@@ -53,7 +52,7 @@
   <div class="fig-row"><figure class="plain"><a class="zoom" href="https://static.wixstatic.com/media/84da68_b6c64d60aa0c44b19ef20fe814c32e4e~mv2.png"><img src="https://static.wixstatic.com/media/84da68_b6c64d60aa0c44b19ef20fe814c32e4e~mv2.png" alt="Translational dynamics" fetchpriority="high" decoding="async"></a></figure><figure class="plain"><a class="zoom" href="https://static.wixstatic.com/media/84da68_72654718edb04cd1924bca0ff0f755df~mv2.png"><img src="https://static.wixstatic.com/media/84da68_72654718edb04cd1924bca0ff0f755df~mv2.png" alt="Rotational dynamics" decoding="async"></a></figure></div>
 <p class="cap">Physics-based symbolic system model. V represents the system bus voltage and the P's are individual %PWM inputs to the rotors. The coefficients C<sub>t</sub>, C<sub>roll</sub>, C<sub>pitch</sub> and C<sub>yaw</sub> have to be estimated using data-driven methods.</p>
   
-<p>The objective of this project is to create a model of a quadrotor that calculates global displacement in the global frame based on local rotation angles and rotor power input. By applying propeller theory, 3D rotation theory, and Lagrangian mechanics, a system model is constructed, requiring the estimation of four constants representing gains along the three rotations and thrust.</p>
+<p>The objective of this project is to create a model of a quadrotor that calculates displacement in the global frame based on local rotation angles and rotor power input. By applying propeller theory, 3D rotation theory, and Lagrangian mechanics, a system model is constructed, requiring the estimation of four constants representing gains along the three rotations and thrust.</p>
 <p>A model built only from physics assumes an ideal interaction between system and environment that rarely exists, and can still be too heavy to compute. A model built only from recorded data can pick up relationships between variables that the physics does not support. Grey-box identification takes from both: build a symbolic physics-based model, then fit test data to it.</p>
 <figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_6df0228202e74535a5f452c999309ba2~mv2.png"><img src="https://static.wixstatic.com/media/84da68_6df0228202e74535a5f452c999309ba2~mv2.png" alt="Quadrotor axis system" loading="lazy" decoding="async"></a><figcaption>Local and global frames of reference in a quadrotor</figcaption></figure>
 <h2>The tests</h2>

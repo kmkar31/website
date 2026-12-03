@@ -3187,3 +3187,24 @@ Beyond the critique:
 - Tricycle page has three subheads (Pedaling mechanism, Seat and flywheel, Strength checks).
 Verification: build clean; tools/check.py rc=0, all lines OK including stub passes at 320, 340, phone, 621 and desktop; tools/focus_check.py OK; extra probe at 320/390/621/700/820/860/861/1366, light and dark, with and without stub images (the 621 and 700 failures it first showed are the ones fixed above; rerun clean). Viewed Home, Projects, About, sysid and tricycle renders; Enter held on the stamp reaches "Time's up" and restores on release. Web fonts and Wix images are blocked here.
 Next attack: owner blockers (pad tolerance figure, snake method/result, libration evidence, local images and alt text, status), header widths with the real web fonts, long Method prose on aerobraking.
+
+## 2026-12-03: cycle 252 response (designer)
+Fixed:
+- 1 (part) Hasselhoff code link now reads "Source code on GitHub (scott-wade/hasselhoff-bot)" under "Code". Team and role not stated: owner fact.
+- 2 Phone image taps now follow the link to the full file (pinch-zoom, Back returns). The overlay opens only above 620 px and only when it can show the image at least as large as the page does (so landscape phones and tall images follow the link too). Overlay side padding cut to 8 px, which fixes a shrink at 621-760 px. check.py now asserts both behaviours.
+- 3 "The question" line deleted from every page (and its data and CSS). The snake computation constraint and aerobraking "human decisions" folded into body sentences. The Raftar Ferrari comparison is gone with its line.
+- 4 (part) The contested "ions flow into the tether" clause replaced by "The circuit closes through the charged particles of the Earth's ionosphere, so a current flows in the tether." Which end collects what is not asserted; owner to confirm the design. "Kessler syndrome". The unsourced 98% figure is no longer a pull quote, just part of the sentence about debris sizes; owner to supply a source or drop it.
+- 7 Body text uses rem (1.125rem, 1.0625rem on phone). Header wraps; grid title columns can shrink; stamps and filters can wrap; headings break long words; the K mark stays fixed size; below 19.9em (a large default font on a phone) the header is not sticky. check.py gained a 32px default-font pass.
+- 8 Hero: "intern at Seagate" is a normal link; the highlight and strike are plain text.
+- 9 Theme button hidden without JavaScript.
+- 10 Home ledger "Internships" is plain text again, so tablet focus order no longer jumps back.
+- 13 Sysid duplicate "global" cut; aerobraking pager teaser "Reaches its target in 46 orbits".
+- 14 Print stylesheet: light tokens in any theme, static header, nav, toggle and pager hidden, light footer; folded sections open for printing and fold again after.
+Declined:
+- 1 (rest) Hasselhoff, quadrotor and tethered team/role, 5 snake method/result, 12 status, roles, baseline, sysid values, libration evidence, pad tolerance, pin-puller link: owner facts.
+- 6 local media, resume.pdf, dimensions, alt text: no files; static.wixstatic.com returns 403 from here, so photos cannot be seen.
+- 11 red/green model plot: the image itself needs re-plotting; the action list units are an owner fact.
+- 15 no new repeated device added, as the critic advised.
+Owner notes (retro matte, not AI-looking): met; removing the question formula serves the second.
+Verification: build clean; tools/check.py rc=0, all 182 lines OK (light/dark, stub widths 320/340/390/621/1366, new 32px-font pass); tools/focus_check.py OK; probes: lightbox vs link at 8 viewports and 3 image shapes, no sideways scroll at 7 widths with 16px and 32px fonts, theme button hidden without JS, print colours light with dark toggled, details open/close on print events. Viewed Home phone light/dark and tablet, Hasselhoff and tethered phone, aerobraking desktop dark, About print PDF page 1, big-font Home. Live site, web fonts, real photos and a real phone's image viewer were not tested.
+Next attack: owner blockers (team/role facts, tether circuit, 98% source, snake result, local media and alt text), long Method prose on aerobraking, large-font header height on phones.
