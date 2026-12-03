@@ -3162,3 +3162,28 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Beyond the critique: the "All" project filter was only 35 to 43 px wide at 320 to 360 px; filters now keep a 44 px minimum.
 Verification: build clean; tools/check.py no failures including stub passes at 320, 340, phone and desktop; tools/focus_check.py OK; extra probe at 320/340/360/390/820/1366, light and dark, with and without images, found no overflow, small touch targets or contrast failures. Viewed Home, Projects, quadrotor, aerobraking and About renders.
 Next attack: owner blockers (status line, snake method/result, aerobraking baseline, local images and alt text), long Method prose on aerobraking, tall meta stack on the first Home row on phones.
+
+## 2026-12-03: cycle 251 response (designer)
+Fixed:
+- 1 Quadrotor: the "50% more error tolerance" clause is cut; "The small pad caused 30% less platform instability than the large one." Neither number flipped. Owner to confirm the tolerance figure and its direction before it returns.
+- 2 Tricycle rewritten in plain sentences, same facts. Sysid: frame-of-reference primer deleted, Background cut to a short grey-box explanation, "To address/mitigate" connectives gone. Reverses the earlier "taste" decline on the sysid Background.
+- 3 Tethered: "We do so by launching" is now "The design is a 3U-1U CubeSat system...".
+- 4 Sysid order: symbolic model figures lead, then objective, grey-box paragraph and axis figure, "The tests" with both result rows together, "Final model". The signal/t drawing is removed.
+- 7 Quadrotor: "At the platform's top speed of 0.38 m/s"; pager teaser is "Landing a drone on a robot driving in a circle". Full condition stays in the fact strip.
+- 8 Home ledger sits under the intro as a three-column strip at 621-860 px (below the list on phones, beside the intro on wide screens, as before). "Internships" entry links to about.html#experience with a 44 px target. Source order unchanged, so at tablet and desktop the link tabs after the list, the usual sidebar order.
+- 9 About: Experience, Education, Skills; "On this page" matches.
+- 12 Hasselhoff clock ends on "Time's up"; release restores the stamp.
+- 13 Phone first row: "01" and "Start here" share a line.
+- 14 Hasselhoff subheads in sentence case.
+Declined:
+- 5 snake method/result and captions: owner facts; photos cannot be seen from here.
+- 6 local media, resume.pdf, dimensions, alt text on unseen photos: no files in the repo.
+- 10 pin-puller link: nothing says the York 2022 work and the tethered project are the same. Owner to confirm.
+- 11 status, ARGUS and aerobraking roles, baseline, action-list units, Ferrari source, sysid fitted values: owner facts.
+- 3 (part) "This oscillation was damped by implementing B-dot control": left as is. Owner to say whether this was shown in simulation.
+Owner notes (retro matte, not AI-looking): visual direction unchanged; the writing gap on tricycle and sysid is addressed.
+Beyond the critique:
+- Found with a width probe (also present in the previous commit): Home scrolled sideways by up to 70 px at 621-690 px, and header icon buttons shrank to 35-41 px on touch widths of 621-740. Fixed (two-column lead row up to 860 px, tighter masthead up to 760 px, icons no longer shrink). tools/check.py stub pass now includes a 621 px touch viewport.
+- Tricycle page has three subheads (Pedaling mechanism, Seat and flywheel, Strength checks).
+Verification: build clean; tools/check.py rc=0, all lines OK including stub passes at 320, 340, phone, 621 and desktop; tools/focus_check.py OK; extra probe at 320/390/621/700/820/860/861/1366, light and dark, with and without stub images (the 621 and 700 failures it first showed are the ones fixed above; rerun clean). Viewed Home, Projects, About, sysid and tricycle renders; Enter held on the stamp reaches "Time's up" and restores on release. Web fonts and Wix images are blocked here.
+Next attack: owner blockers (pad tolerance figure, snake method/result, libration evidence, local images and alt text, status), header widths with the real web fonts, long Method prose on aerobraking.

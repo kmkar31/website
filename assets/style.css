@@ -48,7 +48,7 @@ h3{font-size:1.3rem}
 .header-tools{display:flex;gap:2px;align-items:center}
 .hdr-resume{color:var(--fg);font:500 .95rem var(--sans);padding:0 12px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;border-bottom:3px solid transparent}
 .hdr-resume:hover{border-color:var(--line)}
-.icon-btn{display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;color:var(--fg);cursor:pointer}
+.icon-btn{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--fg);cursor:pointer}
 .icon-btn:hover{color:var(--a1)}
 .icon-btn svg{width:20px;height:20px}
 #theme .i-moon{display:none}
@@ -94,6 +94,7 @@ h3{font-size:1.3rem}
 .ledger dl div{padding:9px 0;border-bottom:1px solid var(--line)}
 .ledger dt{color:var(--muted);font-size:.78rem}
 .ledger dd{margin:1px 0 0;color:var(--fg);line-height:1.35}
+.home>.ledger dd a{display:flex;align-items:center;min-height:44px}
 .mono-block{font-family:var(--mono);font-size:.85rem;line-height:1.5;border:1px solid var(--ink);background:var(--bg2,transparent);padding:10px 12px;overflow-wrap:anywhere}.mono-block span{color:var(--muted)}
 .row .no{display:block;color:var(--fg);font-weight:700;font-size:.85rem;margin-bottom:2px}
 
@@ -275,6 +276,25 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .about-top .portrait{max-width:240px}
   .skill-cols{grid-template-columns:1fr}
 }
+/* tablet has the width for the ledger as a three-column strip under the intro; phones keep it below the list */
+@media (min-width:621px) and (max-width:860px){
+  .home>.ledger{grid-row:3;margin-top:24px}
+  .home>.section{grid-row:4}
+  .home>.ledger dl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 20px}
+}
+@media (min-width:621px) and (max-width:860px){
+  .row.plate-row{grid-template-columns:220px minmax(0,1fr)}
+  .row.plate-row .thumb{grid-row:span 2}
+  .row.plate-row .tags{grid-column:2}
+}
+/* narrow tablets: tighten the masthead so the icon buttons keep their 44px */
+@media (min-width:621px) and (max-width:760px){
+  .site-header{gap:8px;padding-left:12px;padding-right:12px}
+  .site-header nav{gap:0}
+  .site-header nav a,.hdr-resume{padding:0 6px}
+  .brand{font-size:1.05rem;gap:6px}
+  .header-tools{gap:0;margin-left:0;padding-left:4px}
+}
 @media (max-width:620px){
   body{font-size:17px}
   h1{font-size:clamp(2.1rem,10vw,2.7rem)}
@@ -300,6 +320,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.has-thumb.no-thumb{grid-template-columns:minmax(0,1fr)}
   .row.has-thumb.no-thumb .tags{grid-column:1}
   .row .no{display:inline;margin-right:8px}
+  .tags .here{display:inline-block;margin:0 0 8px}
   .pager{grid-template-columns:1fr}
   .pager .next{text-align:left}
   .pager .next:only-child{grid-column:1}

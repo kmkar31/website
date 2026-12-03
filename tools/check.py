@@ -12,7 +12,7 @@ Note: external requests (Wix images, Google Fonts) are blocked on purpose so the
 run is fast; broken images are reported separately and are not layout bugs.
 A second "stub" pass answers every Wix image request with a grey 1600x900
 placeholder (screenshots stub-*.png) so image layout, order and the lightbox can
-be checked, at 320, 340, phone and desktop widths. Placeholders say nothing about photo quality or true aspect ratios.
+be checked, at 320, 340, phone, 621 (narrow tablet) and desktop widths. Placeholders say nothing about photo quality or true aspect ratios.
 """
 import glob, os, struct, sys, zlib
 from playwright.sync_api import sync_playwright
@@ -53,7 +53,7 @@ def stub_route(route):
     else: route.abort()
 
 def stub_pass(b):
-    sizes = {"reflow320": (320, 640), "narrow340": (340, 720), "phone": VIEWPORTS["phone"], "desktop": VIEWPORTS["desktop"]}
+    sizes = {"reflow320": (320, 640), "narrow340": (340, 720), "phone": VIEWPORTS["phone"], "narrowtab": (621, 900), "desktop": VIEWPORTS["desktop"]}
     for vp, (w, h) in sizes.items():
         touch = vp != "desktop"
         ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=touch, is_mobile=touch)

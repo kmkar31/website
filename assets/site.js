@@ -70,7 +70,7 @@
   if(st&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
     var dd=st,orig=dd.textContent,tm=null,left=99;st=d.createElement('button');st.type='button';st.textContent=orig;dd.textContent='';dd.appendChild(st);
     function stop(){if(tm){clearInterval(tm);tm=null;}st.textContent=orig;left=99;}
-    function go(){if(tm)return;left=99;tm=setInterval(function(){left=Math.max(0,left-1);st.textContent=left+' seconds';if(left===0){clearInterval(tm);tm=null;}},100);}
+    function go(){if(tm)return;left=99;tm=setInterval(function(){left=Math.max(0,left-1);st.textContent=left?left+' seconds':'Time\u2019s up';if(left===0){clearInterval(tm);tm=null;}},100);}
     st.setAttribute('aria-label',orig+'. Hold to run the clock.');
     var hint=d.createElement('span');hint.className='hold-hint';hint.textContent='Hold the stamp to run the clock.';dd.parentNode.appendChild(hint);
     st.addEventListener('contextmenu',function(e){e.preventDefault();});
