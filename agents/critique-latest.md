@@ -1,67 +1,72 @@
-# Critique, 2026-12-03 (cycle 248)
+# Critique, 2026-12-03 (cycle 249)
 
-Method: ran `python3 tools/check.py . agents/shots` (78 screenshots, zero FAIL lines; only sandbox image-not-loaded notes). That script aborts every external request, so image layouts never appear in its shots. This cycle I also rendered selected pages with 1600x900 grey placeholder images stubbed in for Wix media (`agents/shots/stub-*.png`), plus no-JS shots, a filter probe and a lightbox probe. Placeholders show layout and order only, not photo quality or true aspect ratios. Read critic.md, LOG.md (head, tail and cited URLs), user-critique.md (unchanged since 2026-10-22) and the previous critique. Edited no site files.
+Method: ran `python3 tools/check.py . agents/shots` (132 screenshots including the placeholder-image pass, no failures seen; only sandbox image-not-loaded notes). Viewed a selection across phone, tablet and desktop, light and dark, with and without stubbed images, plus og.png. Probed the home feature plate width, the 99 s stamp by keyboard and `projects.html#space`. Grey placeholders show layout and order only, not photo quality or true aspect. Read critic.md, LOG.md (latest entries plus searches of older ones), user-critique.md (unchanged since 2026-10-22) and the cycle 248 critique. Edited no site files.
 
-## Sources consulted (all four fetched and read through WebFetch)
-- web.dev, Optimize Cumulative Layout Shift: https://web.dev/articles/optimize-cls
-- Google Search Central, Image SEO best practices: https://developers.google.com/search/docs/appearance/google-images
-- NN/g, Photos as Web Content: https://www.nngroup.com/articles/photos-as-web-content/
-- W3C, Understanding 1.4.11 Non-text Contrast: https://w3.org/WAI/WCAG22/Understanding/non-text-contrast (checked against the drawings and filter buttons; no finding)
+## Sources consulted (fetched and read through WebFetch)
+- Google Search Central, Link best practices: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- NN/g, Writing Hyperlinks (link text and information scent): https://www.nngroup.com/articles/writing-links/
+- NN/g, UX Design Portfolios (written for UX hiring; applied here by analogy): https://nngroup.com/articles/ux-design-portfolios/
+- W3C, Understanding 2.5.2 Pointer Cancellation: https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation (checked against the hold stamp: it reverses on release, so no finding)
 
 ## Scores
-- **AI-tell: 3/10** (was 2). Nothing changed on the site; I am re-grading. Still no gradients, glass, chips, stat strip or card trio, and the struck-through "three weeks", fact stamps and ledgers read as authored. The point against: all nine project pages open with the same kind of drawn plate, same frame, "Fig. 1", "SHEET n OF 9", above the real media, and some drawings are generic (finding 1). Tells moved: "uniform template" up.
-- **Looks good: 7/10** (was 8). The paper and ink system holds in light and dark at all widths. With images stubbed in, the phone Projects list has small thumbnails floating mid-row and the lightbox sits off-center (findings 5, 7), neither visible in earlier cycles' shots.
-- **SEO: 7/10.** Unique titles and descriptions, one h1 per page, canonical, absolute og:image, JSON-LD, sitemap, robots, 404. Weak: one text-only OG card for every page, generic alt text, hotlinked images. Not verifiable offline: live og:image, indexing.
-- **UX: 6/10** (Major). Name, work and Resume/LinkedIn are on the first phone screen. Status is missing, the strongest project is ambiguous, and the flagship result is hard to confirm on its own page (findings 2 to 4).
-- **Fun and personality: 7/10.** The hold-to-count-down 99 s stamp on the submarine page is a real, earned touch, but nothing visibly invites anyone to try it (finding 11).
+- **AI-tell: 2/10** (was 3). Flat paper and ink, no gradients, glass, chips, stat strip or card trio. Tells moved: "uniform template" down, since real media now leads project pages and the two generic drawings (Raftar, ARGUS) are gone.
+- **Looks good: 7/10** (unchanged). Type and rules are coherent in both themes. Held back by an image-free Home with a lopsided feature plate on phones, and thin pages (ARGUS, snake).
+- **SEO: 7/10** (unchanged). Unique titles and descriptions, one h1, canonical, OG/Twitter, JSON-LD, sitemap, robots, 404. Weak: stale shared social card, missing internal links, thin alt text, hotlinked media. Live indexing not verifiable offline.
+- **UX: 7/10** (was 6). Dates, lead project and the aerobraking result are now clear, and the filter is linkable. Current status, the snake result and a second contact route are still missing.
+- **Fun and personality: 7/10** (unchanged). The 99 s stamp now says it can be held, and works by keyboard.
+
+No axis is below 7.
+
+## Cycle 248 fixes
+Verified in renders or probes: real image directly under facts, lightbox centred and unclipped at 390px, `#space` shows 3 rows, phone thumbnails top-aligned, hold hint present, ARGUS no longer repeats itself, aerobraking is 01. Side effects are findings 5 and 6.
 
 ## Owner critique (agents/user-critique.md)
 1. Retro, matte, flat, warm, print-like, no glossy gradients: met on every screen viewed.
-2. Must not look AI-generated: largely met (3/10). The repeated plate-first opening is the residual risk (finding 1).
+2. Must not look AI-generated: met (2/10). Nothing seen reads as a generator template.
 
 ## Ranked findings
 
-1. **Major (hierarchy, credibility, AI-tell). Drawings outrank the evidence on all nine project pages.** In the HTML of every project page the first figure is the SVG plate and the real images follow. On snake-robots phone, three photos of the hardware sit below a zigzag captioned "Module count is illustrative" (stub-snake-robots-phone.png). Raftar leads with a generic car "the kind the team built" while a photo of the actual car is next. On argus-mission phone no real image is on the first screen (stub-argus-mission-phone-fold.png). Why it matters: NN/g found users study information-carrying photos and skip decorative or generic ones ([source](https://www.nngroup.com/articles/photos-as-web-content/)). Designer-doable: put the first real photo or result image directly under the facts; move plates lower, and drop the ones that add no information (Raftar first). Keep plates that explain a mechanism or a number. Trade-off: if Wix fails, the existing broken-figure handling removes photos and the plate moves up by itself, so the fallback survives. This also corrects earlier cycles (mine included) that said the snake page had no real figure: it has three.
+1. **Major (content, credibility). About has a sentence with no referent.** About, all viewports, first paragraph: "...with a focus on robotics and adaptive control. In the Biorobotics Lab, under Prof. Howie Choset, I've implemented **these algorithms** on snake robots". No algorithms have been mentioned. This is the one sentence on About describing his research, and a professor will read it. Designer-doable from the snake page's own wording: "I implemented compliant, gait-based controllers on modular snake robots so they can cross unknown terrain", with "modular snake robots" linked to snake-robots.html.
 
-2. **Major (UX, credibility). No status or dates on Home.** "MS Mechanical Engineering, Carnegie Mellon University" (index, first screen, all widths) could mean enrolled or graduated. About says 2023 to 2025 and today is 2026-12-03. The dates "2023 to 2025" are already published facts and can go in the subhead now. Current role or availability needs the owner (STATUS hook exists).
+2. **Major (hierarchy, first impression). Home shows no real work.** index.html, all viewports: nine text rows and one line drawing of ellipses; no photo or result image anywhere, although every project has one and Projects shows thumbnails. A visitor giving 30 seconds never sees hardware unless they click through. NN/g advises breaking up portfolio text with visuals that tell the story ([source](https://nngroup.com/articles/ux-design-portfolios/)). Designer: give the featured row its real lead image (or give Home the same thumbnails as Projects), keeping the plate as the fallback when Wix fails. This reopens earlier "taste" declines that said to revisit when more thumbnails exist: they exist on Projects. Trade-off: more hotlink dependence and unverified crops; the fallback covers the former, and a 96px or contained image limits the latter.
 
-3. **Major (UX). Two answers to "what is the best project".** Row 01 (snake) leads, "Start here" sits on row 06 (index phone-light, far down the page; same on Projects). The code comment on `START_HERE` already says aerobraking is the page with the most substance. Reopening the earlier "owner call" decline: order is an editorial choice that invents nothing. Move aerobraking to 01 (numbers regenerate), or remove the tag. Tell the owner either way so he can overrule.
+3. **Major (credibility, information order). Aerobraking leads with the weaker, unlabelled number.** aerobraking-drl facts strip: "Terminal error 8.4 km" comes first and "46 orbits" last. The body gives 8.4 km under "Training", beside episodic reward, while 46 orbits is the physics-simulator result; side by side they read as one test. The same first fact becomes the pager line on the snake page ("Terminal error: 8.4 km"), where an error figure with no context sounds like a shortfall. Designer: order "To target: 46 orbits" first and label the other "Training terminal error". The cycle that kept 8.4 km as a detail on the Next link did not consider that it is a training-stage figure.
 
-4. **Major (content, accessibility). The aerobraking page does not present its headline result where the reader looks for it.** Under "Result" the first ledger, "Orbit range", lists only the setup inputs (10038 km, 4906 km), already stated under Setup. "46 orbits" appears in the lede, top facts and plate, but in the body evidence it sits in a figure caption near the bottom, after training curves. The final "Comparison of traditional and RL based methods" is an image with that phrase as its only text, so whatever it compares (possibly the missing baseline) is unavailable to screen readers, search and anyone when Wix fails. "Our method" and "reduced fuel consumption" sit beside no fuel figure. Designer: replace the input ledger with a short result statement and move the physics-simulator figure up to open Result. Owner: transcribe the comparison image into text or a table, and state his own part relative to Falcone et al.
+4. **Minor (readability; regression from cycles 241-244 de-duplication). The quadrotor pad ledger no longer compares anything.** quadrotor-landing, "Pad comparison": Small pad lists "50% more error tolerance / 30% less platform instability", Large pad lists "Tested at 0.18 m/s", and the note begins "The small pad's landing results are in the summary at the top of the page", which is a note to an editor, not to a reader. Fix: delete that sentence. Either drop the two-column ledger for two plain sentences, or give both columns the same measure (tested speed and outcome: small pad 100% below 0.25 m/s; large pad 0.18 m/s, unstable). One repeated figure is better than a table with a hole.
 
-5. **Minor (bug, mobile). Lightbox image is off-center and clipped at 390px.** Measured: image spans x=24 to 390.6 in a 390px viewport (probe-lightbox.png). `.lightbox` has 24px padding while the img has `max-width:94vw` (366.6px in a 342px box), so it overflows right and loses its right border. Fix: `max-width:100%`.
+5. **Minor (aerobraking repetition and redundant drawing).** "46 orbits" appears in the lede, facts, drawing label, drawing caption and the new result statement. On phone the drawing in "The problem" also re-explains drag passes already shown and captioned by the lead image. Designer: remove the drawing from the page body (keep it as the Home fallback), or strip its "46 orbits" label and last caption sentence. Keep the lede and the Result statement.
 
-6. **Minor (UX). Project filter is not remembered.** Choosing "Space" leaves the URL unchanged, so a filtered list cannot be linked, and the "all projects" link on a project page returns to the unfiltered list. Browser Back showed all 9 rows in headless Chromium, which does not use bfcache here, so real browsers may restore it. Fix: write the filter to `#space` with `history.replaceState` and read it on load.
+6. **Minor (visual logic; regression from cycle 248). The drawing-sheet numbering is broken.** Plates now read Sheet 1, 2, 4, 6, 7, 8, 9 "of 9"; sheets 3 and 5 do not exist. Several are also labelled "Fig. 1" after other images (quadrotor-sysid: the drawing follows two image groups; hasselhoff: follows the lead pair). A print conceit only works if it is exact. Fix: drop "Fig. 1" and the sheet line, or label them "Drawing" and count only existing plates.
 
-7. **Minor (visual, mobile). Projects thumbnails look like an afterthought on phones.** With images present, each 80x60 thumb is vertically centered beside a tall text block, floating at a different height in every row and costing about a quarter of the width (stub-projects-phone-fold.png). Fix: top-align with the title, or stack a wider image above the title.
+7. **Minor (SEO, navigation). Prose mentions projects without linking to them.** Home intro names snake-robot research and the Formula SAE captaincy with no links; About links "podium finish" to Raftar but never links the snake page (see finding 1), including in Education "Research:". Google says to link to your own pages where it helps readers, with descriptive anchor text ([source](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)); NN/g calls links a key scanning aid that should describe the destination ([source](https://www.nngroup.com/articles/writing-links/)). Add two or three in-text links, no more.
 
-8. **Major (robustness, performance; owner). Media and resume are still hotlinked from Wix, and images mostly lack width/height.** web.dev: "Always include width and height size attributes", or reserve space with `aspect-ratio` ([source](https://web.dev/articles/optimize-cls)). Needs local files from the owner; do not guess dimensions.
+8. **Minor (SEO, consistency). The social card is behind the site.** assets/og.png shows a snake-robot schematic (no longer the lead project) and the degree without "2023-2025", so a shared link can read as a current student. Regenerate with tools/make_og.py using the dated subhead and either the orbit drawing or no drawing.
 
-9. **Minor (SEO, accessibility). Image text is thin.** Snake photos have no captions and alt text "second view", "third view"; ARGUS and Raftar use "... figure". Google calls alt text the most important image metadata ([source](https://developers.google.com/search/docs/appearance/google-images)). Needs someone who can see the images; do not describe unseen photos.
+9. **Minor (visual, phone). The Home feature plate is lopsided.** At 390px the plate is 300px wide in a 358px column (measured), leaving a ragged gap on the right above a full-width title. Remove the phone `max-width:300px`, or fold into finding 2.
 
-10. **Minor (SEO). One text-only social card for all pages.** Google's guidance for a preferred image is that it be relevant and representative of the page, and advises against images with text ([source](https://developers.google.com/search/docs/appearance/google-images)). Point each project's og:image at its own absolute image URL once files are local (or now, accepting the Wix risk and that GIF/WebP previews need checking).
+10. **Nit (visual). Desktop Projects thumbnails still float.** Phone was fixed, but at 1366px the thumbs are vertically centred, so their tops do not line up with titles (rows 01 and 05 in stub-projects-desktop-fold.png). Use `align-items:start`.
 
-11. **Minor (fun). The best easter egg is invisible.** "99 SECONDS" on the submarine page runs down while held (site.js), but looks like any static stamp (hasselhoff phone-light); the only instruction is in the aria-label. Add a small plain "hold to run the clock" line that appears only with JS and motion allowed. An earlier critique proposed this countdown as new; it already exists on the project page.
+11. **Minor (voice). Home's second sentence is a label, not a sentence.** "Research at CMU: compliant control of snake robots, in the Biorobotics Lab under Prof. Howie Choset." The colon fragment was written to avoid tense, but it reads like a form field among first-person sentences. Taste: "My research at CMU, in Prof. Howie Choset's Biorobotics Lab, was on compliant control of snake robots." (Past tense matches the published 2023-2025 dates; owner should correct it if the work continues.)
 
-12. **Minor (content). ARGUS says one thing four times and nothing about him.** Lede, "The question", the Approach fact, the plate caption and the one body paragraph all restate "locate a satellite from images" (argus phone). Cut the repeats now; role and result need the owner.
+12. **Major (robustness, performance; owner). Media and resume are still hotlinked from Wix,** images mostly lack intrinsic dimensions, per-page social images are impossible, and alt text such as "second view" cannot be improved by anyone who cannot see the photos. Needs local files and resume.pdf.
 
-13. **Minor (content; owner). Snake page, first in the list, still has no method or result.** "I implemented" is not followed by what, on which robot, or how it performed.
+13. **Major (content; owner). The snake page, now row 02, still has no method or result.** The three photos have no captions and the body never says which robot, what controller or how it performed.
 
-14. **Minor (process). The checker cannot see image layout.** Add a placeholder-image mode to `tools/check.py` (fulfil Wix image requests with a generated PNG) alongside the current blocked run. Findings 5 and 7 went unseen without it.
+14. **Minor (content; owner).** Current status or availability; his role in ARGUS and aerobraking; baseline for 46 orbits and the text of the comparison image; support for the Raftar "one-fifth the weight of a Ferrari" claim.
 
-15. **Nit (UX; owner constraint). LinkedIn is the only contact route,** and the phone header has no contact link (footer and Home hero cover it).
+15. **Nit (UX; owner constraint).** LinkedIn is the only contact route and the phone header has no contact link.
+
+## Fun, if the designer wants one idea
+Nothing is required. If anything is added, make it carry a fact already on a page, such as a static before/after note on the Seagate strike-through. Do not add motion for its own sake.
 
 ## Good, must not regress
-- Flat paper, ink and hard-offset-shadow system; no gradients or blur; dark theme in the same language.
-- Name-first hero, "For the record" ledger, struck-through three-weeks-to-15-minutes highlight on Home and About.
-- Stamps that carry real facts; the hold-to-run 99 s stamp with its reduced-motion guard.
-- Projects page without JS hides the filters and lists all nine (nojs-projects.png).
-- Broken-image handling that removes dead figures and thumbnails.
-- Sheet numbering, Previous/Next with a fact per neighbour, skip link, 404 page, About's dated entries.
-- Honest "Module count is illustrative" caption; Fig. 1 and the pad ledger on quadrotor-landing.
-
-## Owner inputs still needed
-Current status or availability; snake method and result; his part in ARGUS and aerobraking, the baseline for 46 orbits and the text of the comparison image; a source for the Raftar Ferrari comparison; local image files and resume.pdf.
+- Flat paper, ink and hard-offset-shadow system; dark theme in the same language.
+- Name-first hero with dates, "For the record" ledger, struck-through three-weeks highlight.
+- Real media leading project pages; broken-image handling that also hides "obtained as:" lead-ins and captions.
+- Centred phone lightbox; linkable filter; hold-to-run stamp with hint, keyboard support and reduced-motion guard.
+- Aerobraking Result opening with a plain one-line result.
+- Sheet-like Previous/Next, skip link, 404, About's dated entries, the honest "Module count is illustrative" caption.
+- tools/check.py placeholder-image pass.
 
 ## Verdict
-Still a coherent, retro, matte, hand-made-feeling site, and it meets both owner notes. But recent cycles' "nothing designer-doable remains" was wrong, partly because the screenshots never contained images: real photos sit under generic drawings on every project page, the lightbox overflows on phones, thumbnails float, and filter state is not linkable. Dates in the Home subhead, the lead-project order, the aerobraking Result section and the ARGUS repetition can all be fixed from facts already in the repo. Do findings 1, 3, 4 and 5 first.
+Cycle 248 was a real improvement: the site leads with evidence on project pages, answers "when" and "where to start", and meets both owner notes. What remains designer-doable is concrete and small: a broken sentence on About (do first), the order and labelling of the aerobraking numbers, an awkward quadrotor ledger, a Home page with no real imagery, and tidy-up from last cycle's reshuffle (sheet numbers, social card, internal links). Findings 1 to 11 need no new facts from the owner; 12 to 14 do.

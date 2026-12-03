@@ -11,14 +11,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karthik Karumanchi">
 <meta property="og:url" content="https://kmkar31.github.io/website/aerobraking-drl.html">
-<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png">
+<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png?v=249">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karthik Karumanchi, robotics and controls engineer">
+<meta property="og:image:alt" content="Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Deep Reinforcement Learning for Aerobraking Maneuvers | Karthik Karumanchi">
 <meta name="twitter:description" content="A PPO agent that picks the burns for an aerobraking orbit insertion; on a physics simulator it reaches the target orbit in 46 orbits.">
-<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png">
+<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png?v=249">
 <link rel="canonical" href="https://kmkar31.github.io/website/aerobraking-drl.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%232b2118' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232b2118' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Deep Reinforcement Learning for Aerobraking Maneuvers", "description": "A PPO agent that picks the burns for an aerobraking orbit insertion; on a physics simulator it reaches the target orbit in 46 orbits.", "url": "https://kmkar31.github.io/website/aerobraking-drl.html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": "https://kmkar31.github.io/website/"}}</script>
@@ -48,14 +48,13 @@
   <p class="question"><span>The question</span> How do we eliminate the reliance on human decisions during orbital insertions on other planets?</p>
 </section>
 <section class="section narrow" style="padding-top:0">
-  <dl class="facts"><div><dt>Terminal error</dt><dd>8.4 km</dd></div><div><dt>Training</dt><dd>1.1M steps</dd></div><div><dt>To target</dt><dd>46 orbits</dd></div></dl>
+  <dl class="facts"><div><dt>To target</dt><dd>46 orbits</dd></div><div><dt>Training terminal error</dt><dd>8.4 km</dd></div><div><dt>Training</dt><dd>1.1M steps</dd></div></dl>
   <article class="prose project">
   <figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png"><img src="https://static.wixstatic.com/media/84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png" alt="Aerobraking maneuver definition" fetchpriority="high" decoding="async"></a><figcaption>Depiction of an aerobraking maneuver. An initial propulsive maneuver inserts the spacecraft into a high energy elliptical orbit from an interplanetary hyperbolic orbit. Subsequent passages through the atmosphere reduce the spacecraft's energy until a suitable target orbit is reached.</figcaption></figure>
   
 <h2>The problem</h2>
 <p>Aerobraking is a technique that uses a planet's atmosphere to alter a spacecraft's trajectory from an interplanetary hyperbolic path to a target elliptical orbit. Current methods for conducting aerobraking maneuvers rely on continuous ground station monitoring, which introduces delays due to the vast distances involved in interplanetary travel. To address these challenges, this project implements a reinforcement learning approach for executing lightweight control strategies onboard. The method here trains a Proximal Policy Optimization (PPO) agent to perform aerobraking maneuvers, with the aim of doing them faster and on less fuel.</p>
 <p>An initial propulsive maneuver moves the spacecraft from a hyperbolic interplanetary trajectory into a high-energy elliptical orbit whose periapsis (the orbit's near point) is in the planet's atmosphere. Repeated passages through the atmosphere (called drag passages) reduce the orbit's energy until a suitable apoapsis radius is reached. Then, additional propulsive maneuvers are executed to bring the periapsis out of the planet's atmosphere and stabilize the orbit. Control inputs are provided as &Delta;V's at the apoapses. These maneuvers raise or lower the periapsis and result in increased or decreased drag effect.</p>
-<figure class="plate"><svg viewBox="0 0 480 200" role="img" aria-label="Nested orbits shrinking around a planet"><circle cx="240" cy="100" r="30" class="paper"/><circle cx="240" cy="100" r="42" class="dash"/><ellipse cx="240" cy="100" rx="170" ry="78" class="acc"/><ellipse cx="240" cy="100" rx="138" ry="64" class=""/><ellipse cx="240" cy="100" rx="110" ry="52" class=""/><ellipse cx="240" cy="100" rx="86" ry="42" class=""/><text x="352" y="36">46 orbits</text><path d="M240 100H410" class="dash"/></svg><figcaption><b>Fig. 1</b> Each pass through the upper atmosphere shrinks the orbit. The agent picks the burns that bring it to the target in 46 orbits.<span class="sheet">Sheet 1 of 9 &middot; NTS</span></figcaption></figure>
 <h2>Setup</h2>
 <p>This project builds off work done by <a href="http://dx.doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a> to develop an aerobraking agent simulating the Mars Odyssey orbit insertion mission. The spacecraft's state is depicted by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of &Delta;V's that can be applied at each apoapsis. Negative actions lower the periapsis while positive actions raise it.</p>
 <p class="mono-block" role="group" aria-label="Action space"><span>A =</span> [&minus;1.0, &minus;0.5, &minus;0.3, &minus;0.2, &minus;0.1, &minus;0.05, 0, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0]</p>

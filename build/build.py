@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the static portfolio site into the output dir given as argv[1]."""
-import os, sys, html, json
+import os, sys, html, json, re
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 M = "https://static.wixstatic.com/media/"
@@ -59,8 +59,8 @@ PROJECTS = [
 <p>Existing autopilots can manage stable environments, but they falter in wind and on unstable landing platforms, and then need a human to step in. This project built an algorithm to land a quadrotor (the CrazyFlie) on a two-wheeled platform (the Tumbller) while the latter follows a trajectory, mimicking the difficulties of landing on a ship in rough seas.</p>
 <p>The controller divided the CrazyFlie's maneuver into two phases: the search and land phase. Each phase operated an individual high-level model predictive controller to track the landing platform. Selecting the appropriate phase and generating the objectives was handled by a finite state machine. A secondary disturbance-rejection controller was implemented on the Tumbller to implement trajectory-following. The position of the Tumbller during its trajectory was made available to the CrazyFlie via a global positioning system. Since the trajectory was not made known to the CrazyFlie in advance, a "trajectory-prediction" subroutine was built in, allowing the CrazyFlie to make anticipatory maneuvers.</p>
 <!--plate-->
-<p>The control algorithm was tested with two landing pads mounted on the Tumbller, a smaller and a larger one. Results for each are below.</p>
-<aside class="ledger inline-ledger" aria-label="Landing pad comparison"><p class="ledger-h">Pad comparison</p><dl><div><dt>Small pad</dt><dd>50% more error tolerance</dd><dd>30% less platform instability</dd></div><div><dt>Large pad</dt><dd>Tested at 0.18 m/s</dd></div></dl><p class="ledger-note">The small pad&rsquo;s landing results are in the summary at the top of the page. On the large pad, significant platform instability made the position estimates fluctuate, which hurt the CrazyFlie&rsquo;s accuracy and the controller&rsquo;s performance.</p></aside>
+<p>The control algorithm was tested with two landing pads mounted on the Tumbller, a smaller and a larger one.</p>
+<p>The small pad gave 50% more error tolerance and 30% less platform instability than the large one, and every landing on it succeeded below 0.25 m/s. The large pad was tested at 0.18 m/s on the same 0.8 m circle. Its significant platform instability made the position estimates fluctuate, which hurt the CrazyFlie&rsquo;s accuracy and the controller&rsquo;s performance.</p>
 {fig("84da68_c0b0953450704f3ab136ef72e2d63fad~mv2.jpg", "Smaller landing pad (left) and the larger landing pad (right)", "Two landing pads to compare the effect of instability")}
 """),
  dict(slug="raftar-formula-racing", title="Raftar Formula Racing",
@@ -114,7 +114,6 @@ PROJECTS = [
 <h2>The problem</h2>
 <p>Aerobraking is a technique that uses a planet's atmosphere to alter a spacecraft's trajectory from an interplanetary hyperbolic path to a target elliptical orbit. Current methods for conducting aerobraking maneuvers rely on continuous ground station monitoring, which introduces delays due to the vast distances involved in interplanetary travel. To address these challenges, this project implements a reinforcement learning approach for executing lightweight control strategies onboard. The method here trains a Proximal Policy Optimization (PPO) agent to perform aerobraking maneuvers, with the aim of doing them faster and on less fuel.</p>
 <p>An initial propulsive maneuver moves the spacecraft from a hyperbolic interplanetary trajectory into a high-energy elliptical orbit whose periapsis (the orbit's near point) is in the planet's atmosphere. Repeated passages through the atmosphere (called drag passages) reduce the orbit's energy until a suitable apoapsis radius is reached. Then, additional propulsive maneuvers are executed to bring the periapsis out of the planet's atmosphere and stabilize the orbit. Control inputs are provided as &Delta;V's at the apoapses. These maneuvers raise or lower the periapsis and result in increased or decreased drag effect.</p>
-<!--plate-->
 <h2>Setup</h2>
 <p>This project builds off work done by <a href="http://dx.doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a> to develop an aerobraking agent simulating the Mars Odyssey orbit insertion mission. The spacecraft's state is depicted by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of &Delta;V's that can be applied at each apoapsis. Negative actions lower the periapsis while positive actions raise it.</p>
 <p class="mono-block" role="group" aria-label="Action space"><span>A =</span> [&minus;1.0, &minus;0.5, &minus;0.3, &minus;0.2, &minus;0.1, &minus;0.05, 0, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0]</p>
@@ -238,14 +237,14 @@ PLATES = {
  "assistive-tricycle": ('<circle cx="170" cy="100" r="62" class="dash"/><ellipse cx="320" cy="100" rx="80" ry="48" class="acc thick"/><circle cx="170" cy="100" r="3" class="fill"/><circle cx="320" cy="100" r="3" class="fill"/><text x="116" y="186">circular</text><text x="274" y="186">elliptical</text>',
    "Foot path of a circular crank (dashed) against the elliptical four-bar path (solid) used to keep the knee within its range of motion.", "Circle beside a wider ellipse"),
 }
-PLATE_NAMES = {"snake-robots": "Snake robot", "aerobraking-drl": "Orbits"}
-def plate_thumb(slug):
-    svg = PLATES[slug][0]
-    return f'<span class="thumb plate-thumb plate" data-cap="Fig. 1 &middot; {html.escape(PLATE_NAMES[slug])}"><svg viewBox="0 0 480 200" aria-hidden="true">{svg}</svg></span>'
+def feature_thumb(p):
+    """Home's first row: the project's real lead image; the line drawing takes over if it cannot load."""
+    src = re.search(r'<img src="([^"]+)"', p["lead"]).group(1)
+    return f'<span class="thumb plate-thumb plate has-photo" data-cap="Drawing &middot; orbits"><img src="{src}" alt="" decoding="async"><svg viewBox="0 0 480 200" aria-hidden="true">{PLATES[p["slug"]][0]}</svg></span>'
 
 def plate(slug):
     svg, cap, label = PLATES[slug]
-    return f'<figure class="plate"><svg viewBox="0 0 480 200" role="img" aria-label="{html.escape(label)}">{svg}</svg><figcaption><b>Fig. 1</b> {html.escape(cap)}<span class="sheet">Sheet {[q["slug"] for q in PROJECTS].index(slug)+1} of {len(PROJECTS)} &middot; NTS</span></figcaption></figure>'
+    return f'<figure class="plate"><svg viewBox="0 0 480 200" role="img" aria-label="{html.escape(label)}">{svg}</svg><figcaption><b>Drawing</b> {html.escape(cap)}</figcaption></figure>'
 
 # ---------------------------------------------------------------- redesign layout
 META = {
@@ -260,7 +259,7 @@ META = {
  "hasselhoff-submarine": dict(tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote. Four thrusters and 99 seconds to land on the target.",
    stamp="Time allowed: 99 s", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
  "aerobraking-drl": dict(tags=["Space", "Controls"], tldr="Trained a PPO agent to pick the burns for an aerobraking orbit insertion, then checked it on a physics simulator: target reached in 46 orbits.",
-   stamp="46 orbits to target", results=[("Terminal error", "8.4 km"), ("Training", "1.1M steps"), ("To target", "46 orbits")]),
+   stamp="46 orbits to target", results=[("To target", "46 orbits"), ("Training terminal error", "8.4 km"), ("Training", "1.1M steps")]),
  "tethered-nanosatellite": dict(tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether that use Earth's magnetic field to drag debris out of orbit.",
    stamp="500 m of tether", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
  "quadrotor-sysid": dict(tags=["Controls", "Robotics"], tldr="A physics-based quadrotor model with four unknown constants, which I fitted from hover and sinusoidal-rotation tests.",
@@ -279,7 +278,7 @@ MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="cu
 def chips(tags): return "".join(f'<span class="chip">{t}</span>' for t in tags)
 
 BASE = "https://kmkar31.github.io/website/"
-OG = BASE + "assets/og.png"
+OG = BASE + "assets/og.png?v=249"
 PAGES = []
 
 LIGHTBOX = '<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden><button type="button" aria-label="Close image" class="lb-close">&times;</button><img alt=""></div>'
@@ -319,7 +318,7 @@ def page(fname, title, desc, body, active, ld=None):
 <meta property="og:image" content="{OG}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karthik Karumanchi, robotics and controls engineer">
+<meta property="og:image:alt" content="Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{html.escape(title)}">
 <meta name="twitter:description" content="{html.escape(desc)}">
@@ -364,13 +363,13 @@ def page(fname, title, desc, body, active, ld=None):
     with open(os.path.join(OUT, fname), "w") as f:
         f.write(full)
 
-def row_item(p, thumb=False, first=False, eager=False, mark=False):
+def row_item(p, first=False, eager=False, feature=False):
     m = META[p["slug"]]
     n = PROJECTS.index(p) + 1
     stamp = f'<span class="stamp s-{p["slug"].split("-")[0]}">{m["stamp"]}</span>' if m.get("stamp") else ""
-    t = plate_thumb(p["slug"]) if (first and not thumb) else ""
-    if thumb: t = f'<span class="thumb"><img src="{img(p["thumb"])}" alt="" width="96" height="72"{"" if eager else " loading=\"lazy\""}></span>' if thumb else ""
-    return f"""<li data-tags="{' '.join(x.lower() for x in m['tags'])}"><a class="row{' has-thumb' if thumb else ''}{' start' if first else ''}{' plate-row' if t and first else ''}" href="{p['slug']}.html" aria-labelledby="rt-{p['slug']}" aria-describedby="rd-{p['slug']}">{t}<span><h3 id="rt-{p['slug']}">{html.escape(p['title'])}</h3><p>{html.escape(m['tldr'])}</p></span><span class="tags" id="rd-{p['slug']}"><b class="no" aria-hidden="true">{n:02d}</b>{stamp}{('<span class="here">Start here</span>' if (first or mark) else '')}{' / '.join(m['tags'])}</span></a></li>"""
+    if feature: t = feature_thumb(p)
+    else: t = f'<span class="thumb"><img src="{img(p["thumb"])}" alt="" width="96" height="72"{"" if eager else " loading=\"lazy\""}></span>'
+    return f"""<li data-tags="{' '.join(x.lower() for x in m['tags'])}"><a class="row{' plate-row' if feature else ' has-thumb'}{' start' if first else ''}" href="{p['slug']}.html" aria-labelledby="rt-{p['slug']}" aria-describedby="rd-{p['slug']}">{t}<span><h3 id="rt-{p['slug']}">{html.escape(p['title'])}</h3><p>{html.escape(m['tldr'])}</p></span><span class="tags" id="rd-{p['slug']}"><b class="no" aria-hidden="true">{n:02d}</b>{stamp}{'<span class="here">Start here</span>' if first else ''}{' / '.join(m['tags'])}</span></a></li>"""
 
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
 
@@ -388,7 +387,7 @@ home = f"""
   <h1>Karthik Karumanchi</h1>
   <p class="subhead">MS Mechanical Engineering, Carnegie Mellon University, 2023&ndash;2025</p>
 <div class="intro-grid"><div class="intro-text">
-  <p class="lede">I work on control of robots and spacecraft. Research at CMU: compliant control of snake robots, in the Biorobotics Lab under Prof. Howie Choset. Before CMU I captained the Formula SAE team at IIT Madras, which finished on the podium at Formula Bharat 2023.</p>
+  <p class="lede">I work on control of robots and spacecraft. My research at CMU, in Prof. Howie Choset&rsquo;s Biorobotics Lab, was on compliant control of <a href="snake-robots.html">snake robots</a>. Before CMU I <a href="raftar-formula-racing.html">captained the Formula SAE team at IIT Madras</a>, which finished on the podium at Formula Bharat 2023.</p>
   <p class="lede">As an intern at Seagate I built a simulation tool that cut controller design iteration on a batch of 30 drives from <a class="hl" href="about.html#seagate"><span class="strike">three weeks</span> to 15 minutes</a>.</p>
   <div class="actions">
     <a class="btn" href="projects.html">See the projects</a>
@@ -403,7 +402,7 @@ home = f"""
 
 <section class="section">
   <div class="section-head"><h2>Projects</h2></div>
-  <ul class="index">{"".join(row_item(p, first=(p["slug"] == START_HERE)) for i, p in enumerate(PROJECTS))}</ul>
+  <ul class="index">{"".join(row_item(p, first=(i == 0), feature=(i == 0)) for i, p in enumerate(PROJECTS))}</ul>
 </section>
 """
 page("index.html", "Karthik Karumanchi | Control of Robots and Spacecraft",
@@ -424,7 +423,7 @@ about = f"""
 <section class="section about">
   <div class="about-top">
     <div class="prose">
-      <p>I did my Master&rsquo;s in Mechanical Engineering at Carnegie Mellon University (2023 &ndash; 2025), with a focus on robotics and adaptive control. In the Biorobotics Lab, under <a href="https://www.ri.cmu.edu/ri-faculty/howie-choset/" target="_blank" rel="noopener">Prof. Howie Choset</a>, I&rsquo;ve implemented these algorithms on snake robots so they can traverse unknown terrain.</p>
+      <p>I did my Master&rsquo;s in Mechanical Engineering at Carnegie Mellon University (2023 &ndash; 2025), with a focus on robotics and adaptive control. In the Biorobotics Lab, under <a href="https://www.ri.cmu.edu/ri-faculty/howie-choset/" target="_blank" rel="noopener">Prof. Howie Choset</a>, I implemented compliant, gait-based controllers on <a href="snake-robots.html">modular snake robots</a> so they can cross unknown terrain.</p>
       <p>I earned my Bachelor&rsquo;s in Mechanical Engineering at the Indian Institute of Technology Madras. There I contributed to Raftar Formula Racing, modeling, designing and manufacturing the suspension and brakes for our institution&rsquo;s first electric racecar, the RFR23. In my senior year, I captained the team to a <a href="raftar-formula-racing.html">podium finish</a> at Formula Bharat 2023.</p>
       <p><a class="textlink" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a></p>
     </div>
@@ -473,7 +472,7 @@ projects = f"""
 </section>
 <section class="section">
   <h2 class="sr-only">All projects</h2>
-  <ul class="index" id="project-list">{"".join(row_item(p, True, mark=(p["slug"] == START_HERE), eager=(i == 0)) for i, p in enumerate(PROJECTS))}</ul>
+  <ul class="index" id="project-list">{"".join(row_item(p, first=(i == 0), eager=(i == 0)) for i, p in enumerate(PROJECTS))}</ul>
   <p class="empty" id="empty" hidden>No projects match that filter.</p>
 </section>
 """
@@ -502,7 +501,7 @@ for i, p in enumerate(PROJECTS):
         related = f'<p class="related"><span>More on {html.escape(shared[0])}</span> <a href="{q["slug"]}.html">{html.escape(q["title"])}</a></p>'
     question = "" if m.get("no_question") else f'<p class="question"><span>The question</span> {html.escape(p["q"])}</p>'
     lead = p["lead"].strip().replace(' loading="lazy"', "").replace(' decoding="async"', ' fetchpriority="high" decoding="async"', 1)
-    assert ("<!--plate-->" in p["body"]) == (p["slug"] in PLATES), p["slug"]
+    assert ("<!--plate-->" in p["body"]) == (p["slug"] in PLATES and p["slug"] != START_HERE), p["slug"]
     rest = p["body"].replace("<!--plate-->", plate(p["slug"]) if p["slug"] in PLATES else "")
     body = f"""
 <section class="proj-hero">
@@ -632,9 +631,6 @@ h3{font-size:1.3rem}
 .ledger dl div{padding:9px 0;border-bottom:1px solid var(--line)}
 .ledger dt{color:var(--muted);font-size:.78rem}
 .ledger dd{margin:1px 0 0;color:var(--fg);line-height:1.35}
-.ledger .ledger-note{font-family:var(--serif);font-size:1rem;line-height:1.5;margin:14px 0 0}
-.inline-ledger{margin:14px 0 22px}.inline-ledger dl{display:flex;flex-wrap:wrap;gap:0 24px}.inline-ledger dl div{flex:1 1 150px;border-bottom:0}.inline-ledger dl{border-bottom:1px solid var(--line)}
-@media (max-width:620px){.inline-ledger dl{border-bottom:0}.inline-ledger dl div{flex-basis:100%;border-bottom:1px solid var(--line)}}
 .mono-block{font-family:var(--mono);font-size:.85rem;line-height:1.5;border:1px solid var(--ink);background:var(--bg2,transparent);padding:10px 12px;overflow-wrap:anywhere}.mono-block span{color:var(--muted)}
 .row .no{display:block;color:var(--fg);font-weight:700;font-size:.85rem;margin-bottom:2px}
 
@@ -659,7 +655,8 @@ h3{font-size:1.3rem}
 .index{list-style:none;margin:0;padding:0}
 .index li[hidden]{display:none}
 .row{display:grid;grid-template-columns:1fr 240px;gap:8px 24px;align-items:baseline;padding:18px 8px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;min-height:44px}
-.row.has-thumb{grid-template-columns:96px 1fr 240px;align-items:center}
+.row.has-thumb{grid-template-columns:96px 1fr 240px;align-items:start}
+.row.has-thumb .thumb{margin-top:4px}
 .row.no-thumb{grid-template-columns:1fr 240px;align-items:baseline}
 .row.no-thumb .thumb{display:none}
 .row .thumb{width:96px;height:72px;border:1px solid var(--ink);background:var(--bg2);overflow:hidden}
@@ -669,10 +666,12 @@ h3{font-size:1.3rem}
 .row:hover{background:var(--card);box-shadow:inset 4px 0 0 var(--a1)}
 .row:active{transform:translate(2px,2px)}
 .row.start h3{font-size:1.65rem}
-.row.plate-row{grid-template-columns:176px 1fr 240px;align-items:center;padding-top:22px;padding-bottom:22px}
-.row .thumb.plate-thumb{width:176px;height:auto;background-color:var(--card);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+.row.plate-row{grid-template-columns:220px 1fr 240px;align-items:start;padding-top:22px;padding-bottom:22px}
+.row .thumb.plate-thumb{display:block;width:220px;height:auto;margin-top:4px;background-color:var(--card);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
 .plate-thumb svg{display:block;width:100%;height:auto;fill:none;stroke:var(--fg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .plate-thumb text{display:none}
+.row .thumb.plate-thumb img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;filter:none}
+.plate-thumb.has-photo svg,.plate-thumb.has-photo::after{display:none}
 .plate-thumb::after{content:attr(data-cap);display:block;padding:5px 8px;border-top:1px solid var(--ink);background:var(--bg);font:500 .75rem var(--mono);letter-spacing:.04em;color:var(--fg)}
 .plate-thumb .paper{fill:var(--card)}.plate-thumb .thick{stroke-width:6}.plate-thumb .acc{stroke:var(--a1)}.plate-thumb .fill{fill:var(--fg)}.plate-thumb .dash{stroke-dasharray:6 6;stroke-width:2}
 details.impl{margin:1.8em 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
@@ -703,7 +702,6 @@ details.impl h2:first-of-type{margin-top:.8em;border-top:0}
 .plate .fill{fill:var(--fg)}
 .plate figcaption{margin:0;padding:8px 12px;background:var(--bg);border-top:1px solid var(--ink)}
 .plate figcaption{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
-.plate .sheet{margin-left:auto;font:500 .75rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted,var(--fg))}
 .plate figcaption b{font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
 @media (max-width:620px){.plate svg{font-size:16px}}
 
@@ -831,7 +829,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.has-thumb .thumb{width:80px;height:60px;grid-row:span 2;margin-top:3px}
   .row.has-thumb .tags{grid-column:2}
   .row.plate-row{grid-template-columns:1fr}
-  .row .thumb.plate-thumb{width:100%;max-width:300px}
+  .row .thumb.plate-thumb{width:100%}
   .header-tools{margin-left:0;padding-left:0;border-left:0}
   .row.has-thumb.no-thumb{grid-template-columns:1fr}
   .row.has-thumb.no-thumb .tags{grid-column:1}
@@ -902,7 +900,7 @@ js = r"""
     if(i.complete&&i.naturalWidth===0){nop();}else{i.addEventListener('error',nop);}
   });
   d.querySelectorAll('.row .thumb img').forEach(function(i){
-    function nt(){var a=i.closest('.row');if(a){a.classList.add('no-thumb');}}
+    function nt(){var t=i.parentNode;if(t.classList.contains('plate-thumb')){t.classList.remove('has-photo');i.remove();return;}var a=i.closest('.row');if(a){a.classList.add('no-thumb');}}
     if(i.complete&&i.naturalWidth===0){nt();}else{i.addEventListener('error',nt);}
   });
   d.querySelectorAll('.project figure img').forEach(function(i){
@@ -954,5 +952,15 @@ js = r"""
 """
 with open(os.path.join(OUT, "assets", "site.js"), "w") as f:
     f.write(js.strip() + "\n")
+
+# GitHub Pages serves 404.html at whatever URL was missing, including nested ones, so relative
+# links would break there: inline the stylesheet and make site links root-relative.
+ROOT = "/" + BASE.split("/", 3)[3]
+with open(os.path.join(OUT, "404.html")) as f:
+    nf = f.read()
+nf = nf.replace('<link rel="stylesheet" href="assets/style.css">', "<style>" + css.strip() + "</style>")
+nf = re.sub(r'(href|src)="(index\.html|about\.html|projects\.html|assets/site\.js)"', lambda m: f'{m[1]}="{ROOT}{"" if m[2] == "index.html" else m[2]}"', nf)
+with open(os.path.join(OUT, "404.html"), "w") as f:
+    f.write(nf)
 
 print("built", len(os.listdir(OUT)), "files in", OUT)

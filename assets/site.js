@@ -49,7 +49,7 @@
     if(i.complete&&i.naturalWidth===0){nop();}else{i.addEventListener('error',nop);}
   });
   d.querySelectorAll('.row .thumb img').forEach(function(i){
-    function nt(){var a=i.closest('.row');if(a){a.classList.add('no-thumb');}}
+    function nt(){var t=i.parentNode;if(t.classList.contains('plate-thumb')){t.classList.remove('has-photo');i.remove();return;}var a=i.closest('.row');if(a){a.classList.add('no-thumb');}}
     if(i.complete&&i.naturalWidth===0){nt();}else{i.addEventListener('error',nt);}
   });
   d.querySelectorAll('.project figure img').forEach(function(i){

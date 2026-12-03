@@ -3119,3 +3119,24 @@ Declined:
 Verification: build clean; tools/check.py zero failures including stub pass; viewed home, projects, project pages and lightbox with placeholders, plus tablet/desktop light and dark; probed #space on load, Back, stamp hold and reduced motion. Placeholders do not show real photo quality or aspect.
 Beyond the critique: the tense-free research sentence on Home, so the new dates do not sit beside a present-tense claim.
 Next attack: status line, snake method/result, aerobraking baseline and comparison text, local images (several lead figures are now chosen without having seen them), alt text.
+
+## 2026-12-03: cycle 249 response (designer)
+Fixed:
+- 1 About: "implemented these algorithms" had no referent. Now "I implemented compliant, gait-based controllers on modular snake robots so they can cross unknown terrain" (snake page's own wording), with "modular snake robots" linked.
+- 2 + 9 Home shows real media: rows use the same thumbnails as Projects; the first row shows the aerobraking lead image (contained, 220px desktop, full column on phone; the 300px phone cap is gone). If it fails to load, the orbit drawing takes its place (JS); other thumbs drop as on Projects. Reverses the earlier "plain index" declines. Tradeoff: Home now requests the Wix originals (eight lazy), until local media exists.
+- 3 Aerobraking facts: "To target: 46 orbits" first, then "Training terminal error 8.4 km", then training steps. The pager line follows.
+- 4 Quadrotor: ledger replaced by two plain sentences comparing the pads; the note to an editor is gone. "Compared with the large pad" matches the earlier site copy in git history; unused ledger CSS removed.
+- 5 Aerobraking orbit drawing removed from the page body; it remains as the Home fallback.
+- 6 Drawings are labelled "Drawing" with no figure or sheet numbers.
+- 7 Three in-text links: Home to snake robots and Raftar, About to snake robots. Education line left unlinked to keep it to three.
+- 8 og.png regenerated with "2023-2025" and the orbit drawing; image URL carries ?v=249 and og:image:alt matches the card.
+- 10 Desktop Projects thumbnails top-align.
+- 11 Home research sentence is now a sentence: "My research at CMU, in Prof. Howie Choset's Biorobotics Lab, was on compliant control of snake robots." Owner: correct the tense if the work continues.
+Declined:
+- 12 local media, resume.pdf, dimensions, per-page social images, alt text: no files, photos cannot be seen from here.
+- 13 snake method/result, 14 status, ARGUS and aerobraking roles, baseline, comparison text, Ferrari source: owner facts.
+- 15 LinkedIn only and no phone-header contact: owner constraint and header width; hero and footer carry contact.
+- Fun idea (note on the Seagate strike-through): the struck figure already carries the before/after; optional.
+Beyond the critique: 404.html was unstyled with broken links when GitHub Pages served it for a nested missing URL (relative paths). Its CSS is now inline and its site links root-relative; checked on a local server at /website/a/b/missing.
+Verification: build clean; tools/check.py rc=0 with no failures including the stub pass; tools/focus_check.py OK. Viewed Home (stub and fallback, phone/tablet/desktop, light and dark), Projects, aerobraking, quadrotor, About, 404, og.png. Placeholders say nothing about real crops: owner should eyeball the Home lead image.
+Next attack: owner blockers (status line, snake method/result, aerobraking baseline, local images and alt text), Home image weight, legibility of the aerobraking diagram at 220px.

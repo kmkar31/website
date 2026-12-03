@@ -91,9 +91,6 @@ h3{font-size:1.3rem}
 .ledger dl div{padding:9px 0;border-bottom:1px solid var(--line)}
 .ledger dt{color:var(--muted);font-size:.78rem}
 .ledger dd{margin:1px 0 0;color:var(--fg);line-height:1.35}
-.ledger .ledger-note{font-family:var(--serif);font-size:1rem;line-height:1.5;margin:14px 0 0}
-.inline-ledger{margin:14px 0 22px}.inline-ledger dl{display:flex;flex-wrap:wrap;gap:0 24px}.inline-ledger dl div{flex:1 1 150px;border-bottom:0}.inline-ledger dl{border-bottom:1px solid var(--line)}
-@media (max-width:620px){.inline-ledger dl{border-bottom:0}.inline-ledger dl div{flex-basis:100%;border-bottom:1px solid var(--line)}}
 .mono-block{font-family:var(--mono);font-size:.85rem;line-height:1.5;border:1px solid var(--ink);background:var(--bg2,transparent);padding:10px 12px;overflow-wrap:anywhere}.mono-block span{color:var(--muted)}
 .row .no{display:block;color:var(--fg);font-weight:700;font-size:.85rem;margin-bottom:2px}
 
@@ -118,7 +115,8 @@ h3{font-size:1.3rem}
 .index{list-style:none;margin:0;padding:0}
 .index li[hidden]{display:none}
 .row{display:grid;grid-template-columns:1fr 240px;gap:8px 24px;align-items:baseline;padding:18px 8px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;min-height:44px}
-.row.has-thumb{grid-template-columns:96px 1fr 240px;align-items:center}
+.row.has-thumb{grid-template-columns:96px 1fr 240px;align-items:start}
+.row.has-thumb .thumb{margin-top:4px}
 .row.no-thumb{grid-template-columns:1fr 240px;align-items:baseline}
 .row.no-thumb .thumb{display:none}
 .row .thumb{width:96px;height:72px;border:1px solid var(--ink);background:var(--bg2);overflow:hidden}
@@ -128,10 +126,12 @@ h3{font-size:1.3rem}
 .row:hover{background:var(--card);box-shadow:inset 4px 0 0 var(--a1)}
 .row:active{transform:translate(2px,2px)}
 .row.start h3{font-size:1.65rem}
-.row.plate-row{grid-template-columns:176px 1fr 240px;align-items:center;padding-top:22px;padding-bottom:22px}
-.row .thumb.plate-thumb{width:176px;height:auto;background-color:var(--card);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+.row.plate-row{grid-template-columns:220px 1fr 240px;align-items:start;padding-top:22px;padding-bottom:22px}
+.row .thumb.plate-thumb{display:block;width:220px;height:auto;margin-top:4px;background-color:var(--card);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
 .plate-thumb svg{display:block;width:100%;height:auto;fill:none;stroke:var(--fg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .plate-thumb text{display:none}
+.row .thumb.plate-thumb img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;filter:none}
+.plate-thumb.has-photo svg,.plate-thumb.has-photo::after{display:none}
 .plate-thumb::after{content:attr(data-cap);display:block;padding:5px 8px;border-top:1px solid var(--ink);background:var(--bg);font:500 .75rem var(--mono);letter-spacing:.04em;color:var(--fg)}
 .plate-thumb .paper{fill:var(--card)}.plate-thumb .thick{stroke-width:6}.plate-thumb .acc{stroke:var(--a1)}.plate-thumb .fill{fill:var(--fg)}.plate-thumb .dash{stroke-dasharray:6 6;stroke-width:2}
 details.impl{margin:1.8em 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
@@ -162,7 +162,6 @@ details.impl h2:first-of-type{margin-top:.8em;border-top:0}
 .plate .fill{fill:var(--fg)}
 .plate figcaption{margin:0;padding:8px 12px;background:var(--bg);border-top:1px solid var(--ink)}
 .plate figcaption{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
-.plate .sheet{margin-left:auto;font:500 .75rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted,var(--fg))}
 .plate figcaption b{font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
 @media (max-width:620px){.plate svg{font-size:16px}}
 
@@ -290,7 +289,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.has-thumb .thumb{width:80px;height:60px;grid-row:span 2;margin-top:3px}
   .row.has-thumb .tags{grid-column:2}
   .row.plate-row{grid-template-columns:1fr}
-  .row .thumb.plate-thumb{width:100%;max-width:300px}
+  .row .thumb.plate-thumb{width:100%}
   .header-tools{margin-left:0;padding-left:0;border-left:0}
   .row.has-thumb.no-thumb{grid-template-columns:1fr}
   .row.has-thumb.no-thumb .tags{grid-column:1}
