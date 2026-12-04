@@ -15,7 +15,7 @@ placeholder (screenshots stub-*.png) so image layout, order and the lightbox can
 be checked, at 320, 340, phone, 621 (narrow tablet) and desktop widths.
 A transparent-PNG pass covers equation images (fitted overlay, actual size,
 browser Back, failed-load links) at several image shapes.
-A drawing pass checks that plate labels do not clip or collide and Projects stamps stay on one line.
+A drawing pass checks that plate labels do not clip or collide, Projects stamps stay on one line and, on phones, sit beside their row number under full-width text.
 A synthetic animated GIF covers the Pause/Play control, with and without reduced motion.
 Another pass sets a 32px browser default font size and checks for overflow. Placeholders say nothing about photo quality or true aspect ratios.
 """
@@ -190,6 +190,8 @@ def gif_pass(b):
         want = "Play" if motion == "reduce" else "Pause"
         if len(btn) != 2 or any(t != want or hh < 44 or ww < 44 for t, hh, ww in btn): flags.append(f"buttons {btn}")
         if len(still) != (2 if motion == "reduce" else 0): flags.append(f"initial stills {still}")
+        gaps = pg.evaluate("""[...document.querySelectorAll('.gif-toggle')].map(b => { const f = b.closest('figure'), c = f.querySelector('figcaption').getBoundingClientRect(), r = b.getBoundingClientRect(), a = f.querySelector('a').getBoundingClientRect(), n = f.closest('.fig-row').nextElementSibling.getBoundingClientRect(), row = f.closest('.fig-row').getBoundingClientRect(); return [c.top - a.bottom, r.top - c.bottom, n.top - row.bottom] })""")
+        if any(not (0 <= cap < 20 and btn >= 0 and nxt >= 24) for cap, btn, nxt in gaps): flags.append(f"caption/button/next spacing {gaps}")
         if motion == "no-preference":
             pg.click(".gif-toggle >> nth=0"); pg.wait_for_timeout(100)
         a = middle(); pg.wait_for_timeout(150); c = middle(); pg.wait_for_timeout(130); e = middle()
@@ -218,6 +220,10 @@ def plate_pass(b):
                 t.forEach(([a, r], i) => { if (r.left < q.left - .5 || r.right > q.right + .5 || r.top < q.top - .5 || r.bottom > q.bottom + .5) bad.push(n + ' label outside drawing: ' + a);
                   t.slice(i + 1).forEach(([c, u]) => { if (r.left < u.right && u.left < r.right && r.top < u.bottom && u.top < r.bottom) bad.push(n + ' labels overlap: ' + a + ' / ' + c); }); }); });
               if (n === 'projects.html') document.querySelectorAll('.row .stamp').forEach(e => { if (e.offsetHeight > 30) bad.push('stamp wraps: ' + e.textContent); });
+              if (n === 'projects.html' && innerWidth <= 620) document.querySelectorAll('.row.has-thumb').forEach(row => {
+                const q = s => row.querySelector(s), no = q('.tags .no').getBoundingClientRect(), st = q('.tags .stamp:not(.here~.stamp)'), p = q('p').getBoundingClientRect(), th = q('.thumb').getBoundingClientRect(), name = q('h3').textContent;
+                if (st) { const r = st.getBoundingClientRect(); if (r.top >= no.bottom || r.bottom <= no.top) bad.push('stamp not beside its number: ' + name); }
+                if (Math.abs(p.left - th.left) > 1 || no.top < p.bottom - 1) bad.push('row text or number not full width below: ' + name); });
               return bad; }""", n)
         print(f"[plates/{w}] labels and stamps: " + ("OK" if not flags else " || ".join(flags)))
         ctx.close()

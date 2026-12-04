@@ -82,7 +82,7 @@
     function ready(){
       if(b||!i.naturalWidth){return;}
       b=d.createElement('button');b.type='button';b.className='gif-toggle';
-      f.insertBefore(b,f.querySelector('figcaption'));play();
+      f.appendChild(b);play();
       b.addEventListener('click',function(){if(still){play();}else{pause();}});
       if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){pause();}
     }

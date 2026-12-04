@@ -3292,3 +3292,26 @@ Owner notes (retro matte, not AI-looking): visual direction unchanged.
 Beyond the critique: tools/check.py gained a drawing pass (plate labels inside the drawing and not overlapping each other, Projects stamps on one line; 320, 390, 620, 621, 1366). Its GIF pass now targets the GIF figure rather than the first figure.
 Verification: build clean; tools/check.py rc=0, 230 OK lines, no failures; tools/focus_check.py OK. Viewed og.png, Home (phone dark, tablet dark, desktop), Projects (phone, 320), tricycle phone, tethered tablet, four drawings at 320, paused synthetic GIF. Web fonts, real images and GIFs, real phones and the live site were not tested.
 Next attack: owner blockers (video, snake and ARGUS substance, roles, software list, FEA image order, local media and resume), drawing labels still below caption size at 320, ARGUS emptiness at tablet.
+
+## 2026-12-04: cycle 257 response (designer)
+Fixed:
+- 1 Aerobraking problem paragraph: the insertion burn that captures the craft into a large ellipse is back (as in the earlier site text, ae249d8); drag passes then shrink it until the apoapsis reaches the target, and further burns lift the periapsis out. Lede, Projects/Home row and meta description say "pick the burns during aerobraking".
+- 2 Tether: the Lorentz force "opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up". The claim that orbital speed falls is gone (a correction of physics, no new project claim).
+- 3 Phone Projects rows (all widths up to 620px): thumbnail sits beside the title only; description, number, stamp and subjects take the full row. Number and stamp share a line (row 01 keeps "Start here" beside the number, stamp below). Went one step past the critic's fix so the empty column under the thumbnail goes too. Row 01 with stub images: 336 to 292 px at 390, 388 to 350 px at 320.
+- 9 GIF figures: caption directly under the image, Pause/Play after it; figure rows without a shared caption keep the full figure margin before what follows.
+- 14 Aerobraking "Result" has a labelled drawing: start apoapsis 10038 km, target 4906 km. The two apoapsis distances from the planet's centre are in proportion; the caption says the rest is not to scale. Home fallback drawing: non-scaling strokes and inner padding. og.png drawing smaller, with margin inside its card and more room under the date line (?v=257).
+- 15 ARGUS: question removed ("Working from pictures would avoid GPS ..."); "See also two CubeSats on a 500 m tether."
+- AI-tell residue: plainer wording in the tethered libration paragraph and aerobraking Setup ("Every episode starts at ... and ends on one of three conditions"). Condition (a) said the apoapsis "attains or surpasses" the target; it now "comes down to" it.
+Declined:
+- AI-tell residue (rest): nine rows are a real index with one row set apart; "For the record" carries internships, York work and tools in one scan.
+- 4 snake and ARGUS substance, 6 team roles, 11 languages and robotics software, 12 numbers and system names: owner facts; nothing invented.
+- 5 video: no clips or links in the repo; no placeholder.
+- 7 local media, resume.pdf, image dimensions: no files in the repo.
+- 8 tether drawing orientation: not flipped, as the critic advised. Owner: which satellite flies lower, and which end emits electrons?
+- 10 photo captions: the photos cannot be seen from here, so no captions are guessed.
+- 13 equation and table text, and a sentence on the comparison table: source not in the repo and the images cannot be seen.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Beyond the critique: the aerobraking and tether wording above; tools/check.py now asserts phone row layout (full-width text, stamp beside number) and GIF caption/button/next spacing.
+Verification: build clean; tools/check.py rc=0, 230 OK lines, no failures; tools/focus_check.py OK. Viewed Projects (390, 320 dark), aerobraking result (320 dark, 390, 1366), tricycle with a synthetic GIF (390, 1366), Home (390 dark, 1366), ARGUS and tethered phone, og.png. Web fonts, real images and GIFs, real phones and the live site were not tested. No web sources were re-fetched.
+Owner questions: tether orientation and emitter end; was B-dot damping of libration shown in simulation (B-dot is usually a detumbling law); snake and ARGUS substance; roles; software list; FEA image order; videos, media/ and resume.pdf.
+Next attack: owner blockers above, long Method prose on aerobraking, drawing labels below caption size at 320.

@@ -44,8 +44,8 @@ PROJECTS = [
 {fig("84da68_d561ef950eb448809236d27460e6052e~mv2.jpg", alt="ARGUS nanosatellite mission figure")}
 """,
   body=f"""
-<p>Why not use GPS or the ground? GPS has export restrictions, and large ground stations are expensive.</p>
-<p>Another nanosatellite project here: <a href="tethered-nanosatellite.html">two CubeSats and a 500 m tether</a>.</p>
+<p>Working from pictures would avoid GPS, which has export restrictions, and large ground stations, which are expensive.</p>
+<p>See also <a href="tethered-nanosatellite.html">two CubeSats on a 500 m tether</a>.</p>
 """),
  dict(slug="quadrotor-landing", title="Quadrotor Landing on an Unstable Mobile Platform",
   thumb="84da68_3767353ce606470db6978bad6b77b7f3~mv2.jpg", page_title="Quadrotor Landing",
@@ -105,17 +105,17 @@ PROJECTS = [
 """),
  dict(slug="aerobraking-drl", title="Deep Reinforcement Learning for Aerobraking Maneuvers",
   thumb="84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png", page_title="Aerobraking",
-  desc="A PPO agent that picks the burns for an aerobraking orbit insertion; on a physics simulator it reaches the target orbit in 46 orbits.",
+  desc="A PPO agent that picks the burns during aerobraking; on a physics simulator it reaches the target orbit in 46 orbits.",
   lead=f"""
 {fig("84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png", "An aerobraking maneuver: one insertion burn, then repeated drag passes.", "Aerobraking maneuver definition")}
 """,
   body=f"""
 <h2>The problem</h2>
-<p>Aerobraking uses a planet&rsquo;s atmosphere to bring a spacecraft from a hyperbolic interplanetary path into a target elliptical orbit, one drag passage at a time through the periapsis (the orbit&rsquo;s near point); further burns then lift the periapsis back out. Current methods rely on human decisions and continuous ground station monitoring, both slowed by interplanetary distances. This project uses a Proximal Policy Optimization (PPO) agent for lightweight control onboard, aiming to aerobrake faster and on less fuel.</p>
+<p>An insertion burn first captures the spacecraft from its hyperbolic arrival path into a large ellipse. Aerobraking then shrinks that ellipse using the planet&rsquo;s atmosphere, one drag pass through periapsis (the orbit&rsquo;s near point) at a time, until the apoapsis (the far point) reaches the target; further burns then lift the periapsis back out of the atmosphere. Current methods rely on human decisions and continuous ground station monitoring, both slowed by interplanetary distances. This project uses a Proximal Policy Optimization (PPO) agent for lightweight control onboard, aiming to aerobrake faster and on less fuel.</p>
 <h2>Setup</h2>
-<p>This project builds off work done by <a href="https://doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a> to develop an aerobraking agent simulating the Mars Odyssey orbit insertion mission. The spacecraft's state is depicted by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of &Delta;V's that can be applied at each apoapsis. Negative actions lower the periapsis, increasing drag, while positive actions raise it, decreasing drag.</p>
+<p>This project builds off work done by <a href="https://doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a> to develop an aerobraking agent simulating the Mars Odyssey orbit insertion mission. The spacecraft&rsquo;s state is given by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of &Delta;V's that can be applied at each apoapsis. Negative actions lower the periapsis, increasing drag, while positive actions raise it, decreasing drag.</p>
 <p class="mono-block" role="group" aria-label="Action space"><span>A =</span> [&minus;1.0, &minus;0.5, &minus;0.3, &minus;0.2, &minus;0.1, &minus;0.05, 0, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0]</p>
-<p>Every aerobraking episode begins with an initial apoapsis radius of 10038 km. The episode terminates when one of three conditions occurs: (a) the spacecraft attains or surpasses the target apoapsis radius of 4906 km, (b) the periapsis altitude falls below 85 km, below which it is bound to crash into the planet's surface, or (c) the periapsis altitude exceeds 135 km, beyond which atmospheric drag is negligible.</p>
+<p>Every episode starts at an apoapsis radius of 10038 km and ends on one of three conditions: (a) the apoapsis radius comes down to the 4906 km target, (b) the periapsis altitude falls below 85 km, below which it is bound to crash into the planet's surface, or (c) the periapsis altitude exceeds 135 km, beyond which atmospheric drag is negligible.</p>
 <h2>Method</h2>
 <p>Falcone et al. simulated their agent on a high-fidelity physics-based simulator. Due to the complex physics involved, the authors required a training time of 1 week on a 50 core cluster. To reduce training time, a neural network based system model was trained on the results of the physics based simulator. The trained model was accurate to within 1 km of the physics-based results.</p>
 {fig("84da68_145f9899d7964da680e9f15253708b4f~mv2.png", "A neural network based system model used to model spacecraft physics. The red lines represent the physics based model and the green lines represent the NN model.", "Neural network based state-space model")}
@@ -124,6 +124,7 @@ PROJECTS = [
 <p>The policy was represented by a neural network with 4 hidden layers and 512 hidden neurons per layer. The policy took the current state as input and gave the softmax-probabilities of each action in the action space. An action was randomly sampled weighted by these probabilities and applied on the system. Policy updates were clipped to 0.2 to maintain the sampling assumptions.</p>
 <h2>Result</h2>
 <p class="result-line">On the physics based simulator, the agent&rsquo;s inputs bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
+<!--result-plate-->
 <p>Those inputs were found on the neural-network model of the physics and still reached the target on the simulator itself.</p>
 {fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "The PPO agent&rsquo;s inputs replayed on the physics based simulator.", "PPO agent validation over physics based simulator")}
 <h3>Training</h3>
@@ -142,12 +143,12 @@ PROJECTS = [
   body=f"""
 <h2>The tethered pair</h2>
 <p>This project aims to demonstrate the use of electrodynamic tethers (EDTs) in deorbiting space debris. Fuel-based de-orbiting is far too expensive, since it requires a large amount of propellant to be carried from Earth. EDTs instead use the Earth's magnetic field and properties of its outer atmosphere.</p>
-<p>The design is a 3U-1U CubeSat system connected by a thin aluminum tether 500 m long. The 1U satellite has a Spindt array that emits electrons. The circuit closes through the charged particles of the Earth's ionosphere, so a current flows in the tether. Due to the Earth's magnetic field, the presence of a current in the tether causes a Lorentz drag force on it, reducing its orbital velocity. As its orbital velocity reduces, it moves closer and closer to the Earth, until it burns up in the atmosphere.</p>
+<p>The design is a 3U-1U CubeSat system connected by a thin aluminum tether 500 m long. The 1U satellite has a Spindt array that emits electrons. The circuit closes through the charged particles of the Earth's ionosphere, so a current flows in the tether. In the Earth&rsquo;s magnetic field, that current puts a Lorentz force on the tether. The force opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up in the atmosphere.</p>
 {fig("84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", "Electrodynamic tethers work by running a current through a thin strip of metal. This current interacts with the Earth's magnetic field, producing a drag force on the satellite.", "Electrodynamic tethers", "tall")}
 <p>Prior to launch, the 1U "daughter" satellite is housed within the 3U "mother" satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
 <!--plate-->
 <h2>Libration, power and heat</h2>
-<p>Due to the long length of the tether, gravitational variations cause the satellite system to oscillate about the mean point (called libration). This oscillation was damped by implementing B-dot control on the satellite system using magnetorquers. To design the satellite and its onboard electronics, the satellite was simulated in orbit to estimate the solar power incident on the solar panels. The thermal profile was also calculated to protect onboard electronics from failures.</p>
+<p>The tether is so long that variations in gravity set the pair swinging about its mean position (libration). B-dot control, acting through magnetorquers, damped the swing. A simulation of the satellite in orbit estimated the solar power reaching its panels, for the design of the satellite and its electronics. The thermal profile was calculated too, to protect those electronics from failure.</p>
 {fig("84da68_4399a65e25f947b095b6952a01397297~mv2.png", 'A magnetorquer board (source: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/" target="_blank" rel="noopener">CubeSatShop</a>). The boards work by passing currents through solenoids. The solenoids generate magnetic fields which interact with the Earth&rsquo;s field to create torques.', "Magnetorquer board")}
 <h2>Why debris</h2>
 <p>Kessler syndrome is a phenomenon where the increasing amount of satellite debris in orbit causes a cascading effect rendering orbits unusable. The US Space Surveillance Network reportedly tracks nearly 40,000 objects in orbit. The largest pieces, classed as &ldquo;cars&rdquo;, are less than 1% of all debris but can each potentially break into millions of pieces of shrapnel, and 98% of debris is shrapnel no larger than 1 cm.</p>
@@ -242,6 +243,24 @@ PLATES = {
  "assistive-tricycle": ('<circle cx="170" cy="100" r="62" class="dash"/><ellipse cx="320" cy="100" rx="80" ry="48" class="acc thick"/><circle cx="170" cy="100" r="3" class="fill"/><circle cx="320" cy="100" r="3" class="fill"/><text x="116" y="186">circular</text><text x="274" y="186">elliptical</text>',
    "Foot path of a circular crank (dashed) against the elliptical four-bar path (solid) used to keep the knee within its range of motion.", "Circle beside a wider ellipse"),
 }
+def _result_orbits():
+    """Start and target ellipse. Focus is the planet's centre and the two apoapsis distances keep the 10038 : 4906 ratio;
+    the shared periapsis, planet and atmosphere are only illustrative, hence "not to scale"."""
+    focus, rp, start = 70, 56, 164
+    target = start * 4906 / 10038
+    def orbit(ra, extra=""):
+        a = (ra + rp) / 2
+        return f'<ellipse cx="{focus - rp + a:.1f}" cy="100" rx="{a:.1f}" ry="{math.sqrt(rp * ra):.1f}"{extra}/>'
+    xs, xt = focus + start, focus + target
+    return (f'<circle cx="{focus}" cy="100" r="48" class="paper"/><circle cx="{focus}" cy="100" r="60" class="dash"/>'
+            f'<path d="M{focus} 100H{xs}" class="dash"/>{orbit(start)}{orbit(target, ' class="acc thick"')}<circle cx="{focus}" cy="100" r="3" class="fill"/>'
+            f'<circle cx="{xs}" cy="100" r="4" class="fill"/><circle cx="{xt:.1f}" cy="100" r="4" class="fill"/>'
+            f'<path d="M{xs} 100L262 62h8"/><path d="M{xt:.1f} 100L262 158h8"/>'
+            '<text x="276" y="56">start: apoapsis</text><text x="276" y="78">10038 km</text>'
+            '<text x="276" y="152">target: apoapsis</text><text x="276" y="174">4906 km</text>')
+PLATES["aerobraking-result"] = (_result_orbits(),
+  "Not to scale, except that the two apoapsis distances from the planet\u2019s centre are in proportion.",
+  "Two ellipses around a planet sharing a low point: the starting orbit, apoapsis 10038 km, and the smaller target orbit, apoapsis 4906 km")
 def feature_thumb(p):
     """Home's first row: the project's real lead image; the line drawing takes over if it cannot load."""
     src = re.search(r'<img src="([^"]+)"', p["lead"]).group(1)
@@ -263,7 +282,7 @@ META = {
    stamp="Podium, Formula Bharat 2023", results=[("Team", "40+ students"), ("Result", "Podium, Formula Bharat 2023")]),
  "hasselhoff-submarine": dict(teaser="You get 99 seconds to land on the target", tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote. Four thrusters, and an infrared target to land on.",
    stamp="Time allowed: 99 s", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
- "aerobraking-drl": dict(teaser="Reaches its target in 46 orbits", tags=["Space", "Controls"], tldr="Trained a PPO agent to pick the burns for an aerobraking orbit insertion, then checked its inputs on a physics simulator.",
+ "aerobraking-drl": dict(teaser="Reaches its target in 46 orbits", tags=["Space", "Controls"], tldr="Trained a PPO agent to pick the burns during aerobraking, then checked its inputs on a physics simulator.",
    stamp="46 orbits to target", results=[("Orbits to target", "46"), ("Training terminal error", "8.4 km"), ("Training", "1.1M steps")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether against space debris", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, meant to drag debris out of orbit using Earth's magnetic field.",
    stamp="500 m of tether", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
@@ -283,7 +302,7 @@ MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="cu
 def chips(tags): return "".join(f'<span class="chip">{t}</span>' for t in tags)
 
 BASE = "https://kmkar31.github.io/website/"
-OG = BASE + "assets/og.png?v=256"
+OG = BASE + "assets/og.png?v=257"
 PAGES = []
 
 LIGHTBOX = '<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden><button type="button" aria-label="Close image" class="lb-close">&times;</button><div class="lb-box"><img alt=""></div><div class="lb-bar" hidden><button type="button" class="lb-size">Actual size</button><span class="lb-hint" hidden>Drag or scroll to see the rest</span></div></div>'
@@ -374,7 +393,7 @@ def row_item(p, first=False, eager=False, feature=False):
     stamp = f'<span class="stamp s-{p["slug"].split("-")[0]}">{m["stamp"]}</span>' if m.get("stamp") else ""
     if feature: t = feature_thumb(p)
     else: t = f'<span class="thumb"><img src="{img(p["thumb"])}" alt="" width="96" height="72"{"" if eager else " loading=\"lazy\""}></span>'
-    return f"""<li data-tags="{' '.join(x.lower() for x in m['tags'])}"><a class="row{' plate-row' if feature else ' has-thumb'}{' start' if first else ''}" href="{p['slug']}.html" aria-labelledby="rt-{p['slug']}" aria-describedby="rd-{p['slug']}">{t}<span><h3 id="rt-{p['slug']}">{html.escape(p['title'])}</h3><p>{html.escape(m['tldr'])}</p></span><span class="tags" id="rd-{p['slug']}"><b class="no" aria-hidden="true">{n:02d}</b>{'<span class="here">Start here</span>' if first else ''}{stamp}<span class="kinds">{' / '.join(m['tags'])}</span></span></a></li>"""
+    return f"""<li data-tags="{' '.join(x.lower() for x in m['tags'])}"><a class="row{' plate-row' if feature else ' has-thumb'}{' start' if first else ''}" href="{p['slug']}.html" aria-labelledby="rt-{p['slug']}" aria-describedby="rd-{p['slug']}">{t}<span class="txt"><h3 id="rt-{p['slug']}">{html.escape(p['title'])}</h3><p>{html.escape(m['tldr'])}</p></span><span class="tags" id="rd-{p['slug']}"><b class="no" aria-hidden="true">{n:02d}</b>{'<span class="here">Start here</span>' if first else ''}{stamp}<span class="kinds">{' / '.join(m['tags'])}</span></span></a></li>"""
 
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
 
@@ -514,7 +533,7 @@ for i, p in enumerate(PROJECTS):
         pager_next = f'<a href="{q["slug"]}.html" class="next"><span>Next &rarr;</span><strong>{html.escape(q["title"])}</strong><em>{html.escape(first_fact(q["slug"]))}</em></a>'
     lead = p["lead"].strip().replace(' loading="lazy"', "").replace(' decoding="async"', ' fetchpriority="high" decoding="async"', 1)
     assert ("<!--plate-->" in p["body"]) == (p["slug"] in PLATES and p["slug"] != START_HERE), p["slug"]
-    rest = p["body"].replace("<!--plate-->", plate(p["slug"]) if p["slug"] in PLATES else "")
+    rest = p["body"].replace("<!--plate-->", plate(p["slug"]) if p["slug"] in PLATES else "").replace("<!--result-plate-->", plate("aerobraking-result"))
     body = f"""
 <section class="proj-hero">
   <a class="crumb" href="projects.html">&larr; all projects</a>
@@ -684,12 +703,13 @@ h3{font-size:1.3rem}
 .row.start h3{font-size:1.65rem}
 .row.plate-row{grid-template-columns:220px minmax(0,1fr) 240px;align-items:start;padding-top:22px;padding-bottom:22px}
 .row .thumb.plate-thumb{display:block;width:220px;height:auto;margin-top:4px;background-color:var(--card);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
-.plate-thumb svg{display:block;width:100%;height:auto;fill:none;stroke:var(--fg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.plate-thumb svg{display:block;width:100%;height:auto;padding:8px 10px;fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.plate-thumb svg *{vector-effect:non-scaling-stroke}
 .plate-thumb text{display:none}
 .row .thumb.plate-thumb img{display:block;width:100%;height:auto;aspect-ratio:auto 4/3;max-height:360px;object-fit:contain;background:#fff;filter:none}
 .plate-thumb.has-photo svg,.plate-thumb.has-photo::after{display:none}
 .plate-thumb::after{content:attr(data-cap);display:block;padding:5px 8px;border-top:1px solid var(--ink);background:var(--bg);font:500 .75rem var(--mono);letter-spacing:.04em;color:var(--fg)}
-.plate-thumb .paper{fill:var(--card)}.plate-thumb .thick{stroke-width:6}.plate-thumb .acc{stroke:var(--a1)}.plate-thumb .fill{fill:var(--fg)}.plate-thumb .dash{stroke-dasharray:6 6;stroke-width:2}
+.plate-thumb .paper{fill:var(--card)}.plate-thumb .thick{stroke-width:3}.plate-thumb .acc{stroke:var(--a1)}.plate-thumb .fill{fill:var(--fg)}.plate-thumb .dash{stroke-dasharray:4 4;stroke-width:1.5}
 .header-tools{margin-left:6px;padding-left:10px;border-left:1px solid var(--line)}
 .tags .here{display:block;margin:0 0 8px;padding:3px 8px;font:700 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--fg);border:2px solid var(--fg);box-shadow:3px 3px 0 var(--a1);transform:rotate(1deg);width:max-content;max-width:100%}
 .facts div.stamped dd{cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -769,13 +789,16 @@ h3{font-size:1.3rem}
 .project figure a.zoom.wait{min-height:220px;background:var(--card);border:1px solid var(--ink)}
 .project figure.plain img{background:#fff;padding:8px}
 .project figure canvas.still{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid var(--ink)}
-.gif-toggle{display:block;margin-top:10px;min-width:88px;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--card);color:var(--fg);font:600 .9rem var(--sans);cursor:pointer}
+.gif-toggle{display:block;margin-top:8px;min-width:88px;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--card);color:var(--fg);font:600 .9rem var(--sans);cursor:pointer}
 .gif-toggle:hover{background:var(--hi);color:#2b2118}
 .project figure.narrow img{max-width:min(320px,100%)}
 .project figure.tall img{max-height:520px;width:auto}
 figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.7em;line-height:1.5}
-.fig-row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:center;margin:1.8em 0 .4em}
+.fig-row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:center;margin:1.8em 0}
+/* a shared caption stays tight under its row */
+.fig-row:has(+.cap){margin-bottom:.4em}
 .fig-row figure{flex:1 1 220px;margin:0}
+.fig-row:has(.gif-toggle){row-gap:32px}
 .project ol,.project ul{padding-left:1.3em}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px;border-top:3px double var(--ink);padding-top:8px}
 .pager a{display:block;padding:12px 8px;text-decoration:none;color:var(--fg);min-height:44px}
@@ -867,9 +890,11 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .page-head{padding:32px 16px 8px}
   .proj-hero{padding:20px 16px 4px}
   .row,.row.has-thumb{grid-template-columns:minmax(0,1fr);padding:16px 4px}
-  .row.has-thumb{grid-template-columns:80px minmax(0,1fr);align-items:start}
-  .row.has-thumb .thumb{width:80px;height:60px;grid-row:span 2;margin-top:3px}
-  .row.has-thumb .tags{grid-column:2}
+  .row.has-thumb{grid-template-columns:80px minmax(0,1fr);column-gap:14px;align-items:start}
+  .row.has-thumb .thumb{width:80px;height:60px;margin-top:3px}
+  /* thumbnail beside the title only; text, number, stamp and subjects get the full row */
+  .row.has-thumb:not(.no-thumb)>.txt{display:contents}
+  .row.has-thumb:not(.no-thumb)>.txt>p,.row.has-thumb:not(.no-thumb)>.tags{grid-column:1/-1}
   .row.plate-row{grid-template-columns:minmax(0,1fr)}
   .row .thumb.plate-thumb{width:100%}
   .header-tools{margin-left:0;padding-left:0;border-left:0}
@@ -881,8 +906,6 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .tags .stamp~.kinds{display:block}
   .tags .here~.stamp{display:block}
   .tags .stamp.s-raftar{letter-spacing:.01em}
-  /* beside a thumbnail the stamp takes its own line, so it is not squeezed into two */
-  .row.has-thumb:not(.no-thumb) .tags .stamp{display:block;max-width:100%}
   .tags .here{display:inline-block;margin:0 0 8px}
   .pager{grid-template-columns:1fr}
   .pager .next{text-align:left}
@@ -899,7 +922,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .section-head{flex-wrap:wrap}
   .footer-inner{flex-direction:column;align-items:flex-start}
 }
-@media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}.row.has-thumb:not(.no-thumb) .thumb{grid-row:auto}.row.has-thumb:not(.no-thumb) .tags{grid-column:1/-1}}
+@media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
 /* em query: a large default font makes the wrapped header tall, so let it scroll away */
 @media (max-width:19.9em){.site-header{position:static}}
 /* print: always the light sheet, whatever theme is on screen */
@@ -1004,7 +1027,7 @@ js = r"""
     function ready(){
       if(b||!i.naturalWidth){return;}
       b=d.createElement('button');b.type='button';b.className='gif-toggle';
-      f.insertBefore(b,f.querySelector('figcaption'));play();
+      f.appendChild(b);play();
       b.addEventListener('click',function(){if(still){play();}else{pause();}});
       if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){pause();}
     }
