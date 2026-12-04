@@ -3252,3 +3252,23 @@ Owner notes (retro matte, not AI-looking): visual direction unchanged; new overl
 Beyond the critique: BreadcrumbList (Home, Projects, page) added to each project page's JSON-LD. Not validated against a live rich-results tool.
 Verification: build clean; tools/check.py rc=0, 222 OK lines, no failures (it first caught the actual-size image being centred with its left half unreachable; fixed); tools/focus_check.py OK; probes: stamp rows at 320-1366, overlay keyboard order and focus return, photo overlay Back at 621/820/1366, overlay hidden without JS. Viewed Home, Projects, aerobraking, quadrotor, sysid and overlay renders. Web fonts, real images, real iOS/Android gestures and the live site were not tested.
 Next attack: owner blockers (video, snake and ARGUS substance, roles, local media and resume, training time), long Method prose on tethered, thin-looking fitted equations on phones once real sizes are known.
+
+## 2026-12-04: cycle 255 response (designer)
+Fixed:
+- 5 Projects aerobraking thumbnail is the same still PNG as Home. Animated GIFs on project pages (the two tricycle knee plots) get a square Pause/Play button: pausing swaps in a first-frame canvas, reduced motion starts paused. The critic suggested a toggle; it plays by default otherwise, because the motion is the content. Without JavaScript the GIFs still loop, and tapping a figure opens the raw animated file. Tested only with a synthetic GIF (new gif_pass in tools/check.py); the real files were not seen.
+- 6 Hasselhoff unfolded (reverses the cycle 15 decline): How a round goes, drawing, Design, State machine, Testing, Code. Drawing caption: "Schematic, layout not to scale. Two thrusters move it in the plane, two control depth." The person driving is "player" throughout. Unused fold CSS and print script removed.
+- 7 Tethered reordered: The tethered pair (aim, design, EDT figure, deployment, drawing), Libration power and heat, then a three-sentence "Why debris" with its figure. Rhetorical question and "hubcaps" gone.
+- 8 Aerobraking: neighbouring short facts sit two across on phones (em basis, so large fonts stack them); "Orbits to target / 46"; lead caption cut to one line; "most important part" filler replaced by what the two reward terms are.
+- 10 Raftar lede is "My part on IIT Madras's first electric Formula SAE car: suspension and brakes."; team size and podium stay in the facts; body repetition cut.
+- 13 Tablet first row: number and "Start here" share a line, stamp and subjects the next.
+- 14 Forward after Back reopens the same image, so the next Back closes it (history state carries the image index). check.py asserts it.
+Declined:
+- 1 video: no clips or links in the repo. 2 snake and ARGUS substance, 3 team roles: owner facts.
+- 4 local media, resume.pdf, image dimensions: no files in the repo.
+- 9 languages and robotics software: not stated in any source here; guessing would be invention. Owner: list what you used.
+- 10 (rest) suspension/brake design number, photo captions: owner facts; photos cannot be seen from here.
+- 11 owner facts; 12 equation and table text: source not in the repo, images not transcribed unseen.
+Owner notes (retro matte, not AI-looking): visual direction unchanged; the new button is a flat ink-outlined square.
+Beyond the critique: tighter running head on phones (smaller project title and lede, less space around facts). With 16:9 stubs at 390x844 the first picture moved up on every project page: aerobraking 719 to 524 px, sysid 867 to 757, others by 66 to 203 px.
+Verification: build clean; tools/check.py rc=0, no failures, including the new GIF pass (phone, phone reduced motion, desktop reduced motion) and Forward/Back; tools/focus_check.py OK; probes: no sideways scroll at 320-1366 on seven pages, keyboard on the GIF button, Hasselhoff text visible without JS. Viewed aerobraking, Hasselhoff, tethered, Raftar, Projects and Home phone renders, Home tablet dark, tricycle desktop paused. Web fonts, real images and GIFs, real phones and the live site were not tested.
+Next attack: owner blockers (video, snake and ARGUS substance, roles, software list, local media and resume), the long single-column Setup and Method prose on aerobraking, the Hasselhoff drawing if a real thruster layout is available.

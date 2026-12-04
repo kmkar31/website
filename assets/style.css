@@ -137,16 +137,6 @@ h3{font-size:1.3rem}
 .plate-thumb.has-photo svg,.plate-thumb.has-photo::after{display:none}
 .plate-thumb::after{content:attr(data-cap);display:block;padding:5px 8px;border-top:1px solid var(--ink);background:var(--bg);font:500 .75rem var(--mono);letter-spacing:.04em;color:var(--fg)}
 .plate-thumb .paper{fill:var(--card)}.plate-thumb .thick{stroke-width:6}.plate-thumb .acc{stroke:var(--a1)}.plate-thumb .fill{fill:var(--fg)}.plate-thumb .dash{stroke-dasharray:6 6;stroke-width:2}
-details.impl{margin:1.8em 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
-details.impl summary{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;list-style:none;font:400 1.2rem var(--serif);padding:0 2px}
-details.impl summary::-webkit-details-marker{display:none}
-details.impl summary::before{content:'+';flex:none;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--a1);color:var(--a1);font:700 1.1rem/1 var(--mono)}
-details.impl[open] summary::before{content:'\2212'}
-details.impl summary::after{content:'Show';margin-left:auto;font:500 .75rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted,var(--fg))}
-details.impl[open] summary::after{content:'Hide'}
-details.impl summary:hover{background:var(--hi);color:#2b2118}
-details.impl[open] summary{border-bottom:1px solid var(--line)}
-details.impl h2:first-of-type{margin-top:.8em;border-top:0}
 .header-tools{margin-left:6px;padding-left:10px;border-left:1px solid var(--line)}
 .tags .here{display:block;margin:0 0 8px;padding:3px 8px;font:700 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--fg);border:2px solid var(--fg);box-shadow:3px 3px 0 var(--a1);transform:rotate(1deg);width:max-content;max-width:100%}
 .facts div.stamped dd{cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -225,6 +215,9 @@ details.impl h2:first-of-type{margin-top:.8em;border-top:0}
 .project figure a.zoom{display:block;min-height:44px;cursor:zoom-in}
 .project figure a.zoom.wait{min-height:220px;background:var(--card);border:1px solid var(--ink)}
 .project figure.plain img{background:#fff;padding:8px}
+.project figure canvas.still{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid var(--ink)}
+.gif-toggle{display:block;margin-top:10px;min-width:88px;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--card);color:var(--fg);font:600 .9rem var(--sans);cursor:pointer}
+.gif-toggle:hover{background:var(--hi);color:#2b2118}
 .project figure.narrow img{max-width:min(320px,100%)}
 .project figure.tall img{max-height:520px;width:auto}
 figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.7em;line-height:1.5}
@@ -290,7 +283,12 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 @media (min-width:621px) and (max-width:860px){
   .row.plate-row{grid-template-columns:220px minmax(0,1fr)}
   .row.plate-row .thumb{grid-row:span 2}
-  .row.plate-row .tags{grid-column:2}
+  .row.plate-row .tags{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+  /* number and "Start here" on one line, stamp and subjects on the next */
+  .row.plate-row .tags .here,.row.plate-row .tags .stamp{margin:0}
+  .row.plate-row .tags .no{margin:0}
+  .row.plate-row .tags::after{content:"";flex-basis:100%;order:1;margin-top:-6px}
+  .row.plate-row .tags .stamp,.row.plate-row .tags .kinds{order:2}
 }
 /* narrow tablets: tighten the masthead so the icon buttons keep their 44px */
 @media (min-width:621px) and (max-width:760px){
@@ -335,7 +333,14 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .pager .next{text-align:left}
   .pager .next:only-child{grid-column:1}
   .facts div{flex-basis:100%;padding:8px 0;border-bottom:1px solid var(--line)}
-  .facts div:last-child{border-bottom:0}
+  .facts div:last-child,.facts div.end{border-bottom:0}
+  /* an em basis, so a large default font stacks them again */
+  .facts div.half{flex:1 1 7.5em;min-width:0;padding-right:10px}
+  /* tighter running head: the first picture comes up the screen */
+  .proj-hero .tags{margin-bottom:6px}
+  .proj-hero h1{font-size:clamp(1.85rem,8.4vw,2.4rem);margin-bottom:.35em}
+  .tldr{font-size:1.2rem;margin-bottom:.4em}
+  .facts{margin:12px 0 20px}
   .section-head{flex-wrap:wrap}
   .footer-inner{flex-direction:column;align-items:flex-start}
 }
@@ -347,7 +352,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light;--bg:#fff;--bg2:#fff;--fg:#1a140e;--muted:#3d342a;--ink:#2b2118;--line:#b9ab8a;--card:#fff;--a1:#7d2d19;--grid:#fff}
   body{background:#fff;min-height:0;display:block}
   .site-header{position:static}
-  .site-header nav,.header-tools,.filters,.actions .btn,.pager,.toc,.skip,.hold-hint,.lightbox{display:none!important}
+  .site-header nav,.header-tools,.filters,.actions .btn,.pager,.toc,.skip,.hold-hint,.gif-toggle,.lightbox{display:none!important}
   .site-footer{background:#fff;color:var(--fg);margin-top:16px;padding:12px 0}
   .footer-links a{color:var(--a1)}
   .copyright{color:var(--muted)}

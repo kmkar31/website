@@ -15,6 +15,7 @@ placeholder (screenshots stub-*.png) so image layout, order and the lightbox can
 be checked, at 320, 340, phone, 621 (narrow tablet) and desktop widths.
 A transparent-PNG pass covers equation images (fitted overlay, actual size,
 browser Back, failed-load links) at several image shapes.
+A synthetic animated GIF covers the Pause/Play control, with and without reduced motion.
 Another pass sets a 32px browser default font size and checks for overflow. Placeholders say nothing about photo quality or true aspect ratios.
 """
 import glob, os, struct, sys, zlib
@@ -128,6 +129,11 @@ def transparent_pass(b):
                         if not pg.url.endswith(name + ".html"): flags.append(f"Back left the page: {pg.url[-40:]}"); break
                         if pg.evaluate(state)["open"]: flags.append("Back did not close the overlay")
                         if abs(pg.evaluate("scrollY") - y) > 2: flags.append(f"Back moved the page {y} -> {pg.evaluate('scrollY')}")
+                        # Forward reopens the image, and one Back closes it again without a dead step
+                        pg.go_forward(); pg.wait_for_timeout(250)
+                        if not pg.evaluate(state)["open"]: flags.append("Forward did not reopen the overlay")
+                        pg.go_back(); pg.wait_for_timeout(250)
+                        if pg.evaluate(state)["open"] or not pg.url.endswith(name + ".html"): flags.append("Back after Forward did not just close the overlay")
                         # Close and Escape leave no stale entry; reopening at once still works
                         for how in ("close", "escape"):
                             pg.click(link); pg.wait_for_function(loaded)
@@ -142,6 +148,59 @@ def transparent_pass(b):
                     if not pg.url.endswith("projects.html#controls") or pg.get_attribute('.filter[data-filter="controls"]', "aria-pressed") != "true": flags.append(f"Back after overlay did not return to the filtered list: {pg.url[-40:]}")
                 print(f"[plain-{shape}/{vp}] {name}: " + ("OK" if not flags else " || ".join(flags)))
             ctx.close()
+
+def anim_gif(w=120, h=80):
+    # two solid frames (red, then blue), 100 ms each, looping; clear codes keep the LZW width at 3 bits
+    def frame(colour):
+        codes = []
+        for n in range(0, w * h, 2): codes += [4, colour, colour]
+        codes.append(5)
+        acc = bits = 0; out = bytearray()
+        for c in codes:
+            acc |= c << bits; bits += 3
+            while bits >= 8: out.append(acc & 255); acc >>= 8; bits -= 8
+        if bits: out.append(acc & 255)
+        blocks = b"".join(bytes([len(out[i:i + 255])]) + bytes(out[i:i + 255]) for i in range(0, len(out), 255))
+        return b"!\xf9\x04\x04\x0a\x00\x00\x00" + b"," + struct.pack("<HHHHB", 0, 0, w, h, 0) + b"\x02" + blocks + b"\x00"
+    return (b"GIF89a" + struct.pack("<HHBBB", w, h, 0x91, 0, 0) + bytes([200, 0, 0, 0, 0, 200, 0, 0, 0, 0, 0, 0])
+            + b"!\xff\x0bNETSCAPE2.0\x03\x01\x00\x00\x00" + frame(0) + frame(1) + b";")
+
+def gif_pass(b):
+    gif = anim_gif()
+    def route(r):
+        u = r.request.url
+        if u.startswith("file:"): r.continue_()
+        elif u.startswith("https://static.wixstatic.com/"): r.fulfill(status=200, content_type="image/gif" if u.endswith(".gif") else "image/png", body=gif if u.endswith(".gif") else PNG)
+        else: r.abort()
+    pixel = """(() => [...document.querySelectorAll('canvas.still')].map(c => { const k = document.createElement('canvas'); k.width = c.width; k.height = c.height;
+        const r = c.getBoundingClientRect(); return {w: c.width, shown: r.width > 0, label: c.getAttribute('aria-label')} }))()"""
+    for vp, motion in (("phone", "no-preference"), ("phone", "reduce"), ("desktop", "reduce")):
+        w, h = VIEWPORTS[vp]
+        ctx = b.new_context(viewport={"width": w, "height": h}, reduced_motion=motion, has_touch=vp == "phone", is_mobile=vp == "phone")
+        ctx.route("**/*", route)
+        pg = ctx.new_page()
+        pg.goto("file://" + os.path.join(SITE, "assistive-tricycle.html")); pg.wait_for_timeout(500)
+        flags = []
+        def state(): return pg.evaluate("[...document.querySelectorAll('.gif-toggle')].map(x => [x.textContent, x.getBoundingClientRect().height, x.getBoundingClientRect().width])"), pg.evaluate(pixel)
+        def middle(): 
+            png = pg.locator(".project figure").first.locator("canvas.still, img").locator("visible=true").screenshot()
+            return png
+        btn, still = state()
+        want = "Play" if motion == "reduce" else "Pause"
+        if len(btn) != 2 or any(t != want or hh < 44 or ww < 44 for t, hh, ww in btn): flags.append(f"buttons {btn}")
+        if len(still) != (2 if motion == "reduce" else 0): flags.append(f"initial stills {still}")
+        if motion == "no-preference":
+            pg.click(".gif-toggle >> nth=0"); pg.wait_for_timeout(100)
+        a = middle(); pg.wait_for_timeout(150); c = middle(); pg.wait_for_timeout(130); e = middle()
+        if not (a == c == e): flags.append("paused picture still changes")
+        pg.screenshot(path=os.path.join(OUT, f"gif-paused-{vp}-{motion}.png"))
+        pg.click(".gif-toggle >> nth=0"); pg.wait_for_timeout(100)
+        seen = set()
+        for _ in range(8): seen.add(middle()); pg.wait_for_timeout(70)
+        if len(seen) < 2: flags.append("playing picture does not animate")
+        if state()[0][0][0] != "Pause": flags.append("label after Play wrong")
+        print(f"[gif/{vp}/{motion}] assistive-tricycle: " + ("OK" if not flags else " || ".join(flags)))
+        ctx.close()
 
 def big_font_pass(b):
     # a reader's 32px default font size (not page zoom) must not cause sideways scroll
@@ -240,5 +299,6 @@ with sync_playwright() as p:
     stub_pass(b)
     big_font_pass(b)
     transparent_pass(b)
+    gif_pass(b)
     b.close()
 print("screenshots in", OUT)

@@ -42,11 +42,6 @@
     addEventListener('hashchange',fromHash);
   }
 
-  // printing: open folded sections so they reach the paper, then fold them again
-  var folded=[];
-  addEventListener('beforeprint',function(){folded=[].slice.call(d.querySelectorAll('details:not([open])'));folded.forEach(function(x){x.open=true;});});
-  addEventListener('afterprint',function(){folded.forEach(function(x){x.open=false;});});
-
   // images that fail to load (e.g. a dead hotlink) drop out instead of leaving empty boxes
   function gone(i){var f=i.closest('figure');
     // equations and tables carry the argument: leave a link in their place so no heading or lead-in is left empty
@@ -71,6 +66,27 @@
     i.addEventListener('load',function(){if(za){za.classList.remove('wait');}});
     i.addEventListener('load',free);
     i.addEventListener('error',function(){hold();gone(i);});
+  });
+
+  // animated GIFs get a Pause button: pausing swaps in a canvas holding the first frame
+  // (drawing an animated image to a canvas paints its first frame). Reduced motion starts paused.
+  d.querySelectorAll('.project figure img[src$=".gif"]').forEach(function(i){
+    var f=i.closest('figure'), still=null, b=null;
+    function play(){if(still){still.remove();still=null;}i.style.display='';b.textContent='Pause';b.setAttribute('aria-label','Pause animation: '+i.alt);}
+    function pause(){
+      var c=d.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;
+      var x=c.getContext('2d');if(!x){return;}x.drawImage(i,0,0);
+      c.className='still';c.setAttribute('role','img');c.setAttribute('aria-label',i.alt+' (paused, first frame)');
+      i.parentNode.insertBefore(c,i);i.style.display='none';still=c;b.textContent='Play';b.setAttribute('aria-label','Play animation: '+i.alt);
+    }
+    function ready(){
+      if(b||!i.naturalWidth){return;}
+      b=d.createElement('button');b.type='button';b.className='gif-toggle';
+      f.insertBefore(b,f.querySelector('figcaption'));play();
+      b.addEventListener('click',function(){if(still){play();}else{pause();}});
+      if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){pause();}
+    }
+    if(i.complete){ready();}else{i.addEventListener('load',ready);}
   });
 
   // Hasselhoff stamp: hold it and the 99 seconds run down. Static for reduced motion; text is restored on release.
@@ -119,12 +135,19 @@
     }
     function size(on){actual=on;lb.classList.toggle('actual',on);box.scrollTop=0;box.scrollLeft=0;layout();}
     // the open overlay owns one history entry, so the phone's Back button closes it instead of leaving the page
-    function mark(){try{history.pushState({lb:1},'');pushed=true;}catch(e){pushed=false;}}
+    function links(){return [].slice.call(d.querySelectorAll('.project a.zoom'));}
+    function mark(){try{history.pushState({lb:1,i:links().indexOf(opener)},'');pushed=true;}catch(e){pushed=false;}}
+    function show(a){var im=a.querySelector('img');opener=a;lbi.src=a.href;lbi.alt=im?im.alt:'';
+      plain=!!a.closest('figure.plain');lb.classList.toggle('plain',plain);lb.classList.remove('zoomable');
+      lb.hidden=false;size(false);closeBtn.focus({preventScroll:true});}
     function hide(){lb.hidden=true;if(opener){opener.focus({preventScroll:true});opener=null;}}
     function close(){hide();if(pushed){pushed=false;leaving=true;history.back();}}
     addEventListener('popstate',function(){
       if(leaving){leaving=false;if(!lb.hidden){mark();}return;}
-      if(!lb.hidden&&!(history.state&&history.state.lb)){pushed=false;hide();}
+      var s=history.state;
+      if(!lb.hidden){if(!(s&&s.lb)){pushed=false;hide();}}
+      // Forward onto the overlay's entry: show that image again, so the next Back has something to close
+      else if(s&&s.lb){var a=links()[s.i];if(a){pushed=true;show(a);}else{leaving=true;history.back();}}
     });
     // reloaded while the overlay was open: drop its leftover entry so Back is not a dead press
     if(history.state&&history.state.lb){leaving=true;history.back();}
@@ -132,9 +155,7 @@
     addEventListener('resize',layout);
     d.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('.project a.zoom');
-      if(a){var im=a.querySelector('img');if(!roomy(im)){return;}e.preventDefault();opener=a;lbi.src=a.href;lbi.alt=im?im.alt:'';
-        plain=!!a.closest('figure.plain');lb.classList.toggle('plain',plain);lb.classList.remove('zoomable');
-        lb.hidden=false;size(false);closeBtn.focus();if(!leaving){mark();}}
+      if(a){if(!roomy(a.querySelector('img'))){return;}e.preventDefault();show(a);if(!leaving){mark();}}
       else if(lb.hidden){return;}
       // a pan or stray tap must not dismiss an equation; only Close, Escape or Back do
       else if(!plain||e.target.closest('.lb-close')){close();}
