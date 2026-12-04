@@ -59,14 +59,13 @@
 <p>Every aerobraking episode begins with an initial apoapsis radius of 10038 km. The episode terminates when one of three conditions occurs: (a) the spacecraft attains or surpasses the target apoapsis radius of 4906 km, (b) the periapsis altitude falls below 85 km, below which it is bound to crash into the planet's surface, or (c) the periapsis altitude exceeds 135 km, beyond which atmospheric drag is negligible.</p>
 <figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_145f9899d7964da680e9f15253708b4f~mv2.png"><img src="https://static.wixstatic.com/media/84da68_145f9899d7964da680e9f15253708b4f~mv2.png" alt="Neural network based state-space model" loading="lazy" decoding="async"></a><figcaption>A neural network based system model used to model spacecraft physics. The model was found to be accurate to within 1 km of the physics based model. The red lines represent the physics based model and the green lines represent the NN model.</figcaption></figure>
 <h2>Method</h2>
-<p>Falcone et al. simulated their agent on a high-fidelity physics-based simulator. Due to the complex physics involved, the authors required a training time of 1 week on a 50 core cluster. To reduce training time, a neural network based system model was trained on the results of the physics based simulator. The trained model was accurate to within 1 km of the physics-based results.</p>
+<p>Falcone et al. simulated their agent on a high-fidelity physics-based simulator. Due to the complex physics involved, the authors required a training time of 1 week on a 50 core cluster. To reduce training time, a neural network based system model was trained on the results of the physics based simulator. The trained model was accurate to within 1 km of the physics-based results. Inputs found on this model still reached the target on the physics simulator.</p>
 <p>The most important part of a reinforcement learning based solution is the reward formulation. A combination of a continuous and terminal reward function was used to provide the agent with continuous feedback. The agent is penalized on the normalized distance to the target and the magnitude of the action used.</p>
 <div class="fig-row"><figure class="plain"><a class="zoom" href="https://static.wixstatic.com/media/84da68_5c0cf947947a4c6ba2791e7929a9c20f~mv2.png"><img src="https://static.wixstatic.com/media/84da68_5c0cf947947a4c6ba2791e7929a9c20f~mv2.png" alt="Equation for the continuous reward, given at every step: a penalty on the normalized distance to the target apoapsis and on the magnitude of the action used" loading="lazy" decoding="async"></a></figure><figure class="plain"><a class="zoom" href="https://static.wixstatic.com/media/84da68_01116cd2a7d14a4fa1a629570e846f90~mv2.png"><img src="https://static.wixstatic.com/media/84da68_01116cd2a7d14a4fa1a629570e846f90~mv2.png" alt="Equation for the terminal reward, given when the episode ends (the three termination conditions listed under Setup)" loading="lazy" decoding="async"></a></figure></div>
 <p>The policy was represented by a neural network with 4 hidden layers and 512 hidden neurons per layer. The policy took the current state as input and gave the softmax-probabilities of each action in the action space. An action was randomly sampled weighted by these probabilities and applied on the system. Policy updates were clipped to 0.2 to maintain the sampling assumptions.</p>
 <h2>Result</h2>
 <p class="result-line">On the physics based simulator, the agent&rsquo;s inputs bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
 <figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png"><img src="https://static.wixstatic.com/media/84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png" alt="PPO agent validation over physics based simulator" loading="lazy" decoding="async"></a><figcaption>The PPO agent&rsquo;s inputs replayed on the physics based simulator.</figcaption></figure>
-<p>To verify the model against the actual physics based simulator, the inputs computed by the agent were fed into the simulator and the output was observed. The neural network model was accurate enough that those inputs still brought the spacecraft to a target orbit.</p>
 <h3>Training</h3>
 <p>After training the PPO agent over 1.1 million steps (where each step is an action applied at the apoapsis, a subsequent drag passage and finally a return to the new apoapsis) with a batch size of 512 steps, the trained agent returned an average episodic reward of +5 with a terminal error of 8.4 km.</p>
 <div class="fig-row"><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_65c1b9f82d1540bc88334b9aa0353d12~mv2.png"><img src="https://static.wixstatic.com/media/84da68_65c1b9f82d1540bc88334b9aa0353d12~mv2.png" alt="PPO agent episode length over training steps" loading="lazy" decoding="async"></a></figure><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_2b92e643d56c4d3b9b831220e5c674b5~mv2.png"><img src="https://static.wixstatic.com/media/84da68_2b92e643d56c4d3b9b831220e5c674b5~mv2.png" alt="PPO agent average episodic return over training steps" loading="lazy" decoding="async"></a></figure></div>
@@ -75,10 +74,9 @@
 <figure class="plain"><a class="zoom" href="https://static.wixstatic.com/media/84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png"><img src="https://static.wixstatic.com/media/84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png" alt="Comparison of traditional and RL based methods" loading="lazy" decoding="async"></a><figcaption>Comparison of traditional and RL based methods.</figcaption></figure>
 
   </article>
-  <p class="related"><span>More on Space</span> <a href="tethered-nanosatellite.html">Dynamics and Control of Tethered Nanosatellites</a></p>
   <nav class="pager" aria-label="More projects">
     
-    <a href="snake-robots.html" class="next"><span>Next &rarr;</span><strong>Gait-based Control of Modular Snake Robots</strong><em>Compliant gaits for crossing unknown terrain</em></a>
+    <a href="quadrotor-landing.html" class="next"><span>Next &rarr;</span><strong>Quadrotor Landing on an Unstable Mobile Platform</strong><em>Landing a drone on a robot driving in a circle</em></a>
   </nav>
 </section>
 
@@ -94,7 +92,7 @@
   </div>
   <p class="copyright">&copy; Karthik Karumanchi. Set in DM Serif Display and Source Serif 4.</p>
 </footer>
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden><button type="button" aria-label="Close image" class="lb-close">&times;</button><img alt=""></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden><button type="button" aria-label="Close image" class="lb-close">&times;</button><div class="lb-box"><img alt=""></div></div>
 <script src="assets/site.js"></script>
 </body>
 </html>

@@ -48,7 +48,10 @@
   addEventListener('afterprint',function(){folded.forEach(function(x){x.open=false;});});
 
   // images that fail to load (e.g. a dead hotlink) drop out instead of leaving empty boxes
-  function gone(i){var f=i.closest('figure');if(f){f.classList.add('broken-fig');var q=f.previousElementSibling;if(q&&q.tagName==='P'&&/:\s*$/.test(q.textContent)){q.hidden=true;}var r=f.parentNode;if(r&&r.classList.contains('fig-row')&&!r.querySelector('figure:not(.broken-fig)')){r.style.display='none';}var g=(r&&r.classList.contains('fig-row'))?r:f;if(!g.style||g.style.display==='none'||g.classList.contains('broken-fig')){var c=g.nextElementSibling;if(c&&c.classList.contains('cap')){c.hidden=true;}}}}
+  function gone(i){var f=i.closest('figure');
+    // equations and tables carry the argument: leave a link in their place so no heading or lead-in is left empty
+    if(f&&f.classList.contains('plain')){var a=i.closest('a');if(a&&!a.classList.contains('open-img')){a.className='open-img';a.removeAttribute('tabindex');a.removeAttribute('aria-hidden');a.appendChild(d.createTextNode(i.alt+' (open image)'));}return;}
+    if(f){f.classList.add('broken-fig');var q=f.previousElementSibling;if(q&&q.tagName==='P'&&/:\s*$/.test(q.textContent)){q.hidden=true;}var r=f.parentNode;if(r&&r.classList.contains('fig-row')&&!r.querySelector('figure:not(.broken-fig)')){r.style.display='none';}var g=(r&&r.classList.contains('fig-row'))?r:f;if(!g.style||g.style.display==='none'||g.classList.contains('broken-fig')){var c=g.nextElementSibling;if(c&&c.classList.contains('cap')){c.hidden=true;}}}}
   d.querySelectorAll('.about-top .portrait').forEach(function(i){
     function nop(){i.parentNode.classList.add('no-portrait');}
     if(i.complete&&i.naturalWidth===0){nop();}else{i.addEventListener('error',nop);}
@@ -90,6 +93,8 @@
   // On phones, or whenever the overlay could not show the image at least as large as the page does,
   // the link is left alone: the browser opens the full file, pinch-zoom works and Back returns.
   function roomy(im){
+    // equations and tables always use the overlay: a bare transparent PNG can open as black ink on a dark page
+    if(im&&im.closest('figure.plain'))return true;
     if(matchMedia('(max-width:620px)').matches)return false;
     if(!im||!im.naturalWidth)return true;
     var cs=getComputedStyle(im), shown=im.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
@@ -98,17 +103,21 @@
   }
   var lb=d.getElementById('lightbox');
   if(lb){
-    var lbi=lb.querySelector('img'), closeBtn=lb.querySelector('.lb-close'), opener=null;
+    var lbi=lb.querySelector('img'), box=lb.querySelector('.lb-box'), closeBtn=lb.querySelector('.lb-close'), opener=null, plain=false;
     function close(){lb.hidden=true;if(opener){opener.focus();opener=null;}}
     d.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('.project a.zoom');
-      if(a){var im=a.querySelector('img');if(!roomy(im)){return;}e.preventDefault();opener=a;lbi.src=a.href;lbi.alt=im?im.alt:'';lb.hidden=false;closeBtn.focus();}
-      else if(!lb.hidden){close();}
+      if(a){var im=a.querySelector('img');if(!roomy(im)){return;}e.preventDefault();opener=a;lbi.src=a.href;lbi.alt=im?im.alt:'';
+        plain=!!a.closest('figure.plain');lb.classList.toggle('plain',plain);
+        if(plain){box.tabIndex=0;box.setAttribute('role','group');box.setAttribute('aria-label','Image, scrollable');}else{box.removeAttribute('tabindex');box.removeAttribute('role');box.removeAttribute('aria-label');}
+        lb.hidden=false;box.scrollTop=0;box.scrollLeft=0;closeBtn.focus();}
+      // a pan or stray tap must not dismiss an equation; only Close (or Escape) does
+      else if(!lb.hidden&&(!plain||e.target.closest('.lb-close'))){close();}
     });
     d.addEventListener('keydown',function(e){
       if(lb.hidden)return;
       if(e.key==='Escape'){close();}
-      else if(e.key==='Tab'){e.preventDefault();closeBtn.focus();}
+      else if(e.key==='Tab'){e.preventDefault();(plain&&d.activeElement===closeBtn?box:closeBtn).focus();}
     });
   }
 })();

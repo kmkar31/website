@@ -85,7 +85,6 @@ h3{font-size:1.3rem}
 .home>.section{grid-column:1/-1;grid-row:3;width:100%;padding-left:0;padding-right:0}
 .subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:0 0 26px}
 .lede{font-size:1.2rem;max-width:34em;margin:0 0 1em}
-.action-links{display:inline-flex;gap:6px 22px}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
 
 .strike{text-decoration:line-through;text-decoration-thickness:2px}
@@ -190,6 +189,8 @@ details.impl h2:first-of-type{margin-top:.8em;border-top:0}
 .facts div.stamped dd button{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .facts div.stamped dd{display:inline-block;border:2px solid var(--a1);color:var(--a1);padding:0 8px;transform:rotate(-1.5deg);font-family:var(--mono);font-size:1rem;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
 .broken-fig a.zoom,.broken-fig img{display:none}
+.project figure a.open-img{display:flex;align-items:center;min-height:44px;font-size:.98rem}
+.project figure a.open-img img{display:none}
 .project figure.broken-fig{display:none}
 .prose p{margin:0 0 1.1em}
 .timeline{margin-top:6px}
@@ -230,10 +231,6 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 .fig-row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:center;margin:1.8em 0 .4em}
 .fig-row figure{flex:1 1 220px;margin:0}
 .project ol,.project ul{padding-left:1.3em}
-.related{margin:48px 0 -40px;font-size:.95rem}
-.related span{font:700 .82rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:8px}
-.related a{display:inline-block;padding:11px 0;color:var(--fg);font-family:var(--serif);font-size:1.1rem}
-.related em{font-style:normal;color:var(--muted)}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px;border-top:3px double var(--ink);padding-top:8px}
 .pager a{display:block;padding:12px 8px;text-decoration:none;color:var(--fg);min-height:44px}
 .pager a:hover{background:var(--card);box-shadow:inset 0 -3px 0 var(--a1)}
@@ -255,7 +252,13 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 /* lightbox */
 .lightbox{position:fixed;inset:0;z-index:200;background:rgba(20,16,12,.94);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:60px 8px;cursor:zoom-out}
 .lightbox[hidden]{display:none}
+.lb-box{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;width:100%;height:100%;min-width:0;min-height:0}
 .lightbox img{max-height:100%;max-width:100%;background:#fff;border:2px solid #efe7d6}
+/* equations and tables: black ink that may be transparent, so always on white, at natural size, panned inside a box */
+.lightbox.plain{cursor:default}
+.lightbox.plain .lb-box{display:flex;overflow:auto;overscroll-behavior:contain;background:#fff}
+.lightbox.plain img{margin:auto;flex:none;max-width:1200px;max-height:none;border:0;padding:12px}
+.lightbox.plain .lb-box:focus-visible{outline-color:#e8a652;outline-offset:2px}
 .lb-close{position:absolute;top:8px;right:12px;width:44px;height:44px;border:0;background:transparent;color:#efe7d6;font-size:2.4rem;cursor:pointer;line-height:1}
 
 @media (prefers-reduced-motion: reduce){
@@ -333,7 +336,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light;--bg:#fff;--bg2:#fff;--fg:#1a140e;--muted:#3d342a;--ink:#2b2118;--line:#b9ab8a;--card:#fff;--a1:#7d2d19;--grid:#fff}
   body{background:#fff;min-height:0;display:block}
   .site-header{position:static}
-  .site-header nav,.header-tools,.filters,.actions .btn,.pager,.related,.toc,.skip,.hold-hint,.lightbox{display:none!important}
+  .site-header nav,.header-tools,.filters,.actions .btn,.pager,.toc,.skip,.hold-hint,.lightbox{display:none!important}
   .site-footer{background:#fff;color:var(--fg);margin-top:16px;padding:12px 0}
   .footer-links a{color:var(--a1)}
   .copyright{color:var(--muted)}

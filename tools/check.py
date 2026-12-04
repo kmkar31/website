@@ -13,7 +13,8 @@ run is fast; broken images are reported separately and are not layout bugs.
 A second "stub" pass answers every Wix image request with a grey 1600x900
 placeholder (screenshots stub-*.png) so image layout, order and the lightbox can
 be checked, at 320, 340, phone, 621 (narrow tablet) and desktop widths.
-A last pass sets a 32px browser default font size and checks for overflow. Placeholders say nothing about photo quality or true aspect ratios.
+A transparent-PNG pass covers equation images (overlay and failed-load links).
+Another pass sets a 32px browser default font size and checks for overflow. Placeholders say nothing about photo quality or true aspect ratios.
 """
 import glob, os, struct, sys, zlib
 from playwright.sync_api import sync_playwright
@@ -52,6 +53,54 @@ def stub_route(route):
     if u.startswith("file:"): route.continue_()
     elif u.startswith("https://static.wixstatic.com/"): route.fulfill(status=200, content_type="image/png", body=PNG)
     else: route.abort()
+
+def clear_png(w=1400, h=200):
+    # transparent ground with a black bar, like an exported equation
+    chunk = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+    ink, none = b"\x00\x00\x00\xff", b"\x00\x00\x00\x00"
+    mid = b"\x00" + none * 20 + ink * (w - 40) + none * 20
+    rows = b"".join(mid if h // 2 - 6 <= y < h // 2 + 6 else b"\x00" + none * w for y in range(h))
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b"")
+
+def transparent_pass(b):
+    # every figure.plain: overlay on any width, white ground, natural size (max 1200), only Close dismisses;
+    # and with images failing, a text link stays where the figure was
+    png = clear_png()
+    for vp, (w, h) in {"reflow320": (320, 640), "phone": VIEWPORTS["phone"], "desktop": VIEWPORTS["desktop"]}.items():
+        for fail in (False, True):
+            ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=vp != "desktop", is_mobile=vp != "desktop", color_scheme="dark")
+            ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else (r.abort() if fail or not r.request.url.startswith("https://static.wixstatic.com/") else r.fulfill(status=200, content_type="image/png", body=png)))
+            pg = ctx.new_page()
+            for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
+                if 'class="plain"' not in open(f).read(): continue
+                name = os.path.basename(f)[:-5]
+                pg.goto("file://" + f, wait_until="domcontentloaded")
+                pg.evaluate("[...document.images].forEach(i => { i.loading = 'eager'; })")
+                pg.wait_for_function("[...document.images].filter(i => i.getAttribute('src')).every(i => i.complete)")
+                pg.wait_for_timeout(200)
+                n = pg.evaluate("document.querySelectorAll('.project figure.plain').length")
+                flags = []
+                if fail:
+                    boxes = pg.evaluate("[...document.querySelectorAll('.project figure.plain a.open-img')].map(a => [a.getBoundingClientRect().height, a.textContent.trim()])")
+                    if len(boxes) != n or any(bx[0] < 44 or not bx[1].endswith("(open image)") for bx in boxes): flags.append(f"failed equation images not replaced by links {boxes}")
+                    if pg.evaluate("document.documentElement.scrollWidth") > w: flags.append("HORIZONTAL OVERFLOW")
+                    pg.screenshot(path=os.path.join(OUT, f"noimg-{name}-{vp}.png"), full_page=True)
+                else:
+                    for k in range(n):
+                        pg.click(f".project figure.plain a.zoom >> nth={k}")
+                        pg.wait_for_function("(() => { const i = document.querySelector('#lightbox img'); return i.complete && i.naturalWidth > 0 })()")
+                        s = pg.evaluate("(() => { const l = document.getElementById('lightbox'), i = l.querySelector('img'), x = l.querySelector('.lb-box'); return {open: !l.hidden, bg: getComputedStyle(x).backgroundColor, w: i.getBoundingClientRect().width, left: i.getBoundingClientRect().left, pan: x.scrollWidth - x.clientWidth} })()")
+                        if not s["open"] or not pg.url.startswith("file:"): flags.append("overlay not opened"); break
+                        if s["bg"] != "rgb(255, 255, 255)": flags.append(f"ground not white {s['bg']}")
+                        if abs(s["w"] - 1200) > 1: flags.append(f"not at natural size {s['w']}")
+                        if w < 1200 and (s["pan"] <= 0 or s["left"] < 0): flags.append(f"cannot pan to the whole image {s}")
+                        if k == 0: pg.screenshot(path=os.path.join(OUT, f"plain-lightbox-{name}-{vp}.png"))
+                        pg.mouse.click(w / 2, h / 2)
+                        if pg.evaluate("document.getElementById('lightbox').hidden"): flags.append("tap on image closed the overlay")
+                        pg.click("#lightbox .lb-close")
+                        if not pg.evaluate("document.getElementById('lightbox').hidden"): flags.append("Close did not close")
+                print(f"[plain{'-noimg' if fail else ''}/{vp}] {name}: " + ("OK" if not flags else " || ".join(flags)))
+            ctx.close()
 
 def big_font_pass(b):
     # a reader's 32px default font size (not page zoom) must not cause sideways scroll
@@ -97,7 +146,9 @@ def stub_pass(b):
                 if small: flags.append("small tap targets: " + "; ".join(sorted(set(small))[:6]))
             if pg.query_selector(".project a.zoom"):
                 inline = pg.evaluate("document.querySelector('.project a.zoom img').getBoundingClientRect().width")
-                if w <= 620:
+                if pg.evaluate("!!document.querySelector('.project a.zoom').closest('figure.plain')"):
+                    pass  # equations and tables are covered by transparent_pass
+                elif w <= 620:
                     # phones: the tap must follow the link to the full file, not open the overlay
                     pg.click(".project a.zoom >> nth=0")
                     pg.wait_for_timeout(200)
@@ -147,5 +198,6 @@ with sync_playwright() as p:
             ctx.close()
     stub_pass(b)
     big_font_pass(b)
+    transparent_pass(b)
     b.close()
 print("screenshots in", OUT)

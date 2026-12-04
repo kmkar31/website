@@ -45,6 +45,7 @@ PROJECTS = [
 """,
   body=f"""
 <p>Why not use GPS or the ground? GPS has export restrictions, and large ground stations are expensive.</p>
+<p>Another nanosatellite project here: <a href="tethered-nanosatellite.html">two CubeSats and a 500 m tether</a>.</p>
 """),
  dict(slug="quadrotor-landing", title="Quadrotor Landing on an Unstable Mobile Platform",
   thumb="84da68_3767353ce606470db6978bad6b77b7f3~mv2.jpg", page_title="Quadrotor Landing",
@@ -53,13 +54,17 @@ PROJECTS = [
 {fig("84da68_3767353ce606470db6978bad6b77b7f3~mv2.jpg", "Tumbller with the small landing pad (left) and the CrazyFlie (right)", "Project hardware: CrazyFlie drone and Tumbller landing platform")}
 """,
   body=f"""
+<h2>Landing on a moving deck</h2>
 <p>Existing autopilots can manage stable environments, but they falter in wind and on unstable landing platforms, and then need a human to step in. This project built an algorithm to land a quadrotor (the CrazyFlie) on a two-wheeled platform (the Tumbller) while the latter follows a trajectory, mimicking the difficulties of landing on a ship in rough seas.</p>
-<p>The controller divided the CrazyFlie's maneuver into two phases: the search and land phase. Each phase operated an individual high-level model predictive controller to track the landing platform. Selecting the appropriate phase and generating the objectives was handled by a finite state machine. A secondary disturbance-rejection controller was implemented on the Tumbller to implement trajectory-following. The position of the Tumbller during its trajectory was made available to the CrazyFlie via a global positioning system. Since the trajectory was not made known to the CrazyFlie in advance, a "trajectory-prediction" subroutine was built in, allowing the CrazyFlie to make anticipatory maneuvers.</p>
+<h2>Search, then land</h2>
+<p>The controller divided the CrazyFlie's maneuver into two phases: the search and land phase. Each phase operated an individual high-level model predictive controller to track the landing platform. Selecting the appropriate phase and generating the objectives was handled by a finite state machine. A secondary disturbance-rejection controller was implemented on the Tumbller to implement trajectory-following. The CrazyFlie was sent the Tumbller's position as it drove. Since the trajectory was not made known to the CrazyFlie in advance, a "trajectory-prediction" subroutine was built in, allowing the CrazyFlie to make anticipatory maneuvers.</p>
 <!--plate-->
+<h2>Two pads</h2>
 <p>The control algorithm was tested with two landing pads mounted on the Tumbller, a smaller and a larger one.</p>
 <p>The small pad caused 30% less platform instability than the large one. With it, landing success was 100% as long as the platform was stable and moving slower than 0.25 m/s. At the platform&rsquo;s top speed of 0.38 m/s, the drone completed a successful landing in 5.6 s with a position error of 2.5 cm.</p>
 <p>The large pad was tested at 0.18 m/s on the same 0.8 m circle. Its significant platform instability made the position estimates fluctuate, which hurt the CrazyFlie&rsquo;s accuracy and the controller&rsquo;s performance.</p>
 {fig("84da68_c0b0953450704f3ab136ef72e2d63fad~mv2.jpg", "Smaller landing pad (left) and the larger landing pad (right)", "Two landing pads to compare the effect of instability")}
+<p>For quadrotor modeling rather than landing, see <a href="quadrotor-sysid.html">grey-box system identification</a>.</p>
 """),
  dict(slug="raftar-formula-racing", title="Raftar Formula Racing",
   thumb="84da68_2f4866a7d377424f8b71ef3d12529617~mv2.jpg", page_title="Raftar Formula Racing",
@@ -114,14 +119,13 @@ PROJECTS = [
 <p>Every aerobraking episode begins with an initial apoapsis radius of 10038 km. The episode terminates when one of three conditions occurs: (a) the spacecraft attains or surpasses the target apoapsis radius of 4906 km, (b) the periapsis altitude falls below 85 km, below which it is bound to crash into the planet's surface, or (c) the periapsis altitude exceeds 135 km, beyond which atmospheric drag is negligible.</p>
 {fig("84da68_145f9899d7964da680e9f15253708b4f~mv2.png", "A neural network based system model used to model spacecraft physics. The model was found to be accurate to within 1 km of the physics based model. The red lines represent the physics based model and the green lines represent the NN model.", "Neural network based state-space model")}
 <h2>Method</h2>
-<p>Falcone et al. simulated their agent on a high-fidelity physics-based simulator. Due to the complex physics involved, the authors required a training time of 1 week on a 50 core cluster. To reduce training time, a neural network based system model was trained on the results of the physics based simulator. The trained model was accurate to within 1 km of the physics-based results.</p>
+<p>Falcone et al. simulated their agent on a high-fidelity physics-based simulator. Due to the complex physics involved, the authors required a training time of 1 week on a 50 core cluster. To reduce training time, a neural network based system model was trained on the results of the physics based simulator. The trained model was accurate to within 1 km of the physics-based results. Inputs found on this model still reached the target on the physics simulator.</p>
 <p>The most important part of a reinforcement learning based solution is the reward formulation. A combination of a continuous and terminal reward function was used to provide the agent with continuous feedback. The agent is penalized on the normalized distance to the target and the magnitude of the action used.</p>
 {row(fig("84da68_5c0cf947947a4c6ba2791e7929a9c20f~mv2.png", alt="Equation for the continuous reward, given at every step: a penalty on the normalized distance to the target apoapsis and on the magnitude of the action used", cls="plain"), fig("84da68_01116cd2a7d14a4fa1a629570e846f90~mv2.png", alt="Equation for the terminal reward, given when the episode ends (the three termination conditions listed under Setup)", cls="plain"))}
 <p>The policy was represented by a neural network with 4 hidden layers and 512 hidden neurons per layer. The policy took the current state as input and gave the softmax-probabilities of each action in the action space. An action was randomly sampled weighted by these probabilities and applied on the system. Policy updates were clipped to 0.2 to maintain the sampling assumptions.</p>
 <h2>Result</h2>
 <p class="result-line">On the physics based simulator, the agent&rsquo;s inputs bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
 {fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "The PPO agent&rsquo;s inputs replayed on the physics based simulator.", "PPO agent validation over physics based simulator")}
-<p>To verify the model against the actual physics based simulator, the inputs computed by the agent were fed into the simulator and the output was observed. The neural network model was accurate enough that those inputs still brought the spacecraft to a target orbit.</p>
 <h3>Training</h3>
 <p>After training the PPO agent over 1.1 million steps (where each step is an action applied at the apoapsis, a subsequent drag passage and finally a return to the new apoapsis) with a batch size of 512 steps, the trained agent returned an average episodic reward of +5 with a terminal error of 8.4 km.</p>
 {row(fig("84da68_65c1b9f82d1540bc88334b9aa0353d12~mv2.png", alt="PPO agent episode length over training steps"), fig("84da68_2b92e643d56c4d3b9b831220e5c674b5~mv2.png", alt="PPO agent average episodic return over training steps"))}
@@ -136,13 +140,17 @@ PROJECTS = [
 {fig("84da68_2cd876c1e7e74e7a8fb302ba48d8acb0~mv2.png", "3U mother satellite (left) and the 1U daughter satellite (right). The daughter satellite is housed within the mother satellite until they are inserted into orbit.", "Mother and daughter nanosatellites")}
 """,
   body=f"""
+<h2>Space debris</h2>
 <p>Kessler syndrome is a phenomenon where the increasing amount of satellite debris in orbit causes a cascading effect rendering orbits unusable. The US Space Surveillance Network reportedly tracks nearly 40,000 objects in orbit, monitoring them for potential threats to ongoing missions. These debris are classified into three categories (cars, hubcaps and shrapnel) based on their size. Cars are the largest and account for less than 1% of all debris; 98% is shrapnel no larger than 1 cm.</p>
 <p>Cars, while low in number, pose a large threat since they can potentially break into millions of pieces of shrapnel.</p>
 {fig("84da68_683f6cd5ca99486abd282f55566bb60b~mv2.jpg", 'A demonstration of Kessler syndrome. Source: <a href="https://spectrum.ieee.org/weve-already-passed-the-tipping-point-for-orbital-debris" target="_blank" rel="noopener">We&rsquo;ve Already Passed the Tipping Point for Orbital Debris</a>, IEEE Spectrum', "Depiction of orbital debris")}
+<h2>Dragging with a tether</h2>
 <p>Can we use satellites to de-orbit these "cars" and prevent Kessler syndrome from occurring? Fuel-based de-orbiting procedures are far too expensive since they require a large amount of propellant to be carried from Earth. As an alternative, electrodynamic tethers (EDTs) use the Earth's magnetic field and properties of its outer atmosphere to deorbit debris. This project aims to demonstrate the use of EDTs in deorbiting space debris.</p>
 {fig("84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", "Electrodynamic tethers work by running a current through a thin strip of metal. This current interacts with the Earth's magnetic field, producing a drag force on the satellite.", "Electrodynamic tethers", "tall")}
-<p>The design is a 3U-1U CubeSat system connected by a thin aluminum tether 500 m long. The 1U satellite has a Spindt array that emits electrons. The circuit closes through the charged particles of the Earth's ionosphere, so a current flows in the tether. Due to the Earth's magnetic field, the presence of a current in the tether causes a Lorentz drag force on it, reducing its orbital velocity. As its orbital velocity reduces, it moves closer and closer to the Earth, until it burns up in the atmosphere. Prior to launch, the 1U "daughter" satellite is housed within the 3U "mother" satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
+<p>The design is a 3U-1U CubeSat system connected by a thin aluminum tether 500 m long. The 1U satellite has a Spindt array that emits electrons. The circuit closes through the charged particles of the Earth's ionosphere, so a current flows in the tether. Due to the Earth's magnetic field, the presence of a current in the tether causes a Lorentz drag force on it, reducing its orbital velocity. As its orbital velocity reduces, it moves closer and closer to the Earth, until it burns up in the atmosphere.</p>
+<p>Prior to launch, the 1U "daughter" satellite is housed within the 3U "mother" satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
 <!--plate-->
+<h2>Libration, power and heat</h2>
 <p>Due to the long length of the tether, gravitational variations cause the satellite system to oscillate about the mean point (called libration). This oscillation was damped by implementing B-dot control on the satellite system using magnetorquers. To design the satellite and its onboard electronics, the satellite was simulated in orbit to estimate the solar power incident on the solar panels. The thermal profile was also calculated to protect onboard electronics from failures.</p>
 {fig("84da68_4399a65e25f947b095b6952a01397297~mv2.png", 'A magnetorquer board (source: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/" target="_blank" rel="noopener">CubeSatShop</a>). The boards work by passing currents through solenoids. The solenoids generate magnetic fields which interact with the Earth&rsquo;s field to create torques.', "Magnetorquer board")}
 """),
@@ -199,7 +207,10 @@ PROJECTS = [
 <p class="cap">Deformation and stress on the rear sprocket adapter. The sprocket adapter performs three functions: it acts as a rear brake rotor, it transmits power from the rear sprocket to the driveshafts, and it also acts as a flywheel.</p>
 """),
 ]
-PROJECTS.sort(key=lambda p: p["slug"] != START_HERE)  # stable: the rest keep their order
+# listed by how much evidence the page itself shows, thinnest last
+ORDER = [START_HERE, "quadrotor-landing", "raftar-formula-racing", "snake-robots", "hasselhoff-submarine", "tethered-nanosatellite", "quadrotor-sysid", "assistive-tricycle", "argus-mission"]
+assert sorted(ORDER) == sorted(p["slug"] for p in PROJECTS)
+PROJECTS.sort(key=lambda p: ORDER.index(p["slug"]))
 
 
 # ---------------------------------------------------------------- authored plates (line art drawn from facts already on each page)
@@ -221,7 +232,7 @@ PLATES = {
  "aerobraking-drl": (_orbits()+'<text x="352" y="36">46 orbits</text><path d="M240 100H410" class="dash"/>',
    "Each pass through the upper atmosphere shrinks the orbit. The agent picks the burns that bring it to the target in 46 orbits.", "Nested orbits shrinking around a planet"),
  "tethered-nanosatellite": ('<path d="M-60 330 A360 360 0 0 1 540 330" class="paper"/><text x="240" y="192" text-anchor="middle">Earth</text><rect x="224" y="108" width="32" height="26" class="paper"/><text x="266" y="126">3U</text><rect x="233" y="20" width="14" height="14" class="paper"/><text x="256" y="32">1U</text><path d="M240 34V108"/><path d="M206 34h20M206 108h20M216 34V108" class="dash"/><text x="262" y="76">500 m tether</text>',
-   "A 3U and a 1U CubeSat joined by a 500 m tether, orbiting together. Not to scale.", "Two satellites linked by a long tether above the Earth"),
+   "A 3U and a 1U CubeSat joined by a 500 m tether, orbiting together. Not to scale: next to a true 500 m tether, neither satellite would be visible.", "Two satellites linked by a long tether above the Earth"),
  "assistive-tricycle": ('<circle cx="170" cy="100" r="62" class="dash"/><ellipse cx="320" cy="100" rx="80" ry="48" class="acc thick"/><circle cx="170" cy="100" r="3" class="fill"/><circle cx="320" cy="100" r="3" class="fill"/><text x="116" y="186">circular</text><text x="274" y="186">elliptical</text>',
    "Foot path of a circular crank (dashed) against the elliptical four-bar path (solid) used to keep the knee within its range of motion.", "Circle beside a wider ellipse"),
 }
@@ -269,7 +280,7 @@ BASE = "https://kmkar31.github.io/website/"
 OG = BASE + "assets/og.png?v=249"
 PAGES = []
 
-LIGHTBOX = '<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden><button type="button" aria-label="Close image" class="lb-close">&times;</button><img alt=""></div>'
+LIGHTBOX = '<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden><button type="button" aria-label="Close image" class="lb-close">&times;</button><div class="lb-box"><img alt=""></div></div>'
 # Owner to supply, e.g. "Graduated May 2025; open to roles in ...". Renders nothing while empty.
 STATUS = ""
 
@@ -367,7 +378,7 @@ PERSON = {"@context": "https://schema.org", "@type": "Person", "name": "Karthik 
   "sameAs": [LINKEDIN, GITHUB]}
 
 PROFILE_LD = {"@context": "https://schema.org", "@type": "ProfilePage", "url": BASE + "about.html",
-  "mainEntity": {k: v for k, v in PERSON.items() if k != "@context"}}
+  "mainEntity": {**{k: v for k, v in PERSON.items() if k != "@context"}, "image": PROFILE}}
 
 # ----------------------------------------------------------- home
 home = f"""
@@ -380,9 +391,8 @@ home = f"""
   <p class="lede">I work on control of robots and spacecraft. My research at CMU, in Prof. Howie Choset&rsquo;s Biorobotics Lab, was on compliant control of <a href="snake-robots.html">snake robots</a>. Before CMU I <a href="raftar-formula-racing.html">captained the Formula SAE team at IIT Madras</a>, which finished on the podium at Formula Bharat 2023.</p>
   <p class="lede">As an <a href="about.html#seagate">intern at Seagate</a> I built a simulation tool that cut controller design iteration on a batch of 30 drives from <span class="hl"><span class="strike">three weeks</span> to 15 minutes</span>.</p>
   <div class="actions">
-    <a class="btn" href="projects.html">See the projects</a>
-    <span class="action-links"><a class="textlink" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)</a>
-    <a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></span>
+    <a class="btn" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
+    <a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </div>
 <section class="section">
@@ -395,7 +405,7 @@ home = f"""
 </div>
 """
 page("index.html", "Karthik Karumanchi | Control of Robots and Spacecraft",
-     "Karthik Karumanchi, MS Mechanical Engineering at Carnegie Mellon. Control of robots and spacecraft: snake robots, quadrotor landing, aerobraking.", home, "home", ld=PERSON)
+     "Karthik Karumanchi, MS Mechanical Engineering at Carnegie Mellon. Control of robots and spacecraft: aerobraking, quadrotor landing, snake robots.", home, "home", ld=PERSON)
 
 # ----------------------------------------------------------- about
 def tl(when, title, org, bullets=None, lines=None, id_=None):
@@ -465,7 +475,7 @@ projects = f"""
   <p class="empty" id="empty" hidden>No projects match that filter.</p>
 </section>
 """
-page("projects.html", "Robotics, controls and space projects | Karthik Karumanchi", "Nine projects: snake robots, quadrotor landing, aerobraking, tethered nanosatellites, a Formula SAE car, a mini submarine and more, from CMU and IIT Madras.", projects, "projects", ld={"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": q["title"], "url": BASE + q["slug"] + ".html"} for i, q in enumerate(PROJECTS)]})
+page("projects.html", "Robotics, controls and space projects | Karthik Karumanchi", "Nine projects: aerobraking, quadrotor landing, snake robots, tethered nanosatellites, a Formula SAE car, a mini submarine and more, from CMU and IIT Madras.", projects, "projects", ld={"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": q["title"], "url": BASE + q["slug"] + ".html"} for i, q in enumerate(PROJECTS)]})
 
 # ----------------------------------------------------------- project pages
 def first_fact(slug):
@@ -482,13 +492,6 @@ for i, p in enumerate(PROJECTS):
     if i < len(PROJECTS) - 1:
         q = PROJECTS[i + 1]
         pager_next = f'<a href="{q["slug"]}.html" class="next"><span>Next &rarr;</span><strong>{html.escape(q["title"])}</strong><em>{html.escape(first_fact(q["slug"]))}</em></a>'
-    adj = {PROJECTS[j]["slug"] for j in (i - 1, i + 1) if 0 <= j < len(PROJECTS)}
-    cands = [(len(set(m["tags"]) & set(META[q["slug"]]["tags"])) * 2 + (m["tags"][0] in META[q["slug"]]["tags"]), -k, q) for k, q in enumerate(PROJECTS) if q["slug"] != p["slug"] and q["slug"] not in adj and set(m["tags"]) & set(META[q["slug"]]["tags"])]
-    related = ""
-    if cands:
-        q = max(cands, key=lambda c: c[:2])[2]
-        shared = [t for t in META[q["slug"]]["tags"] if t in m["tags"]]
-        related = f'<p class="related"><span>More on {html.escape(shared[0])}</span> <a href="{q["slug"]}.html">{html.escape(q["title"])}</a></p>'
     lead = p["lead"].strip().replace(' loading="lazy"', "").replace(' decoding="async"', ' fetchpriority="high" decoding="async"', 1)
     assert ("<!--plate-->" in p["body"]) == (p["slug"] in PLATES and p["slug"] != START_HERE), p["slug"]
     rest = p["body"].replace("<!--plate-->", plate(p["slug"]) if p["slug"] in PLATES else "")
@@ -505,7 +508,6 @@ for i, p in enumerate(PROJECTS):
   {lead}
   {rest}
   </article>
-  {related}
   <nav class="pager" aria-label="More projects">
     {pager_prev}
     {pager_next}
@@ -613,7 +615,6 @@ h3{font-size:1.3rem}
 .home>.section{grid-column:1/-1;grid-row:3;width:100%;padding-left:0;padding-right:0}
 .subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:0 0 26px}
 .lede{font-size:1.2rem;max-width:34em;margin:0 0 1em}
-.action-links{display:inline-flex;gap:6px 22px}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
 
 .strike{text-decoration:line-through;text-decoration-thickness:2px}
@@ -718,6 +719,8 @@ details.impl h2:first-of-type{margin-top:.8em;border-top:0}
 .facts div.stamped dd button{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .facts div.stamped dd{display:inline-block;border:2px solid var(--a1);color:var(--a1);padding:0 8px;transform:rotate(-1.5deg);font-family:var(--mono);font-size:1rem;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
 .broken-fig a.zoom,.broken-fig img{display:none}
+.project figure a.open-img{display:flex;align-items:center;min-height:44px;font-size:.98rem}
+.project figure a.open-img img{display:none}
 .project figure.broken-fig{display:none}
 .prose p{margin:0 0 1.1em}
 .timeline{margin-top:6px}
@@ -758,10 +761,6 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 .fig-row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:center;margin:1.8em 0 .4em}
 .fig-row figure{flex:1 1 220px;margin:0}
 .project ol,.project ul{padding-left:1.3em}
-.related{margin:48px 0 -40px;font-size:.95rem}
-.related span{font:700 .82rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:8px}
-.related a{display:inline-block;padding:11px 0;color:var(--fg);font-family:var(--serif);font-size:1.1rem}
-.related em{font-style:normal;color:var(--muted)}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px;border-top:3px double var(--ink);padding-top:8px}
 .pager a{display:block;padding:12px 8px;text-decoration:none;color:var(--fg);min-height:44px}
 .pager a:hover{background:var(--card);box-shadow:inset 0 -3px 0 var(--a1)}
@@ -783,7 +782,13 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 /* lightbox */
 .lightbox{position:fixed;inset:0;z-index:200;background:rgba(20,16,12,.94);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:60px 8px;cursor:zoom-out}
 .lightbox[hidden]{display:none}
+.lb-box{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;width:100%;height:100%;min-width:0;min-height:0}
 .lightbox img{max-height:100%;max-width:100%;background:#fff;border:2px solid #efe7d6}
+/* equations and tables: black ink that may be transparent, so always on white, at natural size, panned inside a box */
+.lightbox.plain{cursor:default}
+.lightbox.plain .lb-box{display:flex;overflow:auto;overscroll-behavior:contain;background:#fff}
+.lightbox.plain img{margin:auto;flex:none;max-width:1200px;max-height:none;border:0;padding:12px}
+.lightbox.plain .lb-box:focus-visible{outline-color:#e8a652;outline-offset:2px}
 .lb-close{position:absolute;top:8px;right:12px;width:44px;height:44px;border:0;background:transparent;color:#efe7d6;font-size:2.4rem;cursor:pointer;line-height:1}
 
 @media (prefers-reduced-motion: reduce){
@@ -861,7 +866,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light;--bg:#fff;--bg2:#fff;--fg:#1a140e;--muted:#3d342a;--ink:#2b2118;--line:#b9ab8a;--card:#fff;--a1:#7d2d19;--grid:#fff}
   body{background:#fff;min-height:0;display:block}
   .site-header{position:static}
-  .site-header nav,.header-tools,.filters,.actions .btn,.pager,.related,.toc,.skip,.hold-hint,.lightbox{display:none!important}
+  .site-header nav,.header-tools,.filters,.actions .btn,.pager,.toc,.skip,.hold-hint,.lightbox{display:none!important}
   .site-footer{background:#fff;color:var(--fg);margin-top:16px;padding:12px 0}
   .footer-links a{color:var(--a1)}
   .copyright{color:var(--muted)}
@@ -924,7 +929,10 @@ js = r"""
   addEventListener('afterprint',function(){folded.forEach(function(x){x.open=false;});});
 
   // images that fail to load (e.g. a dead hotlink) drop out instead of leaving empty boxes
-  function gone(i){var f=i.closest('figure');if(f){f.classList.add('broken-fig');var q=f.previousElementSibling;if(q&&q.tagName==='P'&&/:\s*$/.test(q.textContent)){q.hidden=true;}var r=f.parentNode;if(r&&r.classList.contains('fig-row')&&!r.querySelector('figure:not(.broken-fig)')){r.style.display='none';}var g=(r&&r.classList.contains('fig-row'))?r:f;if(!g.style||g.style.display==='none'||g.classList.contains('broken-fig')){var c=g.nextElementSibling;if(c&&c.classList.contains('cap')){c.hidden=true;}}}}
+  function gone(i){var f=i.closest('figure');
+    // equations and tables carry the argument: leave a link in their place so no heading or lead-in is left empty
+    if(f&&f.classList.contains('plain')){var a=i.closest('a');if(a&&!a.classList.contains('open-img')){a.className='open-img';a.removeAttribute('tabindex');a.removeAttribute('aria-hidden');a.appendChild(d.createTextNode(i.alt+' (open image)'));}return;}
+    if(f){f.classList.add('broken-fig');var q=f.previousElementSibling;if(q&&q.tagName==='P'&&/:\s*$/.test(q.textContent)){q.hidden=true;}var r=f.parentNode;if(r&&r.classList.contains('fig-row')&&!r.querySelector('figure:not(.broken-fig)')){r.style.display='none';}var g=(r&&r.classList.contains('fig-row'))?r:f;if(!g.style||g.style.display==='none'||g.classList.contains('broken-fig')){var c=g.nextElementSibling;if(c&&c.classList.contains('cap')){c.hidden=true;}}}}
   d.querySelectorAll('.about-top .portrait').forEach(function(i){
     function nop(){i.parentNode.classList.add('no-portrait');}
     if(i.complete&&i.naturalWidth===0){nop();}else{i.addEventListener('error',nop);}
@@ -966,6 +974,8 @@ js = r"""
   // On phones, or whenever the overlay could not show the image at least as large as the page does,
   // the link is left alone: the browser opens the full file, pinch-zoom works and Back returns.
   function roomy(im){
+    // equations and tables always use the overlay: a bare transparent PNG can open as black ink on a dark page
+    if(im&&im.closest('figure.plain'))return true;
     if(matchMedia('(max-width:620px)').matches)return false;
     if(!im||!im.naturalWidth)return true;
     var cs=getComputedStyle(im), shown=im.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
@@ -974,17 +984,21 @@ js = r"""
   }
   var lb=d.getElementById('lightbox');
   if(lb){
-    var lbi=lb.querySelector('img'), closeBtn=lb.querySelector('.lb-close'), opener=null;
+    var lbi=lb.querySelector('img'), box=lb.querySelector('.lb-box'), closeBtn=lb.querySelector('.lb-close'), opener=null, plain=false;
     function close(){lb.hidden=true;if(opener){opener.focus();opener=null;}}
     d.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('.project a.zoom');
-      if(a){var im=a.querySelector('img');if(!roomy(im)){return;}e.preventDefault();opener=a;lbi.src=a.href;lbi.alt=im?im.alt:'';lb.hidden=false;closeBtn.focus();}
-      else if(!lb.hidden){close();}
+      if(a){var im=a.querySelector('img');if(!roomy(im)){return;}e.preventDefault();opener=a;lbi.src=a.href;lbi.alt=im?im.alt:'';
+        plain=!!a.closest('figure.plain');lb.classList.toggle('plain',plain);
+        if(plain){box.tabIndex=0;box.setAttribute('role','group');box.setAttribute('aria-label','Image, scrollable');}else{box.removeAttribute('tabindex');box.removeAttribute('role');box.removeAttribute('aria-label');}
+        lb.hidden=false;box.scrollTop=0;box.scrollLeft=0;closeBtn.focus();}
+      // a pan or stray tap must not dismiss an equation; only Close (or Escape) does
+      else if(!lb.hidden&&(!plain||e.target.closest('.lb-close'))){close();}
     });
     d.addEventListener('keydown',function(e){
       if(lb.hidden)return;
       if(e.key==='Escape'){close();}
-      else if(e.key==='Tab'){e.preventDefault();closeBtn.focus();}
+      else if(e.key==='Tab'){e.preventDefault();(plain&&d.activeElement===closeBtn?box:closeBtn).focus();}
     });
   }
 })();

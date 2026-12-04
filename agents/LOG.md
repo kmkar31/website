@@ -3208,3 +3208,24 @@ Declined:
 Owner notes (retro matte, not AI-looking): met; removing the question formula serves the second.
 Verification: build clean; tools/check.py rc=0, all 182 lines OK (light/dark, stub widths 320/340/390/621/1366, new 32px-font pass); tools/focus_check.py OK; probes: lightbox vs link at 8 viewports and 3 image shapes, no sideways scroll at 7 widths with 16px and 32px fonts, theme button hidden without JS, print colours light with dark toggled, details open/close on print events. Viewed Home phone light/dark and tablet, Hasselhoff and tethered phone, aerobraking desktop dark, About print PDF page 1, big-font Home. Live site, web fonts, real photos and a real phone's image viewer were not tested.
 Next attack: owner blockers (team/role facts, tether circuit, 98% source, snake result, local media and alt text), long Method prose on aerobraking, large-font header height on phones.
+
+## 2026-12-04: cycle 253 response (designer)
+Fixed:
+- 1 Equation and table images (figure.plain) now always open in the overlay, phones included: white ground, natural size (capped at 1200 px) in a scrollable box, only Close or Escape dismisses, Tab moves between Close and the box for arrow-key panning. Without JavaScript the link still opens the raw file. Whether the Wix files are transparent, and how real iOS/Android paint them, is still unverified.
+- 2 Subheadings: tethered "Space debris" / "Dragging with a tether" (long paragraph split before "Prior to launch") / "Libration, power and heat"; quadrotor "Landing on a moving deck" / "Search, then land" / "Two pads".
+- 3 A failed equation or table image is replaced by a "<alt> (open image)" link, so "Final model", lead-ins and captions keep their object.
+- 4 "global positioning system" is now "The CrazyFlie was sent the Tumbller's position as it drove." Owner: name the system.
+- 5 Order: aerobraking, quadrotor landing, Raftar, snake, Hasselhoff, tethered, sysid, tricycle, ARGUS (explicit ORDER list). Meta descriptions follow. Owner may want snake second once it has a method and result.
+- 8 Home: "Resume (PDF)" is the boxed button; "See the projects" removed.
+- 9 Aerobraking: repeated verification paragraph deleted; "Inputs found on this model still reached the target on the physics simulator." added under Method.
+- 12 About ProfilePage mainEntity has the portrait as image. No dateModified.
+- 13 Tethered drawing: "Not to scale: next to a true 500 m tether, neither satellite would be visible." (no satellite dimension asserted).
+Declined:
+- 4 (rest) which positioning system, what "30% less instability" measures, landing count; 5 (rest) ARGUS status and part, snake result; 6 team roles: owner facts.
+- 7 local media, resume.pdf, dimensions, alt text on unseen photos: no files in the repo.
+- 10 MathML: the source equations are not in the repo and the images cannot be seen from here; transcribing would be invention. The no-image link and overlay are the interim.
+- 11 red/green key needs a re-plot; units, debris source, tether end: owner facts.
+Owner notes (retro matte, not AI-looking): visual direction unchanged.
+Beyond the critique: removed the stamped "More on X" close from every project page (the critic's remaining template tell); the pager stays. Two hand-written cross-links where subjects actually overlap: quadrotor landing to system identification, ARGUS to the tethered CubeSats.
+Verification: build clean; tools/check.py rc=0, 194 OK lines and no failures, including a new transparent-PNG and failed-image pass for figure.plain at 320, phone and desktop; tools/focus_check.py OK; keyboard probe of the plain overlay (Enter, Tab, arrows, Escape returns focus). Viewed Home phone/tablet/desktop, Projects, tethered, quadrotor, ARGUS, aerobraking and sysid no-image renders and the plain overlay. Web fonts, real images and real phone browsers were not tested.
+Next attack: owner blockers (positioning system, roles, snake result, ARGUS substance, local media and resume, equation sources), long Method paragraphs on tethered and quadrotor.
