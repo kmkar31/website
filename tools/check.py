@@ -16,6 +16,8 @@ be checked, at 320, 340, phone, 621 (narrow tablet) and desktop widths.
 A transparent-PNG pass covers equation images (fitted overlay, actual size,
 browser Back, failed-load links) at several image shapes.
 A drawing pass checks that plate labels do not clip or collide, Projects stamps stay on one line and, on phones, sit beside their row number under full-width text.
+A word pass raises the default font size step by step and fails if a heading splits a word without a hyphen; a measure
+pass keeps desktop running text at or under about 80 characters a line.
 A synthetic animated GIF covers the Pause/Play control, with and without reduced motion.
 Another pass sets a 32px browser default font size and checks for overflow. Placeholders say nothing about photo quality or true aspect ratios.
 """
@@ -249,6 +251,52 @@ def big_font_pass(b):
             print(f"[bigfont/{vp}] {name}: " + ("OK" if not flags else " || ".join(flags)))
         ctx.close()
 
+MIDWORD = """() => { const bad = [];
+  document.querySelectorAll('h1,h2,h3,.pager strong').forEach(h => { if (!h.getClientRects().length || h.closest('.sr-only') || h.classList.contains('sr-only')) return;
+    const walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let n;
+    while ((n = walk.nextNode())) for (const m of n.data.matchAll(/\\S+/g)) { let prev = null, soft = false;
+      for (let i = m.index; i < m.index + m[0].length; i++) { const ch = n.data[i];
+        if (ch === '\\u00ad') { soft = true; continue; }
+        const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1);
+        const rs = [...g.getClientRects()].filter(r => r.width > 0); if (!rs.length) continue; const r = rs[rs.length - 1];
+        if (prev && r.top > prev.r.top + prev.r.height / 2 && !soft && !'-\\u2013/'.includes(prev.ch)) { bad.push(m[0].replace(/\\u00ad/g, '')); break; }
+        prev = {r, ch}; soft = false; } } });
+  return bad; }"""
+
+def word_break_pass(b):
+    # headings never split a word (a hyphenated break is fine) as the reader's default font grows
+    pages = sorted(glob.glob(os.path.join(SITE, "*.html")))
+    for w, h in ((320, 640), (390, 844), (620, 900), (820, 1180), (1366, 900)):
+        for size in (16, 18, 20, 22, 24, 28, 32):
+            ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=w < 700, is_mobile=w < 700)
+            ctx.route("**/*", stub_route)
+            pg = ctx.new_page(); cdp = ctx.new_cdp_session(pg)
+            cdp.send("Page.enable"); cdp.send("Page.setFontSizes", {"fontSizes": {"standard": size, "fixed": size - 3}})
+            flags = []
+            for f in pages:
+                pg.goto("file://" + f, wait_until="domcontentloaded")
+                bad = pg.evaluate(MIDWORD)
+                if bad: flags.append(f"{os.path.basename(f)[:-5]}: {sorted(set(bad))}")
+                if pg.evaluate("document.documentElement.scrollWidth") > w: flags.append(f"{os.path.basename(f)[:-5]}: HORIZONTAL OVERFLOW")
+                if w == 390 and size == 32 and f.endswith(("projects.html", "index.html", "aerobraking-drl.html")):
+                    pg.screenshot(path=os.path.join(OUT, f"words-{os.path.basename(f)[:-5]}.png"))
+            print(f"[words/{w}/{size}px] headings: " + ("OK" if not flags else " || ".join(flags)))
+            ctx.close()
+
+def measure_pass(b):
+    # desktop running text on project and About pages: average characters per full line stays at or under 80
+    ctx = b.new_context(viewport={"width": 1366, "height": 900}); ctx.route("**/*", stub_route); pg = ctx.new_page()
+    for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
+        pg.goto("file://" + f, wait_until="domcontentloaded")
+        worst = pg.evaluate("""() => Math.max(0, ...[...document.querySelectorAll('.project>p:not(.mono-block):not(.cap),.about .prose p,.project li')].map(p => {
+            const lines = []; const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n, top = null;
+            while ((n = walk.nextNode())) for (let i = 0; i < n.data.length; i++) { const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1);
+              const r = g.getClientRects()[0]; if (!r || !r.width) continue;
+              if (top === null || r.top - top > 12) { lines.push(0); top = r.top; } lines[lines.length - 1]++; }
+            const full = lines.slice(0, -1); return full.length >= 2 ? full.reduce((a, c) => a + c, 0) / full.length : 0 }))""")
+        if worst: print(f"[measure/1366] {os.path.basename(f)[:-5]}: " + (f"OK ({worst:.0f} chars)" if worst <= 80 else f"LONG LINES ({worst:.0f} chars)"))
+    ctx.close()
+
 def stub_pass(b):
     sizes = {"reflow320": (320, 640), "narrow340": (340, 720), "phone": VIEWPORTS["phone"], "narrowtab": (621, 900), "desktop": VIEWPORTS["desktop"]}
     for vp, (w, h) in sizes.items():
@@ -327,5 +375,7 @@ with sync_playwright() as p:
     transparent_pass(b)
     gif_pass(b)
     plate_pass(b)
+    word_break_pass(b)
+    measure_pass(b)
     b.close()
 print("screenshots in", OUT)

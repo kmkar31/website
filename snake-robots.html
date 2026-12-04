@@ -11,14 +11,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karthik Karumanchi">
 <meta property="og:url" content="https://kmkar31.github.io/website/snake-robots.html">
-<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png?v=257">
+<meta property="og:image" content="https://kmkar31.github.io/website/assets/og-snake-robots.png?v=258">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.">
+<meta property="og:image:alt" content="Gait-based Control of Modular Snake Robots, a project by Karthik Karumanchi (with a line drawing, not to scale)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gait-based Control of Modular Snake Robots | Karthik Karumanchi">
 <meta name="twitter:description" content="Gait-based, compliant controllers for modular snake robots, implemented in CMU&#x27;s Biorobotics Lab so they can cross unknown terrain.">
-<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png?v=257">
+<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og-snake-robots.png?v=258">
 <link rel="canonical" href="https://kmkar31.github.io/website/snake-robots.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%232b2118' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232b2118' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Gait-based Control of Modular Snake Robots", "description": "Gait-based, compliant controllers for modular snake robots, implemented in CMU's Biorobotics Lab so they can cross unknown terrain.", "url": "https://kmkar31.github.io/website/snake-robots.html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": "https://kmkar31.github.io/website/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kmkar31.github.io/website/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kmkar31.github.io/website/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Gait-based Control of Modular Snake Robots", "item": "https://kmkar31.github.io/website/snake-robots.html"}]}]}</script>
@@ -43,7 +43,7 @@
 <section class="proj-hero">
   <a class="crumb" href="projects.html">&larr; all projects</a>
   <p class="tags">Robotics / Controls</p>
-  <h1>Gait-based Control of Modular Snake Robots</h1>
+  <h1>Gait-based Con&shy;trol of Mod&shy;u&shy;lar Snake Robots</h1>
   <p class="tldr">Implemented compliant, gait-based controllers on modular snake robots in CMU&#x27;s Biorobotics Lab, so they can cross unknown terrain.</p>
 </section>
 <section class="section narrow" style="padding-top:0">
@@ -53,13 +53,13 @@
   
 <h2>Why snake robots</h2>
 <p>A snake robot coordinates many joints at once, so it can reach places other machines cannot and conform to irregular terrain. The challenge is coordinating all of them without heavy computation.</p>
-<figure class="plate"><svg viewBox="0 0 480 200" role="img" aria-label="Eight joined modules following a sine-wave body shape"><line x1="40" y1="100" x2="95" y2="134" class="thick"/><line x1="95" y1="134" x2="150" y2="140" class="thick"/><line x1="150" y1="140" x2="205" y2="112" class="thick"/><line x1="205" y1="112" x2="260" y2="74" class="thick"/><line x1="260" y1="74" x2="315" y2="58" class="thick"/><line x1="315" y1="58" x2="370" y2="77" class="thick"/><line x1="370" y1="77" x2="425" y2="115" class="thick"/><circle cx="40" cy="100" r="7" class="paper"/><circle cx="95" cy="134" r="7" class="paper"/><circle cx="150" cy="140" r="7" class="paper"/><circle cx="205" cy="112" r="7" class="paper"/><circle cx="260" cy="74" r="7" class="paper"/><circle cx="315" cy="58" r="7" class="paper"/><circle cx="370" cy="77" r="7" class="paper"/><circle cx="425" cy="115" r="7" class="paper"/><path d="M40 176h425" class="dash"/><path d="M455 170l10 6-10 6" /></svg><figcaption><b>Drawing</b> Schematic of a modular snake robot in a serpentine gait. Module count is illustrative.</figcaption></figure>
+<figure class="plate p-snake-robots"><svg viewBox="0 0 480 200" role="img" aria-label="Eight joined modules following a sine-wave body shape"><line x1="40" y1="100" x2="95" y2="134" class="thick"/><line x1="95" y1="134" x2="150" y2="140" class="thick"/><line x1="150" y1="140" x2="205" y2="112" class="thick"/><line x1="205" y1="112" x2="260" y2="74" class="thick"/><line x1="260" y1="74" x2="315" y2="58" class="thick"/><line x1="315" y1="58" x2="370" y2="77" class="thick"/><line x1="370" y1="77" x2="425" y2="115" class="thick"/><circle cx="40" cy="100" r="7" class="paper"/><circle cx="95" cy="134" r="7" class="paper"/><circle cx="150" cy="140" r="7" class="paper"/><circle cx="205" cy="112" r="7" class="paper"/><circle cx="260" cy="74" r="7" class="paper"/><circle cx="315" cy="58" r="7" class="paper"/><circle cx="370" cy="77" r="7" class="paper"/><circle cx="425" cy="115" r="7" class="paper"/><path d="M40 176h425" class="dash"/><path d="M455 170l10 6-10 6" /></svg><figcaption><b>Drawing</b> Schematic of a modular snake robot in a serpentine gait. Module count is illustrative.</figcaption></figure>
 <p>Lab research page: <a href="https://biorobotics.ri.cmu.edu/research/BiologicallyInspiredRobots.php" target="_blank" rel="noopener">CMU Biorobotics Lab, biologically inspired robots</a>.</p>
 
   </article>
   <nav class="pager" aria-label="More projects">
-    <a href="raftar-formula-racing.html"><span>&larr; Previous</span><strong>Raftar Formula Racing</strong><em>Podium, Formula Bharat 2023</em></a>
-    <a href="hasselhoff-submarine.html" class="next"><span>Next &rarr;</span><strong>Hasselhoff Submarine</strong><em>You get 99 seconds to land on the target</em></a>
+    <a href="raftar-formula-racing.html"><span>&larr; Previous</span><strong>Raftar For&shy;mula Rac&shy;ing</strong><em>Podium, Formula Bharat 2023</em></a>
+    <a href="hasselhoff-submarine.html" class="next"><span>Next &rarr;</span><strong>Hassel&shy;hoff Sub&shy;ma&shy;rine</strong><em>You get 99 seconds to land on the target</em></a>
   </nav>
 </section>
 

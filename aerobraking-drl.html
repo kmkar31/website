@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deep Reinforcement Learning for Aerobraking Maneuvers | Karthik Karumanchi</title>
-<meta name="description" content="A PPO agent that picks the burns during aerobraking; on a physics simulator it reaches the target orbit in 46 orbits.">
+<meta name="description" content="A PPO agent that picks the burns during aerobraking at Mars; on a physics simulator it reaches the target orbit in 46 orbits.">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#efe7d6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1f1a15" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Deep Reinforcement Learning for Aerobraking Maneuvers | Karthik Karumanchi">
-<meta property="og:description" content="A PPO agent that picks the burns during aerobraking; on a physics simulator it reaches the target orbit in 46 orbits.">
+<meta property="og:description" content="A PPO agent that picks the burns during aerobraking at Mars; on a physics simulator it reaches the target orbit in 46 orbits.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karthik Karumanchi">
 <meta property="og:url" content="https://kmkar31.github.io/website/aerobraking-drl.html">
-<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png?v=257">
+<meta property="og:image" content="https://kmkar31.github.io/website/assets/og-aerobraking-drl.png?v=258">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.">
+<meta property="og:image:alt" content="Deep Reinforcement Learning for Aerobraking Maneuvers, a project by Karthik Karumanchi (with a line drawing, not to scale)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Deep Reinforcement Learning for Aerobraking Maneuvers | Karthik Karumanchi">
-<meta name="twitter:description" content="A PPO agent that picks the burns during aerobraking; on a physics simulator it reaches the target orbit in 46 orbits.">
-<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png?v=257">
+<meta name="twitter:description" content="A PPO agent that picks the burns during aerobraking at Mars; on a physics simulator it reaches the target orbit in 46 orbits.">
+<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og-aerobraking-drl.png?v=258">
 <link rel="canonical" href="https://kmkar31.github.io/website/aerobraking-drl.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%232b2118' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232b2118' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Deep Reinforcement Learning for Aerobraking Maneuvers", "description": "A PPO agent that picks the burns during aerobraking; on a physics simulator it reaches the target orbit in 46 orbits.", "url": "https://kmkar31.github.io/website/aerobraking-drl.html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": "https://kmkar31.github.io/website/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kmkar31.github.io/website/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kmkar31.github.io/website/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Deep Reinforcement Learning for Aerobraking Maneuvers", "item": "https://kmkar31.github.io/website/aerobraking-drl.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Deep Reinforcement Learning for Aerobraking Maneuvers", "description": "A PPO agent that picks the burns during aerobraking at Mars; on a physics simulator it reaches the target orbit in 46 orbits.", "url": "https://kmkar31.github.io/website/aerobraking-drl.html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": "https://kmkar31.github.io/website/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kmkar31.github.io/website/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kmkar31.github.io/website/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Deep Reinforcement Learning for Aerobraking Maneuvers", "item": "https://kmkar31.github.io/website/aerobraking-drl.html"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet"><link rel="preconnect" href="https://static.wixstatic.com">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.setAttribute('content',t==='dark'?'#1f1a15':'#efe7d6')})}}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
@@ -43,8 +43,8 @@
 <section class="proj-hero">
   <a class="crumb" href="projects.html">&larr; all projects</a>
   <p class="tags">Space / Controls</p>
-  <h1>Deep Reinforcement Learning for Aerobraking Maneuvers</h1>
-  <p class="tldr">Trained a PPO agent to pick the burns during aerobraking, then checked its inputs on a physics simulator.</p>
+  <h1>Deep Rein&shy;force&shy;ment Learn&shy;ing for Aero&shy;brak&shy;ing Ma&shy;neu&shy;vers</h1>
+  <p class="tldr">Trained a PPO agent to pick the burns during aerobraking at Mars, then checked its inputs on a physics simulator.</p>
 </section>
 <section class="section narrow" style="padding-top:0">
   <dl class="facts"><div class="half"><dt>Orbits to target</dt><dd>46</dd></div><div class="half"><dt>Training terminal error</dt><dd>8.4 km</dd></div><div><dt>Training</dt><dd>1.1M steps</dd></div></dl>
@@ -65,7 +65,7 @@
 <p>The policy was represented by a neural network with 4 hidden layers and 512 hidden neurons per layer. The policy took the current state as input and gave the softmax-probabilities of each action in the action space. An action was randomly sampled weighted by these probabilities and applied on the system. Policy updates were clipped to 0.2 to maintain the sampling assumptions.</p>
 <h2>Result</h2>
 <p class="result-line">On the physics based simulator, the agent&rsquo;s inputs bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
-<figure class="plate"><svg viewBox="0 0 480 200" role="img" aria-label="Two ellipses around a planet sharing a low point: the starting orbit, apoapsis 10038 km, and the smaller target orbit, apoapsis 4906 km"><circle cx="70" cy="100" r="48" class="paper"/><circle cx="70" cy="100" r="60" class="dash"/><path d="M70 100H234" class="dash"/><ellipse cx="124.0" cy="100" rx="110.0" ry="95.8"/><ellipse cx="82.1" cy="100" rx="68.1" ry="67.0" class="acc thick"/><circle cx="70" cy="100" r="3" class="fill"/><circle cx="234" cy="100" r="4" class="fill"/><circle cx="150.2" cy="100" r="4" class="fill"/><path d="M234 100L262 62h8"/><path d="M150.2 100L262 158h8"/><text x="276" y="56">start: apoapsis</text><text x="276" y="78">10038 km</text><text x="276" y="152">target: apoapsis</text><text x="276" y="174">4906 km</text></svg><figcaption><b>Drawing</b> Not to scale, except that the two apoapsis distances from the planet’s centre are in proportion.</figcaption></figure>
+<figure class="plate p-aerobraking-result"><svg viewBox="0 -28 480 228" role="img" aria-label="Two ellipses around Mars sharing a low point in its atmosphere: the starting orbit, apoapsis 10038 km, and the smaller target orbit, apoapsis 4906 km"><circle cx="62" cy="100" r="30" class="paper"/><circle cx="62" cy="100" r="52" class="dash"/><path d="M62 100H242" class="dash"/><ellipse cx="131.0" cy="100" rx="111.0" ry="86.9"/><ellipse cx="85.0" cy="100" rx="65.0" ry="60.8" class="acc"/><circle cx="62" cy="100" r="3" class="fill"/><text x="62" y="118" text-anchor="middle">Mars</text><path d="M14 2L25.2 63.2"/><text x="6" y="-8">atmosphere</text><circle cx="242" cy="100" r="4" class="fill"/><circle cx="150.0" cy="100" r="4" class="fill"/><path d="M242 100L262 62h8"/><path d="M150.0 100L262 158h8"/><text x="276" y="56">start: apoapsis</text><text x="276" y="78">10038 km</text><text x="276" y="152">target: apoapsis</text><text x="276" y="174">4906 km</text></svg><figcaption><b>Drawing</b> Not to scale, except that the two apoapsis distances from the planet’s centre are in proportion.</figcaption></figure>
 <p>Those inputs were found on the neural-network model of the physics and still reached the target on the simulator itself.</p>
 <figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png"><img src="https://static.wixstatic.com/media/84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png" alt="PPO agent validation over physics based simulator" loading="lazy" decoding="async"></a><figcaption>The PPO agent&rsquo;s inputs replayed on the physics based simulator.</figcaption></figure>
 <h3>Training</h3>
@@ -78,7 +78,7 @@
   </article>
   <nav class="pager" aria-label="More projects">
     
-    <a href="quadrotor-landing.html" class="next"><span>Next &rarr;</span><strong>Quadrotor Landing on an Unstable Mobile Platform</strong><em>Landing a drone on a robot driving in a circle</em></a>
+    <a href="quadrotor-landing.html" class="next"><span>Next &rarr;</span><strong>Quad&shy;ro&shy;tor Land&shy;ing on an Un&shy;sta&shy;ble Mobile Plat&shy;form</strong><em>Landing a drone on a robot driving in a circle</em></a>
   </nav>
 </section>
 

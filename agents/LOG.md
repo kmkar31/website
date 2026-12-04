@@ -3315,3 +3315,27 @@ Beyond the critique: the aerobraking and tether wording above; tools/check.py no
 Verification: build clean; tools/check.py rc=0, 230 OK lines, no failures; tools/focus_check.py OK. Viewed Projects (390, 320 dark), aerobraking result (320 dark, 390, 1366), tricycle with a synthetic GIF (390, 1366), Home (390 dark, 1366), ARGUS and tethered phone, og.png. Web fonts, real images and GIFs, real phones and the live site were not tested. No web sources were re-fetched.
 Owner questions: tether orientation and emitter end; was B-dot damping of libration shown in simulation (B-dot is usually a detumbling law); snake and ARGUS substance; roles; software list; FEA image order; videos, media/ and resume.pdf.
 Next attack: owner blockers above, long Method prose on aerobraking, drawing labels below caption size at 320.
+
+## 2026-12-04: cycle 258 response (designer)
+Fixed:
+- 1 Tether physics: moving through the Earth's field builds a voltage along the tether, the 1U's Spindt array emits electrons, the ionosphere closes the circuit, then the Lorentz force acts on the current. Libration: gravity tends to hold the tether upright; when disturbed it swings about that line. Nothing added about what excited the swing or how well B-dot damped it.
+- 2 Home: "For results with numbers, see [a Mars aerobraking agent ... 46 simulated orbits] or [a CrazyFlie drone landing on a moving robot]." It sits after the buttons so Resume does not move (visible at 320x640). On phones the lead row now shows title and summary above the picture, so the project is named on the first 390x844 screen.
+- 3 (designer part) "at Mars" in the aerobraking summary, rows and meta description; the result drawing labels Mars.
+- 8 Large reader text: under max-width:19em (304px at default size, so it follows the font setting) thumbnails are hidden, headings stop growing with width and break at authored soft hyphens (hyphens:none elsewhere, so default sizes are unchanged). The critic suggested 24em; that would have hit 320-375px phones at default size. check.py now fails on a heading word split without a hyphen: 320/390/620/820/1366 at 16-32px, all pass.
+- 9 Project and About running text capped at 57ch: full lines average 65-71 characters at 1366 (fallback serif). Figures keep 720px. check.py asserts 80 or fewer.
+- 10 One social card per project (assets/og-<slug>.png): title, name, and the page's own drawing, or its one-line summary for ARGUS, Raftar and sysid. Matching og:image:alt; ?v=258. tools/make_og.py now reads the built pages, so run it after build.py. ARGUS title tag: "ARGUS: orbit determination from Earth images".
+- 11 Result drawing: smaller planet, periapsis clear of it inside a labelled atmosphere, thinner target orbit. Drawings capped at 600px wide on large screens (labels about 16px), snake gait at 160px tall.
+- AI-tell residue: sysid opening and the Kessler sentence rewritten plainly, same facts.
+Declined:
+- AI-tell residue (rest): the nine-row index and "For the record" are deliberate (see 257). Snake drawing stays generic (now smaller): gait and hardware details are owner facts.
+- 3 (rest) why 10038 km and what 46 compares with: owner. The Odyssey 332-pass figure and a "late phase" reading were not added.
+- 4 snake and ARGUS substance, 6 roles, 13 languages and software, 14 numbers and system names: owner facts.
+- 5 video: no clips or links in the repo; no placeholder.
+- 7 local media, resume.pdf, image dimensions: no files in the repo.
+- 12 captions: photos cannot be seen from here.
+- 15 equation and table text, concluding line on the comparison table: source not in the repo and the image cannot be seen.
+Owner notes (retro matte, not AI-looking): met; cards use the same paper, ink and hard shadow.
+Beyond the critique: title-only cards for the three projects without drawings, so no project shares the aerobraking card.
+Verification: build clean; tools/check.py rc=0, 274 OK lines, no failures; tools/focus_check.py OK. Viewed all cards, Home (390, 320, 1366 folds, phone dark, tablet), large-font Home/Projects/aerobraking, tethered and snake desktop, ARGUS tablet, result drawing (320 dark, 390). Web fonts, real images, real phones, social-site previews and the live site were not tested; no web sources were re-fetched (the physics wording is standard and follows the critic's cited sources).
+Owner questions: why episodes start at 10038 km and what 46 compares with; which tethered satellite flies lower; was B-dot damping of libration shown in simulation; snake and ARGUS substance; roles; software list; photo captions; videos, media/ and resume.pdf.
+Next attack: owner blockers above; the empty lower ARGUS page; phone header wrapping to two rows at very large text.

@@ -11,14 +11,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karthik Karumanchi">
 <meta property="og:url" content="https://kmkar31.github.io/website/hasselhoff-submarine.html">
-<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png?v=257">
+<meta property="og:image" content="https://kmkar31.github.io/website/assets/og-hasselhoff-submarine.png?v=258">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.">
+<meta property="og:image:alt" content="Hasselhoff Submarine, a project by Karthik Karumanchi (with a line drawing, not to scale)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hasselhoff Submarine | Karthik Karumanchi">
 <meta name="twitter:description" content="A mini submarine with four BLDC thrusters and a joystick remote: the player has 99 seconds to drive it onto an IR target.">
-<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png?v=257">
+<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og-hasselhoff-submarine.png?v=258">
 <link rel="canonical" href="https://kmkar31.github.io/website/hasselhoff-submarine.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%232b2118' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232b2118' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Hasselhoff Submarine", "description": "A mini submarine with four BLDC thrusters and a joystick remote: the player has 99 seconds to drive it onto an IR target.", "url": "https://kmkar31.github.io/website/hasselhoff-submarine.html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": "https://kmkar31.github.io/website/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kmkar31.github.io/website/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kmkar31.github.io/website/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Hasselhoff Submarine", "item": "https://kmkar31.github.io/website/hasselhoff-submarine.html"}]}]}</script>
@@ -43,7 +43,7 @@
 <section class="proj-hero">
   <a class="crumb" href="projects.html">&larr; all projects</a>
   <p class="tags">Robotics / Build</p>
-  <h1>Hasselhoff Submarine</h1>
+  <h1>Hassel&shy;hoff Sub&shy;ma&shy;rine</h1>
   <p class="tldr">A mini submarine you steer with a joystick remote. Four thrusters, and an infrared target to land on.</p>
 </section>
 <section class="section narrow" style="padding-top:0">
@@ -55,7 +55,7 @@
 <p>The Hasselhoff Bot is a small, steerable submarine that gives the player 99 seconds to explore an underwater environment in search of an IR beam mounted on the bottom of the tank. It is named for David Hasselhoff's cameo in the 2004 SpongeBob Movie, where he is the last "vehicle" that carries SpongeBob and Patrick back to Bikini Bottom.</p>
 <h2>How a round goes</h2>
 <p>In its welcome state, the submarine spins in place and the remote flashes LEDs, waiting for a player. When the player moves the joystick, the sub switches to drive mode and the 99 seconds start. The throttle and steering joysticks control planar motion, and the target depth knob controls the sub's depth. Once over the target, a blue light illuminates, allowing the player to "land" on it. The score is how fast the player gets to the goal. Once the landing is done, the sub resurfaces and resumes its welcome state.</p>
-<figure class="plate"><svg viewBox="0 0 480 200" role="img" aria-label="Submarine seen from above with four thrusters, heading for a target ring"><rect x="170" y="50" width="140" height="100" rx="40" class="paper"/><circle cx="150" cy="60" r="16" class="acc"/><circle cx="330" cy="60" r="16" class="acc"/><circle cx="150" cy="140" r="16" class="acc"/><circle cx="330" cy="140" r="16" class="acc"/><circle cx="415" cy="100" r="26" class="dash"/><circle cx="415" cy="100" r="10"/><circle cx="415" cy="100" r="2" class="fill"/><path d="M315 100H378" class="dash"/><text x="170" y="176">4 thrusters</text><text x="415" y="148" text-anchor="middle">IR target</text></svg><figcaption><b>Drawing</b> Schematic, layout not to scale. Two thrusters move it in the plane, two control depth.</figcaption></figure>
+<figure class="plate p-hasselhoff-submarine"><svg viewBox="0 0 480 200" role="img" aria-label="Submarine seen from above with four thrusters, heading for a target ring"><rect x="170" y="50" width="140" height="100" rx="40" class="paper"/><circle cx="150" cy="60" r="16" class="acc"/><circle cx="330" cy="60" r="16" class="acc"/><circle cx="150" cy="140" r="16" class="acc"/><circle cx="330" cy="140" r="16" class="acc"/><circle cx="415" cy="100" r="26" class="dash"/><circle cx="415" cy="100" r="10"/><circle cx="415" cy="100" r="2" class="fill"/><path d="M315 100H378" class="dash"/><text x="170" y="176">4 thrusters</text><text x="415" y="148" text-anchor="middle">IR target</text></svg><figcaption><b>Drawing</b> Schematic, layout not to scale. Two thrusters move it in the plane, two control depth.</figcaption></figure>
 <h2>Design</h2>
 <p>The sub is powered by four waterproof thrusters driven by BLDC motors arranged radially. Two thrusters provide planar control and two provide ballast control. The motors are powered by a 4s1p 5000 mAh 21700 battery pack. All communications are executed via SPI. Processing, both on the submarine and the remote, is done using an STM32 microcontroller. The submarine is fitted with a depth sensor as well as an IR receiver. Waterproofing is done using gaskets and bolts arranged circumferentially. Electrical connections are passed via Deutsch and MPT connectors to prevent water leaks.</p>
 <div class="fig-row"><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_4da2e6bf703d4ee48e1d1b202fe5389c~mv2.png"><img src="https://static.wixstatic.com/media/84da68_4da2e6bf703d4ee48e1d1b202fe5389c~mv2.png" alt="Submarine external CAD schematic" loading="lazy" decoding="async"></a></figure><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_a88077295ae7480ab3fc1653ff780517~mv2.png"><img src="https://static.wixstatic.com/media/84da68_a88077295ae7480ab3fc1653ff780517~mv2.png" alt="Submarine internal CAD schematic" loading="lazy" decoding="async"></a></figure></div>
@@ -71,8 +71,8 @@
 
   </article>
   <nav class="pager" aria-label="More projects">
-    <a href="snake-robots.html"><span>&larr; Previous</span><strong>Gait-based Control of Modular Snake Robots</strong><em>Compliant gaits for crossing unknown terrain</em></a>
-    <a href="tethered-nanosatellite.html" class="next"><span>Next &rarr;</span><strong>Dynamics and Control of Tethered Nanosatellites</strong><em>500 m of tether against space debris</em></a>
+    <a href="snake-robots.html"><span>&larr; Previous</span><strong>Gait-based Con&shy;trol of Mod&shy;u&shy;lar Snake Robots</strong><em>Compliant gaits for crossing unknown terrain</em></a>
+    <a href="tethered-nanosatellite.html" class="next"><span>Next &rarr;</span><strong>Dynam&shy;ics and Con&shy;trol of Tethered Nano&shy;satel&shy;lites</strong><em>500 m of tether against space debris</em></a>
   </nav>
 </section>
 

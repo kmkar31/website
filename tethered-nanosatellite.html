@@ -11,14 +11,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karthik Karumanchi">
 <meta property="og:url" content="https://kmkar31.github.io/website/tethered-nanosatellite.html">
-<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png?v=257">
+<meta property="og:image" content="https://kmkar31.github.io/website/assets/og-tethered-nanosatellite.png?v=258">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.">
+<meta property="og:image:alt" content="Dynamics and Control of Tethered Nanosatellites, a project by Karthik Karumanchi (with a line drawing, not to scale)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dynamics and Control of Tethered Nanosatellites | Karthik Karumanchi">
 <meta name="twitter:description" content="A project that aims to demonstrate deorbiting space debris with two CubeSats joined by a 500 m electrodynamic tether.">
-<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png?v=257">
+<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og-tethered-nanosatellite.png?v=258">
 <link rel="canonical" href="https://kmkar31.github.io/website/tethered-nanosatellite.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%232b2118' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232b2118' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Dynamics and Control of Tethered Nanosatellites", "description": "A project that aims to demonstrate deorbiting space debris with two CubeSats joined by a 500 m electrodynamic tether.", "url": "https://kmkar31.github.io/website/tethered-nanosatellite.html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": "https://kmkar31.github.io/website/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kmkar31.github.io/website/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kmkar31.github.io/website/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Dynamics and Control of Tethered Nanosatellites", "item": "https://kmkar31.github.io/website/tethered-nanosatellite.html"}]}]}</script>
@@ -43,7 +43,7 @@
 <section class="proj-hero">
   <a class="crumb" href="projects.html">&larr; all projects</a>
   <p class="tags">Space / Controls</p>
-  <h1>Dynamics and Control of Tethered Nanosatellites</h1>
+  <h1>Dynam&shy;ics and Con&shy;trol of Tethered Nano&shy;satel&shy;lites</h1>
   <p class="tldr">Two CubeSats on a 500 m tether, meant to drag debris out of orbit using Earth&#x27;s magnetic field.</p>
 </section>
 <section class="section narrow" style="padding-top:0">
@@ -53,21 +53,21 @@
   
 <h2>The tethered pair</h2>
 <p>This project aims to demonstrate the use of electrodynamic tethers (EDTs) in deorbiting space debris. Fuel-based de-orbiting is far too expensive, since it requires a large amount of propellant to be carried from Earth. EDTs instead use the Earth's magnetic field and properties of its outer atmosphere.</p>
-<p>The design is a 3U-1U CubeSat system connected by a thin aluminum tether 500 m long. The 1U satellite has a Spindt array that emits electrons. The circuit closes through the charged particles of the Earth's ionosphere, so a current flows in the tether. In the Earth&rsquo;s magnetic field, that current puts a Lorentz force on the tether. The force opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up in the atmosphere.</p>
+<p>The design is a 3U-1U CubeSat system connected by a thin aluminum tether 500 m long. As the tether moves through the Earth&rsquo;s magnetic field, a voltage builds up along it. A Spindt array on the 1U satellite emits electrons and the ionosphere closes the circuit, so a current flows. The magnetic field then puts a Lorentz force on that current-carrying tether. The force opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up in the atmosphere.</p>
 <figure class="tall"><a class="zoom" href="https://static.wixstatic.com/media/84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png"><img src="https://static.wixstatic.com/media/84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png" alt="Electrodynamic tethers" loading="lazy" decoding="async"></a><figcaption>Electrodynamic tethers work by running a current through a thin strip of metal. This current interacts with the Earth's magnetic field, producing a drag force on the satellite.</figcaption></figure>
 <p>Prior to launch, the 1U "daughter" satellite is housed within the 3U "mother" satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
-<figure class="plate"><svg viewBox="0 0 480 200" role="img" aria-label="Two satellites linked by a long tether above the Earth"><path d="M-60 330 A360 360 0 0 1 540 330" class="paper"/><text x="240" y="192" text-anchor="middle">Earth</text><rect x="224" y="108" width="32" height="26" class="paper"/><text x="266" y="126">3U</text><rect x="233" y="20" width="14" height="14" class="paper"/><text x="256" y="32">1U</text><path d="M240 34V108"/><path d="M206 34h20M206 108h20M216 34V108" class="dash"/><text x="262" y="76">500 m tether</text></svg><figcaption><b>Drawing</b> A 3U and a 1U CubeSat joined by a 500 m tether, orbiting together. Not to scale: at their true size beside a 500 m tether, both satellites would be too small to see in this drawing.</figcaption></figure>
+<figure class="plate p-tethered-nanosatellite"><svg viewBox="0 0 480 200" role="img" aria-label="Two satellites linked by a long tether above the Earth"><path d="M-60 330 A360 360 0 0 1 540 330" class="paper"/><text x="240" y="192" text-anchor="middle">Earth</text><rect x="224" y="108" width="32" height="26" class="paper"/><text x="266" y="126">3U</text><rect x="233" y="20" width="14" height="14" class="paper"/><text x="256" y="32">1U</text><path d="M240 34V108"/><path d="M206 34h20M206 108h20M216 34V108" class="dash"/><text x="262" y="76">500 m tether</text></svg><figcaption><b>Drawing</b> A 3U and a 1U CubeSat joined by a 500 m tether, orbiting together. Not to scale: at their true size beside a 500 m tether, both satellites would be too small to see in this drawing.</figcaption></figure>
 <h2>Libration, power and heat</h2>
-<p>The tether is so long that variations in gravity set the pair swinging about its mean position (libration). B-dot control, acting through magnetorquers, damped the swing. A simulation of the satellite in orbit estimated the solar power reaching its panels, for the design of the satellite and its electronics. The thermal profile was calculated too, to protect those electronics from failure.</p>
+<p>Gravity pulls slightly harder on the lower satellite, which tends to hold the tether upright. When disturbed, the tether swings about that line (libration). B-dot control, acting through magnetorquers, damped the swing. A simulation of the satellite in orbit estimated the solar power reaching its panels, for the design of the satellite and its electronics. The thermal profile was calculated too, to protect those electronics from failure.</p>
 <figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_4399a65e25f947b095b6952a01397297~mv2.png"><img src="https://static.wixstatic.com/media/84da68_4399a65e25f947b095b6952a01397297~mv2.png" alt="Magnetorquer board" loading="lazy" decoding="async"></a><figcaption>A magnetorquer board (source: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/" target="_blank" rel="noopener">CubeSatShop</a>). The boards work by passing currents through solenoids. The solenoids generate magnetic fields which interact with the Earth&rsquo;s field to create torques.</figcaption></figure>
 <h2>Why debris</h2>
-<p>Kessler syndrome is a phenomenon where the increasing amount of satellite debris in orbit causes a cascading effect rendering orbits unusable. The US Space Surveillance Network reportedly tracks nearly 40,000 objects in orbit. The largest pieces, classed as &ldquo;cars&rdquo;, are less than 1% of all debris but can each potentially break into millions of pieces of shrapnel, and 98% of debris is shrapnel no larger than 1 cm.</p>
+<p>Kessler syndrome is a runaway: debris collides, the collisions make more debris, and in time orbits become unusable. The US Space Surveillance Network reportedly tracks nearly 40,000 objects in orbit. The largest pieces, classed as &ldquo;cars&rdquo;, are less than 1% of all debris but can each potentially break into millions of pieces of shrapnel, and 98% of debris is shrapnel no larger than 1 cm.</p>
 <figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_683f6cd5ca99486abd282f55566bb60b~mv2.jpg"><img src="https://static.wixstatic.com/media/84da68_683f6cd5ca99486abd282f55566bb60b~mv2.jpg" alt="Depiction of orbital debris" loading="lazy" decoding="async"></a><figcaption>A demonstration of Kessler syndrome. Source: <a href="https://spectrum.ieee.org/weve-already-passed-the-tipping-point-for-orbital-debris" target="_blank" rel="noopener">We&rsquo;ve Already Passed the Tipping Point for Orbital Debris</a>, IEEE Spectrum</figcaption></figure>
 
   </article>
   <nav class="pager" aria-label="More projects">
-    <a href="hasselhoff-submarine.html"><span>&larr; Previous</span><strong>Hasselhoff Submarine</strong><em>You get 99 seconds to land on the target</em></a>
-    <a href="quadrotor-sysid.html" class="next"><span>Next &rarr;</span><strong>Grey-box System Identification of Quadrotors</strong><em>Four coefficients, fitted from hover and rotation tests</em></a>
+    <a href="hasselhoff-submarine.html"><span>&larr; Previous</span><strong>Hassel&shy;hoff Sub&shy;ma&shy;rine</strong><em>You get 99 seconds to land on the target</em></a>
+    <a href="quadrotor-sysid.html" class="next"><span>Next &rarr;</span><strong>Grey-box System Iden&shy;ti&shy;fi&shy;ca&shy;tion of Quad&shy;ro&shy;tors</strong><em>Four coefficients, fitted from hover and rotation tests</em></a>
   </nav>
 </section>
 

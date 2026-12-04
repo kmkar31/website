@@ -12,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karthik Karumanchi">
 <meta property="og:url" content="https://kmkar31.github.io/website/404.html">
-<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png?v=257">
+<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png?v=258">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Page not found | Karthik Karumanchi">
 <meta name="twitter:description" content="This page does not exist. Back to the project index.">
-<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png?v=257">
+<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png?v=258">
 <link rel="canonical" href="https://kmkar31.github.io/website/404.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%232b2118' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232b2118' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
@@ -54,7 +54,8 @@ body{margin:0;background:var(--bg) var(--grain);color:var(--fg);font:1.125rem/1.
 main{flex:1 0 auto}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--a1);text-underline-offset:3px;text-decoration-thickness:1px}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.005em;margin:0 0 .5em;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.005em;margin:0 0 .5em;overflow-wrap:break-word;hyphens:none}
+.pager strong{hyphens:none}
 h1{font-size:clamp(2.3rem,6vw,3.8rem)}
 h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-top:2em}
 h3{font-size:1.3rem}
@@ -113,6 +114,7 @@ h3{font-size:1.3rem}
 .lede{font-size:1.2rem;max-width:34em;margin:0 0 1em}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
 
+.lede.pointer{margin:22px 0 0}
 .strike{text-decoration:line-through;text-decoration-thickness:2px}
 .ledger{border-top:3px solid var(--ink);padding-top:8px;font-family:var(--mono);font-size:.85rem}
 .ledger .ledger-h{margin:0 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
@@ -184,6 +186,9 @@ h3{font-size:1.3rem}
 .plate figcaption{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
 .plate figcaption b{font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
 @media (max-width:620px){.plate svg{font-size:18px}}
+/* wide screens: keep drawing labels no larger than body text, and the unlabelled snake gait modest */
+.plate svg{max-width:600px;margin:0 auto}
+.plate.p-snake-robots svg{max-height:160px}
 
 /* about */
 .section.about .timeline,.section.about>h2{max-width:760px}
@@ -210,6 +215,8 @@ h3{font-size:1.3rem}
 .project figure a.open-img img{display:none}
 .project figure.broken-fig{display:none}
 .prose p{margin:0 0 1.1em}
+/* running text stays under about 80 characters a line; figures and rules keep the full column */
+.project>p:not(.mono-block),.project>ol,.project>ul,.project>.cap,.project>figure:not(.plate)>figcaption,.about .prose p{max-width:57ch}
 .timeline{margin-top:6px}
 .tl-item{padding:16px 0 12px;border-top:1px solid var(--line)}
 .tl-item:first-child{border-top:3px solid var(--ink)}
@@ -351,6 +358,9 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.has-thumb:not(.no-thumb)>.txt>p,.row.has-thumb:not(.no-thumb)>.tags{grid-column:1/-1}
   .row.plate-row{grid-template-columns:minmax(0,1fr)}
   .row .thumb.plate-thumb{width:100%}
+  /* title and summary ahead of the lead picture, so the first screen names the project */
+  .row.plate-row .thumb{order:1}
+  .row.plate-row .tags{order:2}
   .header-tools{margin-left:0;padding-left:0;border-left:0}
   .row.has-thumb.no-thumb{grid-template-columns:minmax(0,1fr)}
   .row.has-thumb.no-thumb .tags{grid-column:1}
@@ -390,6 +400,18 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .copyright{color:var(--muted)}
   h2,h3{break-after:avoid}
   figure,.tl-item{break-inside:avoid}
+}
+/* large reader text on a narrow screen (em follows the browser's font size; 19em is 304px at the default):
+   thumbnails step aside, headings hyphenate and stop growing with the width */
+@media (max-width:19em){
+  .row.has-thumb,.row.has-thumb:not(.no-thumb){grid-template-columns:minmax(0,1fr)}
+  .row.has-thumb .thumb:not(.plate-thumb){display:none}
+  h1,h3,.pager strong,.row.start h3{hyphens:manual}
+  h1,.home h1,.proj-hero h1{hyphens:manual;font-size:min(2.1rem,13vw)}
+  h2{font-size:min(1.6rem,11vw)}
+  .row h3,.row.start h3{font-size:min(1.35rem,10vw)}
+  .pager{grid-template-columns:1fr}
+  .pager .next:only-child{grid-column:1}
 }</style>
 </head>
 <body>

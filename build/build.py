@@ -37,7 +37,7 @@ PROJECTS = [
 <!--plate-->
 <p>Lab research page: <a href="https://biorobotics.ri.cmu.edu/research/BiologicallyInspiredRobots.php" target="_blank" rel="noopener">CMU Biorobotics Lab, biologically inspired robots</a>.</p>
 """),
- dict(slug="argus-mission", title="ARGUS Mission",
+ dict(slug="argus-mission", title="ARGUS Mission", doc_title="ARGUS: orbit determination from Earth images",
   thumb="84da68_dc84e56af31f48c2975157ca1d0a7b58~mv2.jpg", page_title="ARGUS Mission",
   desc="A nanosatellite mission that aims to find its own position in low Earth orbit from images of the Earth, avoiding GPS export limits and costly ground stations.",
   lead=f"""
@@ -105,7 +105,7 @@ PROJECTS = [
 """),
  dict(slug="aerobraking-drl", title="Deep Reinforcement Learning for Aerobraking Maneuvers",
   thumb="84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png", page_title="Aerobraking",
-  desc="A PPO agent that picks the burns during aerobraking; on a physics simulator it reaches the target orbit in 46 orbits.",
+  desc="A PPO agent that picks the burns during aerobraking at Mars; on a physics simulator it reaches the target orbit in 46 orbits.",
   lead=f"""
 {fig("84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png", "An aerobraking maneuver: one insertion burn, then repeated drag passes.", "Aerobraking maneuver definition")}
 """,
@@ -143,22 +143,22 @@ PROJECTS = [
   body=f"""
 <h2>The tethered pair</h2>
 <p>This project aims to demonstrate the use of electrodynamic tethers (EDTs) in deorbiting space debris. Fuel-based de-orbiting is far too expensive, since it requires a large amount of propellant to be carried from Earth. EDTs instead use the Earth's magnetic field and properties of its outer atmosphere.</p>
-<p>The design is a 3U-1U CubeSat system connected by a thin aluminum tether 500 m long. The 1U satellite has a Spindt array that emits electrons. The circuit closes through the charged particles of the Earth's ionosphere, so a current flows in the tether. In the Earth&rsquo;s magnetic field, that current puts a Lorentz force on the tether. The force opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up in the atmosphere.</p>
+<p>The design is a 3U-1U CubeSat system connected by a thin aluminum tether 500 m long. As the tether moves through the Earth&rsquo;s magnetic field, a voltage builds up along it. A Spindt array on the 1U satellite emits electrons and the ionosphere closes the circuit, so a current flows. The magnetic field then puts a Lorentz force on that current-carrying tether. The force opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up in the atmosphere.</p>
 {fig("84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", "Electrodynamic tethers work by running a current through a thin strip of metal. This current interacts with the Earth's magnetic field, producing a drag force on the satellite.", "Electrodynamic tethers", "tall")}
 <p>Prior to launch, the 1U "daughter" satellite is housed within the 3U "mother" satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
 <!--plate-->
 <h2>Libration, power and heat</h2>
-<p>The tether is so long that variations in gravity set the pair swinging about its mean position (libration). B-dot control, acting through magnetorquers, damped the swing. A simulation of the satellite in orbit estimated the solar power reaching its panels, for the design of the satellite and its electronics. The thermal profile was calculated too, to protect those electronics from failure.</p>
+<p>Gravity pulls slightly harder on the lower satellite, which tends to hold the tether upright. When disturbed, the tether swings about that line (libration). B-dot control, acting through magnetorquers, damped the swing. A simulation of the satellite in orbit estimated the solar power reaching its panels, for the design of the satellite and its electronics. The thermal profile was calculated too, to protect those electronics from failure.</p>
 {fig("84da68_4399a65e25f947b095b6952a01397297~mv2.png", 'A magnetorquer board (source: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/" target="_blank" rel="noopener">CubeSatShop</a>). The boards work by passing currents through solenoids. The solenoids generate magnetic fields which interact with the Earth&rsquo;s field to create torques.', "Magnetorquer board")}
 <h2>Why debris</h2>
-<p>Kessler syndrome is a phenomenon where the increasing amount of satellite debris in orbit causes a cascading effect rendering orbits unusable. The US Space Surveillance Network reportedly tracks nearly 40,000 objects in orbit. The largest pieces, classed as &ldquo;cars&rdquo;, are less than 1% of all debris but can each potentially break into millions of pieces of shrapnel, and 98% of debris is shrapnel no larger than 1 cm.</p>
+<p>Kessler syndrome is a runaway: debris collides, the collisions make more debris, and in time orbits become unusable. The US Space Surveillance Network reportedly tracks nearly 40,000 objects in orbit. The largest pieces, classed as &ldquo;cars&rdquo;, are less than 1% of all debris but can each potentially break into millions of pieces of shrapnel, and 98% of debris is shrapnel no larger than 1 cm.</p>
 {fig("84da68_683f6cd5ca99486abd282f55566bb60b~mv2.jpg", 'A demonstration of Kessler syndrome. Source: <a href="https://spectrum.ieee.org/weve-already-passed-the-tipping-point-for-orbital-debris" target="_blank" rel="noopener">We&rsquo;ve Already Passed the Tipping Point for Orbital Debris</a>, IEEE Spectrum', "Depiction of orbital debris")}
 """),
  dict(slug="quadrotor-sysid", title="Grey-box System Identification of Quadrotors",
   thumb="84da68_723a55c38d2b4c018aaa96108c047e1b~mv2.png", page_title="Grey-box System Identification",
   desc="A physics-based quadrotor model with four unknown coefficients, fitted from hover and sinusoidal-rotation flight tests.",
   lead=f"""
-<p>The objective of this project is to create a model of a quadrotor that calculates displacement in the global frame based on local rotation angles and rotor power input. By applying propeller theory, 3D rotation theory, and Lagrangian mechanics, a system model is constructed, requiring the estimation of four constants representing gains along the three rotations and thrust.</p>
+<p>The model takes a quadrotor&rsquo;s rotor power inputs and local rotation angles and works out its displacement in the global frame. Propeller theory, 3D rotations and Lagrangian mechanics set its form. That leaves four constants to estimate: the gains on thrust and on the three rotations.</p>
 {fig("84da68_6df0228202e74535a5f452c999309ba2~mv2.png", "Local and global frames of reference in a quadrotor", "Quadrotor axis system")}
 """,
   body=f"""
@@ -246,21 +246,24 @@ PLATES = {
 def _result_orbits():
     """Start and target ellipse. Focus is the planet's centre and the two apoapsis distances keep the 10038 : 4906 ratio;
     the shared periapsis, planet and atmosphere are only illustrative, hence "not to scale"."""
-    focus, rp, start = 70, 56, 164
+    focus, planet, rp, air, start = 62, 30, 42, 52, 180
     target = start * 4906 / 10038
     def orbit(ra, extra=""):
         a = (ra + rp) / 2
         return f'<ellipse cx="{focus - rp + a:.1f}" cy="100" rx="{a:.1f}" ry="{math.sqrt(rp * ra):.1f}"{extra}/>'
     xs, xt = focus + start, focus + target
-    return (f'<circle cx="{focus}" cy="100" r="48" class="paper"/><circle cx="{focus}" cy="100" r="60" class="dash"/>'
-            f'<path d="M{focus} 100H{xs}" class="dash"/>{orbit(start)}{orbit(target, ' class="acc thick"')}<circle cx="{focus}" cy="100" r="3" class="fill"/>'
+    return (f'<circle cx="{focus}" cy="100" r="{planet}" class="paper"/><circle cx="{focus}" cy="100" r="{air}" class="dash"/>'
+            f'<path d="M{focus} 100H{xs}" class="dash"/>{orbit(start)}{orbit(target, ' class="acc"')}<circle cx="{focus}" cy="100" r="3" class="fill"/>'
+            f'<text x="{focus}" y="118" text-anchor="middle">Mars</text>'
+            f'<path d="M14 2L{focus - air * .707:.1f} {100 - air * .707:.1f}"/><text x="6" y="-8">atmosphere</text>'
             f'<circle cx="{xs}" cy="100" r="4" class="fill"/><circle cx="{xt:.1f}" cy="100" r="4" class="fill"/>'
             f'<path d="M{xs} 100L262 62h8"/><path d="M{xt:.1f} 100L262 158h8"/>'
             '<text x="276" y="56">start: apoapsis</text><text x="276" y="78">10038 km</text>'
             '<text x="276" y="152">target: apoapsis</text><text x="276" y="174">4906 km</text>')
 PLATES["aerobraking-result"] = (_result_orbits(),
   "Not to scale, except that the two apoapsis distances from the planet\u2019s centre are in proportion.",
-  "Two ellipses around a planet sharing a low point: the starting orbit, apoapsis 10038 km, and the smaller target orbit, apoapsis 4906 km")
+  "Two ellipses around Mars sharing a low point in its atmosphere: the starting orbit, apoapsis 10038 km, and the smaller target orbit, apoapsis 4906 km")
+VIEWBOX = {"aerobraking-result": "0 -28 480 228"}  # others are 480 by 200
 def feature_thumb(p):
     """Home's first row: the project's real lead image; the line drawing takes over if it cannot load."""
     src = re.search(r'<img src="([^"]+)"', p["lead"]).group(1)
@@ -268,7 +271,7 @@ def feature_thumb(p):
 
 def plate(slug):
     svg, cap, label = PLATES[slug]
-    return f'<figure class="plate"><svg viewBox="0 0 480 200" role="img" aria-label="{html.escape(label)}">{svg}</svg><figcaption><b>Drawing</b> {html.escape(cap)}</figcaption></figure>'
+    return f'<figure class="plate p-{slug}"><svg viewBox="{VIEWBOX.get(slug, "0 0 480 200")}" role="img" aria-label="{html.escape(label)}">{svg}</svg><figcaption><b>Drawing</b> {html.escape(cap)}</figcaption></figure>'
 
 # ---------------------------------------------------------------- redesign layout
 META = {
@@ -282,7 +285,7 @@ META = {
    stamp="Podium, Formula Bharat 2023", results=[("Team", "40+ students"), ("Result", "Podium, Formula Bharat 2023")]),
  "hasselhoff-submarine": dict(teaser="You get 99 seconds to land on the target", tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote. Four thrusters, and an infrared target to land on.",
    stamp="Time allowed: 99 s", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
- "aerobraking-drl": dict(teaser="Reaches its target in 46 orbits", tags=["Space", "Controls"], tldr="Trained a PPO agent to pick the burns during aerobraking, then checked its inputs on a physics simulator.",
+ "aerobraking-drl": dict(teaser="Reaches its target in 46 orbits", tags=["Space", "Controls"], tldr="Trained a PPO agent to pick the burns during aerobraking at Mars, then checked its inputs on a physics simulator.",
    stamp="46 orbits to target", results=[("Orbits to target", "46"), ("Training terminal error", "8.4 km"), ("Training", "1.1M steps")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether against space debris", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, meant to drag debris out of orbit using Earth's magnetic field.",
    stamp="500 m of tether", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
@@ -299,10 +302,21 @@ ARROW = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="n
 SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
 MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'
 
+# Break points for long heading words. They only act at large reader font sizes (hyphens:manual under 19em).
+BREAKS = ["Rein|force|ment", "Aero|brak|ing", "Ma|neu|vers", "Iden|ti|fi|ca|tion", "Nano|satel|lites", "Quad|ro|tors", "Quad|ro|tor",
+          "Con|trol", "Mod|u|lar", "Dynam|ics", "Un|sta|ble", "Plat|form", "Land|ing", "For|mula", "Rac|ing", "Hassel|hoff",
+          "Sub|ma|rine", "Assis|tive", "Tri|cycle", "Learn|ing", "Karu|manchi", "Mis|sion"]
+def soft(title):
+    t = html.escape(title)
+    for w in BREAKS:
+        t = re.sub(r"\b" + w.replace("|", "") + r"\b", w.replace("|", "&shy;"), t)
+    return t
+
 def chips(tags): return "".join(f'<span class="chip">{t}</span>' for t in tags)
 
 BASE = "https://kmkar31.github.io/website/"
-OG = BASE + "assets/og.png?v=257"
+OG_V = 258
+OG = (BASE + f"assets/og.png?v={OG_V}", "Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.")
 PAGES = []
 
 LIGHTBOX = '<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden><button type="button" aria-label="Close image" class="lb-close">&times;</button><div class="lb-box"><img alt=""></div><div class="lb-bar" hidden><button type="button" class="lb-size">Actual size</button><span class="lb-hint" hidden>Drag or scroll to see the rest</span></div></div>'
@@ -319,7 +333,7 @@ def lastmod(n):
         d = ""
     return f"<lastmod>{d}</lastmod>" if d else ""
 
-def page(fname, title, desc, body, active, ld=None):
+def page(fname, title, desc, body, active, ld=None, og=OG):
     PAGES.append(fname)
     URL = BASE if fname == "index.html" else BASE + fname
     ldtag = ("\n<script type=\"application/ld+json\">" + json.dumps(ld, ensure_ascii=False) + "</script>") if ld else ""
@@ -339,14 +353,14 @@ def page(fname, title, desc, body, active, ld=None):
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE}">
 <meta property="og:url" content="{URL}">
-<meta property="og:image" content="{OG}">
+<meta property="og:image" content="{og[0]}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.">
+<meta property="og:image:alt" content="{html.escape(og[1])}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{html.escape(title)}">
 <meta name="twitter:description" content="{html.escape(desc)}">
-<meta name="twitter:image" content="{OG}">
+<meta name="twitter:image" content="{og[0]}">
 <link rel="canonical" href="{URL}">
 <link rel="icon" href="{FAVICON}">{ldtag}
 {FONTS}{'<link rel="preconnect" href="https://static.wixstatic.com">' if 'static.wixstatic.com' in body else ""}
@@ -393,7 +407,7 @@ def row_item(p, first=False, eager=False, feature=False):
     stamp = f'<span class="stamp s-{p["slug"].split("-")[0]}">{m["stamp"]}</span>' if m.get("stamp") else ""
     if feature: t = feature_thumb(p)
     else: t = f'<span class="thumb"><img src="{img(p["thumb"])}" alt="" width="96" height="72"{"" if eager else " loading=\"lazy\""}></span>'
-    return f"""<li data-tags="{' '.join(x.lower() for x in m['tags'])}"><a class="row{' plate-row' if feature else ' has-thumb'}{' start' if first else ''}" href="{p['slug']}.html" aria-labelledby="rt-{p['slug']}" aria-describedby="rd-{p['slug']}">{t}<span class="txt"><h3 id="rt-{p['slug']}">{html.escape(p['title'])}</h3><p>{html.escape(m['tldr'])}</p></span><span class="tags" id="rd-{p['slug']}"><b class="no" aria-hidden="true">{n:02d}</b>{'<span class="here">Start here</span>' if first else ''}{stamp}<span class="kinds">{' / '.join(m['tags'])}</span></span></a></li>"""
+    return f"""<li data-tags="{' '.join(x.lower() for x in m['tags'])}"><a class="row{' plate-row' if feature else ' has-thumb'}{' start' if first else ''}" href="{p['slug']}.html" aria-labelledby="rt-{p['slug']}" aria-describedby="rd-{p['slug']}">{t}<span class="txt"><h3 id="rt-{p['slug']}">{soft(p['title'])}</h3><p>{html.escape(m['tldr'])}</p></span><span class="tags" id="rd-{p['slug']}"><b class="no" aria-hidden="true">{n:02d}</b>{'<span class="here">Start here</span>' if first else ''}{stamp}<span class="kinds">{' / '.join(m['tags'])}</span></span></a></li>"""
 
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
 
@@ -409,7 +423,7 @@ PROFILE_LD = {"@context": "https://schema.org", "@type": "ProfilePage", "url": B
 home = f"""
 <div class="home">
 <div class="home-head">
-  <h1>Karthik Karumanchi</h1>
+  <h1>Karthik Karu&shy;manchi</h1>
   <p class="subhead">MS Mechanical Engineering, Carnegie Mellon University, 2023&ndash;2025</p>
 </div>
 <div class="intro-text">
@@ -419,6 +433,7 @@ home = f"""
     <a class="btn" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
     <a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
   </div>
+  <p class="lede pointer">For results with numbers, see <a href="aerobraking-drl.html">a Mars aerobraking agent that reaches its target in 46 simulated orbits</a> or <a href="quadrotor-landing.html">a CrazyFlie drone landing on a moving robot</a>.</p>
 </div>
 <section class="section">
   <div class="section-head"><h2>Projects</h2></div>
@@ -527,10 +542,10 @@ for i, p in enumerate(PROJECTS):
     pager_prev = pager_next = ""
     if i > 0:
         q = PROJECTS[i - 1]
-        pager_prev = f'<a href="{q["slug"]}.html"><span>&larr; Previous</span><strong>{html.escape(q["title"])}</strong><em>{html.escape(first_fact(q["slug"]))}</em></a>'
+        pager_prev = f'<a href="{q["slug"]}.html"><span>&larr; Previous</span><strong>{soft(q["title"])}</strong><em>{html.escape(first_fact(q["slug"]))}</em></a>'
     if i < len(PROJECTS) - 1:
         q = PROJECTS[i + 1]
-        pager_next = f'<a href="{q["slug"]}.html" class="next"><span>Next &rarr;</span><strong>{html.escape(q["title"])}</strong><em>{html.escape(first_fact(q["slug"]))}</em></a>'
+        pager_next = f'<a href="{q["slug"]}.html" class="next"><span>Next &rarr;</span><strong>{soft(q["title"])}</strong><em>{html.escape(first_fact(q["slug"]))}</em></a>'
     lead = p["lead"].strip().replace(' loading="lazy"', "").replace(' decoding="async"', ' fetchpriority="high" decoding="async"', 1)
     assert ("<!--plate-->" in p["body"]) == (p["slug"] in PLATES and p["slug"] != START_HERE), p["slug"]
     rest = p["body"].replace("<!--plate-->", plate(p["slug"]) if p["slug"] in PLATES else "").replace("<!--result-plate-->", plate("aerobraking-result"))
@@ -538,7 +553,7 @@ for i, p in enumerate(PROJECTS):
 <section class="proj-hero">
   <a class="crumb" href="projects.html">&larr; all projects</a>
   <p class="tags">{' / '.join(m['tags'])}</p>
-  <h1>{html.escape(p['title'])}</h1>
+  <h1>{soft(p['title'])}</h1>
   <p class="tldr">{html.escape(m['tldr'])}</p>
 </section>
 <section class="section narrow" style="padding-top:0">
@@ -553,7 +568,10 @@ for i, p in enumerate(PROJECTS):
   </nav>
 </section>
 """
-    page(p["slug"] + ".html", f"{p['title']} | {SITE}", p["desc"], body, "projects",
+    card = f'{BASE}assets/og-{p["slug"]}.png?v={OG_V}'
+    art = "with a line drawing, not to scale" if p["slug"] in PLATES else "title card"
+    page(p["slug"] + ".html", f"{p.get('doc_title', p['title'])} | {SITE}", p["desc"], body, "projects",
+         og=(card, f"{p['title']}, a project by {SITE} ({art})"),
          ld={"@context": "https://schema.org", "@graph": [
              {"@type": "CreativeWork", "name": p["title"], "description": p["desc"],
               "url": BASE + p["slug"] + ".html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": BASE}},
@@ -600,7 +618,8 @@ body{margin:0;background:var(--bg) var(--grain);color:var(--fg);font:1.125rem/1.
 main{flex:1 0 auto}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--a1);text-underline-offset:3px;text-decoration-thickness:1px}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.005em;margin:0 0 .5em;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.005em;margin:0 0 .5em;overflow-wrap:break-word;hyphens:none}
+.pager strong{hyphens:none}
 h1{font-size:clamp(2.3rem,6vw,3.8rem)}
 h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-top:2em}
 h3{font-size:1.3rem}
@@ -659,6 +678,7 @@ h3{font-size:1.3rem}
 .lede{font-size:1.2rem;max-width:34em;margin:0 0 1em}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
 
+.lede.pointer{margin:22px 0 0}
 .strike{text-decoration:line-through;text-decoration-thickness:2px}
 .ledger{border-top:3px solid var(--ink);padding-top:8px;font-family:var(--mono);font-size:.85rem}
 .ledger .ledger-h{margin:0 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
@@ -730,6 +750,9 @@ h3{font-size:1.3rem}
 .plate figcaption{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
 .plate figcaption b{font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
 @media (max-width:620px){.plate svg{font-size:18px}}
+/* wide screens: keep drawing labels no larger than body text, and the unlabelled snake gait modest */
+.plate svg{max-width:600px;margin:0 auto}
+.plate.p-snake-robots svg{max-height:160px}
 
 /* about */
 .section.about .timeline,.section.about>h2{max-width:760px}
@@ -756,6 +779,8 @@ h3{font-size:1.3rem}
 .project figure a.open-img img{display:none}
 .project figure.broken-fig{display:none}
 .prose p{margin:0 0 1.1em}
+/* running text stays under about 80 characters a line; figures and rules keep the full column */
+.project>p:not(.mono-block),.project>ol,.project>ul,.project>.cap,.project>figure:not(.plate)>figcaption,.about .prose p{max-width:57ch}
 .timeline{margin-top:6px}
 .tl-item{padding:16px 0 12px;border-top:1px solid var(--line)}
 .tl-item:first-child{border-top:3px solid var(--ink)}
@@ -897,6 +922,9 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.has-thumb:not(.no-thumb)>.txt>p,.row.has-thumb:not(.no-thumb)>.tags{grid-column:1/-1}
   .row.plate-row{grid-template-columns:minmax(0,1fr)}
   .row .thumb.plate-thumb{width:100%}
+  /* title and summary ahead of the lead picture, so the first screen names the project */
+  .row.plate-row .thumb{order:1}
+  .row.plate-row .tags{order:2}
   .header-tools{margin-left:0;padding-left:0;border-left:0}
   .row.has-thumb.no-thumb{grid-template-columns:minmax(0,1fr)}
   .row.has-thumb.no-thumb .tags{grid-column:1}
@@ -936,6 +964,18 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .copyright{color:var(--muted)}
   h2,h3{break-after:avoid}
   figure,.tl-item{break-inside:avoid}
+}
+/* large reader text on a narrow screen (em follows the browser's font size; 19em is 304px at the default):
+   thumbnails step aside, headings hyphenate and stop growing with the width */
+@media (max-width:19em){
+  .row.has-thumb,.row.has-thumb:not(.no-thumb){grid-template-columns:minmax(0,1fr)}
+  .row.has-thumb .thumb:not(.plate-thumb){display:none}
+  h1,h3,.pager strong,.row.start h3{hyphens:manual}
+  h1,.home h1,.proj-hero h1{hyphens:manual;font-size:min(2.1rem,13vw)}
+  h2{font-size:min(1.6rem,11vw)}
+  .row h3,.row.start h3{font-size:min(1.35rem,10vw)}
+  .pager{grid-template-columns:1fr}
+  .pager .next:only-child{grid-column:1}
 }
 """
 with open(os.path.join(OUT, "assets", "style.css"), "w") as f:

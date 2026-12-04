@@ -1,16 +1,48 @@
 #!/usr/bin/env python3
-"""Renders assets/og.png (1200x630 social card) from plain text; no remote assets."""
-import os
+"""Renders the social cards (1200x630) from the built pages; no remote assets.
+
+assets/og.png is the site card. assets/og-<slug>.png is one per project: its title, the
+line drawing already on its page (or its one-line summary where there is no drawing) and the name.
+Run after build/build.py."""
+import glob, html, os, re
 from playwright.sync_api import sync_playwright
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "og.png")
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ASSETS = os.path.join(ROOT, "assets")
 # same geometry as _orbits() in build/build.py: planet at a focus, one shared periapsis, shrinking apoapsis
 ORBITS = '<circle cx="140" cy="100" r="30" fill="#efe7d6"/><circle cx="140" cy="100" r="42" stroke-dasharray="6 6" stroke-width="3"/>' + "".join(
     f'<ellipse cx="{102+a:g}" cy="100" rx="{a:g}" ry="{(38*(2*a-38))**.5:.1f}"{" stroke=\'#9c3a22\'" if a == 139 else ""}/>' for a in (139, 109, 81.5, 59))
-HTML = """<body style="margin:0;width:1200px;height:630px;background:#efe7d6;color:#2b2118;font-family:Georgia,'Times New Roman',serif;box-sizing:border-box;padding:70px 80px;border-top:14px double #2b2118;border-bottom:14px double #2b2118">
+FRAME = """<body style="margin:0;position:relative;width:1200px;height:630px;background:#efe7d6;color:#2b2118;font-family:Georgia,'Times New Roman',serif;box-sizing:border-box;padding:%s;border-top:14px double #2b2118;border-bottom:14px double #2b2118">"""
+SITE_CARD = FRAME % "70px 80px" + """
 <div style="font:600 26px monospace;letter-spacing:.08em;color:#9c3a22">PORTFOLIO</div>
 <div style="font-size:110px;line-height:1.05;margin-top:50px">Karthik Karumanchi</div>
 <div style="font-size:44px;margin-top:30px">Control of robots and spacecraft</div>
 <div style="font:26px monospace;margin-top:40px;color:#5b4e40">MS Mechanical Engineering, Carnegie Mellon University, 2023&ndash;2025</div><div style="position:absolute;right:60px;bottom:28px;width:230px;border:3px solid #2b2118;background:#f6f0e2;box-shadow:6px 6px 0 #2b2118"><svg viewBox="70 -14 340 228" width="230" height="106" style="display:block" fill="none" stroke="#2b2118" stroke-width="4">%s</svg><div style="font:600 11px monospace;letter-spacing:.04em;color:#5b4e40;border-top:3px solid #2b2118;padding:6px 10px">AEROBRAKING &middot; NOT TO SCALE</div></div></body>""" % ORBITS
+PLATE_CSS = """<style>.plate svg{display:block;width:100%;height:100%;fill:none;stroke:#2b2118;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;font:600 14px monospace}
+.plate text{fill:#2b2118;stroke:none}.plate .paper{fill:#f7f1e3}.plate .thick{stroke-width:5}.plate .dash{stroke-dasharray:6 6;stroke-width:1.5}.plate .acc{stroke:#9c3a22}.plate .fill{fill:#2b2118}</style>"""
+NOTES = {"quadrotor-landing": "TOP VIEW OF THE TEST", "assistive-tricycle": "FOOT PATHS"}
+
+def project_card(title, summary, svg, slug):
+    size = 64 if len(title) > 34 else 80
+    head = FRAME % "40px 80px" + f"""<div style="font:600 24px monospace;letter-spacing:.08em;color:#9c3a22">KARTHIK KARUMANCHI &middot; PROJECT</div>
+<div style="font-size:{size}px;line-height:1.08;margin-top:22px;max-width:1040px;text-wrap:balance">{html.escape(title)}</div>"""
+    if not svg:
+        return head + f'<div style="font-size:36px;line-height:1.4;margin-top:36px;max-width:920px;color:#5b4e40;border-top:3px solid #2b2118;padding-top:24px">{html.escape(summary)}</div></body>'
+    note = NOTES.get(slug, "DRAWING &middot; NOT TO SCALE")
+    return PLATE_CSS + head + f"""<div class="plate" style="position:absolute;left:80px;right:80px;bottom:30px;height:330px;border:3px solid #2b2118;background:#f7f1e3;box-shadow:8px 8px 0 #2b2118;display:flex;flex-direction:column">
+<div style="flex:1;min-height:0;padding:12px 20px">{svg}</div><div style="font:600 17px monospace;letter-spacing:.05em;color:#5b4e40;border-top:3px solid #2b2118;background:#efe7d6;padding:8px 16px">{note}</div></div></body>"""
+
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1200, "height": 630})
-    pg.set_content('<meta charset="utf-8">' + HTML); pg.screenshot(path=OUT); b.close()
+    def shot(markup, name):
+        pg.set_content('<!doctype html><meta charset="utf-8">' + markup); pg.screenshot(path=os.path.join(ASSETS, name))
+    shot(SITE_CARD, "og.png")
+    for f in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
+        src = open(f).read()
+        if 'class="proj-hero"' not in src: continue
+        slug = os.path.basename(f)[:-5]
+        title = html.unescape(re.search(r"<h1>(.*?)</h1>", src).group(1)).replace("­", "")
+        summary = html.unescape(re.search(r'<p class="tldr">(.*?)</p>', src).group(1))
+        m = re.search(r'<figure class="plate[^"]*">(<svg.*?</svg>)', src, re.S)
+        shot(project_card(title, summary, m.group(1) if m else "", slug), f"og-{slug}.png")
+    b.close()
