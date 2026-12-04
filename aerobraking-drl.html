@@ -11,14 +11,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karthik Karumanchi">
 <meta property="og:url" content="https://kmkar31.github.io/website/aerobraking-drl.html">
-<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png?v=249">
+<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png?v=256">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Deep Reinforcement Learning for Aerobraking Maneuvers | Karthik Karumanchi">
 <meta name="twitter:description" content="A PPO agent that picks the burns for an aerobraking orbit insertion; on a physics simulator it reaches the target orbit in 46 orbits.">
-<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png?v=249">
+<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png?v=256">
 <link rel="canonical" href="https://kmkar31.github.io/website/aerobraking-drl.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%232b2118' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232b2118' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Deep Reinforcement Learning for Aerobraking Maneuvers", "description": "A PPO agent that picks the burns for an aerobraking orbit insertion; on a physics simulator it reaches the target orbit in 46 orbits.", "url": "https://kmkar31.github.io/website/aerobraking-drl.html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": "https://kmkar31.github.io/website/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kmkar31.github.io/website/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kmkar31.github.io/website/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Deep Reinforcement Learning for Aerobraking Maneuvers", "item": "https://kmkar31.github.io/website/aerobraking-drl.html"}]}]}</script>
@@ -70,7 +70,7 @@
 <h3>Training</h3>
 <p>After training the PPO agent over 1.1 million steps (where each step is an action applied at the apoapsis, a subsequent drag passage and finally a return to the new apoapsis) with a batch size of 512 steps, the trained agent returned an average episodic reward of +5 with a terminal error of 8.4 km.</p>
 <div class="fig-row"><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_65c1b9f82d1540bc88334b9aa0353d12~mv2.png"><img src="https://static.wixstatic.com/media/84da68_65c1b9f82d1540bc88334b9aa0353d12~mv2.png" alt="PPO agent episode length over training steps" loading="lazy" decoding="async"></a></figure><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_2b92e643d56c4d3b9b831220e5c674b5~mv2.png"><img src="https://static.wixstatic.com/media/84da68_2b92e643d56c4d3b9b831220e5c674b5~mv2.png" alt="PPO agent average episodic return over training steps" loading="lazy" decoding="async"></a></figure></div>
-<p class="cap">Average episode length (number of propulsive maneuvers) (left) and the average episodic return (right) over number of training steps. The agent stabilizes around a return of +5 after 200,000 steps of training.</p>
+<p class="cap">Average episode length (number of propulsive maneuvers) and average episodic return over training steps. The agent stabilizes around a return of +5 after 200,000 steps of training.</p>
 <figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_2993bc0429fb432699aadf033f971d08~mv2.png"><img src="https://static.wixstatic.com/media/84da68_2993bc0429fb432699aadf033f971d08~mv2.png" alt="PPO agent action selection frequency" loading="lazy" decoding="async"></a><figcaption>Action-use space: the average number of times an action is used across a maneuver. In line with the goal to reduce fuel consumption, the agent mostly uses actions close to 0 (no propulsive maneuvers).</figcaption></figure>
 <figure class="plain"><a class="zoom" href="https://static.wixstatic.com/media/84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png"><img src="https://static.wixstatic.com/media/84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png" alt="Comparison of traditional and RL based methods" loading="lazy" decoding="async"></a><figcaption>Comparison of traditional and RL based methods.</figcaption></figure>
 

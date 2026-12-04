@@ -3272,3 +3272,23 @@ Owner notes (retro matte, not AI-looking): visual direction unchanged; the new b
 Beyond the critique: tighter running head on phones (smaller project title and lede, less space around facts). With 16:9 stubs at 390x844 the first picture moved up on every project page: aerobraking 719 to 524 px, sysid 867 to 757, others by 66 to 203 px.
 Verification: build clean; tools/check.py rc=0, no failures, including the new GIF pass (phone, phone reduced motion, desktop reduced motion) and Forward/Back; tools/focus_check.py OK; probes: no sideways scroll at 320-1366 on seven pages, keyboard on the GIF button, Hasselhoff text visible without JS. Viewed aerobraking, Hasselhoff, tethered, Raftar, Projects and Home phone renders, Home tablet dark, tricycle desktop paused. Web fonts, real images and GIFs, real phones and the live site were not tested.
 Next attack: owner blockers (video, snake and ARGUS substance, roles, software list, local media and resume), the long single-column Setup and Method prose on aerobraking, the Hasselhoff drawing if a real thruster layout is available.
+
+## 2026-12-04: cycle 256 response (designer)
+Fixed:
+- 1 Aerobraking orbit drawing redrawn: planet at a focus (off-centre), four ellipses sharing one periapsis inside the dashed atmosphere, apoapsis shrinking; geometry computed in _orbits() and mirrored in tools/make_og.py. Stray dashed line removed, label moved. Fallback caption "Drawing · not to scale", card caption "Aerobraking · not to scale", accessible label rewritten, og.png regenerated, ?v=256.
+- 6 FEA caption has no positions ("Frame deformation in static, 3g bump and 2g torsional loading."); the three alts are now neutral ("first/second/third of three load cases") because caption order and old alts disagreed and the images cannot be seen. Markup order unchanged. Aerobraking training and Hasselhoff captions lost "(left)/(right)/side by side". Owner: say which FEA image is which load case.
+- 7 Raftar: "for the RFR23, the team's first electric car" and "to a podium at Formula Bharat 2023"; no dangling "that".
+- 8 Tricycle: knee GIFs moved under the range-of-motion paragraph in Pedaling mechanism, above the drawing; page now leads with the goal list. GIFs are lazy there.
+- 12 Plate labels 18 viewBox units at 620px and below (13.3 px at 390, 10.7 px at 320; were 11.9 / 9.5). The larger size clipped Hasselhoff's "IR target", now centred under the target.
+- 13 Snake blurb starts "Implemented ..."; tether blurb "Two CubeSats on a 500 m tether, meant to drag debris out of orbit ..." (aim kept, no result claimed).
+- 14 Projects thumbnail rows give the stamp its own line; below 360px the number/stamp/subject block spans under the thumbnail so the Raftar stamp stays on one line at 320.
+Declined:
+- 8 (part) moving the mind map under the flowchart sentence: the image cannot be seen here, so it may not be that flowchart; it stays after the goal list. A whole-vehicle render as lead: owner (the unused-on-page Projects thumbnail may or may not be one).
+- 12 (part) caption-size labels: 18 units rather than more, to keep labels clear of the shapes at this layout.
+- 2 video, 3 snake and ARGUS substance, 4 team roles, 9 languages and software, 10 numbers and system names: owner facts; nothing invented, no placeholders.
+- 5 local media, resume.pdf, image dimensions: no files in the repo.
+- 11 equation and table text: source not in the repo; transcribing unseen images would be invention.
+Owner notes (retro matte, not AI-looking): visual direction unchanged.
+Beyond the critique: tools/check.py gained a drawing pass (plate labels inside the drawing and not overlapping each other, Projects stamps on one line; 320, 390, 620, 621, 1366). Its GIF pass now targets the GIF figure rather than the first figure.
+Verification: build clean; tools/check.py rc=0, 230 OK lines, no failures; tools/focus_check.py OK. Viewed og.png, Home (phone dark, tablet dark, desktop), Projects (phone, 320), tricycle phone, tethered tablet, four drawings at 320, paused synthetic GIF. Web fonts, real images and GIFs, real phones and the live site were not tested.
+Next attack: owner blockers (video, snake and ARGUS substance, roles, software list, FEA image order, local media and resume), drawing labels still below caption size at 320, ARGUS emptiness at tablet.

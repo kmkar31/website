@@ -15,6 +15,7 @@ placeholder (screenshots stub-*.png) so image layout, order and the lightbox can
 be checked, at 320, 340, phone, 621 (narrow tablet) and desktop widths.
 A transparent-PNG pass covers equation images (fitted overlay, actual size,
 browser Back, failed-load links) at several image shapes.
+A drawing pass checks that plate labels do not clip or collide and Projects stamps stay on one line.
 A synthetic animated GIF covers the Pause/Play control, with and without reduced motion.
 Another pass sets a 32px browser default font size and checks for overflow. Placeholders say nothing about photo quality or true aspect ratios.
 """
@@ -183,7 +184,7 @@ def gif_pass(b):
         flags = []
         def state(): return pg.evaluate("[...document.querySelectorAll('.gif-toggle')].map(x => [x.textContent, x.getBoundingClientRect().height, x.getBoundingClientRect().width])"), pg.evaluate(pixel)
         def middle(): 
-            png = pg.locator(".project figure").first.locator("canvas.still, img").locator("visible=true").screenshot()
+            png = pg.locator('.project figure:has(img[src$=".gif"])').first.locator("canvas.still, img").locator("visible=true").screenshot()
             return png
         btn, still = state()
         want = "Play" if motion == "reduce" else "Pause"
@@ -193,6 +194,7 @@ def gif_pass(b):
             pg.click(".gif-toggle >> nth=0"); pg.wait_for_timeout(100)
         a = middle(); pg.wait_for_timeout(150); c = middle(); pg.wait_for_timeout(130); e = middle()
         if not (a == c == e): flags.append("paused picture still changes")
+        pg.locator('.project figure:has(img[src$=".gif"])').first.scroll_into_view_if_needed()
         pg.screenshot(path=os.path.join(OUT, f"gif-paused-{vp}-{motion}.png"))
         pg.click(".gif-toggle >> nth=0"); pg.wait_for_timeout(100)
         seen = set()
@@ -200,6 +202,24 @@ def gif_pass(b):
         if len(seen) < 2: flags.append("playing picture does not animate")
         if state()[0][0][0] != "Pause": flags.append("label after Play wrong")
         print(f"[gif/{vp}/{motion}] assistive-tricycle: " + ("OK" if not flags else " || ".join(flags)))
+        ctx.close()
+
+def plate_pass(b):
+    # drawing labels stay inside their plate and clear of each other; stamps on Projects stay on one line
+    pages = sorted(os.path.basename(f) for f in glob.glob(os.path.join(SITE, "*.html")))
+    for w in (320, 390, 620, 621, 1366):
+        ctx = b.new_context(viewport={"width": w, "height": 844})
+        ctx.route("**/*", stub_route)
+        pg = ctx.new_page(); flags = []
+        for n in pages:
+            pg.goto("file://" + os.path.join(SITE, n)); pg.wait_for_timeout(150)
+            flags += pg.evaluate("""(n) => { const bad = []; document.querySelectorAll('figure.plate svg').forEach(s => { const q = s.getBoundingClientRect();
+                const t = [...s.querySelectorAll('text')].map(e => [e.textContent, e.getBoundingClientRect()]);
+                t.forEach(([a, r], i) => { if (r.left < q.left - .5 || r.right > q.right + .5 || r.top < q.top - .5 || r.bottom > q.bottom + .5) bad.push(n + ' label outside drawing: ' + a);
+                  t.slice(i + 1).forEach(([c, u]) => { if (r.left < u.right && u.left < r.right && r.top < u.bottom && u.top < r.bottom) bad.push(n + ' labels overlap: ' + a + ' / ' + c); }); }); });
+              if (n === 'projects.html') document.querySelectorAll('.row .stamp').forEach(e => { if (e.offsetHeight > 30) bad.push('stamp wraps: ' + e.textContent); });
+              return bad; }""", n)
+        print(f"[plates/{w}] labels and stamps: " + ("OK" if not flags else " || ".join(flags)))
         ctx.close()
 
 def big_font_pass(b):
@@ -300,5 +320,6 @@ with sync_playwright() as p:
     big_font_pass(b)
     transparent_pass(b)
     gif_pass(b)
+    plate_pass(b)
     b.close()
 print("screenshots in", OUT)

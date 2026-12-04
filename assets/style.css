@@ -156,7 +156,7 @@ h3{font-size:1.3rem}
 .plate figcaption{margin:0;padding:8px 12px;background:var(--bg);border-top:1px solid var(--ink)}
 .plate figcaption{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
 .plate figcaption b{font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
-@media (max-width:620px){.plate svg{font-size:16px}}
+@media (max-width:620px){.plate svg{font-size:18px}}
 
 /* about */
 .section.about .timeline,.section.about>h2{max-width:760px}
@@ -328,6 +328,8 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .tags .stamp~.kinds{display:block}
   .tags .here~.stamp{display:block}
   .tags .stamp.s-raftar{letter-spacing:.01em}
+  /* beside a thumbnail the stamp takes its own line, so it is not squeezed into two */
+  .row.has-thumb:not(.no-thumb) .tags .stamp{display:block;max-width:100%}
   .tags .here{display:inline-block;margin:0 0 8px}
   .pager{grid-template-columns:1fr}
   .pager .next{text-align:left}
@@ -344,7 +346,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .section-head{flex-wrap:wrap}
   .footer-inner{flex-direction:column;align-items:flex-start}
 }
-@media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
+@media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}.row.has-thumb:not(.no-thumb) .thumb{grid-row:auto}.row.has-thumb:not(.no-thumb) .tags{grid-column:1/-1}}
 /* em query: a large default font makes the wrapped header tall, so let it scroll away */
 @media (max-width:19.9em){.site-header{position:static}}
 /* print: always the light sheet, whatever theme is on screen */

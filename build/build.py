@@ -75,7 +75,7 @@ PROJECTS = [
 """,
   body=f"""
 <p>Raftar Formula Racing, the FSAE team of IIT Madras, designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
-<p>I modeled, designed and manufactured the suspension and brakes for that first electric car, the RFR23. In my senior year I captained the team to that podium.</p>
+<p>I modeled, designed and manufactured the suspension and brakes for the RFR23, the team&rsquo;s first electric car. In my senior year I captained the team to a podium at Formula Bharat 2023.</p>
 <p>Read more on the <a href="https://www.raftariitm.com/" target="_blank" rel="noopener">Raftar Formula Racing website</a>.</p>
 """),
  dict(slug="hasselhoff-submarine", title="Hasselhoff Submarine",
@@ -83,7 +83,7 @@ PROJECTS = [
   desc="A mini submarine with four BLDC thrusters and a joystick remote: the player has 99 seconds to drive it onto an IR target.",
   lead=f"""
 {row(fig("84da68_c24e062c23de44129b5ec12fadd6e607~mv2.webp", alt="The Hasselhoff submarine"), fig("84da68_ffefc35738fe40f5a4bca7df529d1fd3~mv2.webp", alt="Remote controller for the Hasselhoff submarine"))}
-<p class="cap">The submarine and its remote control, side by side.</p>
+<p class="cap">The submarine and its remote control.</p>
 """,
   body=f"""
 <p>The Hasselhoff Bot is a small, steerable submarine that gives the player 99 seconds to explore an underwater environment in search of an IR beam mounted on the bottom of the tank. It is named for David Hasselhoff's cameo in the 2004 SpongeBob Movie, where he is the last "vehicle" that carries SpongeBob and Patrick back to Bikini Bottom.</p>
@@ -129,7 +129,7 @@ PROJECTS = [
 <h3>Training</h3>
 <p>After training the PPO agent over 1.1 million steps (where each step is an action applied at the apoapsis, a subsequent drag passage and finally a return to the new apoapsis) with a batch size of 512 steps, the trained agent returned an average episodic reward of +5 with a terminal error of 8.4 km.</p>
 {row(fig("84da68_65c1b9f82d1540bc88334b9aa0353d12~mv2.png", alt="PPO agent episode length over training steps"), fig("84da68_2b92e643d56c4d3b9b831220e5c674b5~mv2.png", alt="PPO agent average episodic return over training steps"))}
-<p class="cap">Average episode length (number of propulsive maneuvers) (left) and the average episodic return (right) over number of training steps. The agent stabilizes around a return of +5 after 200,000 steps of training.</p>
+<p class="cap">Average episode length (number of propulsive maneuvers) and average episodic return over training steps. The agent stabilizes around a return of +5 after 200,000 steps of training.</p>
 {fig("84da68_2993bc0429fb432699aadf033f971d08~mv2.png", "Action-use space: the average number of times an action is used across a maneuver. In line with the goal to reduce fuel consumption, the agent mostly uses actions close to 0 (no propulsive maneuvers).", "PPO agent action selection frequency")}
 {fig("84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png", "Comparison of traditional and RL based methods.", "Comparison of traditional and RL based methods", "plain")}
 """),
@@ -178,9 +178,7 @@ PROJECTS = [
  dict(slug="assistive-tricycle", title="Design of an Assistive Tricycle",
   thumb="84da68_05d5033f23aa415484de4567ce426e30~mv2.png", page_title="Assistive Tricycle",
   desc="A tricycle for riders with one working leg, designed for 12 km/h on an elliptical four-bar path, checked with ANSYS FEA.",
-  lead=f"""
-{row(fig("84da68_b99313c890554ddeb385961db61fb0d3~mv2.gif", "Knee ROM with a circular sprocket mechanism", "Circular mechanism knee angle range"), fig("84da68_c2791845e11147b8b6adb5e2f6066969~mv2.gif", "Knee ROM with the proposed elliptical mechanism", "Elliptical mechanism knee angle range"))}
-""",
+  lead="",
   body=f"""
 <p>The goal is a tricycle for people with lower-limb disabilities who have full function in only one leg. It has to:</p>
 <ol>
@@ -194,6 +192,7 @@ PROJECTS = [
 <h2>Pedaling mechanism</h2>
 <p>A design flowchart analysis showed that the pedaling mechanism mattered most.</p>
 <p>Indian anthropometric data and user studies gave the maximum knee force and range of motion. Traditional circular sprockets exceed the knee&rsquo;s range of motion (ROM), which can cause discomfort. The answer was an elliptical pedaling mechanism built on a four-bar linkage.</p>
+{row(fig("84da68_b99313c890554ddeb385961db61fb0d3~mv2.gif", "Knee ROM with a circular sprocket mechanism", "Circular mechanism knee angle range"), fig("84da68_c2791845e11147b8b6adb5e2f6066969~mv2.gif", "Knee ROM with the proposed elliptical mechanism", "Elliptical mechanism knee angle range"))}
 <!--plate-->
 <p>A grid search tuned the four-bar link lengths within Grashof&rsquo;s criterion. A sprocket ratio of 2 brought the required force down to acceptable levels. The cadence is slightly faster than with a circular mechanism but stays within user study parameters.</p>
 <h2>Seat and flywheel</h2>
@@ -201,8 +200,8 @@ PROJECTS = [
 <p>With only one leg pedaling, a flywheel built into the mechanism releases stored energy during the latter half of the pedaling cycle.</p>
 <h2>Strength checks</h2>
 <p>ANSYS FEA simulations put all components through fatigue, 3g bump and 2g torsional loading. The parts were then assembled in Autodesk Inventor, and production and assembly drawings were prepared.</p>
-{row(fig("84da68_f4c07fc4120945f79eb0202dc25ff55f~mv2.jpg", alt="FEA of the frame in 3g bump loading"), fig("84da68_56c3a8aea23f456bb6afb1afa16f520a~mv2.jpg", alt="FEA of the frame in static loading"), fig("84da68_63b44453b60d4b4284c1febb4993a751~mv2.jpg", alt="FEA of the frame in 2g torsional loading"))}
-<p class="cap">Deformation of the frame under static (left), 3g bump (center) and 2g torsional loading (right) respectively.</p>
+{row(fig("84da68_f4c07fc4120945f79eb0202dc25ff55f~mv2.jpg", alt="FEA deformation of the frame, first of three load cases"), fig("84da68_56c3a8aea23f456bb6afb1afa16f520a~mv2.jpg", alt="FEA deformation of the frame, second of three load cases"), fig("84da68_63b44453b60d4b4284c1febb4993a751~mv2.jpg", alt="FEA deformation of the frame, third of three load cases"))}
+<p class="cap">Frame deformation in static, 3g bump and 2g torsional loading.</p>
 {row(fig("84da68_fe921c32beae496d840313b6092b718f~mv2.jpg", alt="FEA of the rear sprocket adapter: deformation"), fig("84da68_e3bc0775e7db4eab8ceca22bc1747f54~mv2.jpg", alt="FEA of the rear sprocket adapter: stress"))}
 <p class="cap">Deformation and stress on the rear sprocket adapter. The sprocket adapter performs three functions: it acts as a rear brake rotor, it transmits power from the rear sprocket to the driveshafts, and it also acts as a flywheel.</p>
 """),
@@ -221,16 +220,23 @@ def _snake():
     j="".join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="7" class="paper"/>' for x,y in pts)
     return f'{seg}{j}<path d="M40 176h425" class="dash"/><path d="M455 170l10 6-10 6" />'
 def _orbits():
-    es="".join(f'<ellipse cx="{205+k*0:.0f}" cy="100" rx="{rx}" ry="{ry}" class="{"acc" if k==0 else ""}"/>' for k,(rx,ry) in enumerate([(170,78),(138,64),(110,52),(86,42)]))
-    return f'<circle cx="240" cy="100" r="30" class="paper"/><circle cx="240" cy="100" r="42" class="dash"/>{es.replace("205","240")}'
+    """Planet at a focus; every orbit shares one periapsis inside the atmosphere and drag pulls the apoapsis in."""
+    focus, peri = 140, 102
+    rp = focus - peri
+    es = ""
+    for k, apo in enumerate((380, 320, 265, 220)):
+        a = (apo - peri) / 2                      # semi-major axis
+        b = math.sqrt(rp * (2 * a - rp))          # semi-minor axis for that periapsis
+        es += f'<ellipse cx="{peri+a:g}" cy="100" rx="{a:g}" ry="{b:.1f}"{" class=\"acc\"" if k == 0 else ""}/>'
+    return f'<circle cx="{focus}" cy="100" r="30" class="paper"/><circle cx="{focus}" cy="100" r="42" class="dash"/>{es}'
 PLATES = {
  "snake-robots": (_snake(), "Schematic of a modular snake robot in a serpentine gait. Module count is illustrative.", "Eight joined modules following a sine-wave body shape"),
  "quadrotor-landing": ('<circle cx="240" cy="100" r="70" class="dash"/><circle cx="240" cy="100" r="3" class="fill"/><text x="232" y="122" text-anchor="end">origin</text><rect x="283" y="46" width="30" height="30" class="paper acc" transform="rotate(35 298 61)"/><path d="M80 40l70 38 80 20" class="dash"/><path d="M70 40h20M80 30v20" class="thick"/><text x="20" y="22">start (random)</text><path d="M240 100h70" /><text x="318" y="104">r = 0.8 m</text>',
    "Top view of the test: the Tumbller drives a 0.8 m circle at 0.38 m/s while the CrazyFlie flies from a random start to the origin and then tracks it.", "Circular platform path with a quadrotor approaching from a random start"),
- "hasselhoff-submarine": ('<rect x="170" y="50" width="140" height="100" rx="40" class="paper"/><circle cx="150" cy="60" r="16" class="acc"/><circle cx="330" cy="60" r="16" class="acc"/><circle cx="150" cy="140" r="16" class="acc"/><circle cx="330" cy="140" r="16" class="acc"/><circle cx="415" cy="100" r="26" class="dash"/><circle cx="415" cy="100" r="10"/><circle cx="415" cy="100" r="2" class="fill"/><path d="M315 100H378" class="dash"/><text x="170" y="176">4 thrusters</text><text x="388" y="148">IR target</text>',
+ "hasselhoff-submarine": ('<rect x="170" y="50" width="140" height="100" rx="40" class="paper"/><circle cx="150" cy="60" r="16" class="acc"/><circle cx="330" cy="60" r="16" class="acc"/><circle cx="150" cy="140" r="16" class="acc"/><circle cx="330" cy="140" r="16" class="acc"/><circle cx="415" cy="100" r="26" class="dash"/><circle cx="415" cy="100" r="10"/><circle cx="415" cy="100" r="2" class="fill"/><path d="M315 100H378" class="dash"/><text x="170" y="176">4 thrusters</text><text x="415" y="148" text-anchor="middle">IR target</text>',
    "Schematic, layout not to scale. Two thrusters move it in the plane, two control depth.", "Submarine seen from above with four thrusters, heading for a target ring"),
- "aerobraking-drl": (_orbits()+'<text x="352" y="36">46 orbits</text><path d="M240 100H410" class="dash"/>',
-   "Each pass through the upper atmosphere shrinks the orbit. The agent picks the burns that bring it to the target in 46 orbits.", "Nested orbits shrinking around a planet"),
+ "aerobraking-drl": (_orbits()+'<text x="372" y="36">46 orbits</text>',
+   "Each pass through the upper atmosphere shrinks the orbit. The agent picks the burns that bring it to the target in 46 orbits.", "Elliptical orbits around an off-centre planet, sharing one low point in the atmosphere while the far side shrinks"),
  "tethered-nanosatellite": ('<path d="M-60 330 A360 360 0 0 1 540 330" class="paper"/><text x="240" y="192" text-anchor="middle">Earth</text><rect x="224" y="108" width="32" height="26" class="paper"/><text x="266" y="126">3U</text><rect x="233" y="20" width="14" height="14" class="paper"/><text x="256" y="32">1U</text><path d="M240 34V108"/><path d="M206 34h20M206 108h20M216 34V108" class="dash"/><text x="262" y="76">500 m tether</text>',
    "A 3U and a 1U CubeSat joined by a 500 m tether, orbiting together. Not to scale: at their true size beside a 500 m tether, both satellites would be too small to see in this drawing.", "Two satellites linked by a long tether above the Earth"),
  "assistive-tricycle": ('<circle cx="170" cy="100" r="62" class="dash"/><ellipse cx="320" cy="100" rx="80" ry="48" class="acc thick"/><circle cx="170" cy="100" r="3" class="fill"/><circle cx="320" cy="100" r="3" class="fill"/><text x="116" y="186">circular</text><text x="274" y="186">elliptical</text>',
@@ -239,7 +245,7 @@ PLATES = {
 def feature_thumb(p):
     """Home's first row: the project's real lead image; the line drawing takes over if it cannot load."""
     src = re.search(r'<img src="([^"]+)"', p["lead"]).group(1)
-    return f'<span class="thumb plate-thumb plate has-photo" data-cap="Drawing &middot; orbits"><img src="{src}" alt="" decoding="async"><svg viewBox="0 0 480 200" aria-hidden="true">{PLATES[p["slug"]][0]}</svg></span>'
+    return f'<span class="thumb plate-thumb plate has-photo" data-cap="Drawing &middot; not to scale"><img src="{src}" alt="" decoding="async"><svg viewBox="0 0 480 200" aria-hidden="true">{PLATES[p["slug"]][0]}</svg></span>'
 
 def plate(slug):
     svg, cap, label = PLATES[slug]
@@ -247,7 +253,7 @@ def plate(slug):
 
 # ---------------------------------------------------------------- redesign layout
 META = {
- "snake-robots": dict(teaser="Compliant gaits for crossing unknown terrain", tags=["Robotics", "Controls"], tldr="Compliant, gait-based controllers I implemented on modular snake robots in CMU's Biorobotics Lab so they can cross unknown terrain.",
+ "snake-robots": dict(teaser="Compliant gaits for crossing unknown terrain", tags=["Robotics", "Controls"], tldr="Implemented compliant, gait-based controllers on modular snake robots in CMU's Biorobotics Lab, so they can cross unknown terrain.",
    results=[("Lab", "CMU Biorobotics Lab"), ("Advisor", "Prof. Howie Choset")]),
  "argus-mission": dict(teaser="Aims to find its position from pictures of the Earth", tags=["Space"], tldr="A nanosatellite mission that aims to work out where it is in low Earth orbit from pictures of the Earth.",
    results=[("Approach", "Visual orbit determination"), ("Orbit", "LEO")]),
@@ -259,7 +265,7 @@ META = {
    stamp="Time allowed: 99 s", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
  "aerobraking-drl": dict(teaser="Reaches its target in 46 orbits", tags=["Space", "Controls"], tldr="Trained a PPO agent to pick the burns for an aerobraking orbit insertion, then checked its inputs on a physics simulator.",
    stamp="46 orbits to target", results=[("Orbits to target", "46"), ("Training terminal error", "8.4 km"), ("Training", "1.1M steps")]),
- "tethered-nanosatellite": dict(teaser="500 m of tether against space debris", tags=["Space", "Controls"], tldr="A project that aims to show two tethered CubeSats using Earth's magnetic field to drag debris out of orbit.",
+ "tethered-nanosatellite": dict(teaser="500 m of tether against space debris", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, meant to drag debris out of orbit using Earth's magnetic field.",
    stamp="500 m of tether", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
  "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Controls", "Robotics"], tldr="A physics-based quadrotor model with four unknown constants, which I fitted from hover and sinusoidal-rotation tests.",
    results=[("Unknowns", "4 coefficients"), ("Tests", "Hover and sinusoidal rotation")]),
@@ -277,7 +283,7 @@ MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="cu
 def chips(tags): return "".join(f'<span class="chip">{t}</span>' for t in tags)
 
 BASE = "https://kmkar31.github.io/website/"
-OG = BASE + "assets/og.png?v=249"
+OG = BASE + "assets/og.png?v=256"
 PAGES = []
 
 LIGHTBOX = '<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden><button type="button" aria-label="Close image" class="lb-close">&times;</button><div class="lb-box"><img alt=""></div><div class="lb-bar" hidden><button type="button" class="lb-size">Actual size</button><span class="lb-hint" hidden>Drag or scroll to see the rest</span></div></div>'
@@ -703,7 +709,7 @@ h3{font-size:1.3rem}
 .plate figcaption{margin:0;padding:8px 12px;background:var(--bg);border-top:1px solid var(--ink)}
 .plate figcaption{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
 .plate figcaption b{font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
-@media (max-width:620px){.plate svg{font-size:16px}}
+@media (max-width:620px){.plate svg{font-size:18px}}
 
 /* about */
 .section.about .timeline,.section.about>h2{max-width:760px}
@@ -875,6 +881,8 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .tags .stamp~.kinds{display:block}
   .tags .here~.stamp{display:block}
   .tags .stamp.s-raftar{letter-spacing:.01em}
+  /* beside a thumbnail the stamp takes its own line, so it is not squeezed into two */
+  .row.has-thumb:not(.no-thumb) .tags .stamp{display:block;max-width:100%}
   .tags .here{display:inline-block;margin:0 0 8px}
   .pager{grid-template-columns:1fr}
   .pager .next{text-align:left}
@@ -891,7 +899,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .section-head{flex-wrap:wrap}
   .footer-inner{flex-direction:column;align-items:flex-start}
 }
-@media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
+@media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}.row.has-thumb:not(.no-thumb) .thumb{grid-row:auto}.row.has-thumb:not(.no-thumb) .tags{grid-column:1/-1}}
 /* em query: a large default font makes the wrapped header tall, so let it scroll away */
 @media (max-width:19.9em){.site-header{position:static}}
 /* print: always the light sheet, whatever theme is on screen */
