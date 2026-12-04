@@ -57,7 +57,8 @@ PROJECTS = [
 <h2>Landing on a moving deck</h2>
 <p>Existing autopilots can manage stable environments, but they falter in wind and on unstable landing platforms, and then need a human to step in. This project built an algorithm to land a quadrotor (the CrazyFlie) on a two-wheeled platform (the Tumbller) while the latter follows a trajectory, mimicking the difficulties of landing on a ship in rough seas.</p>
 <h2>Search, then land</h2>
-<p>The controller divided the CrazyFlie's maneuver into two phases: the search and land phase. Each phase operated an individual high-level model predictive controller to track the landing platform. Selecting the appropriate phase and generating the objectives was handled by a finite state machine. A secondary disturbance-rejection controller was implemented on the Tumbller to implement trajectory-following. The CrazyFlie was sent the Tumbller's position as it drove. Since the trajectory was not made known to the CrazyFlie in advance, a "trajectory-prediction" subroutine was built in, allowing the CrazyFlie to make anticipatory maneuvers.</p>
+<p>The CrazyFlie&rsquo;s maneuver had two phases, search and land, each with its own high-level model predictive controller to track the landing platform. A finite state machine picked the phase and set its objectives.</p>
+<p>On the Tumbller, a second controller handled disturbance rejection so it could follow its trajectory. The CrazyFlie was sent the Tumbller&rsquo;s position as it drove, but not the trajectory in advance, so a trajectory-prediction routine let it maneuver in anticipation.</p>
 <!--plate-->
 <h2>Two pads</h2>
 <p>The control algorithm was tested with two landing pads mounted on the Tumbller, a smaller and a larger one.</p>
@@ -114,17 +115,18 @@ PROJECTS = [
 <h2>The problem</h2>
 <p>Aerobraking uses a planet&rsquo;s atmosphere to bring a spacecraft from a hyperbolic interplanetary path into a target elliptical orbit, one drag passage at a time through the periapsis (the orbit&rsquo;s near point); further burns then lift the periapsis back out. Current methods rely on human decisions and continuous ground station monitoring, both slowed by interplanetary distances. This project uses a Proximal Policy Optimization (PPO) agent for lightweight control onboard, aiming to aerobrake faster and on less fuel.</p>
 <h2>Setup</h2>
-<p>This project builds off work done by <a href="http://dx.doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a> to develop an aerobraking agent simulating the Mars Odyssey orbit insertion mission. The spacecraft's state is depicted by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of &Delta;V's that can be applied at each apoapsis. Negative actions lower the periapsis, increasing drag, while positive actions raise it, decreasing drag.</p>
+<p>This project builds off work done by <a href="https://doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a> to develop an aerobraking agent simulating the Mars Odyssey orbit insertion mission. The spacecraft's state is depicted by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of &Delta;V's that can be applied at each apoapsis. Negative actions lower the periapsis, increasing drag, while positive actions raise it, decreasing drag.</p>
 <p class="mono-block" role="group" aria-label="Action space"><span>A =</span> [&minus;1.0, &minus;0.5, &minus;0.3, &minus;0.2, &minus;0.1, &minus;0.05, 0, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0]</p>
 <p>Every aerobraking episode begins with an initial apoapsis radius of 10038 km. The episode terminates when one of three conditions occurs: (a) the spacecraft attains or surpasses the target apoapsis radius of 4906 km, (b) the periapsis altitude falls below 85 km, below which it is bound to crash into the planet's surface, or (c) the periapsis altitude exceeds 135 km, beyond which atmospheric drag is negligible.</p>
-{fig("84da68_145f9899d7964da680e9f15253708b4f~mv2.png", "A neural network based system model used to model spacecraft physics. The model was found to be accurate to within 1 km of the physics based model. The red lines represent the physics based model and the green lines represent the NN model.", "Neural network based state-space model")}
 <h2>Method</h2>
-<p>Falcone et al. simulated their agent on a high-fidelity physics-based simulator. Due to the complex physics involved, the authors required a training time of 1 week on a 50 core cluster. To reduce training time, a neural network based system model was trained on the results of the physics based simulator. The trained model was accurate to within 1 km of the physics-based results. Inputs found on this model still reached the target on the physics simulator.</p>
+<p>Falcone et al. simulated their agent on a high-fidelity physics-based simulator. Due to the complex physics involved, the authors required a training time of 1 week on a 50 core cluster. To reduce training time, a neural network based system model was trained on the results of the physics based simulator. The trained model was accurate to within 1 km of the physics-based results.</p>
+{fig("84da68_145f9899d7964da680e9f15253708b4f~mv2.png", "A neural network based system model used to model spacecraft physics. The red lines represent the physics based model and the green lines represent the NN model.", "Neural network based state-space model")}
 <p>The most important part of a reinforcement learning based solution is the reward formulation. A combination of a continuous and terminal reward function was used to provide the agent with continuous feedback. The agent is penalized on the normalized distance to the target and the magnitude of the action used.</p>
 {row(fig("84da68_5c0cf947947a4c6ba2791e7929a9c20f~mv2.png", alt="Equation for the continuous reward, given at every step: a penalty on the normalized distance to the target apoapsis and on the magnitude of the action used", cls="plain"), fig("84da68_01116cd2a7d14a4fa1a629570e846f90~mv2.png", alt="Equation for the terminal reward, given when the episode ends (the three termination conditions listed under Setup)", cls="plain"))}
 <p>The policy was represented by a neural network with 4 hidden layers and 512 hidden neurons per layer. The policy took the current state as input and gave the softmax-probabilities of each action in the action space. An action was randomly sampled weighted by these probabilities and applied on the system. Policy updates were clipped to 0.2 to maintain the sampling assumptions.</p>
 <h2>Result</h2>
 <p class="result-line">On the physics based simulator, the agent&rsquo;s inputs bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
+<p>Those inputs were found on the neural-network model of the physics and still reached the target on the simulator itself.</p>
 {fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "The PPO agent&rsquo;s inputs replayed on the physics based simulator.", "PPO agent validation over physics based simulator")}
 <h3>Training</h3>
 <p>After training the PPO agent over 1.1 million steps (where each step is an action applied at the apoapsis, a subsequent drag passage and finally a return to the new apoapsis) with a batch size of 512 steps, the trained agent returned an average episodic reward of +5 with a terminal error of 8.4 km.</p>
@@ -158,13 +160,14 @@ PROJECTS = [
   thumb="84da68_723a55c38d2b4c018aaa96108c047e1b~mv2.png", page_title="Grey-box System Identification",
   desc="A physics-based quadrotor model with four unknown coefficients, fitted from hover and sinusoidal-rotation flight tests.",
   lead=f"""
-{row(fig("84da68_b6c64d60aa0c44b19ef20fe814c32e4e~mv2.png", alt="Translational dynamics", cls="plain"), fig("84da68_72654718edb04cd1924bca0ff0f755df~mv2.png", alt="Rotational dynamics", cls="plain"))}
-<p class="cap">Physics-based symbolic system model. V represents the system bus voltage and the P's are individual %PWM inputs to the rotors. The coefficients C<sub>t</sub>, C<sub>roll</sub>, C<sub>pitch</sub> and C<sub>yaw</sub> have to be estimated using data-driven methods.</p>
+<p>The objective of this project is to create a model of a quadrotor that calculates displacement in the global frame based on local rotation angles and rotor power input. By applying propeller theory, 3D rotation theory, and Lagrangian mechanics, a system model is constructed, requiring the estimation of four constants representing gains along the three rotations and thrust.</p>
+{fig("84da68_6df0228202e74535a5f452c999309ba2~mv2.png", "Local and global frames of reference in a quadrotor", "Quadrotor axis system")}
 """,
   body=f"""
-<p>The objective of this project is to create a model of a quadrotor that calculates displacement in the global frame based on local rotation angles and rotor power input. By applying propeller theory, 3D rotation theory, and Lagrangian mechanics, a system model is constructed, requiring the estimation of four constants representing gains along the three rotations and thrust.</p>
 <p>A model built only from physics assumes an ideal interaction between system and environment that rarely exists, and can still be too heavy to compute. A model built only from recorded data can pick up relationships between variables that the physics does not support. Grey-box identification takes from both: build a symbolic physics-based model, then fit test data to it.</p>
-{fig("84da68_6df0228202e74535a5f452c999309ba2~mv2.png", "Local and global frames of reference in a quadrotor", "Quadrotor axis system")}
+<h2>The symbolic model</h2>
+{row(fig("84da68_b6c64d60aa0c44b19ef20fe814c32e4e~mv2.png", alt="Translational dynamics", cls="plain"), fig("84da68_72654718edb04cd1924bca0ff0f755df~mv2.png", alt="Rotational dynamics", cls="plain"))}
+<p class="cap">Physics-based symbolic system model. V represents the system bus voltage and the P's are individual %PWM inputs to the rotors. The coefficients C<sub>t</sub>, C<sub>roll</sub>, C<sub>pitch</sub> and C<sub>yaw</sub> have to be estimated using data-driven methods.</p>
 <h2>The tests</h2>
 <p>The three rotational coefficients are determined by commanding a sinusoidal rotation along a specific axis and recording the global displacements. The thrust coefficient is obtained by conducting a hover test and measuring the point at which the rotor thrust balances the drone's weight.</p>
 {row(fig("84da68_70750168931845fd892e43d1dc83aeea~mv2.png", alt="Thrust coefficient estimation"), fig("84da68_8ee9aca3e5634025b98b8b4e406feff2~mv2.png", alt="Roll coefficient estimation"))}
@@ -232,7 +235,7 @@ PLATES = {
  "aerobraking-drl": (_orbits()+'<text x="352" y="36">46 orbits</text><path d="M240 100H410" class="dash"/>',
    "Each pass through the upper atmosphere shrinks the orbit. The agent picks the burns that bring it to the target in 46 orbits.", "Nested orbits shrinking around a planet"),
  "tethered-nanosatellite": ('<path d="M-60 330 A360 360 0 0 1 540 330" class="paper"/><text x="240" y="192" text-anchor="middle">Earth</text><rect x="224" y="108" width="32" height="26" class="paper"/><text x="266" y="126">3U</text><rect x="233" y="20" width="14" height="14" class="paper"/><text x="256" y="32">1U</text><path d="M240 34V108"/><path d="M206 34h20M206 108h20M216 34V108" class="dash"/><text x="262" y="76">500 m tether</text>',
-   "A 3U and a 1U CubeSat joined by a 500 m tether, orbiting together. Not to scale: next to a true 500 m tether, neither satellite would be visible.", "Two satellites linked by a long tether above the Earth"),
+   "A 3U and a 1U CubeSat joined by a 500 m tether, orbiting together. Not to scale: at their true size beside a 500 m tether, both satellites would be too small to see in this drawing.", "Two satellites linked by a long tether above the Earth"),
  "assistive-tricycle": ('<circle cx="170" cy="100" r="62" class="dash"/><ellipse cx="320" cy="100" rx="80" ry="48" class="acc thick"/><circle cx="170" cy="100" r="3" class="fill"/><circle cx="320" cy="100" r="3" class="fill"/><text x="116" y="186">circular</text><text x="274" y="186">elliptical</text>',
    "Foot path of a circular crank (dashed) against the elliptical four-bar path (solid) used to keep the knee within its range of motion.", "Circle beside a wider ellipse"),
 }
@@ -280,7 +283,7 @@ BASE = "https://kmkar31.github.io/website/"
 OG = BASE + "assets/og.png?v=249"
 PAGES = []
 
-LIGHTBOX = '<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden><button type="button" aria-label="Close image" class="lb-close">&times;</button><div class="lb-box"><img alt=""></div></div>'
+LIGHTBOX = '<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden><button type="button" aria-label="Close image" class="lb-close">&times;</button><div class="lb-box"><img alt=""></div><div class="lb-bar" hidden><button type="button" class="lb-size">Actual size</button><span class="lb-hint" hidden>Drag or scroll to see the rest</span></div></div>'
 # Owner to supply, e.g. "Graduated May 2025; open to roles in ...". Renders nothing while empty.
 STATUS = ""
 
@@ -368,7 +371,7 @@ def row_item(p, first=False, eager=False, feature=False):
     stamp = f'<span class="stamp s-{p["slug"].split("-")[0]}">{m["stamp"]}</span>' if m.get("stamp") else ""
     if feature: t = feature_thumb(p)
     else: t = f'<span class="thumb"><img src="{img(p["thumb"])}" alt="" width="96" height="72"{"" if eager else " loading=\"lazy\""}></span>'
-    return f"""<li data-tags="{' '.join(x.lower() for x in m['tags'])}"><a class="row{' plate-row' if feature else ' has-thumb'}{' start' if first else ''}" href="{p['slug']}.html" aria-labelledby="rt-{p['slug']}" aria-describedby="rd-{p['slug']}">{t}<span><h3 id="rt-{p['slug']}">{html.escape(p['title'])}</h3><p>{html.escape(m['tldr'])}</p></span><span class="tags" id="rd-{p['slug']}"><b class="no" aria-hidden="true">{n:02d}</b>{'<span class="here">Start here</span>' if first else ''}{stamp}{' / '.join(m['tags'])}</span></a></li>"""
+    return f"""<li data-tags="{' '.join(x.lower() for x in m['tags'])}"><a class="row{' plate-row' if feature else ' has-thumb'}{' start' if first else ''}" href="{p['slug']}.html" aria-labelledby="rt-{p['slug']}" aria-describedby="rd-{p['slug']}">{t}<span><h3 id="rt-{p['slug']}">{html.escape(p['title'])}</h3><p>{html.escape(m['tldr'])}</p></span><span class="tags" id="rd-{p['slug']}"><b class="no" aria-hidden="true">{n:02d}</b>{'<span class="here">Start here</span>' if first else ''}{stamp}<span class="kinds">{' / '.join(m['tags'])}</span></span></a></li>"""
 
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
 
@@ -401,7 +404,7 @@ home = f"""
 </section>
 <!-- after the list in source so phones reach the projects first; the grid sets it beside the intro on wide screens -->
 <aside class="ledger" aria-label="Quick facts"><p class="ledger-h">For the record</p>
-<dl>{f'<div><dt>Status</dt><dd>{STATUS}</dd></div>' if STATUS else ''}<div><dt>Built</dt><dd>Pin-puller for a 3U CubeSat, 2022</dd></div><div><dt>Internships</dt><dd>Seagate, York University, Tube Investments</dd></div><div><dt>Toolbox</dt><dd>MPC, PPO, system ID, STM32, ANSYS</dd></div></dl></aside>
+<dl>{f'<div><dt>Status</dt><dd>{STATUS}</dd></div>' if STATUS else ''}<div><dt>Internships</dt><dd>Seagate, York University, Tube Investments</dd></div><div><dt>At York, 2022</dt><dd>Pin-puller for a 3U CubeSat</dd></div><div><dt>Toolbox</dt><dd>MPC, PPO, system ID, STM32, ANSYS</dd></div></dl></aside>
 </div>
 """
 page("index.html", "Karthik Karumanchi | Control of Robots and Spacecraft",
@@ -515,8 +518,11 @@ for i, p in enumerate(PROJECTS):
 </section>
 """
     page(p["slug"] + ".html", f"{p['title']} | {SITE}", p["desc"], body, "projects",
-         ld={"@context": "https://schema.org", "@type": "CreativeWork", "name": p["title"], "description": p["desc"],
-             "url": BASE + p["slug"] + ".html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": BASE}})
+         ld={"@context": "https://schema.org", "@graph": [
+             {"@type": "CreativeWork", "name": p["title"], "description": p["desc"],
+              "url": BASE + p["slug"] + ".html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": BASE}},
+             {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": t, "item": u} for n, (t, u) in
+              enumerate([("Home", BASE), ("Projects", BASE + "projects.html"), (p["title"], BASE + p["slug"] + ".html")])]}]})
 
 page("404.html", "Page not found | Karthik Karumanchi", "This page does not exist. Back to the project index.",
      '<section class="page-head"><h1>That page doesn&rsquo;t exist.</h1><p class="lede" style="margin-top:16px">This page failed to land on the target.</p><p class="actions"><a class="btn" href="index.html">Back home</a></p></section>', "")
@@ -784,11 +790,17 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 .lightbox[hidden]{display:none}
 .lb-box{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;width:100%;height:100%;min-width:0;min-height:0}
 .lightbox img{max-height:100%;max-width:100%;background:#fff;border:2px solid #efe7d6}
-/* equations and tables: black ink that may be transparent, so always on white, at natural size, panned inside a box */
-.lightbox.plain{cursor:default}
-.lightbox.plain .lb-box{display:flex;overflow:auto;overscroll-behavior:contain;background:#fff}
-.lightbox.plain img{margin:auto;flex:none;max-width:1200px;max-height:none;border:0;padding:12px}
-.lightbox.plain .lb-box:focus-visible{outline-color:#e8a652;outline-offset:2px}
+/* equations and tables: black ink that may be transparent, so always on white. Opens fitted so the whole image shows;
+   "Actual size" turns the same white sheet into a box that pans */
+.lightbox.plain:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:60px 8px 12px;cursor:default}
+.lightbox.plain .lb-box{display:block;place-items:normal;flex:0 1 auto;width:fit-content;height:auto;max-width:100%;overflow:auto;overscroll-behavior:contain;background:#fff}
+.lightbox.plain img{display:block;border:0;padding:12px;width:auto;height:auto;max-width:min(1200px,calc(100vw - 16px));max-height:calc(100vh - 136px);max-height:calc(100dvh - 136px)}
+.lightbox.plain.zoomable img{cursor:zoom-in}
+.lightbox.plain.actual img{max-width:1200px;max-height:none;cursor:zoom-out}
+.lightbox.plain .lb-box:focus-visible,.lightbox.plain button:focus-visible{outline-color:#e8a652;outline-offset:2px}
+.lb-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;flex:none;color:#efe7d6;font:500 .9rem var(--sans)}
+.lb-bar[hidden],.lb-hint[hidden]{display:none}
+.lb-size{min-height:44px;padding:0 16px;border:2px solid #efe7d6;background:transparent;color:inherit;font:600 .95rem var(--sans);cursor:pointer}
 .lb-close{position:absolute;top:8px;right:12px;width:44px;height:44px;border:0;background:transparent;color:#efe7d6;font-size:2.4rem;cursor:pointer;line-height:1}
 
 @media (prefers-reduced-motion: reduce){
@@ -849,6 +861,11 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.has-thumb.no-thumb{grid-template-columns:minmax(0,1fr)}
   .row.has-thumb.no-thumb .tags{grid-column:1}
   .row .no{display:inline;margin-right:8px}
+  /* number and stamp share a line; the subject tags drop below the stamp */
+  .tags .stamp{display:inline-block;vertical-align:middle;max-width:calc(100% - 34px)}
+  .tags .stamp~.kinds{display:block}
+  .tags .here~.stamp{display:block}
+  .tags .stamp.s-raftar{letter-spacing:.01em}
   .tags .here{display:inline-block;margin:0 0 8px}
   .pager{grid-template-columns:1fr}
   .pager .next{text-align:left}
@@ -984,21 +1001,49 @@ js = r"""
   }
   var lb=d.getElementById('lightbox');
   if(lb){
-    var lbi=lb.querySelector('img'), box=lb.querySelector('.lb-box'), closeBtn=lb.querySelector('.lb-close'), opener=null, plain=false;
-    function close(){lb.hidden=true;if(opener){opener.focus();opener=null;}}
+    var lbi=lb.querySelector('img'), box=lb.querySelector('.lb-box'), closeBtn=lb.querySelector('.lb-close'),
+        bar=lb.querySelector('.lb-bar'), sizeBtn=lb.querySelector('.lb-size'), hint=lb.querySelector('.lb-hint'),
+        opener=null, plain=false, actual=false, pushed=false, leaving=false;
+    function pans(){return box.scrollWidth>box.clientWidth+1||box.scrollHeight>box.clientHeight+1;}
+    // offer "Actual size" only when fitting had to shrink the image; say how to move only when there is more to see
+    function layout(){
+      if(lb.hidden||!plain){bar.hidden=true;return;}
+      if(!actual){var more=lbi.naturalWidth>0&&Math.min(lbi.naturalWidth+24,1200)>lbi.getBoundingClientRect().width+1;bar.hidden=!more;lb.classList.toggle('zoomable',more);}
+      else{bar.hidden=false;}
+      sizeBtn.textContent=actual?'Fit to screen':'Actual size';
+      hint.hidden=!(actual&&pans());
+      if(actual&&pans()){box.tabIndex=0;box.setAttribute('role','group');box.setAttribute('aria-label','Image, scrollable');}
+      else{box.removeAttribute('tabindex');box.removeAttribute('role');box.removeAttribute('aria-label');}
+    }
+    function size(on){actual=on;lb.classList.toggle('actual',on);box.scrollTop=0;box.scrollLeft=0;layout();}
+    // the open overlay owns one history entry, so the phone's Back button closes it instead of leaving the page
+    function mark(){try{history.pushState({lb:1},'');pushed=true;}catch(e){pushed=false;}}
+    function hide(){lb.hidden=true;if(opener){opener.focus({preventScroll:true});opener=null;}}
+    function close(){hide();if(pushed){pushed=false;leaving=true;history.back();}}
+    addEventListener('popstate',function(){
+      if(leaving){leaving=false;if(!lb.hidden){mark();}return;}
+      if(!lb.hidden&&!(history.state&&history.state.lb)){pushed=false;hide();}
+    });
+    // reloaded while the overlay was open: drop its leftover entry so Back is not a dead press
+    if(history.state&&history.state.lb){leaving=true;history.back();}
+    lbi.addEventListener('load',layout);
+    addEventListener('resize',layout);
     d.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('.project a.zoom');
       if(a){var im=a.querySelector('img');if(!roomy(im)){return;}e.preventDefault();opener=a;lbi.src=a.href;lbi.alt=im?im.alt:'';
-        plain=!!a.closest('figure.plain');lb.classList.toggle('plain',plain);
-        if(plain){box.tabIndex=0;box.setAttribute('role','group');box.setAttribute('aria-label','Image, scrollable');}else{box.removeAttribute('tabindex');box.removeAttribute('role');box.removeAttribute('aria-label');}
-        lb.hidden=false;box.scrollTop=0;box.scrollLeft=0;closeBtn.focus();}
-      // a pan or stray tap must not dismiss an equation; only Close (or Escape) does
-      else if(!lb.hidden&&(!plain||e.target.closest('.lb-close'))){close();}
+        plain=!!a.closest('figure.plain');lb.classList.toggle('plain',plain);lb.classList.remove('zoomable');
+        lb.hidden=false;size(false);closeBtn.focus();if(!leaving){mark();}}
+      else if(lb.hidden){return;}
+      // a pan or stray tap must not dismiss an equation; only Close, Escape or Back do
+      else if(!plain||e.target.closest('.lb-close')){close();}
+      else if(e.target.closest('.lb-size')||(e.target===lbi&&!bar.hidden)){size(!actual);}
     });
     d.addEventListener('keydown',function(e){
       if(lb.hidden)return;
       if(e.key==='Escape'){close();}
-      else if(e.key==='Tab'){e.preventDefault();(plain&&d.activeElement===closeBtn?box:closeBtn).focus();}
+      else if(e.key==='Tab'){e.preventDefault();
+        var stops=[closeBtn];if(!bar.hidden){stops.push(sizeBtn);}if(box.hasAttribute('tabindex')){stops.push(box);}
+        var n=stops.indexOf(d.activeElement)+(e.shiftKey?-1:1);stops[(n+stops.length)%stops.length].focus();}
     });
   }
 })();

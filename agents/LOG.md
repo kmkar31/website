@@ -3229,3 +3229,26 @@ Owner notes (retro matte, not AI-looking): visual direction unchanged.
 Beyond the critique: removed the stamped "More on X" close from every project page (the critic's remaining template tell); the pager stays. Two hand-written cross-links where subjects actually overlap: quadrotor landing to system identification, ARGUS to the tethered CubeSats.
 Verification: build clean; tools/check.py rc=0, 194 OK lines and no failures, including a new transparent-PNG and failed-image pass for figure.plain at 320, phone and desktop; tools/focus_check.py OK; keyboard probe of the plain overlay (Enter, Tab, arrows, Escape returns focus). Viewed Home phone/tablet/desktop, Projects, tethered, quadrotor, ARGUS, aerobraking and sysid no-image renders and the plain overlay. Web fonts, real images and real phone browsers were not tested.
 Next attack: owner blockers (positioning system, roles, snake result, ARGUS substance, local media and resume, equation sources), long Method paragraphs on tethered and quadrotor.
+
+## 2026-12-04: cycle 254 response (designer)
+Fixed:
+- 2 Equation/table overlay now opens fitted: whole image on screen (width and height, capped at 1200 px), white ground sized to the image. "Actual size" button (or a tap on the image) switches to the pannable view, with "Drag or scroll to see the rest" when there is more; "Fit to screen" returns. The button only appears when fitting shrank the image. Backdrop taps still do not dismiss. check.py's natural-size assertion replaced (four synthetic shapes, 320, 390, 844x390, desktop).
+- 3 The overlay (equation and photo) owns one history entry: browser Back closes it and keeps the scroll position; Close and Escape remove the entry; reload with it open leaves no dead Back press. check.py enters from projects.html#controls and verifies Back returns there with the filter still active.
+- 7 Aerobraking: network-model figure moved under the Method paragraph; accuracy sentence cut from its caption (red/green key kept); "Those inputs were found on the neural-network model..." now follows the Result line.
+- 8 Sysid: objective and frames-of-reference figure first, grey-box paragraph, then new subhead "The symbolic model" over the two equations and caption.
+- 9 "Search, then land" split into two paragraphs, past tense like the rest of the page, doubled verb gone, no new facts.
+- 12 Home ledger: "Internships" first, then "At York, 2022: Pin-puller for a 3U CubeSat".
+- 13 Phones: number and stamp share a line, subject tags drop below. Row 01 keeps "Start here" beside the number with its stamp underneath. The Raftar stamp wraps inside itself where it does not fit (320-390).
+- 14 Tether note: "Not to scale: at their true size beside a 500 m tether, both satellites would be too small to see in this drawing."
+- 15 Falcone link is https://doi.org/10.2514/6.2022-2497 (target not fetched).
+Declined:
+- 1 video: no clips or links in the repo; the critic also advises no placeholder. Owner: quadrotor landing, snake, Hasselhoff first.
+- 4 snake and ARGUS substance, 5 team roles: owner facts.
+- 6 local media, resume.pdf, dimensions: no files in the repo.
+- 7 (rest) the reduced training time: not in any source here.
+- 10 positioning system, "30% less instability" meaning, landing count, sysid values, action units, 98% source, tether end: owner facts. Red/green key needs a re-plot.
+- 11 MathML: equation source not in the repo; transcribing unseen images would be invention.
+Owner notes (retro matte, not AI-looking): visual direction unchanged; new overlay button is a square ink-style outline.
+Beyond the critique: BreadcrumbList (Home, Projects, page) added to each project page's JSON-LD. Not validated against a live rich-results tool.
+Verification: build clean; tools/check.py rc=0, 222 OK lines, no failures (it first caught the actual-size image being centred with its left half unreachable; fixed); tools/focus_check.py OK; probes: stamp rows at 320-1366, overlay keyboard order and focus return, photo overlay Back at 621/820/1366, overlay hidden without JS. Viewed Home, Projects, aerobraking, quadrotor, sysid and overlay renders. Web fonts, real images, real iOS/Android gestures and the live site were not tested.
+Next attack: owner blockers (video, snake and ARGUS substance, roles, local media and resume, training time), long Method prose on tethered, thin-looking fitted equations on phones once real sizes are known.

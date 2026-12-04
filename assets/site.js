@@ -103,21 +103,49 @@
   }
   var lb=d.getElementById('lightbox');
   if(lb){
-    var lbi=lb.querySelector('img'), box=lb.querySelector('.lb-box'), closeBtn=lb.querySelector('.lb-close'), opener=null, plain=false;
-    function close(){lb.hidden=true;if(opener){opener.focus();opener=null;}}
+    var lbi=lb.querySelector('img'), box=lb.querySelector('.lb-box'), closeBtn=lb.querySelector('.lb-close'),
+        bar=lb.querySelector('.lb-bar'), sizeBtn=lb.querySelector('.lb-size'), hint=lb.querySelector('.lb-hint'),
+        opener=null, plain=false, actual=false, pushed=false, leaving=false;
+    function pans(){return box.scrollWidth>box.clientWidth+1||box.scrollHeight>box.clientHeight+1;}
+    // offer "Actual size" only when fitting had to shrink the image; say how to move only when there is more to see
+    function layout(){
+      if(lb.hidden||!plain){bar.hidden=true;return;}
+      if(!actual){var more=lbi.naturalWidth>0&&Math.min(lbi.naturalWidth+24,1200)>lbi.getBoundingClientRect().width+1;bar.hidden=!more;lb.classList.toggle('zoomable',more);}
+      else{bar.hidden=false;}
+      sizeBtn.textContent=actual?'Fit to screen':'Actual size';
+      hint.hidden=!(actual&&pans());
+      if(actual&&pans()){box.tabIndex=0;box.setAttribute('role','group');box.setAttribute('aria-label','Image, scrollable');}
+      else{box.removeAttribute('tabindex');box.removeAttribute('role');box.removeAttribute('aria-label');}
+    }
+    function size(on){actual=on;lb.classList.toggle('actual',on);box.scrollTop=0;box.scrollLeft=0;layout();}
+    // the open overlay owns one history entry, so the phone's Back button closes it instead of leaving the page
+    function mark(){try{history.pushState({lb:1},'');pushed=true;}catch(e){pushed=false;}}
+    function hide(){lb.hidden=true;if(opener){opener.focus({preventScroll:true});opener=null;}}
+    function close(){hide();if(pushed){pushed=false;leaving=true;history.back();}}
+    addEventListener('popstate',function(){
+      if(leaving){leaving=false;if(!lb.hidden){mark();}return;}
+      if(!lb.hidden&&!(history.state&&history.state.lb)){pushed=false;hide();}
+    });
+    // reloaded while the overlay was open: drop its leftover entry so Back is not a dead press
+    if(history.state&&history.state.lb){leaving=true;history.back();}
+    lbi.addEventListener('load',layout);
+    addEventListener('resize',layout);
     d.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('.project a.zoom');
       if(a){var im=a.querySelector('img');if(!roomy(im)){return;}e.preventDefault();opener=a;lbi.src=a.href;lbi.alt=im?im.alt:'';
-        plain=!!a.closest('figure.plain');lb.classList.toggle('plain',plain);
-        if(plain){box.tabIndex=0;box.setAttribute('role','group');box.setAttribute('aria-label','Image, scrollable');}else{box.removeAttribute('tabindex');box.removeAttribute('role');box.removeAttribute('aria-label');}
-        lb.hidden=false;box.scrollTop=0;box.scrollLeft=0;closeBtn.focus();}
-      // a pan or stray tap must not dismiss an equation; only Close (or Escape) does
-      else if(!lb.hidden&&(!plain||e.target.closest('.lb-close'))){close();}
+        plain=!!a.closest('figure.plain');lb.classList.toggle('plain',plain);lb.classList.remove('zoomable');
+        lb.hidden=false;size(false);closeBtn.focus();if(!leaving){mark();}}
+      else if(lb.hidden){return;}
+      // a pan or stray tap must not dismiss an equation; only Close, Escape or Back do
+      else if(!plain||e.target.closest('.lb-close')){close();}
+      else if(e.target.closest('.lb-size')||(e.target===lbi&&!bar.hidden)){size(!actual);}
     });
     d.addEventListener('keydown',function(e){
       if(lb.hidden)return;
       if(e.key==='Escape'){close();}
-      else if(e.key==='Tab'){e.preventDefault();(plain&&d.activeElement===closeBtn?box:closeBtn).focus();}
+      else if(e.key==='Tab'){e.preventDefault();
+        var stops=[closeBtn];if(!bar.hidden){stops.push(sizeBtn);}if(box.hasAttribute('tabindex')){stops.push(box);}
+        var n=stops.indexOf(d.activeElement)+(e.shiftKey?-1:1);stops[(n+stops.length)%stops.length].focus();}
     });
   }
 })();

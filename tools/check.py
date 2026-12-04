@@ -13,7 +13,8 @@ run is fast; broken images are reported separately and are not layout bugs.
 A second "stub" pass answers every Wix image request with a grey 1600x900
 placeholder (screenshots stub-*.png) so image layout, order and the lightbox can
 be checked, at 320, 340, phone, 621 (narrow tablet) and desktop widths.
-A transparent-PNG pass covers equation images (overlay and failed-load links).
+A transparent-PNG pass covers equation images (fitted overlay, actual size,
+browser Back, failed-load links) at several image shapes.
 Another pass sets a 32px browser default font size and checks for overflow. Placeholders say nothing about photo quality or true aspect ratios.
 """
 import glob, os, struct, sys, zlib
@@ -63,18 +64,29 @@ def clear_png(w=1400, h=200):
     return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b"")
 
 def transparent_pass(b):
-    # every figure.plain: overlay on any width, white ground, natural size (max 1200), only Close dismisses;
-    # and with images failing, a text link stays where the figure was
-    png = clear_png()
-    for vp, (w, h) in {"reflow320": (320, 640), "phone": VIEWPORTS["phone"], "desktop": VIEWPORTS["desktop"]}.items():
-        for fail in (False, True):
+    # every figure.plain: overlay on any width, opens with the whole image on a white ground that hugs it;
+    # "Actual size" pans at natural width (max 1200); a tap never dismisses; Close and browser Back close it
+    # and stay on the page; with images failing, a text link stays where the figure was
+    shapes = {"wide": (1400, 200), "mid": (900, 600), "small": (260, 70), "tall": (700, 1800)}
+    state = """(() => { const l = document.getElementById('lightbox'), i = l.querySelector('img'), x = l.querySelector('.lb-box'), r = i.getBoundingClientRect(), q = x.getBoundingClientRect();
+      return {open: !l.hidden, bg: getComputedStyle(x).backgroundColor, w: r.width, l: r.left, t: r.top, r: r.right, b: r.bottom, bw: q.width, bh: q.height, h: r.height,
+              panx: x.scrollWidth - x.clientWidth, pany: x.scrollHeight - x.clientHeight, bar: !l.querySelector('.lb-bar').hidden, hint: !l.querySelector('.lb-hint').hidden,
+              btn: l.querySelector('.lb-size').getBoundingClientRect().height} })()"""
+    loaded = "(() => { const i = document.querySelector('#lightbox img'); return i.complete && i.naturalWidth > 0 })()"
+    sizes = {"reflow320": (320, 640), "phone": VIEWPORTS["phone"], "landscape": (844, 390), "desktop": VIEWPORTS["desktop"]}
+    for vp, (w, h) in sizes.items():
+        for shape, (nw, nh) in list(shapes.items()) + [("noimg", (0, 0))]:
+            fail = shape == "noimg"
+            png = None if fail else clear_png(nw, nh)
             ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=vp != "desktop", is_mobile=vp != "desktop", color_scheme="dark")
             ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else (r.abort() if fail or not r.request.url.startswith("https://static.wixstatic.com/") else r.fulfill(status=200, content_type="image/png", body=png)))
             pg = ctx.new_page()
             for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
                 if 'class="plain"' not in open(f).read(): continue
                 name = os.path.basename(f)[:-5]
-                pg.goto("file://" + f, wait_until="domcontentloaded")
+                pg.goto("file://" + os.path.join(SITE, "projects.html") + "#controls", wait_until="domcontentloaded")
+                pg.click(f'#project-list a[href="{name}.html"]')
+                pg.wait_for_url("**/" + name + ".html", wait_until="domcontentloaded")
                 pg.evaluate("[...document.images].forEach(i => { i.loading = 'eager'; })")
                 pg.wait_for_function("[...document.images].filter(i => i.getAttribute('src')).every(i => i.complete)")
                 pg.wait_for_timeout(200)
@@ -86,20 +98,49 @@ def transparent_pass(b):
                     if pg.evaluate("document.documentElement.scrollWidth") > w: flags.append("HORIZONTAL OVERFLOW")
                     pg.screenshot(path=os.path.join(OUT, f"noimg-{name}-{vp}.png"), full_page=True)
                 else:
+                    natural = min(nw + 24, 1200)
                     for k in range(n):
-                        pg.click(f".project figure.plain a.zoom >> nth={k}")
-                        pg.wait_for_function("(() => { const i = document.querySelector('#lightbox img'); return i.complete && i.naturalWidth > 0 })()")
-                        s = pg.evaluate("(() => { const l = document.getElementById('lightbox'), i = l.querySelector('img'), x = l.querySelector('.lb-box'); return {open: !l.hidden, bg: getComputedStyle(x).backgroundColor, w: i.getBoundingClientRect().width, left: i.getBoundingClientRect().left, pan: x.scrollWidth - x.clientWidth} })()")
-                        if not s["open"] or not pg.url.startswith("file:"): flags.append("overlay not opened"); break
+                        link = f".project figure.plain a.zoom >> nth={k}"
+                        pg.locator(link).scroll_into_view_if_needed(); pg.wait_for_timeout(700)
+                        y = pg.evaluate("scrollY")
+                        pg.click(link); pg.wait_for_function(loaded); pg.wait_for_timeout(100)
+                        s = pg.evaluate(state)
+                        if not s["open"]: flags.append("overlay not opened"); break
                         if s["bg"] != "rgb(255, 255, 255)": flags.append(f"ground not white {s['bg']}")
-                        if abs(s["w"] - 1200) > 1: flags.append(f"not at natural size {s['w']}")
-                        if w < 1200 and (s["pan"] <= 0 or s["left"] < 0): flags.append(f"cannot pan to the whole image {s}")
-                        if k == 0: pg.screenshot(path=os.path.join(OUT, f"plain-lightbox-{name}-{vp}.png"))
-                        pg.mouse.click(w / 2, h / 2)
-                        if pg.evaluate("document.getElementById('lightbox').hidden"): flags.append("tap on image closed the overlay")
-                        pg.click("#lightbox .lb-close")
-                        if not pg.evaluate("document.getElementById('lightbox').hidden"): flags.append("Close did not close")
-                print(f"[plain{'-noimg' if fail else ''}/{vp}] {name}: " + ("OK" if not flags else " || ".join(flags)))
+                        if s["l"] < 0 or s["t"] < 0 or s["r"] > w + .5 or s["b"] > h + .5 or s["panx"] > 1 or s["pany"] > 1: flags.append(f"fitted view does not show the whole image {s}")
+                        if abs(s["bw"] - s["w"]) > 1 or abs(s["bh"] - s["h"]) > 1: flags.append(f"white ground not sized to image {s}")
+                        shrunk = natural > s["w"] + 1
+                        if s["bar"] != shrunk: flags.append(f"size button shown={s['bar']} but shrunk={shrunk}")
+                        if k == 0: pg.screenshot(path=os.path.join(OUT, f"plain-lightbox-{name}-{shape}-{vp}.png"))
+                        pg.mouse.click(4, h / 2)
+                        if not pg.evaluate(state)["open"]: flags.append("tap on the backdrop closed the overlay")
+                        if shrunk and s["bar"]:
+                            if s["btn"] < 44: flags.append("size button under 44px")
+                            pg.click("#lightbox .lb-size"); a = pg.evaluate(state)
+                            if abs(a["w"] - natural) > 1: flags.append(f"not at natural size {a['w']} != {natural}")
+                            if (a["panx"] > 1 or a["pany"] > 1) != a["hint"]: flags.append(f"pan hint wrong {a}")
+                            if a["l"] < -.5 or a["t"] < -.5: flags.append(f"start of image unreachable {a}")
+                            if k == 0: pg.screenshot(path=os.path.join(OUT, f"plain-actual-{name}-{shape}-{vp}.png"))
+                            pg.mouse.click(a["l"] + 20, a["t"] + 20); a = pg.evaluate(state)
+                            if not a["open"] or abs(a["w"] - s["w"]) > 1: flags.append(f"tap on image did not return to fit {a}")
+                        # browser Back closes the overlay and keeps the reader's place
+                        pg.go_back(); pg.wait_for_timeout(250)
+                        if not pg.url.endswith(name + ".html"): flags.append(f"Back left the page: {pg.url[-40:]}"); break
+                        if pg.evaluate(state)["open"]: flags.append("Back did not close the overlay")
+                        if abs(pg.evaluate("scrollY") - y) > 2: flags.append(f"Back moved the page {y} -> {pg.evaluate('scrollY')}")
+                        # Close and Escape leave no stale entry; reopening at once still works
+                        for how in ("close", "escape"):
+                            pg.click(link); pg.wait_for_function(loaded)
+                            if how == "close": pg.click("#lightbox .lb-close")
+                            else: pg.keyboard.press("Escape")
+                            pg.wait_for_timeout(200)
+                            if pg.evaluate(state)["open"] or pg.evaluate("!!(history.state && history.state.lb)"): flags.append(f"{how} did not close cleanly")
+                    # reload with the overlay open, then one Back must leave the page, to the filtered list
+                    pg.click(".project figure.plain a.zoom >> nth=0"); pg.wait_for_function(loaded)
+                    pg.reload(wait_until="domcontentloaded"); pg.wait_for_timeout(300)
+                    pg.go_back(); pg.wait_for_timeout(400)
+                    if not pg.url.endswith("projects.html#controls") or pg.get_attribute('.filter[data-filter="controls"]', "aria-pressed") != "true": flags.append(f"Back after overlay did not return to the filtered list: {pg.url[-40:]}")
+                print(f"[plain-{shape}/{vp}] {name}: " + ("OK" if not flags else " || ".join(flags)))
             ctx.close()
 
 def big_font_pass(b):

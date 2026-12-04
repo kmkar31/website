@@ -254,11 +254,17 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 .lightbox[hidden]{display:none}
 .lb-box{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;width:100%;height:100%;min-width:0;min-height:0}
 .lightbox img{max-height:100%;max-width:100%;background:#fff;border:2px solid #efe7d6}
-/* equations and tables: black ink that may be transparent, so always on white, at natural size, panned inside a box */
-.lightbox.plain{cursor:default}
-.lightbox.plain .lb-box{display:flex;overflow:auto;overscroll-behavior:contain;background:#fff}
-.lightbox.plain img{margin:auto;flex:none;max-width:1200px;max-height:none;border:0;padding:12px}
-.lightbox.plain .lb-box:focus-visible{outline-color:#e8a652;outline-offset:2px}
+/* equations and tables: black ink that may be transparent, so always on white. Opens fitted so the whole image shows;
+   "Actual size" turns the same white sheet into a box that pans */
+.lightbox.plain:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:60px 8px 12px;cursor:default}
+.lightbox.plain .lb-box{display:block;place-items:normal;flex:0 1 auto;width:fit-content;height:auto;max-width:100%;overflow:auto;overscroll-behavior:contain;background:#fff}
+.lightbox.plain img{display:block;border:0;padding:12px;width:auto;height:auto;max-width:min(1200px,calc(100vw - 16px));max-height:calc(100vh - 136px);max-height:calc(100dvh - 136px)}
+.lightbox.plain.zoomable img{cursor:zoom-in}
+.lightbox.plain.actual img{max-width:1200px;max-height:none;cursor:zoom-out}
+.lightbox.plain .lb-box:focus-visible,.lightbox.plain button:focus-visible{outline-color:#e8a652;outline-offset:2px}
+.lb-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;flex:none;color:#efe7d6;font:500 .9rem var(--sans)}
+.lb-bar[hidden],.lb-hint[hidden]{display:none}
+.lb-size{min-height:44px;padding:0 16px;border:2px solid #efe7d6;background:transparent;color:inherit;font:600 .95rem var(--sans);cursor:pointer}
 .lb-close{position:absolute;top:8px;right:12px;width:44px;height:44px;border:0;background:transparent;color:#efe7d6;font-size:2.4rem;cursor:pointer;line-height:1}
 
 @media (prefers-reduced-motion: reduce){
@@ -319,6 +325,11 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.has-thumb.no-thumb{grid-template-columns:minmax(0,1fr)}
   .row.has-thumb.no-thumb .tags{grid-column:1}
   .row .no{display:inline;margin-right:8px}
+  /* number and stamp share a line; the subject tags drop below the stamp */
+  .tags .stamp{display:inline-block;vertical-align:middle;max-width:calc(100% - 34px)}
+  .tags .stamp~.kinds{display:block}
+  .tags .here~.stamp{display:block}
+  .tags .stamp.s-raftar{letter-spacing:.01em}
   .tags .here{display:inline-block;margin:0 0 8px}
   .pager{grid-template-columns:1fr}
   .pager .next{text-align:left}
