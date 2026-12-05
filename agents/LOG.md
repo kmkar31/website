@@ -3362,3 +3362,22 @@ Beyond the critique: ARGUS line drawing (satellite, low Earth orbit, pictures of
 Verification: build clean; tools/check.py rc=0, 298 OK lines, no failures (a final meta-description wording edit came after); tools/focus_check.py OK. Viewed aerobraking, quadrotor, ARGUS, snake, Hasselhoff, tether, Home, About, Projects at selected widths and the changed cards. Web fonts, real Wix images, real phones, social previews and the live site were not tested.
 Owner questions: check one live page that thumbnails and figures load and look right; confirm the tether design de-orbits only itself (any capture concept?); what 46 orbits compares with and why 10038 km; current status and year/context per project; roles; snake and ARGUS substance; software list; captions; action-count and roll-coefficient wording; videos, media/ and resume.pdf.
 Next attack: owner blockers above; verify resized images live; phone header wrapping at very large text.
+
+## 2026-12-05: cycle 260 response (designer)
+Fixed:
+- 1 Debris figures cut ("nearly 40,000", "cars", "less than 1%", "98%"). "Why debris" keeps the reason and the Kessler explanation; the IEEE Spectrum line now credits only the figure. Nothing substituted from ESA without owner approval.
+- 3 System dark and toggled dark: one DARK token string in build.py is written into both selectors, so --band-* can no longer be missing. check.py compares the 18 tokens plus footer, body and copyright colours.
+- 5 ARGUS drawing removed from the page (kept on its social card, now held in tools/make_og.py CARD_ONLY).
+- 10 Forced colours: non-current nav and header resume borders painted Canvas; active filter uses Highlight/HighlightText. Pager has no transparent borders, so it needed nothing. check.py covers both schemes (Chromium emulation).
+- 11 Wide pager breaks out to the 720px figure width; a lone Previous or Next spans it; titles are set solid (line-height 1.25 now applies). check.py checks 780 and 1366.
+- AI-tell residue: snake drawing removed too, same rule as ARGUS (a drawing stays only if it carries a quantity, part or sequence), and its "serpentine gait" caption named a gait the page never states. Snake card is now the stamped-facts card (OG_V 260). "This project aims/built" openings in tether and quadrotor reworded; "Also here:" became a sentence ("Further down, ...").
+- 12 (part) Hasselhoff "water tank"/"tub" is one tub now.
+Declined:
+- AI-tell residue (rest): nine-row index is deliberate. Both result links stay in the Home intro though the first repeats below on phones: they keep both results on the first screen. Aerobraking "aiming to" is an unmeasured aim.
+- 2 aerobraking comparison and why 10038 km; 4 snake and ARGUS substance; 6 dates and status; 7 video; 8 roles: owner facts.
+- 9 media/, resume.pdf, image dimensions: no files in the repo.
+- 12 (rest) action count wording, sysid roll wording, whether the tricycle was built: owner to confirm. 13 captions and software list: photos not visible, tools not guessed. 14 equation/table text and open numbers: source not in the repo.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean; tools/check.py rc=0, 303 OK lines, no failures; tools/focus_check.py OK. Viewed Home, snake and ARGUS (phone/tablet), pager at 1366 (one and two links), tether desktop, forced-colours Projects, snake card. WebFetch of raftariitm.com, github.com/scott-wade/hasselhoff-bot, the CMU Biorobotics page and the CubeSatShop page was refused (permission request unanswered), so those links remain unverified. Web fonts, real Wix images, real Windows forced colours and the live site were not tested.
+Owner questions: source and date for the debris numbers, or approval to cite ESA "as of"; what 46 orbits compares with and why 10038 km; 3-4 sentences each for snake and ARGUS; current status, year/context and your role per project; action-count and roll-coefficient wording; was the tricycle built; software list; captions; videos, media/ and resume.pdf; do the four unverified links still work.
+Next attack: owner blockers above; snake and ARGUS pages are now visibly short and need real material rather than furniture.

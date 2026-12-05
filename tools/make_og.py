@@ -2,7 +2,7 @@
 """Renders the social cards (1200x630) from the built pages; no remote assets.
 
 assets/og.png is the site card. assets/og-<slug>.png is one per project: its title, the
-line drawing already on its page (or its one-line summary where there is no drawing) and the name.
+line drawing from its page or CARD_ONLY (or its one-line summary and facts where there is no drawing) and the name.
 Run after build/build.py."""
 import glob, html, os, re
 from playwright.sync_api import sync_playwright
@@ -20,6 +20,8 @@ SITE_CARD = FRAME % "70px 80px" + """
 <div style="font:26px monospace;margin-top:40px;color:#5b4e40">MS Mechanical Engineering, Carnegie Mellon University, 2023&ndash;2025</div><div style="position:absolute;right:60px;bottom:28px;width:230px;border:3px solid #2b2118;background:#f6f0e2;box-shadow:6px 6px 0 #2b2118"><svg viewBox="70 -14 340 228" width="230" height="106" style="display:block" fill="none" stroke="#2b2118" stroke-width="4">%s</svg><div style="font:600 11px monospace;letter-spacing:.04em;color:#5b4e40;border-top:3px solid #2b2118;padding:6px 10px">AEROBRAKING &middot; NOT TO SCALE</div></div></body>""" % ORBITS
 PLATE_CSS = """<style>.plate svg{display:block;width:100%;height:100%;fill:none;stroke:#2b2118;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;font:600 14px monospace}
 .plate text{fill:#2b2118;stroke:none}.plate .paper{fill:#f7f1e3}.plate .thick{stroke-width:5}.plate .dash{stroke-dasharray:6 6;stroke-width:1.5}.plate .acc{stroke:#9c3a22}.plate .fill{fill:#2b2118}</style>"""
+# drawings that live only on the card, not on the page (CARD_DRAWINGS in build/build.py)
+CARD_ONLY = {"argus-mission": '<svg viewBox="0 0 480 200"><path d="M-60 330A360 360 0 0 1 540 330" class="paper"/><path d="M20 114A470 470 0 0 1 460 114" class="dash"/><rect x="228" y="46" width="24" height="26" class="paper"/><path d="M234 72L190 172.5M246 72L290 172.5" class="dash"/><path d="M190 172.5A360 360 0 0 1 290 172.5" class="acc thick"/><text x="262" y="42">satellite</text><text x="12" y="50">low Earth orbit</text><text x="292" y="130">pictures</text><text x="240" y="193" text-anchor="middle">Earth</text></svg>'}
 NOTES = {"quadrotor-landing": "TOP VIEW OF THE TEST", "assistive-tricycle": "FOOT PATHS"}
 
 def project_card(title, summary, svg, slug, facts):
@@ -47,5 +49,5 @@ with sync_playwright() as p:
         summary = html.unescape(re.search(r'<p class="tldr">(.*?)</p>', src).group(1))
         m = re.search(r'<figure class="plate[^"]*">(<svg.*?</svg>)', src, re.S)
         facts = [(html.unescape(k), html.unescape(v)) for k, v in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", src)]
-        shot(project_card(title, summary, m.group(1) if m else "", slug, facts), f"og-{slug}.png")
+        shot(project_card(title, summary, m.group(1) if m else CARD_ONLY.get(slug, ""), slug, facts), f"og-{slug}.png")
     b.close()

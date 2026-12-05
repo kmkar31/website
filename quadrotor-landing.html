@@ -11,14 +11,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karthik Karumanchi">
 <meta property="og:url" content="https://kmkar31.github.io/website/quadrotor-landing.html">
-<meta property="og:image" content="https://kmkar31.github.io/website/assets/og-quadrotor-landing.png?v=259">
+<meta property="og:image" content="https://kmkar31.github.io/website/assets/og-quadrotor-landing.png?v=260">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Quadrotor Landing on an Unstable Mobile Platform, a project by Karthik Karumanchi (with a line drawing, not to scale)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Quadrotor Landing on an Unstable Mobile Platform | Karthik Karumanchi">
 <meta name="twitter:description" content="A CrazyFlie quadrotor lands on a moving Tumbller robot using model predictive control and a state machine: 100% success on the small pad while stable and below 0.25 m/s.">
-<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og-quadrotor-landing.png?v=259">
+<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og-quadrotor-landing.png?v=260">
 <link rel="canonical" href="https://kmkar31.github.io/website/quadrotor-landing.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%232b2118' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232b2118' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Quadrotor Landing on an Unstable Mobile Platform", "description": "A CrazyFlie quadrotor lands on a moving Tumbller robot using model predictive control and a state machine: 100% success on the small pad while stable and below 0.25 m/s.", "url": "https://kmkar31.github.io/website/quadrotor-landing.html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": "https://kmkar31.github.io/website/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kmkar31.github.io/website/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kmkar31.github.io/website/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Quadrotor Landing on an Unstable Mobile Platform", "item": "https://kmkar31.github.io/website/quadrotor-landing.html"}]}]}</script>
@@ -52,7 +52,7 @@
   <figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_3767353ce606470db6978bad6b77b7f3~mv2.jpg"><img src="https://static.wixstatic.com/media/84da68_3767353ce606470db6978bad6b77b7f3~mv2.jpg/v1/fit/w_1440,h_2880/file.jpg" data-full="https://static.wixstatic.com/media/84da68_3767353ce606470db6978bad6b77b7f3~mv2.jpg" alt="Project hardware: CrazyFlie drone and Tumbller landing platform" fetchpriority="high" decoding="async"></a><figcaption>Tumbller with the small landing pad (left) and the CrazyFlie (right)</figcaption></figure>
   
 <h2>Landing on a moving deck</h2>
-<p>Autopilots cope with steady conditions. Wind or an unsteady landing platform can defeat them, and then a person has to step in. This project built an algorithm to land a quadrotor (the CrazyFlie) on a two-wheeled platform (the Tumbller) while the latter follows a trajectory, mimicking the difficulties of landing on a ship in rough seas.</p>
+<p>Autopilots cope with steady conditions. Wind or an unsteady landing platform can defeat them, and then a person has to step in. The test case here is a quadrotor (the CrazyFlie) landing on a two-wheeled platform (the Tumbller) while the platform follows a trajectory, a stand-in for a ship&rsquo;s deck in rough seas.</p>
 <h2>Search, then land</h2>
 <p>The CrazyFlie&rsquo;s maneuver had two phases, search and land, each with its own high-level model predictive controller to track the landing platform. A finite state machine picked the phase and set its objectives.</p>
 <p>On the Tumbller, a second controller handled disturbance rejection so it could follow its trajectory. The CrazyFlie was sent the Tumbller&rsquo;s position as it drove, but not the trajectory in advance, so a trajectory-prediction routine let it maneuver in anticipation.</p>

@@ -12,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karthik Karumanchi">
 <meta property="og:url" content="https://kmkar31.github.io/website/404.html">
-<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png?v=259">
+<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png?v=260">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Page not found | Karthik Karumanchi">
 <meta name="twitter:description" content="This page does not exist. Back to the project index.">
-<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png?v=259">
+<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png?v=260">
 <link rel="canonical" href="https://kmkar31.github.io/website/404.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%232b2118' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232b2118' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
@@ -39,13 +39,11 @@
 :root[data-theme="light"]{color-scheme:light}
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#1f1a15; --bg2:#272019; --fg:#eadfc8; --muted:#d9cfba; --ink:#9a8c71; --line:#4f4436; --card:#2a231b;
-  --a1:#e8a652; --a2:#7fc4b0; --hi:#d9a441; --btn-bg:#e8a652; --btn-fg:#1d1814; --shadowc:#0c0a08; --grid:#2d251c; --band-bg:#14100c; --band-fg:#eadfc8; --band-mute:#b8ab95; --band-link:#e8a652;
+  --bg:#1f1a15; --bg2:#272019; --fg:#eadfc8; --muted:#d9cfba; --ink:#9a8c71; --line:#4f4436; --card:#2a231b; --a1:#e8a652; --a2:#7fc4b0; --hi:#d9a441; --btn-bg:#e8a652; --btn-fg:#1d1814; --shadowc:#0c0a08; --grid:#2d251c; --band-bg:#14100c; --band-fg:#eadfc8; --band-mute:#b8ab95; --band-link:#e8a652;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#1f1a15; --bg2:#272019; --fg:#eadfc8; --muted:#d9cfba; --ink:#9a8c71; --line:#4f4436; --card:#2a231b;
-    --a1:#e8a652; --a2:#7fc4b0; --hi:#d9a441; --btn-bg:#e8a652; --btn-fg:#1d1814; --shadowc:#0c0a08; --grid:#2d251c;
+    --bg:#1f1a15; --bg2:#272019; --fg:#eadfc8; --muted:#d9cfba; --ink:#9a8c71; --line:#4f4436; --card:#2a231b; --a1:#e8a652; --a2:#7fc4b0; --hi:#d9a441; --btn-bg:#e8a652; --btn-fg:#1d1814; --shadowc:#0c0a08; --grid:#2d251c; --band-bg:#14100c; --band-fg:#eadfc8; --band-mute:#b8ab95; --band-link:#e8a652;
   }
 }
 *{box-sizing:border-box}
@@ -188,9 +186,8 @@ h3{font-size:1.3rem}
 .plate figcaption{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
 .plate figcaption b{font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
 @media (max-width:620px){.plate svg{font-size:18px}}
-/* wide screens: keep drawing labels no larger than body text, and the unlabelled snake gait modest */
+/* wide screens: keep drawing labels no larger than body text */
 .plate svg{max-width:600px;margin:0 auto}
-.plate.p-snake-robots svg{max-height:160px}
 
 /* about */
 .section.about .timeline,.section.about>h2{max-width:760px}
@@ -267,17 +264,17 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 .pager a{display:block;padding:12px 8px;text-decoration:none;color:var(--fg);min-height:44px}
 .pager a:hover{background:var(--card);box-shadow:inset 0 -3px 0 var(--a1)}
 .pager span{display:block;color:var(--a1);font:500 .85rem var(--sans);margin-bottom:2px}
-.pager strong{font-family:var(--serif);font-weight:400;font-size:1.15rem;line-height:1.25}
+.pager strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.15rem;line-height:1.25}
 .pager em{display:block;margin-top:4px;color:var(--muted);font-size:.9rem;line-height:1.4;font-style:normal}
 .pager .next{text-align:right}
-.pager .next:only-child{grid-column:2}
+.pager a:only-child{grid-column:1/-1}
 
-/* project pages on wide screens: one centred text column set a size up; figures break out evenly either side */
+/* project pages on wide screens: one centred text column set a size up; figures and the pager break out evenly either side */
 @media screen and (min-width:780px){
   .section.narrow .facts div{padding-right:28px}
   .proj-hero,.section.narrow{font-size:1.25rem;max-width:calc(57ch + 40px)}
   .proj-hero h1{font-size:3.1rem}
-  .section.narrow .project>figure,.section.narrow .project>.fig-row{width:max(100%,720px);margin-left:min(0px,calc(50% - 360px))}
+  .section.narrow .project>figure,.section.narrow .project>.fig-row,.section.narrow .pager{width:max(100%,720px);margin-left:min(0px,calc(50% - 360px))}
   .section.narrow .project>figure:not(.plate)>figcaption{max-width:77ch;margin-left:auto;margin-right:auto}
 }
 
@@ -384,7 +381,6 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .tags .here{display:inline-block;margin:0 0 8px}
   .pager{grid-template-columns:1fr}
   .pager .next{text-align:left}
-  .pager .next:only-child{grid-column:1}
   .facts div{flex-basis:100%;padding:8px 0;border-bottom:1px solid var(--line)}
   .facts div:last-child,.facts div.end{border-bottom:0}
   /* an em basis, so a large default font stacks them again */
@@ -400,6 +396,12 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 @media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
 /* em query: a large default font makes the wrapped header tall, so let it scroll away */
 @media (max-width:19.9em){.site-header{position:static}}
+/* forced colours paint transparent borders and flatten fills, which erased "where am I": restore both cues */
+@media (forced-colors: active){
+  .site-header nav a:not([aria-current]):not(:hover),.hdr-resume:not(:hover){border-bottom-color:Canvas}
+  .filter.active{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}
+  .filter.active:focus-visible{outline-color:CanvasText}
+}
 /* print: always the light sheet, whatever theme is on screen */
 @media print{
   :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light;--bg:#fff;--bg2:#fff;--fg:#1a140e;--muted:#3d342a;--ink:#2b2118;--line:#b9ab8a;--card:#fff;--a1:#7d2d19;--grid:#fff}
@@ -422,7 +424,6 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   h2{font-size:min(1.6rem,11vw)}
   .row h3,.row.start h3{font-size:min(1.35rem,10vw)}
   .pager{grid-template-columns:1fr}
-  .pager .next:only-child{grid-column:1}
 }</style>
 </head>
 <body>

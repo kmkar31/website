@@ -18,6 +18,8 @@ browser Back, failed-load links) at several image shapes.
 A drawing pass checks that plate labels do not clip or collide, Projects stamps stay on one line and, on phones, sit beside their row number under full-width text.
 A word pass raises the default font size step by step and fails if a heading splits a word without a hyphen; a measure
 pass keeps desktop running text at or under about 80 characters a line.
+A theme pass compares system dark with toggled dark and checks the current-page and filter cues in forced colours; a pager pass
+checks its width on wide screens.
 A synthetic animated GIF covers the Pause/Play control, with and without reduced motion.
 Another pass sets a 32px browser default font size and checks for overflow. Placeholders say nothing about photo quality or true aspect ratios.
 """
@@ -360,6 +362,39 @@ def fallback_pass(b):
             print(f"[fallback/{vp}] {os.path.basename(f)[:-5]}: " + ("OK" if not bad else " || ".join(bad)))
         ctx.close()
 
+def theme_pass(b):
+    # system dark and toggled dark must be one theme; forced colours must keep the current page and active filter marked
+    probe = """() => { const r = getComputedStyle(document.documentElement), c = (s, p) => getComputedStyle(document.querySelector(s))[p];
+      return [...'bg bg2 fg muted ink line card a1 a2 hi btn-bg btn-fg shadowc grid band-bg band-fg band-mute band-link'.split(' ').map(n => n + '=' + r.getPropertyValue('--' + n).trim()),
+        c('body', 'backgroundColor'), c('.site-footer', 'backgroundColor'), c('.copyright', 'color')] }"""
+    def palette(scheme, toggled):
+        ctx = b.new_context(color_scheme=scheme); ctx.route("**/*", stub_route)
+        if toggled: ctx.add_init_script("localStorage.setItem('theme','dark')")
+        pg = ctx.new_page(); pg.goto("file://" + os.path.join(SITE, "index.html")); out = pg.evaluate(probe); ctx.close(); return out
+    system, toggled = palette("dark", False), palette("light", True)
+    diff = [(x, y) for x, y in zip(system, toggled) if x != y]
+    print("[theme] system dark matches toggled dark: " + ("OK" if not diff else f"DIFFERENT {diff}"))
+    for scheme in ("light", "dark"):
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, forced_colors="active", color_scheme=scheme); ctx.route("**/*", stub_route); pg = ctx.new_page()
+        pg.goto("file://" + os.path.join(SITE, "projects.html") + "#space"); pg.wait_for_timeout(300)
+        r = pg.evaluate("""() => { const s = e => getComputedStyle(e), nav = [...document.querySelectorAll('.site-header nav a')], f = [...document.querySelectorAll('.filter')];
+          return {page: s(document.body).backgroundColor, cur: nav.filter(a => a.hasAttribute('aria-current')).map(a => s(a).borderBottomColor), other: nav.filter(a => !a.hasAttribute('aria-current')).map(a => s(a).borderBottomColor),
+                  on: f.filter(x => x.classList.contains('active')).map(x => s(x).backgroundColor), off: f.filter(x => !x.classList.contains('active')).map(x => s(x).backgroundColor)} }""")
+        ok = r["cur"] and r["on"] and all(c == r["page"] for c in r["other"]) and r["cur"][0] != r["page"] and r["on"][0] not in r["off"]
+        pg.screenshot(path=os.path.join(OUT, f"forced-projects-{scheme}.png"))
+        print(f"[forced/{scheme}] current page and filter marked: " + ("OK" if ok else f"LOST {r}")); ctx.close()
+
+def pager_pass(b):
+    # on wide screens the pager is as wide as the figures, centred, and a lone link spans it
+    for w in (780, 1366):
+        ctx = b.new_context(viewport={"width": w, "height": 900}); ctx.route("**/*", stub_route); pg = ctx.new_page(); flags = []
+        for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
+            if 'class="pager"' not in open(f).read(): continue
+            pg.goto("file://" + f, wait_until="domcontentloaded")
+            r = pg.evaluate("(() => { const p = document.querySelector('.pager').getBoundingClientRect(); return [p.width, p.left, innerWidth - p.right, [...document.querySelectorAll('.pager a')].map(a => a.getBoundingClientRect().width)] })()")
+            if abs(r[0] - 720) > 1 or abs(r[1] - r[2]) > 16 or (len(r[3]) == 1 and abs(r[3][0] - r[0]) > 1): flags.append(f"{os.path.basename(f)}: {r}")
+        print(f"[pager/{w}] width and centring: " + ("OK" if not flags else " || ".join(flags))); ctx.close()
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     for vp, (w, h) in VIEWPORTS.items():
@@ -400,5 +435,7 @@ with sync_playwright() as p:
     word_break_pass(b)
     measure_pass(b)
     fallback_pass(b)
+    theme_pass(b)
+    pager_pass(b)
     b.close()
 print("screenshots in", OUT)
