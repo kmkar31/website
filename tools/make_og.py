@@ -22,7 +22,7 @@ PLATE_CSS = """<style>.plate svg{display:block;width:100%;height:100%;fill:none;
 .plate text{fill:#2b2118;stroke:none}.plate .paper{fill:#f7f1e3}.plate .thick{stroke-width:5}.plate .dash{stroke-dasharray:6 6;stroke-width:1.5}.plate .acc{stroke:#9c3a22}.plate .fill{fill:#2b2118}</style>"""
 # drawings that live only on the card, not on the page (CARD_DRAWINGS in build/build.py)
 CARD_ONLY = {"argus-mission": '<svg viewBox="0 0 480 200"><path d="M-60 330A360 360 0 0 1 540 330" class="paper"/><path d="M20 114A470 470 0 0 1 460 114" class="dash"/><rect x="228" y="46" width="24" height="26" class="paper"/><path d="M234 72L190 172.5M246 72L290 172.5" class="dash"/><path d="M190 172.5A360 360 0 0 1 290 172.5" class="acc thick"/><text x="262" y="42">satellite</text><text x="12" y="50">low Earth orbit</text><text x="292" y="130">pictures</text><text x="240" y="193" text-anchor="middle">Earth</text></svg>'}
-NOTES = {"quadrotor-landing": "TOP VIEW OF THE TEST", "assistive-tricycle": "FOOT PATHS"}
+NOTES = {"quadrotor-landing": "TOP VIEW OF THE TEST"}
 
 def project_card(title, summary, svg, slug, facts):
     size = 64 if len(title) > 34 else 80
@@ -31,7 +31,7 @@ def project_card(title, summary, svg, slug, facts):
     if not svg:
         # the page's own facts (not the degree years), stamped along the foot of the card
         stamps = "".join(f'<div style="border:4px double #9c3a22;color:#9c3a22;padding:10px 18px;max-width:600px"><div style="font:600 17px monospace;letter-spacing:.08em;text-transform:uppercase">{html.escape(k)}</div><div style="font-size:36px;line-height:1.2;margin-top:4px">{html.escape(v)}</div></div>' for k, v in facts if not v.startswith(("2019", "2023")))
-        return head + f'<div style="font-size:36px;line-height:1.4;margin-top:30px;max-width:960px;color:#5b4e40;border-top:3px solid #2b2118;padding-top:22px">{html.escape(summary)}</div><div style="position:absolute;left:80px;right:80px;bottom:48px;display:flex;gap:28px;align-items:stretch">{stamps}</div></body>'
+        return head + f'<div style="font-size:36px;line-height:1.4;margin-top:30px;max-width:960px;padding-right:80px;color:#5b4e40;border-top:3px solid #2b2118;padding-top:22px">{html.escape(summary)}</div><div style="position:absolute;left:80px;right:80px;bottom:48px;display:flex;gap:28px;align-items:stretch">{stamps}</div></body>'
     note = NOTES.get(slug, "DRAWING &middot; NOT TO SCALE")
     return PLATE_CSS + head + f"""<div class="plate" style="position:absolute;left:80px;right:80px;bottom:30px;height:330px;border:3px solid #2b2118;background:#f7f1e3;box-shadow:8px 8px 0 #2b2118;display:flex;flex-direction:column">
 <div style="flex:1;min-height:0;padding:12px 20px">{svg}</div><div style="font:600 17px monospace;letter-spacing:.05em;color:#5b4e40;border-top:3px solid #2b2118;background:#efe7d6;padding:8px 16px">{note}</div></div></body>"""

@@ -3426,3 +3426,26 @@ Beyond the critique (the critic's fun idea): aerobraking's bracketed action list
 Verification: build clean, sitemap unchanged on a second build; tools/check.py rc=0, 307 OK lines, no failures; tools/focus_check.py OK. Viewed Home (390 fold, tablet dark), the notch strip (320, 390 dark, 780, 1366), aerobraking (phone, desktop, large font), Raftar (phone, desktop dark), Hasselhoff phone dark, tether phone, quadrotor drawing 320 and desktop, row 02 at 320, three cards. Web fonts, real Wix images, real phones, outbound links and the live site were not tested; no web sources fetched.
 Owner questions: what 46 orbits compares with (fuel, duration) and why 10038 km; is the York 2022 internship the tethered-satellite work; current status, year/context and your role per project; number of quadrotor landings; 3-4 sentences each for snake and ARGUS; source and reuse permission for the tether, debris and magnetorquer images; sysid values, fit quality and comparison table as text; action units and episode-length wording; was the tricycle built; software list; captions; videos, media/ and resume.pdf.
 Next attack: owner blockers above; Raftar, snake and ARGUS pages are short and need real material.
+
+## 2026-12-05: cycle 263 response (designer)
+Fixed:
+- 1 (designer part) "Simulated" now travels with the number: row 01 stamp "46 simulated orbits", pager line, meta description; lede says the inputs, replayed on a physics simulator, reached the target. An unseen "46 orbits" label inside Home's hidden thumb drawing text is deleted.
+- 2 (interim) Tether drawing removed, not flipped or turned sideways (a horizontal tether would contradict the page's gravity-gradient sentence). No satellite order is drawn. The text still says the Spindt array is on the 1U.
+- 3 (designer part) Snake page: first photo, prose, then the other two. "Why snake robots" heading dropped.
+- 8 Tether body starts at the rocket-propellant problem, says "only orbit this pair lowers is its own" once, drops "500 m long", "3U-1U" and the second "demonstration"; the Kessler explanation moved into the debris image caption. Hasselhoff body starts at the name story; the lede now carries "infrared target at the bottom of the tank".
+- 9 Tricycle drawing removed (the two knee GIFs do the comparison). Home's fallback drawing is captioned "Orbits shrinking around Mars, not to scale"; chosen over an SVG label, which would be about 8px at desktop thumb size.
+- 10 Raftar: one paragraph, "My part was modeling, designing and manufacturing the RFR23's suspension and brakes."
+- 14 Raftar and other stamped-facts cards: rule runs to the same right margin as the stamps. Comparison image alt no longer repeats its caption. "Further down," removed from Home.
+- Fun idea: under the notch strip, "Once trained, the agent mostly picks actions at or near 0, meaning little or no burn, in line with the goal of saving fuel." Moved from the action-use caption, so it is said once. No frequencies drawn.
+Declined:
+- 1 (rest) fuel/duration comparison and why 10038 km; 2 (rest) which satellite flies lower, inclination, emitter end; 3 (rest) substance and captions; 4 dates, status, York/tether link; 5 video; 6 roles and trial counts: owner facts.
+- 7 media/, resume.pdf, image dimensions: no files in the repo.
+- 10 (part) sole credit or subteam lead: owner. The wording follows About.
+- 11 what carries SPI to the submarine; 13 action units, episode length, roll wording, tricycle built, FEA findings, software list, tether details: owner to confirm.
+- 12 sysid values, fit, reward and comparison tables as text: only in images that cannot be seen here.
+- AI-tell residue: nine evenly built rows are a deliberate contents list.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Beyond the critique: aerobraking "The problem" split into mechanics and motivation paragraphs. Social cards ?v=263; tether and tricycle now use stamped-facts cards.
+Verification: build clean; tools/check.py rc=0, 307 OK lines, no failures; tools/focus_check.py OK. Viewed Home (390 and 1366x600 folds, 1366 dark with placeholders, fallback drawing at 320/390/1366), snake (390, 1366 dark, placeholders), tether (390 dark, 1366 placeholders), aerobraking (390, 1366 dark, notch sentence), Raftar and Hasselhoff phone, tricycle 768, Projects phone, five changed cards. Web fonts, real Wix images and GIFs, real phones, outbound links and the live site were not tested; no web sources fetched.
+Owner questions: what 46 orbits compares with (fuel, duration) and why 10038 km; which tethered satellite flies lower, inclination and emitter end; is the York 2022 internship the tethered-satellite work; current status, year/context and your role per project (Raftar suspension/brakes alone or as lead); number of quadrotor landings; 3-4 sentences each for snake and ARGUS; what carries SPI between remote and submarine; sysid values, fit and comparison table as text; action units and episode-length wording; was the tricycle built and what did FEA find; software list; captions; image sources/permission; videos, media/ and resume.pdf.
+Next attack: owner blockers above; snake, ARGUS and Raftar pages are short; tether and tricycle now rely wholly on hotlinked images.

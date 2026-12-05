@@ -39,11 +39,11 @@ PROJECTS = [
   thumb="84da68_68a480733b8146feb7ff1fad23072b9d~mv2.jpg", page_title="Snake Robots",
   desc="Gait-based, compliant controllers for modular snake robots, implemented in CMU's Biorobotics Lab so they can cross unknown terrain.",
   lead=f"""
-{row(fig("84da68_a5113b3b20964268a2cdd86d62ae636d~mv2.png", alt="Photograph of a modular snake robot"), fig("84da68_e3c936de1b1a46ceb67595fe49cd0916~mv2.png", alt="Modular snake robot, second view"), fig("84da68_3757d950eb33495fa760ec4e52ce2fe4~mv2.png", alt="Modular snake robot, third view"))}
+{fig("84da68_a5113b3b20964268a2cdd86d62ae636d~mv2.png", alt="Photograph of a modular snake robot")}
 """,
   body=f"""
-<h2>Why snake robots</h2>
 <p>A snake robot coordinates many joints at once, so it can reach places other machines cannot and conform to irregular terrain. The challenge is coordinating all of them without heavy computation.</p>
+{row(fig("84da68_e3c936de1b1a46ceb67595fe49cd0916~mv2.png", alt="Modular snake robot, second view"), fig("84da68_3757d950eb33495fa760ec4e52ce2fe4~mv2.png", alt="Modular snake robot, third view"))}
 <p>Lab research page: <a href="https://biorobotics.ri.cmu.edu/research/BiologicallyInspiredRobots.php" target="_blank" rel="noopener">CMU Biorobotics Lab, biologically inspired robots</a>.</p>
 """),
  dict(slug="argus-mission", title="ARGUS Mission", doc_title="ARGUS: orbit determination from Earth images",
@@ -84,8 +84,7 @@ PROJECTS = [
 {row(fig("84da68_6dc1a48fd9e240f18c13004eedbfb4b1~mv2.webp", alt="Raftar Formula Racing electric car"), fig("84da68_601857af9385447db7042112e16c3e30~mv2.png", alt="Raftar Formula Racing team figure"))}
 """,
   body=f"""
-<p>Raftar Formula Racing, the FSAE team of IIT Madras, designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
-<p>I modeled, designed and manufactured its suspension and brakes.</p>
+<p>Raftar Formula Racing, the FSAE team of IIT Madras, designs, builds, tests and races an electric formula-style car at Indian and European competitions. My part was modeling, designing and manufacturing the RFR23&rsquo;s suspension and brakes.</p>
 <p>Read more on the <a href="https://www.raftariitm.com/" target="_blank" rel="noopener">Raftar Formula Racing website</a>.</p>
 """),
  dict(slug="hasselhoff-submarine", title="Hasselhoff Submarine",
@@ -96,7 +95,7 @@ PROJECTS = [
 <p class="cap">The submarine and its remote control.</p>
 """,
   body=f"""
-<p>The Hasselhoff Bot is a small, steerable submarine for a game: explore underwater and find an IR beam mounted on the bottom of the tank. It is named for David Hasselhoff's cameo in the 2004 SpongeBob Movie, where he is the last "vehicle" that carries SpongeBob and Patrick back to Bikini Bottom.</p>
+<p>The Hasselhoff Bot is named for David Hasselhoff's cameo in the 2004 SpongeBob Movie, where he is the last "vehicle" that carries SpongeBob and Patrick back to Bikini Bottom.</p>
 <h2>How a round goes</h2>
 <ol class="round">
 <li><b>Waiting</b> <span>The submarine spins in place and the remote flashes LEDs, waiting for a player.</span></li>
@@ -121,16 +120,18 @@ PROJECTS = [
  dict(slug="aerobraking-drl", title="Deep Reinforcement Learning for Aerobraking Maneuvers",
   doc_title="Mars aerobraking with deep reinforcement learning",
   thumb="84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png", page_title="Aerobraking",
-  desc="A PPO agent that picks the burns during aerobraking at Mars; on a physics simulator it reaches the target orbit in 46 orbits.",
+  desc="A PPO agent picks the burns during aerobraking at Mars. On a physics simulator the spacecraft reaches its target orbit after 46 simulated orbits.",
   lead=f"""
 {fig("84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png", "An aerobraking maneuver: one insertion burn, then repeated drag passes.", "Aerobraking maneuver definition")}
 """,
   body=f"""
 <h2>The problem</h2>
-<p>An insertion burn first captures the spacecraft from its hyperbolic arrival path into a large ellipse. Aerobraking then shrinks that ellipse using the planet&rsquo;s atmosphere, one drag pass through periapsis (the orbit&rsquo;s near point) at a time, until the apoapsis (the far point) reaches the target; further burns then lift the periapsis back out of the atmosphere. Current methods rely on human decisions and continuous ground station monitoring, both slowed by interplanetary distances. This project uses a Proximal Policy Optimization (PPO) agent for lightweight control onboard, aiming to aerobrake faster and on less fuel.</p>
+<p>An insertion burn first captures the spacecraft from its hyperbolic arrival path into a large ellipse. Aerobraking then shrinks that ellipse using the planet&rsquo;s atmosphere, one drag pass through periapsis (the orbit&rsquo;s near point) at a time, until the apoapsis (the far point) reaches the target; further burns then lift the periapsis back out of the atmosphere.</p>
+<p>Current methods rely on human decisions and continuous ground station monitoring, both slowed by interplanetary distances. This project uses a Proximal Policy Optimization (PPO) agent for lightweight control onboard, aiming to aerobrake faster and on less fuel.</p>
 <h2>Setup</h2>
 <p>Building on <a href="https://doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a>, the agent flies a simulation of the Mars Odyssey orbit insertion mission. The spacecraft&rsquo;s state is given by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of thirteen &Delta;V's that can be applied at each apoapsis: negative ones lower the periapsis, positive ones raise it.</p>
 <div class="notches" role="group" aria-label="Action space: the thirteen burns the agent can pick"><div><p>Lower periapsis, more drag</p><ul><li>&minus;1.0</li><li>&minus;0.5</li><li>&minus;0.3</li><li>&minus;0.2</li><li>&minus;0.1</li><li>&minus;0.05</li></ul></div><div class="zero"><b>0</b> <span>no burn</span></div><div><p>Raise periapsis, less drag</p><ul><li>0.05</li><li>0.1</li><li>0.2</li><li>0.3</li><li>0.5</li><li>1.0</li></ul></div></div>
+<p>Once trained, the agent mostly picks actions at or near 0, meaning little or no burn, in line with the goal of saving fuel.</p>
 <p>Every episode starts at an apoapsis radius of 10038 km and ends on one of three conditions: (a) the apoapsis radius comes down to the 4906 km target, (b) the periapsis altitude falls below 85 km, below which it is bound to crash into the planet's surface, or (c) the periapsis altitude exceeds 135 km, beyond which atmospheric drag is negligible.</p>
 <h2>Method</h2>
 <h3>A faster stand-in for the physics</h3>
@@ -150,8 +151,8 @@ PROJECTS = [
 <p>After training the PPO agent over 1.1 million steps (where each step is an action applied at the apoapsis, a subsequent drag passage and finally a return to the new apoapsis) with a batch size of 512 steps, the trained agent returned an average episodic reward of +5 with a terminal error of 8.4 km.</p>
 {row(fig("84da68_65c1b9f82d1540bc88334b9aa0353d12~mv2.png", alt="PPO agent episode length over training steps"), fig("84da68_2b92e643d56c4d3b9b831220e5c674b5~mv2.png", alt="PPO agent average episodic return over training steps"))}
 <p class="cap">Average episode length (number of propulsive maneuvers) and average episodic return over training steps. The agent stabilizes around a return of +5 after 200,000 steps of training.</p>
-{fig("84da68_2993bc0429fb432699aadf033f971d08~mv2.png", "Action-use space: the average number of times an action is used across a maneuver. In line with the goal to reduce fuel consumption, the agent mostly uses actions close to 0 (no propulsive maneuvers).", "PPO agent action selection frequency")}
-{fig("84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png", "Comparison of traditional and RL based methods.", "Comparison of traditional and RL based methods", "plain")}
+{fig("84da68_2993bc0429fb432699aadf033f971d08~mv2.png", "Action-use space: the average number of times an action is used across a maneuver.", "PPO agent action selection frequency")}
+{fig("84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png", "Comparison of traditional and RL based methods.", "Image of the comparison; its entries are not repeated in the page text", "plain")}
 """),
  dict(slug="tethered-nanosatellite", title="Dynamics and Control of Tethered Nanosatellites",
   thumb="84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", page_title="Tethered Nanosatellite",
@@ -161,15 +162,14 @@ PROJECTS = [
 """,
   body=f"""
 <h2>The tethered pair</h2>
-<p>Bringing something out of orbit with rockets is expensive, because all the propellant has to be carried up from Earth. An electrodynamic tether (EDT) uses the Earth&rsquo;s magnetic field and its outer atmosphere instead. The pair is meant as a demonstration for clearing space debris; the only orbit it lowers is its own. The worry about debris is Kessler syndrome: collisions make debris that causes more collisions, until orbits become unusable.</p>
-<p>The design is a 3U-1U CubeSat system connected by a thin aluminum tether 500 m long. As the tether moves through the Earth&rsquo;s magnetic field, a voltage builds up along it. A Spindt array on the 1U satellite emits electrons and the ionosphere closes the circuit, so a current flows. The magnetic field then puts a Lorentz force on that current-carrying tether. The force opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up in the atmosphere.</p>
+<p>Bringing something out of orbit with rockets is expensive, because all the propellant has to be carried up from Earth. An electrodynamic tether (EDT) uses the Earth&rsquo;s magnetic field and its outer atmosphere instead. The only orbit this pair lowers is its own.</p>
+<p>A thin aluminum tether joins the two CubeSats. As the tether moves through the Earth&rsquo;s magnetic field, a voltage builds up along it. A Spindt array on the 1U satellite emits electrons and the ionosphere closes the circuit, so a current flows. The magnetic field then puts a Lorentz force on that current-carrying tether. The force opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up in the atmosphere.</p>
 {fig("84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", "An electrodynamic tether.", "Electrodynamic tethers", "tall")}
 <p>Prior to launch, the 1U "daughter" satellite is housed within the 3U "mother" satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
-<!--plate-->
 <h2>Libration, power and heat</h2>
 <p>Gravity pulls slightly harder on the lower satellite, which tends to hold the tether upright. When disturbed, the tether swings about that line (libration). B-dot control, acting through magnetorquers, damped the swing. A simulation of the satellite in orbit estimated the solar power reaching its panels, for the design of the satellite and its electronics. The thermal profile was calculated too, to protect those electronics from failure.</p>
 {fig("84da68_4399a65e25f947b095b6952a01397297~mv2.png", 'A magnetorquer board (source: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/" target="_blank" rel="noopener">CubeSatShop</a>). The boards work by passing currents through solenoids. The solenoids generate magnetic fields which interact with the Earth&rsquo;s field to create torques.', "Magnetorquer board")}
-{fig("84da68_683f6cd5ca99486abd282f55566bb60b~mv2.jpg", 'A demonstration of Kessler syndrome. Source: <a href="https://spectrum.ieee.org/weve-already-passed-the-tipping-point-for-orbital-debris" target="_blank" rel="noopener">We&rsquo;ve Already Passed the Tipping Point for Orbital Debris</a>, IEEE Spectrum', "Depiction of orbital debris")}
+{fig("84da68_683f6cd5ca99486abd282f55566bb60b~mv2.jpg", 'Why debris matters: in Kessler syndrome, collisions make debris that causes more collisions, until orbits become unusable. Source: <a href="https://spectrum.ieee.org/weve-already-passed-the-tipping-point-for-orbital-debris" target="_blank" rel="noopener">We&rsquo;ve Already Passed the Tipping Point for Orbital Debris</a>, IEEE Spectrum', "Depiction of orbital debris")}
 """),
  dict(slug="quadrotor-sysid", title="Grey-box System Identification of Quadrotors",
   thumb="84da68_723a55c38d2b4c018aaa96108c047e1b~mv2.png", page_title="Grey-box System Identification",
@@ -211,7 +211,6 @@ PROJECTS = [
 <p>A design flowchart analysis showed that the pedaling mechanism mattered most.</p>
 <p>Indian anthropometric data and user studies gave the maximum knee force and range of motion. Traditional circular sprockets exceed the knee&rsquo;s range of motion (ROM), which can cause discomfort. The answer was an elliptical pedaling mechanism built on a four-bar linkage.</p>
 {row(fig("84da68_b99313c890554ddeb385961db61fb0d3~mv2.gif", "Knee ROM with a circular sprocket mechanism", "Circular mechanism knee angle range"), fig("84da68_c2791845e11147b8b6adb5e2f6066969~mv2.gif", "Knee ROM with the proposed elliptical mechanism", "Elliptical mechanism knee angle range"))}
-<!--plate-->
 <p>A grid search tuned the four-bar link lengths within Grashof&rsquo;s criterion. A sprocket ratio of 2 brought the required force down to acceptable levels. The cadence is slightly faster than with a circular mechanism but stays within user study parameters.</p>
 <h2>Seat and flywheel</h2>
 <p>Knee range of motion depends on the horizontal position of the seat as well as its height, so the seat adjusts both ways to fit a wide range of users.</p>
@@ -245,12 +244,8 @@ def _orbits():
 PLATES = {
  "quadrotor-landing": ('<circle cx="240" cy="100" r="70" class="dash"/><circle cx="240" cy="100" r="3" class="fill"/><text x="240" y="130" text-anchor="middle">origin</text><rect x="283" y="46" width="30" height="30" class="paper acc" transform="rotate(35 298 61)"/><path d="M80 40l70 38 80 20" class="dash"/><path d="M70 40h20M80 30v20" class="thick"/><text x="14" y="18">CrazyFlie start (random)</text><path d="M240 100h70" /><text x="318" y="104">r = 0.8 m</text><text x="326" y="58">Tumbller</text>',
    "Top view of the test: the Tumbller drives a 0.8 m circle at 0.38 m/s while the CrazyFlie flies from a random start to the origin and then tracks it.", "Circular platform path with a quadrotor approaching from a random start"),
- "aerobraking-drl": (_orbits()+'<text x="372" y="36">46 orbits</text>',
+ "aerobraking-drl": (_orbits(),
    "Each pass through the upper atmosphere shrinks the orbit. The agent picks the burns that bring it to the target in 46 orbits.", "Elliptical orbits around an off-centre planet, sharing one low point in the atmosphere while the far side shrinks"),
- "tethered-nanosatellite": ('<path d="M-60 330 A360 360 0 0 1 540 330" class="paper"/><text x="240" y="192" text-anchor="middle">Earth</text><rect x="224" y="108" width="32" height="26" class="paper"/><text x="266" y="126">3U</text><rect x="233" y="20" width="14" height="14" class="paper"/><text x="256" y="32">1U</text><path d="M240 34V108"/><path d="M206 34h20M206 108h20M216 34V108" class="dash"/><text x="262" y="76">500 m tether</text>',
-   "A 3U and a 1U CubeSat joined by a 500 m tether, orbiting together. Not to scale: at their true size beside a 500 m tether, both satellites would be too small to see in this drawing.", "Two satellites linked by a long tether above the Earth"),
- "assistive-tricycle": ('<circle cx="170" cy="100" r="62" class="dash"/><ellipse cx="320" cy="100" rx="80" ry="48" class="acc thick"/><circle cx="170" cy="100" r="3" class="fill"/><circle cx="320" cy="100" r="3" class="fill"/><text x="116" y="186">circular</text><text x="274" y="186">elliptical</text>',
-   "Foot path of a circular crank (dashed) against the elliptical four-bar path (solid) used to keep the knee within its range of motion.", "Circle beside a wider ellipse"),
 }
 def _result_orbits():
     """Start and target ellipse. Focus is the planet's centre and the two apoapsis distances keep the 10038 : 4906 ratio;
@@ -276,7 +271,7 @@ VIEWBOX = {"aerobraking-result": "0 -28 480 228"}  # others are 480 by 200
 def feature_thumb(p):
     """Home's first row: the project's real lead image; the line drawing takes over if it cannot load."""
     src = re.search(r'<a class="zoom" href="([^"]+)"', p["lead"]).group(1)[len(M):]
-    return f'<span class="thumb plate-thumb plate has-photo" data-cap="Drawing &middot; not to scale"><img {srcs(src, "fit", 960, 960)} alt="" decoding="async"><svg viewBox="0 0 480 200" aria-hidden="true">{PLATES[p["slug"]][0]}</svg></span>'
+    return f'<span class="thumb plate-thumb plate has-photo" data-cap="Orbits shrinking around Mars &middot; not to scale"><img {srcs(src, "fit", 960, 960)} alt="" decoding="async"><svg viewBox="0 0 480 200" aria-hidden="true">{PLATES[p["slug"]][0]}</svg></span>'
 
 def plate(slug):
     svg, cap, label = PLATES[slug]
@@ -294,11 +289,11 @@ META = {
  "raftar-formula-racing": dict(teaser="Podium, Formula Bharat 2023", tags=["Build"], tldr="The RFR23, IIT Madras's first electric Formula SAE car.",
    row="My part on IIT Madras's first electric Formula SAE car: suspension and brakes. I captained the team in my senior year.",
    stamp="Podium, Formula Bharat 2023", results=[("Result", "Podium, Formula Bharat 2023"), ("My part", "Suspension and brakes"), ("Role", "Captain, senior year"), ("Team", "40+ students"), ("B.Tech, IIT Madras", "2019&ndash;2023")]),
- "hasselhoff-submarine": dict(teaser="You get 99 seconds to land on the target", tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote, hunting for an infrared target to land on.",
+ "hasselhoff-submarine": dict(teaser="You get 99 seconds to land on the target", tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote, to find an infrared target at the bottom of the tank and land on it.",
    row="A mini submarine you steer with a joystick remote. Four thrusters, and an infrared target to land on.",
    stamp="Time allowed: 99 s", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
- "aerobraking-drl": dict(teaser="Reaches its target in 46 orbits", tags=["Space", "Controls"], tldr="Trained a PPO agent to pick the burns during aerobraking at Mars, then checked its inputs on a physics simulator.",
-   stamp="46 orbits to target", results=[("Orbits to target (physics simulator)", "46"), ("Training terminal error", "8.4 km"), ("Training", "1.1M steps")]),
+ "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a PPO agent to pick the burns during aerobraking at Mars. Replayed on a physics simulator, its inputs reached the target.",
+   stamp="46 simulated orbits", results=[("Orbits to target (physics simulator)", "46"), ("Training terminal error", "8.4 km"), ("Training", "1.1M steps")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether, no propellant", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, designed to pull down their own orbit without propellant, as a demonstration for clearing debris.",
    stamp="500 m of tether", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
  "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Controls", "Robotics"], tldr="A physics-based quadrotor model with four unknown constants, which I fitted from hover and sinusoidal-rotation tests.",
@@ -327,7 +322,7 @@ def soft(title):
 def chips(tags): return "".join(f'<span class="chip">{t}</span>' for t in tags)
 
 BASE = "https://kmkar31.github.io/website/"
-OG_V = 262
+OG_V = 263
 OG = (BASE + f"assets/og.png?v={OG_V}", "Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.")
 PAGES = []
 # pages whose line drawing appears only on the social card (tools/make_og.py holds it)
@@ -457,7 +452,7 @@ home = f"""
     <a class="btn" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
     <a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
   </div>
-  <p class="lede pointer">Further down, <a href="aerobraking-drl.html">a Mars aerobraking agent reaches its target in 46 simulated orbits</a>. <a href="quadrotor-landing.html">A CrazyFlie landed on a robot driving at its 0.38&nbsp;m/s top speed</a>: 5.6&nbsp;s, 2.5&nbsp;cm position error.</p>
+  <p class="lede pointer"><a href="aerobraking-drl.html">A Mars aerobraking agent reaches its target in 46 simulated orbits</a>. <a href="quadrotor-landing.html">A CrazyFlie landed on a robot driving at its 0.38&nbsp;m/s top speed</a>: 5.6&nbsp;s, 2.5&nbsp;cm position error.</p>
 </div>
 <section class="section">
   <div class="section-head"><h2>Projects</h2></div>
