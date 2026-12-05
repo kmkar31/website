@@ -58,7 +58,7 @@ PROJECTS = [
 """),
  dict(slug="quadrotor-landing", title="Quadrotor Landing on an Unstable Mobile Platform",
   thumb="84da68_3767353ce606470db6978bad6b77b7f3~mv2.jpg", page_title="Quadrotor Landing",
-  desc="A CrazyFlie quadrotor lands on a moving Tumbller robot using model predictive control and a state machine: 100% success on the small pad while stable and below 0.25 m/s.",
+  desc="A CrazyFlie quadrotor lands on a moving Tumbller robot with model predictive control: 5.6 s and 2.5 cm error at the 0.38 m/s top speed.",
   lead=f"""
 {fig("84da68_3767353ce606470db6978bad6b77b7f3~mv2.jpg", "Tumbller with the small landing pad (left) and the CrazyFlie (right)", "Project hardware: CrazyFlie drone and Tumbller landing platform")}
 """,
@@ -97,8 +97,13 @@ PROJECTS = [
   body=f"""
 <p>The Hasselhoff Bot is a small, steerable submarine that gives the player 99 seconds to explore an underwater environment in search of an IR beam mounted on the bottom of the tank. It is named for David Hasselhoff's cameo in the 2004 SpongeBob Movie, where he is the last "vehicle" that carries SpongeBob and Patrick back to Bikini Bottom.</p>
 <h2>How a round goes</h2>
-<p>In its welcome state, the submarine spins in place and the remote flashes LEDs, waiting for a player. When the player moves the joystick, the sub switches to drive mode and the 99 seconds start. The throttle and steering joysticks control planar motion, and the target depth knob controls the sub's depth. Once over the target, a blue light illuminates, allowing the player to "land" on it. The score is how fast the player gets to the goal. Once the landing is done, the sub resurfaces and resumes its welcome state.</p>
-<!--plate-->
+<ol class="round">
+<li><b>Waiting</b> <span>The submarine spins in place and the remote flashes LEDs, waiting for a player.</span></li>
+<li><b>Go</b> <span>The player moves the joystick. The sub switches to drive mode and the 99 seconds start. The throttle and steering joysticks control planar motion; the target depth knob controls depth.</span></li>
+<li><b>On target</b> <span>Once the sub is over the target, a blue light illuminates.</span></li>
+<li><b>Landing</b> <span>The player &ldquo;lands&rdquo; on the target. The score is how fast they got there.</span></li>
+<li><b>Resurface</b> <span>The sub comes back up and returns to waiting.</span></li>
+</ol>
 <h2>Design</h2>
 <p>The sub is powered by four waterproof thrusters driven by BLDC motors arranged radially. Two thrusters provide planar control and two provide ballast control. The motors are powered by a 4s1p 5000 mAh 21700 battery pack. All communications are executed via SPI. Processing, both on the submarine and the remote, is done using an STM32 microcontroller. The submarine is fitted with a depth sensor as well as an IR receiver. Waterproofing is done using gaskets and bolts arranged circumferentially. Electrical connections are passed via Deutsch and MPT connectors to prevent water leaks.</p>
 {row(fig("84da68_4da2e6bf703d4ee48e1d1b202fe5389c~mv2.png", alt="Submarine external CAD schematic"), fig("84da68_a88077295ae7480ab3fc1653ff780517~mv2.png", alt="Submarine internal CAD schematic"))}
@@ -122,14 +127,17 @@ PROJECTS = [
 <h2>The problem</h2>
 <p>An insertion burn first captures the spacecraft from its hyperbolic arrival path into a large ellipse. Aerobraking then shrinks that ellipse using the planet&rsquo;s atmosphere, one drag pass through periapsis (the orbit&rsquo;s near point) at a time, until the apoapsis (the far point) reaches the target; further burns then lift the periapsis back out of the atmosphere. Current methods rely on human decisions and continuous ground station monitoring, both slowed by interplanetary distances. This project uses a Proximal Policy Optimization (PPO) agent for lightweight control onboard, aiming to aerobrake faster and on less fuel.</p>
 <h2>Setup</h2>
-<p>This project builds off work done by <a href="https://doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a> to develop an aerobraking agent simulating the Mars Odyssey orbit insertion mission. The spacecraft&rsquo;s state is given by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of &Delta;V's that can be applied at each apoapsis. Negative actions lower the periapsis, increasing drag, while positive actions raise it, decreasing drag.</p>
+<p>Building on <a href="https://doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a>, the agent flies a simulation of the Mars Odyssey orbit insertion mission. The spacecraft&rsquo;s state is given by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of &Delta;V's that can be applied at each apoapsis. Negative actions lower the periapsis, increasing drag, while positive actions raise it, decreasing drag.</p>
 <p class="mono-block" role="group" aria-label="Action space"><span>A =</span> [&minus;1.0, &minus;0.5, &minus;0.3, &minus;0.2, &minus;0.1, &minus;0.05, 0, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0]</p>
 <p>Every episode starts at an apoapsis radius of 10038 km and ends on one of three conditions: (a) the apoapsis radius comes down to the 4906 km target, (b) the periapsis altitude falls below 85 km, below which it is bound to crash into the planet's surface, or (c) the periapsis altitude exceeds 135 km, beyond which atmospheric drag is negligible.</p>
 <h2>Method</h2>
+<h3>A faster stand-in for the physics</h3>
 <p>Falcone et al. simulated their agent on a high-fidelity physics-based simulator. Due to the complex physics involved, the authors required a training time of 1 week on a 50 core cluster. To reduce training time, a neural network based system model was trained on the results of the physics based simulator. The trained model was accurate to within 1 km of the physics-based results.</p>
 {fig("84da68_145f9899d7964da680e9f15253708b4f~mv2.png", "A neural network based system model used to model spacecraft physics. The red lines represent the physics based model and the green lines represent the NN model.", "Neural network based state-space model")}
+<h3>Reward</h3>
 <p>The reward combines a continuous term, given at every step, with a terminal one, given when the episode ends. The agent is penalized on the normalized distance to the target and the magnitude of the action used.</p>
 {row(fig("84da68_5c0cf947947a4c6ba2791e7929a9c20f~mv2.png", alt="Equation for the continuous reward, given at every step: a penalty on the normalized distance to the target apoapsis and on the magnitude of the action used", cls="plain"), fig("84da68_01116cd2a7d14a4fa1a629570e846f90~mv2.png", alt="Equation for the terminal reward, given when the episode ends (the three termination conditions listed under Setup)", cls="plain"))}
+<h3>Policy</h3>
 <p>The policy was represented by a neural network with 4 hidden layers and 512 hidden neurons per layer. The policy took the current state as input and gave the softmax-probabilities of each action in the action space. An action was randomly sampled weighted by these probabilities and applied on the system. Policy updates were clipped to 0.2 to maintain the sampling assumptions.</p>
 <h2>Result</h2>
 <p class="result-line">On the physics based simulator, the agent&rsquo;s inputs bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
@@ -151,17 +159,15 @@ PROJECTS = [
 """,
   body=f"""
 <h2>The tethered pair</h2>
-<p>Bringing something out of orbit with rockets is expensive, because all the propellant has to be carried up from Earth. An electrodynamic tether (EDT) uses the Earth&rsquo;s magnetic field and its outer atmosphere instead. The pair is meant to demonstrate EDTs for clearing space debris, and the orbit it lowers is its own.</p>
+<p>Bringing something out of orbit with rockets is expensive, because all the propellant has to be carried up from Earth. An electrodynamic tether (EDT) uses the Earth&rsquo;s magnetic field and its outer atmosphere instead. The pair is meant to demonstrate EDTs for clearing space debris, and the orbit it lowers is its own. Debris matters because of Kessler syndrome, a runaway: debris collides, the collisions make more debris, and in time orbits become unusable.</p>
+{fig("84da68_683f6cd5ca99486abd282f55566bb60b~mv2.jpg", 'A demonstration of Kessler syndrome. Source: <a href="https://spectrum.ieee.org/weve-already-passed-the-tipping-point-for-orbital-debris" target="_blank" rel="noopener">We&rsquo;ve Already Passed the Tipping Point for Orbital Debris</a>, IEEE Spectrum', "Depiction of orbital debris")}
 <p>The design is a 3U-1U CubeSat system connected by a thin aluminum tether 500 m long. As the tether moves through the Earth&rsquo;s magnetic field, a voltage builds up along it. A Spindt array on the 1U satellite emits electrons and the ionosphere closes the circuit, so a current flows. The magnetic field then puts a Lorentz force on that current-carrying tether. The force opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up in the atmosphere.</p>
-{fig("84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", "Electrodynamic tethers work by running a current through a thin strip of metal. This current interacts with the Earth's magnetic field, producing a drag force on the satellite.", "Electrodynamic tethers", "tall")}
+{fig("84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", "An electrodynamic tether.", "Electrodynamic tethers", "tall")}
 <p>Prior to launch, the 1U "daughter" satellite is housed within the 3U "mother" satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
 <!--plate-->
 <h2>Libration, power and heat</h2>
 <p>Gravity pulls slightly harder on the lower satellite, which tends to hold the tether upright. When disturbed, the tether swings about that line (libration). B-dot control, acting through magnetorquers, damped the swing. A simulation of the satellite in orbit estimated the solar power reaching its panels, for the design of the satellite and its electronics. The thermal profile was calculated too, to protect those electronics from failure.</p>
 {fig("84da68_4399a65e25f947b095b6952a01397297~mv2.png", 'A magnetorquer board (source: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/" target="_blank" rel="noopener">CubeSatShop</a>). The boards work by passing currents through solenoids. The solenoids generate magnetic fields which interact with the Earth&rsquo;s field to create torques.', "Magnetorquer board")}
-<h2>Why debris</h2>
-<p>Debris is the reason to try a way down that burns no propellant. Kessler syndrome is a runaway: debris collides, the collisions make more debris, and in time orbits become unusable.</p>
-{fig("84da68_683f6cd5ca99486abd282f55566bb60b~mv2.jpg", 'A demonstration of Kessler syndrome. Source: <a href="https://spectrum.ieee.org/weve-already-passed-the-tipping-point-for-orbital-debris" target="_blank" rel="noopener">We&rsquo;ve Already Passed the Tipping Point for Orbital Debris</a>, IEEE Spectrum', "Depiction of orbital debris")}
 """),
  dict(slug="quadrotor-sysid", title="Grey-box System Identification of Quadrotors",
   thumb="84da68_723a55c38d2b4c018aaa96108c047e1b~mv2.png", page_title="Grey-box System Identification",
@@ -190,7 +196,7 @@ PROJECTS = [
   desc="A tricycle for riders with one working leg, designed for 12 km/h on an elliptical four-bar path, checked with ANSYS FEA.",
   lead="",
   body=f"""
-<p>The goal is a tricycle for people with lower-limb disabilities who have full function in only one leg. It has to:</p>
+<p>This tricycle is for people with lower-limb disabilities who have full function in only one leg. It has to:</p>
 <ol>
 <li>Be pedaled with one leg at 12 km/h.</li>
 <li>Stay affordable and durable.</li>
@@ -237,8 +243,6 @@ def _orbits():
 PLATES = {
  "quadrotor-landing": ('<circle cx="240" cy="100" r="70" class="dash"/><circle cx="240" cy="100" r="3" class="fill"/><text x="232" y="122" text-anchor="end">origin</text><rect x="283" y="46" width="30" height="30" class="paper acc" transform="rotate(35 298 61)"/><path d="M80 40l70 38 80 20" class="dash"/><path d="M70 40h20M80 30v20" class="thick"/><text x="14" y="18">CrazyFlie start (random)</text><path d="M240 100h70" /><text x="318" y="104">r = 0.8 m</text><text x="326" y="58">Tumbller</text>',
    "Top view of the test: the Tumbller drives a 0.8 m circle at 0.38 m/s while the CrazyFlie flies from a random start to the origin and then tracks it.", "Circular platform path with a quadrotor approaching from a random start"),
- "hasselhoff-submarine": ('<rect x="170" y="50" width="140" height="100" rx="40" class="paper"/><circle cx="150" cy="60" r="16" class="acc"/><circle cx="330" cy="60" r="16" class="acc"/><circle cx="150" cy="140" r="16" class="acc"/><circle cx="330" cy="140" r="16" class="acc"/><circle cx="415" cy="100" r="26" class="dash"/><circle cx="415" cy="100" r="10"/><circle cx="415" cy="100" r="2" class="fill"/><path d="M315 100H378" class="dash"/><text x="170" y="176">4 thrusters</text><text x="415" y="148" text-anchor="middle">IR target</text>',
-   "Schematic, layout not to scale. Two thrusters move it in the plane, two control depth.", "Submarine seen from above with four thrusters, heading for a target ring"),
  "aerobraking-drl": (_orbits()+'<text x="372" y="36">46 orbits</text>',
    "Each pass through the upper atmosphere shrinks the orbit. The agent picks the burns that bring it to the target in 46 orbits.", "Elliptical orbits around an off-centre planet, sharing one low point in the atmosphere while the far side shrinks"),
  "tethered-nanosatellite": ('<path d="M-60 330 A360 360 0 0 1 540 330" class="paper"/><text x="240" y="192" text-anchor="middle">Earth</text><rect x="224" y="108" width="32" height="26" class="paper"/><text x="266" y="126">3U</text><rect x="233" y="20" width="14" height="14" class="paper"/><text x="256" y="32">1U</text><path d="M240 34V108"/><path d="M206 34h20M206 108h20M216 34V108" class="dash"/><text x="262" y="76">500 m tether</text>',
@@ -283,9 +287,10 @@ META = {
  "argus-mission": dict(teaser="Aims to find its position from pictures of the Earth", tags=["Space"], tldr="A nanosatellite mission that aims to work out where it is in low Earth orbit from pictures of the Earth.",
    results=[("Approach", "Visual orbit determination"), ("Orbit", "LEO")]),
  "quadrotor-landing": dict(teaser="Landing a drone on a robot driving in a circle", tags=["Robotics", "Controls"], tldr="Landed a CrazyFlie on a Tumbller balancing robot driving in a circle, with model predictive control and a state machine.",
+   row="Landed a CrazyFlie on a Tumbller balancing robot driving in a circle, with model predictive control and a state machine. A landing at the robot's 0.38 m/s top speed took 5.6 s, with 2.5 cm position error.",
    results=[("Landing success", "100% (small pad, stable, under 0.25 m/s)"), ("At 0.38 m/s (top speed)", "5.6 s, 2.5 cm error")]),
- "raftar-formula-racing": dict(teaser="Podium, Formula Bharat 2023", tags=["Build"], tldr="My part on IIT Madras's first electric Formula SAE car: suspension and brakes.",
-   stamp="Podium, Formula Bharat 2023", results=[("Team", "40+ students"), ("Result", "Podium, Formula Bharat 2023"), ("B.Tech, IIT Madras", "2019&ndash;2023")]),
+ "raftar-formula-racing": dict(teaser="Podium, Formula Bharat 2023", tags=["Build"], tldr="My part on IIT Madras's first electric Formula SAE car: suspension and brakes. I captained the team in my senior year.",
+   stamp="Podium, Formula Bharat 2023", results=[("Result", "Podium, Formula Bharat 2023"), ("My part", "Suspension and brakes"), ("Role", "Captain, senior year"), ("Team", "40+ students"), ("B.Tech, IIT Madras", "2019&ndash;2023")]),
  "hasselhoff-submarine": dict(teaser="You get 99 seconds to land on the target", tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote. Four thrusters, and an infrared target to land on.",
    stamp="Time allowed: 99 s", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
  "aerobraking-drl": dict(teaser="Reaches its target in 46 orbits", tags=["Space", "Controls"], tldr="Trained a PPO agent to pick the burns during aerobraking at Mars, then checked its inputs on a physics simulator.",
@@ -318,7 +323,7 @@ def soft(title):
 def chips(tags): return "".join(f'<span class="chip">{t}</span>' for t in tags)
 
 BASE = "https://kmkar31.github.io/website/"
-OG_V = 260
+OG_V = 261
 OG = (BASE + f"assets/og.png?v={OG_V}", "Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.")
 PAGES = []
 # pages whose line drawing appears only on the social card (tools/make_og.py holds it)
@@ -328,15 +333,22 @@ LIGHTBOX = '<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" 
 # Owner to supply, e.g. "Graduated May 2025; open to roles in ...". Renders nothing while empty.
 STATUS = ""
 
-import subprocess, datetime
-def lastmod(n):
+import datetime
+def _read(path):
     try:
-        if subprocess.run(["git", "diff", "--quiet", "HEAD", "--", n], cwd=OUT or ".").returncode:
-            return f"<lastmod>{datetime.date.today().isoformat()}</lastmod>"
-        d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", n], capture_output=True, text=True, cwd=OUT or ".").stdout.strip()
-    except Exception:
-        d = ""
-    return f"<lastmod>{d}</lastmod>" if d else ""
+        with open(path, encoding="utf-8") as f: return f.read()
+    except FileNotFoundError:
+        return ""
+def _loc(n): return BASE if n == "index.html" else BASE + n
+# the previous build is the record: git history is useless here in a shallow clone
+OLD_DATES = dict(re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", _read(os.path.join(OUT, "sitemap.xml"))))
+DATES = {}
+def fingerprint(doc):
+    """What a search engine would call the page: main content and JSON-LD, ignoring cache-busting queries."""
+    parts = re.findall(r'<script type="application/ld\+json">.*?</script>|<main id="main">.*?</main>', doc, re.S)
+    return re.sub(r"\?v=\d+", "", "".join(parts))
+def lastmod(n):
+    return f"<lastmod>{DATES[n]}</lastmod>"
 
 def page(fname, title, desc, body, active, ld=None, og=OG):
     PAGES.append(fname)
@@ -403,7 +415,10 @@ def page(fname, title, desc, body, active, ld=None, og=OG):
 </body>
 </html>
 """
-    with open(os.path.join(OUT, fname), "w") as f:
+    path = os.path.join(OUT, fname)
+    same = fingerprint(_read(path)) == fingerprint(full)
+    DATES[fname] = (same and OLD_DATES.get(_loc(fname))) or datetime.date.today().isoformat()
+    with open(path, "w") as f:
         f.write(full)
 
 def row_item(p, first=False, eager=False, feature=False):
@@ -412,7 +427,7 @@ def row_item(p, first=False, eager=False, feature=False):
     stamp = f'<span class="stamp s-{p["slug"].split("-")[0]}">{m["stamp"]}</span>' if m.get("stamp") else ""
     if feature: t = feature_thumb(p)
     else: t = f'<span class="thumb"><img {srcs(p["thumb"], "fill", 288, 216)} alt="" width="96" height="72"{"" if eager else " loading=\"lazy\""}></span>'
-    return f"""<li data-tags="{' '.join(x.lower() for x in m['tags'])}"><a class="row{' plate-row' if feature else ' has-thumb'}{' start' if first else ''}" href="{p['slug']}.html" aria-labelledby="rt-{p['slug']}" aria-describedby="rd-{p['slug']}">{t}<span class="txt"><h3 id="rt-{p['slug']}">{soft(p['title'])}</h3><p>{html.escape(m['tldr'])}</p></span><span class="tags" id="rd-{p['slug']}"><b class="no" aria-hidden="true">{n:02d}</b>{'<span class="here">Start here</span>' if first else ''}{stamp}<span class="kinds">{' / '.join(m['tags'])}</span></span></a></li>"""
+    return f"""<li data-tags="{' '.join(x.lower() for x in m['tags'])}"><a class="row{' plate-row' if feature else ' has-thumb'}{' start' if first else ''}" href="{p['slug']}.html" aria-labelledby="rt-{p['slug']}" aria-describedby="rd-{p['slug']}">{t}<span class="txt"><h3 id="rt-{p['slug']}">{soft(p['title'])}</h3><p>{html.escape(m.get('row', m['tldr']))}</p></span><span class="tags" id="rd-{p['slug']}"><b class="no" aria-hidden="true">{n:02d}</b>{'<span class="here">Start here</span>' if first else ''}{stamp}<span class="kinds">{' / '.join(m['tags'])}</span></span></a></li>"""
 
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
 
@@ -438,7 +453,7 @@ home = f"""
     <a class="btn" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
     <a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
   </div>
-  <p class="lede pointer">Further down, <a href="aerobraking-drl.html">a Mars aerobraking agent reaches its target in 46 simulated orbits</a> and <a href="quadrotor-landing.html">a CrazyFlie drone lands on a moving robot</a>.</p>
+  <p class="lede pointer">Further down, <a href="aerobraking-drl.html">a Mars aerobraking agent reaches its target in 46 simulated orbits</a> and <a href="quadrotor-landing.html">a CrazyFlie drone makes a 5.6&nbsp;s landing, 2.5&nbsp;cm off</a>, on a robot at its 0.38&nbsp;m/s top speed.</p>
 </div>
 <section class="section">
   <div class="section-head"><h2>Projects</h2></div>
@@ -463,7 +478,7 @@ skills = [("Control and learning", ["Model predictive control", "Reinforcement l
           ("Analysis", ["System identification", "Orbit, power &amp; thermal analysis", "FEA (ANSYS)"]),
           ("Build and software", ["CAD (Autodesk Inventor)", "Embedded systems (STM32, SPI)", "TCP/IP tooling"])]
 about = f"""
-<section class="page-head"><h1>About</h1></section>
+<section class="page-head"><h1>About {soft(SITE)}</h1></section>
 <section class="section about">
   <div class="about-top">
     <div class="prose">
@@ -556,7 +571,7 @@ for i, p in enumerate(PROJECTS):
     rest = p["body"].replace("<!--plate-->", plate(p["slug"]) if p["slug"] in PLATES else "").replace("<!--result-plate-->", plate("aerobraking-result"))
     body = f"""
 <section class="proj-hero">
-  <a class="crumb" href="projects.html">&larr; all projects</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="by" href="index.html">{SITE}</a><span class="sep" aria-hidden="true">/</span><a class="crumb" href="projects.html"><span class="back" aria-hidden="true">&larr; </span>all projects</a></nav>
   <p class="tags">{' / '.join(m['tags'])}</p>
   <h1>{soft(p['title'])}</h1>
   <p class="tldr">{html.escape(m['tldr'])}</p>
@@ -583,8 +598,8 @@ for i, p in enumerate(PROJECTS):
              {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": t, "item": u} for n, (t, u) in
               enumerate([("Home", BASE), ("Projects", BASE + "projects.html"), (p["title"], BASE + p["slug"] + ".html")])]}]})
 
-page("404.html", "Page not found | Karthik Karumanchi", "This page does not exist. Back to the project index.",
-     '<section class="page-head"><h1>That page doesn&rsquo;t exist.</h1><p class="lede" style="margin-top:16px">This page failed to land on the target.</p><p class="actions"><a class="btn" href="index.html">Back home</a></p></section>', "")
+page("404.html", "Page not found | Karthik Karumanchi", "This page does not exist. Go back home or see the projects.",
+     '<section class="page-head"><h1>That page doesn&rsquo;t exist.</h1><p class="lede" style="margin-top:16px">This page failed to land on the target.</p><p class="actions"><a class="btn" href="index.html">Back home</a> <a class="textlink" href="projects.html">See the projects</a></p></section>', "")
 
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE if n == 'index.html' else BASE + n}</loc>{lastmod(n)}</url>\n" for n in PAGES if n != "404.html") + "</urlset>\n")
@@ -801,6 +816,12 @@ h3{font-size:1.3rem}
 .proj-hero{max-width:760px;margin:0 auto;padding:28px 20px 8px}
 .crumb{display:inline-flex;align-items:center;min-height:44px;margin-bottom:6px;color:var(--fg);font:500 .85rem var(--sans);font-variant:small-caps;letter-spacing:.08em;text-transform:lowercase}
 .crumb:hover{color:var(--a1)}
+/* phones drop the name from the masthead, so the running head of a project page carries it */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}
+.crumbs a{margin-bottom:6px}
+.crumbs .by,.crumbs .sep{display:none}
+.crumbs .by{align-items:center;min-height:44px;color:var(--fg);font:400 1.1rem var(--serif);text-underline-offset:4px}
+.crumbs .sep{margin-bottom:6px;color:var(--muted)}
 .proj-hero .tags{margin:0 0 10px}
 .tldr{font-family:var(--serif);font-size:1.45rem;line-height:1.3;margin:.2em 0 .9em;max-width:30em}
 .facts{display:flex;flex-wrap:wrap;margin:22px 0 28px;padding:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
@@ -810,7 +831,7 @@ h3{font-size:1.3rem}
 .project h2{margin-top:1.8em;padding-top:.3em;border-top:1px solid var(--line)}
 .project figure{margin:1.8em 0}
 .project>:first-child,.project>.fig-row:first-child figure{margin-top:0}
-.project h3{margin:1.6em 0 .4em}
+.project h3{margin:1.6em 0 .4em;font-size:1.25em}
 .project>.fig-row:first-child+p:not(.cap){margin-top:1.6em}
 .result-line{font-size:1.25rem;line-height:1.45;border-left:4px solid var(--a1);padding-left:14px}
 .prose p.result-line{margin-top:.6em}
@@ -831,6 +852,13 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 .fig-row figure{flex:1 1 220px;margin:0}
 .fig-row:has(.gif-toggle){row-gap:32px}
 .project ol,.project ul{padding-left:1.3em}
+/* a round, set like the rules on the inside of a game box: ruled lines, each step named in the margin */
+.project ol.round{list-style:none;counter-reset:step;margin:1.2em 0 1.8em;padding:0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.round li{counter-increment:step;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.round li:first-child{border-top:0}
+.round b{font:700 .78rem/2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.round b::before{content:counter(step) ". "}
+@media (max-width:620px){.round li{grid-template-columns:minmax(0,1fr)}}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px;border-top:3px double var(--ink);padding-top:8px}
 .pager a{display:block;padding:12px 8px;text-decoration:none;color:var(--fg);min-height:44px}
 .pager a:hover{background:var(--card);box-shadow:inset 0 -3px 0 var(--a1)}
@@ -919,6 +947,9 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   h1{font-size:clamp(2.1rem,10vw,2.7rem)}
   .site-header{gap:6px;padding:4px 12px}
   .brand-name{display:none}
+  .crumbs .by{display:inline-flex}
+  .crumbs .sep{display:inline}
+  .crumbs .back{display:none}
   .site-header nav{flex:1;justify-content:center;gap:0}
   .site-header nav a{padding:0 12px;font-size:.92rem}
   .header-tools a.icon-btn,.hdr-resume{display:none}

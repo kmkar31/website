@@ -19,7 +19,7 @@ A drawing pass checks that plate labels do not clip or collide, Projects stamps 
 A word pass raises the default font size step by step and fails if a heading splits a word without a hyphen; a measure
 pass keeps desktop running text at or under about 80 characters a line.
 A theme pass compares system dark with toggled dark and checks the current-page and filter cues in forced colours; a pager pass
-checks its width on wide screens.
+checks its width on wide screens. An identity pass requires the owner's name on the first phone screen.
 A synthetic animated GIF covers the Pause/Play control, with and without reduced motion.
 Another pass sets a 32px browser default font size and checks for overflow. Placeholders say nothing about photo quality or true aspect ratios.
 """
@@ -395,6 +395,18 @@ def pager_pass(b):
             if abs(r[0] - 720) > 1 or abs(r[1] - r[2]) > 16 or (len(r[3]) == 1 and abs(r[3][0] - r[0]) > 1): flags.append(f"{os.path.basename(f)}: {r}")
         print(f"[pager/{w}] width and centring: " + ("OK" if not flags else " || ".join(flags))); ctx.close()
 
+def identity_pass(b):
+    # any page can be the first one seen: the owner's name is rendered on the first phone screen
+    for w in (320, 360, 390, 620):
+        ctx = b.new_context(viewport={"width": w, "height": 640}, has_touch=True, is_mobile=True); ctx.route("**/*", stub_route); pg = ctx.new_page(); flags = []
+        for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
+            if os.path.basename(f) == "404.html": continue
+            pg.goto("file://" + f, wait_until="domcontentloaded")
+            if os.path.basename(f) == "projects.html": continue  # the index itself; its title tag carries the name
+            ok = pg.evaluate("""() => [...document.querySelectorAll('main h1, main .crumbs .by')].some(e => { const r = e.getBoundingClientRect(); return r.height > 0 && r.bottom <= innerHeight && /Karthik\\s+Karu\\u00ad?manchi/.test(e.textContent) })""")
+            if not ok: flags.append(os.path.basename(f))
+        print(f"[identity/{w}] name on first screen: " + ("OK" if not flags else "MISSING " + ", ".join(flags))); ctx.close()
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     for vp, (w, h) in VIEWPORTS.items():
@@ -437,5 +449,6 @@ with sync_playwright() as p:
     fallback_pass(b)
     theme_pass(b)
     pager_pass(b)
+    identity_pass(b)
     b.close()
 print("screenshots in", OUT)

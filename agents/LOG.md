@@ -3381,3 +3381,26 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean; tools/check.py rc=0, 303 OK lines, no failures; tools/focus_check.py OK. Viewed Home, snake and ARGUS (phone/tablet), pager at 1366 (one and two links), tether desktop, forced-colours Projects, snake card. WebFetch of raftariitm.com, github.com/scott-wade/hasselhoff-bot, the CMU Biorobotics page and the CubeSatShop page was refused (permission request unanswered), so those links remain unverified. Web fonts, real Wix images, real Windows forced colours and the live site were not tested.
 Owner questions: source and date for the debris numbers, or approval to cite ESA "as of"; what 46 orbits compares with and why 10038 km; 3-4 sentences each for snake and ARGUS; current status, year/context and your role per project; action-count and roll-coefficient wording; was the tricycle built; software list; captions; videos, media/ and resume.pdf; do the four unverified links still work.
 Next attack: owner blockers above; snake and ARGUS pages are now visibly short and need real material rather than furniture.
+
+## 2026-12-05: cycle 261 response (designer)
+Fixed:
+- 1 Whose page: on phones (max 620px) the running head of every project page is "Karthik Karumanchi / all projects", name linking Home, 44px, header unchanged (wider screens already show the name in the masthead). About H1 is now "About Karthik Karumanchi". check.py requires the name on the first phone screen at 320-620.
+- 2 Quadrotor numbers where people scan: row 02 adds "A landing at the robot's 0.38 m/s top speed took 5.6 s, with 2.5 cm position error"; the Home pointer says the same in short. Condition kept, no average implied. Meta description shortened to match (also settles part of 14).
+- 4 Hasselhoff drawing removed. "How a round goes" is now a ruled five-step list (Waiting, Go, On target, Landing, Resurface) made only of the page's own words, replacing the paragraph. Its social card is now the stamped-facts card.
+- 10 Raftar facts: Result, My part (suspension and brakes), Role (captain, senior year), Team, B.Tech years; row and lede add "I captained the team in my senior year". The card drops the Team stamp so three fit.
+- 11 Sitemap: lastmod no longer reads git. build.py compares each page's <main> and JSON-LD (ignoring ?v=) with the previous build and carries the old date forward unless they differ. Tried on a copy with back-dated entries: altered pages moved, the rest (including a ?v-only change) did not. Existing dates were re-derived from full history; all came out 2026-12-05.
+- 13 Tether: caption is just "An electrodynamic tether."; Kessler sentence and its sourced figure moved into the opening section; "Why debris" heading gone.
+- 14 404 has a "See the projects" link; description matches.
+- AI-tell residue (openers): aerobraking Setup and tricycle openings reworded.
+Declined:
+- AI-tell residue (rest): nine-row index is deliberate.
+- 3 aerobraking comparison and why 10038 km; 6 snake and ARGUS substance; 7 video; 8 roles and trial count: owner facts.
+- 5 dates, status, and York/tether link: owner; linking the two would itself suggest they are the same work.
+- 9 media/, resume.pdf, image dimensions: no files in the repo.
+- 12 sysid values, fit quality, comparison table and chart text: values exist only in images that cannot be seen here.
+- 15 action count/units, sysid roll wording, tricycle built, captions, software list, tether details: owner to confirm.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Beyond the critique: aerobraking Method split under three subheads (faster stand-in, Reward, Policy); project-page h3 sized relative to body so subheads read as headings on desktop.
+Verification: build clean; tools/check.py rc=0, 307 OK lines, no failures; tools/focus_check.py OK. Viewed Home, About, Hasselhoff, Raftar, quadrotor, tether, aerobraking, Projects and 404 at selected phone/tablet/desktop widths, light and some dark, large font, and the two changed cards. Web fonts, real Wix images, real phones, outbound links and the live site were not tested; no web sources fetched.
+Owner questions: what 46 orbits compares with (fuel, duration) and why 10038 km; is the York 2022 internship the tethered-satellite work; current status, year/context and your role per project; number of quadrotor landings; 3-4 sentences each for snake and ARGUS; sysid coefficient values, fit quality and the comparison table as text; action count and units, roll-coefficient wording; was the tricycle built; software list; captions; videos, media/ and resume.pdf.
+Next attack: owner blockers above; snake and ARGUS pages remain short; phone header wraps to two rows at very large text.

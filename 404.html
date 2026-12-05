@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Karthik Karumanchi</title>
-<meta name="description" content="This page does not exist. Back to the project index.">
+<meta name="description" content="This page does not exist. Go back home or see the projects.">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#efe7d6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1f1a15" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Page not found | Karthik Karumanchi">
-<meta property="og:description" content="This page does not exist. Back to the project index.">
+<meta property="og:description" content="This page does not exist. Go back home or see the projects.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karthik Karumanchi">
 <meta property="og:url" content="https://kmkar31.github.io/website/404.html">
-<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png?v=260">
+<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png?v=261">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Page not found | Karthik Karumanchi">
-<meta name="twitter:description" content="This page does not exist. Back to the project index.">
-<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png?v=260">
+<meta name="twitter:description" content="This page does not exist. Go back home or see the projects.">
+<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png?v=261">
 <link rel="canonical" href="https://kmkar31.github.io/website/404.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%232b2118' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232b2118' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
@@ -230,6 +230,12 @@ h3{font-size:1.3rem}
 .proj-hero{max-width:760px;margin:0 auto;padding:28px 20px 8px}
 .crumb{display:inline-flex;align-items:center;min-height:44px;margin-bottom:6px;color:var(--fg);font:500 .85rem var(--sans);font-variant:small-caps;letter-spacing:.08em;text-transform:lowercase}
 .crumb:hover{color:var(--a1)}
+/* phones drop the name from the masthead, so the running head of a project page carries it */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}
+.crumbs a{margin-bottom:6px}
+.crumbs .by,.crumbs .sep{display:none}
+.crumbs .by{align-items:center;min-height:44px;color:var(--fg);font:400 1.1rem var(--serif);text-underline-offset:4px}
+.crumbs .sep{margin-bottom:6px;color:var(--muted)}
 .proj-hero .tags{margin:0 0 10px}
 .tldr{font-family:var(--serif);font-size:1.45rem;line-height:1.3;margin:.2em 0 .9em;max-width:30em}
 .facts{display:flex;flex-wrap:wrap;margin:22px 0 28px;padding:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
@@ -239,7 +245,7 @@ h3{font-size:1.3rem}
 .project h2{margin-top:1.8em;padding-top:.3em;border-top:1px solid var(--line)}
 .project figure{margin:1.8em 0}
 .project>:first-child,.project>.fig-row:first-child figure{margin-top:0}
-.project h3{margin:1.6em 0 .4em}
+.project h3{margin:1.6em 0 .4em;font-size:1.25em}
 .project>.fig-row:first-child+p:not(.cap){margin-top:1.6em}
 .result-line{font-size:1.25rem;line-height:1.45;border-left:4px solid var(--a1);padding-left:14px}
 .prose p.result-line{margin-top:.6em}
@@ -260,6 +266,13 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 .fig-row figure{flex:1 1 220px;margin:0}
 .fig-row:has(.gif-toggle){row-gap:32px}
 .project ol,.project ul{padding-left:1.3em}
+/* a round, set like the rules on the inside of a game box: ruled lines, each step named in the margin */
+.project ol.round{list-style:none;counter-reset:step;margin:1.2em 0 1.8em;padding:0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.round li{counter-increment:step;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.round li:first-child{border-top:0}
+.round b{font:700 .78rem/2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.round b::before{content:counter(step) ". "}
+@media (max-width:620px){.round li{grid-template-columns:minmax(0,1fr)}}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px;border-top:3px double var(--ink);padding-top:8px}
 .pager a{display:block;padding:12px 8px;text-decoration:none;color:var(--fg);min-height:44px}
 .pager a:hover{background:var(--card);box-shadow:inset 0 -3px 0 var(--a1)}
@@ -348,6 +361,9 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   h1{font-size:clamp(2.1rem,10vw,2.7rem)}
   .site-header{gap:6px;padding:4px 12px}
   .brand-name{display:none}
+  .crumbs .by{display:inline-flex}
+  .crumbs .sep{display:inline}
+  .crumbs .back{display:none}
   .site-header nav{flex:1;justify-content:center;gap:0}
   .site-header nav a{padding:0 12px;font-size:.92rem}
   .header-tools a.icon-btn,.hdr-resume{display:none}
@@ -439,7 +455,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   </div>
 </header>
 <main id="main">
-<section class="page-head"><h1>That page doesn&rsquo;t exist.</h1><p class="lede" style="margin-top:16px">This page failed to land on the target.</p><p class="actions"><a class="btn" href="/website/">Back home</a></p></section>
+<section class="page-head"><h1>That page doesn&rsquo;t exist.</h1><p class="lede" style="margin-top:16px">This page failed to land on the target.</p><p class="actions"><a class="btn" href="/website/">Back home</a> <a class="textlink" href="/website/projects.html">See the projects</a></p></section>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">

@@ -49,5 +49,6 @@ with sync_playwright() as p:
         summary = html.unescape(re.search(r'<p class="tldr">(.*?)</p>', src).group(1))
         m = re.search(r'<figure class="plate[^"]*">(<svg.*?</svg>)', src, re.S)
         facts = [(html.unescape(k), html.unescape(v)) for k, v in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", src)]
+        if len(facts) > 3: facts = [x for x in facts if x[0] != "Team"]  # four stamps squeeze each other
         shot(project_card(title, summary, m.group(1) if m else CARD_ONLY.get(slug, ""), slug, facts), f"og-{slug}.png")
     b.close()
