@@ -15,7 +15,7 @@ placeholder (screenshots stub-*.png) so image layout, order and the lightbox can
 be checked, at 320, 340, phone, 621 (narrow tablet) and desktop widths.
 A transparent-PNG pass covers equation images (fitted overlay, actual size,
 browser Back, failed-load links) at several image shapes.
-A drawing pass checks that plate labels do not clip or collide, Projects stamps stay on one line and, on phones, sit beside their row number under full-width text.
+A drawing pass checks that plate labels do not clip, collide or have a line through them, Projects stamps stay on one line and, on phones, sit beside their row number under full-width text.
 A word pass raises the default font size step by step and fails if a heading splits a word without a hyphen; a measure
 pass keeps desktop running text at or under about 80 characters a line.
 A theme pass compares system dark with toggled dark and checks the current-page and filter cues in forced colours; a pager pass
@@ -223,6 +223,11 @@ def plate_pass(b):
                 const t = [...s.querySelectorAll('text')].map(e => [e.textContent, e.getBoundingClientRect()]);
                 t.forEach(([a, r], i) => { if (r.left < q.left - .5 || r.right > q.right + .5 || r.top < q.top - .5 || r.bottom > q.bottom + .5) bad.push(n + ' label outside drawing: ' + a);
                   t.slice(i + 1).forEach(([c, u]) => { if (r.left < u.right && u.left < r.right && r.top < u.bottom && u.top < r.bottom) bad.push(n + ' labels overlap: ' + a + ' / ' + c); }); }); });
+              document.querySelectorAll('figure.plate svg').forEach(s => { const t = [...s.querySelectorAll('text')].map(e => [e.textContent, e.getBoundingClientRect()]);
+                s.querySelectorAll('path,circle,ellipse,rect,line').forEach(g => { const len = g.getTotalLength(), m = g.getScreenCTM();
+                  for (let d = 0; d <= len; d += 1) { const q = g.getPointAtLength(d).matrixTransform(m);
+                    // the middle of the glyph box: ascender and descender space may brush a line
+                    t.forEach(x => { const r = x[1], pad = r.height * .22; if (!x[2] && q.x > r.left + 1 && q.x < r.right - 1 && q.y > r.top + pad && q.y < r.bottom - pad) { x[2] = 1; bad.push(n + ' line through label: ' + x[0]); } }); } }); });
               if (n === 'projects.html') document.querySelectorAll('.row .stamp').forEach(e => { if (e.offsetHeight > 30) bad.push('stamp wraps: ' + e.textContent); });
               if (n === 'projects.html' && innerWidth <= 620) document.querySelectorAll('.row.has-thumb').forEach(row => {
                 const q = s => row.querySelector(s), no = q('.tags .no').getBoundingClientRect(), st = q('.tags .stamp:not(.here~.stamp)'), p = q('p').getBoundingClientRect(), th = q('.thumb').getBoundingClientRect(), name = q('h3').textContent;

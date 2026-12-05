@@ -200,10 +200,23 @@ h3{font-size:1.3rem}
 .tl-item ul{margin:.4em 0 0;padding-left:1.2em}
 .tl-item li{margin:.4em 0}
 
+/* aerobraking action set: notches on a ruled line, zero boxed in the middle; stacks on phones */
+.notches{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:0 10px;margin:1.2em 0 1.6em;padding:10px 0 12px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);font:500 .8rem var(--mono)}
+.notches p{margin:0 0 8px;color:var(--muted)}
+.notches>div:last-child p{text-align:right}
+.project .notches ul{display:flex;flex-wrap:wrap;row-gap:8px;list-style:none;margin:0;padding:0}
+.notches li{flex:1 0 3.2em;text-align:center;border-bottom:2px solid var(--ink);padding-bottom:4px;position:relative;white-space:nowrap}
+.notches li::after{content:"";position:absolute;left:50%;bottom:-2px;height:7px;border-left:2px solid var(--ink);transform:translate(-1px,100%)}
+.notches .zero{text-align:center;border:2px solid var(--a1);color:var(--a1);padding:2px 8px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.notches .zero b{display:block;font-size:1.3rem}
+@media (max-width:779px){.notches{grid-template-columns:minmax(0,1fr);gap:14px}.notches>div:last-child p{text-align:left}.notches .zero{justify-self:center}.notches .zero b{display:inline;margin-right:6px}}
+@media screen and (min-width:780px){.section.narrow .project>.notches{width:max(100%,720px);margin-left:min(0px,calc(50% - 360px));font-size:.72rem}}
+
 /* project page: running head, then plain facts */
 .proj-hero{max-width:760px;margin:0 auto;padding:28px 20px 8px}
-.crumb{display:inline-flex;align-items:center;min-height:44px;margin-bottom:6px;color:var(--fg);font:500 .85rem var(--sans);font-variant:small-caps;letter-spacing:.08em;text-transform:lowercase}
+.crumb{display:inline-flex;align-items:center;min-height:44px;margin-bottom:6px;color:var(--fg);font:500 1.05rem var(--sans);text-underline-offset:4px}
 .crumb:hover{color:var(--a1)}
+.crumb .back{margin-right:.35em}
 /* phones drop the name from the masthead, so the running head of a project page carries it */
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}
 .crumbs a{margin-bottom:6px}

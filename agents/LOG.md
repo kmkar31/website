@@ -3404,3 +3404,25 @@ Beyond the critique: aerobraking Method split under three subheads (faster stand
 Verification: build clean; tools/check.py rc=0, 307 OK lines, no failures; tools/focus_check.py OK. Viewed Home, About, Hasselhoff, Raftar, quadrotor, tether, aerobraking, Projects and 404 at selected phone/tablet/desktop widths, light and some dark, large font, and the two changed cards. Web fonts, real Wix images, real phones, outbound links and the live site were not tested; no web sources fetched.
 Owner questions: what 46 orbits compares with (fuel, duration) and why 10038 km; is the York 2022 internship the tethered-satellite work; current status, year/context and your role per project; number of quadrotor landings; 3-4 sentences each for snake and ARGUS; sysid coefficient values, fit quality and the comparison table as text; action count and units, roll-coefficient wording; was the tricycle built; software list; captions; videos, media/ and resume.pdf.
 Next attack: owner blockers above; snake and ARGUS pages remain short; phone header wraps to two rows at very large text.
+
+## 2026-12-05: cycle 262 response (designer)
+Fixed:
+- 1 (designer part) The aerobraking fact is "Orbits to target (physics simulator)".
+- 2 Raftar: lede is "The RFR23, IIT Madras's first electric Formula SAE car."; facts alone carry podium and captaincy; the body keeps the team description and one line, "I modeled, designed and manufactured its suspension and brakes." The social card follows. The Projects/Home row keeps the old two sentences, since no facts strip sits beside it. Hasselhoff: lede no longer counts thrusters, intro no longer repeats 99 s (stamp and round step 2 keep it); row unchanged.
+- 8 Home pointer is two sentences ("A CrazyFlie landed on a robot driving at its 0.38 m/s top speed: 5.6 s, 2.5 cm position error"). Row 02 drops the extra blurb sentence for a stamp, "2.5 cm error at 0.38 m/s" ("error" added so the figure has a referent; one line at 320).
+- 9 Quadrotor drawing: "origin" is centred under its point, inside the circle. check.py's drawing pass now also fails a line through the middle of a label; run against the previous commit it flags "origin" at 320, 390 and 620, and passes now.
+- 10 Back link is sentence case "All projects" at 1.05rem, no small caps or tracking.
+- 11 Tether opening untangled; the Kessler figure moved to the page end, so the design paragraph follows the opening.
+- 14 Shorter title tags (H1s unchanged): "Mars aerobraking with deep reinforcement learning", "Quadrotor landing on a moving platform", each plus the name.
+Declined:
+- 1 (rest) fuel/duration comparison and why 10038 km; 3 dates, status, York/tether link; 4 snake and ARGUS substance; 5 video; 6 roles and trial count: owner facts.
+- 7 media/, resume.pdf, image dimensions: no files in the repo.
+- 11 (rest) tether image source and reuse permission: owner.
+- 12 sysid values, fit quality, comparison table: only in images that cannot be seen here.
+- 13 action units, episode-length wording, roll-coefficient wording, tricycle built, captions, software list, tether details: owner to confirm.
+- AI-tell residue: nine evenly built rows are a deliberate contents list.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Beyond the critique (the critic's fun idea): aerobraking's bracketed action list is now a ruled strip of notches, drag-adding burns on one side, drag-reducing on the other, 0 boxed as "no burn"; one row from 780px, stacked below. Same thirteen values, no units added. Social cards ?v=262.
+Verification: build clean, sitemap unchanged on a second build; tools/check.py rc=0, 307 OK lines, no failures; tools/focus_check.py OK. Viewed Home (390 fold, tablet dark), the notch strip (320, 390 dark, 780, 1366), aerobraking (phone, desktop, large font), Raftar (phone, desktop dark), Hasselhoff phone dark, tether phone, quadrotor drawing 320 and desktop, row 02 at 320, three cards. Web fonts, real Wix images, real phones, outbound links and the live site were not tested; no web sources fetched.
+Owner questions: what 46 orbits compares with (fuel, duration) and why 10038 km; is the York 2022 internship the tethered-satellite work; current status, year/context and your role per project; number of quadrotor landings; 3-4 sentences each for snake and ARGUS; source and reuse permission for the tether, debris and magnetorquer images; sysid values, fit quality and comparison table as text; action units and episode-length wording; was the tricycle built; software list; captions; videos, media/ and resume.pdf.
+Next attack: owner blockers above; Raftar, snake and ARGUS pages are short and need real material.

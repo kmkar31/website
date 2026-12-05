@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quadrotor Landing on an Unstable Mobile Platform | Karthik Karumanchi</title>
+<title>Quadrotor landing on a moving platform | Karthik Karumanchi</title>
 <meta name="description" content="A CrazyFlie quadrotor lands on a moving Tumbller robot with model predictive control: 5.6 s and 2.5 cm error at the 0.38 m/s top speed.">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#efe7d6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1f1a15" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Quadrotor Landing on an Unstable Mobile Platform | Karthik Karumanchi">
+<meta property="og:title" content="Quadrotor landing on a moving platform | Karthik Karumanchi">
 <meta property="og:description" content="A CrazyFlie quadrotor lands on a moving Tumbller robot with model predictive control: 5.6 s and 2.5 cm error at the 0.38 m/s top speed.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karthik Karumanchi">
 <meta property="og:url" content="https://kmkar31.github.io/website/quadrotor-landing.html">
-<meta property="og:image" content="https://kmkar31.github.io/website/assets/og-quadrotor-landing.png?v=261">
+<meta property="og:image" content="https://kmkar31.github.io/website/assets/og-quadrotor-landing.png?v=262">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Quadrotor Landing on an Unstable Mobile Platform, a project by Karthik Karumanchi (with a line drawing, not to scale)">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Quadrotor Landing on an Unstable Mobile Platform | Karthik Karumanchi">
+<meta name="twitter:title" content="Quadrotor landing on a moving platform | Karthik Karumanchi">
 <meta name="twitter:description" content="A CrazyFlie quadrotor lands on a moving Tumbller robot with model predictive control: 5.6 s and 2.5 cm error at the 0.38 m/s top speed.">
-<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og-quadrotor-landing.png?v=261">
+<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og-quadrotor-landing.png?v=262">
 <link rel="canonical" href="https://kmkar31.github.io/website/quadrotor-landing.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%232b2118' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232b2118' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Quadrotor Landing on an Unstable Mobile Platform", "description": "A CrazyFlie quadrotor lands on a moving Tumbller robot with model predictive control: 5.6 s and 2.5 cm error at the 0.38 m/s top speed.", "url": "https://kmkar31.github.io/website/quadrotor-landing.html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": "https://kmkar31.github.io/website/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kmkar31.github.io/website/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kmkar31.github.io/website/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Quadrotor Landing on an Unstable Mobile Platform", "item": "https://kmkar31.github.io/website/quadrotor-landing.html"}]}]}</script>
@@ -41,7 +41,7 @@
 <main id="main">
 
 <section class="proj-hero">
-  <nav class="crumbs" aria-label="Breadcrumb"><a class="by" href="index.html">Karthik Karumanchi</a><span class="sep" aria-hidden="true">/</span><a class="crumb" href="projects.html"><span class="back" aria-hidden="true">&larr; </span>all projects</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="by" href="index.html">Karthik Karumanchi</a><span class="sep" aria-hidden="true">/</span><a class="crumb" href="projects.html"><span class="back" aria-hidden="true">&larr; </span>All projects</a></nav>
   <p class="tags">Robotics / Controls</p>
   <h1>Quad&shy;ro&shy;tor Land&shy;ing on an Un&shy;sta&shy;ble Mobile Plat&shy;form</h1>
   <p class="tldr">Landed a CrazyFlie on a Tumbller balancing robot driving in a circle, with model predictive control and a state machine.</p>
@@ -56,7 +56,7 @@
 <h2>Search, then land</h2>
 <p>The CrazyFlie&rsquo;s maneuver had two phases, search and land, each with its own high-level model predictive controller to track the landing platform. A finite state machine picked the phase and set its objectives.</p>
 <p>On the Tumbller, a second controller handled disturbance rejection so it could follow its trajectory. The CrazyFlie was sent the Tumbller&rsquo;s position as it drove, but not the trajectory in advance, so a trajectory-prediction routine let it maneuver in anticipation.</p>
-<figure class="plate p-quadrotor-landing"><svg viewBox="0 0 480 200" role="img" aria-label="Circular platform path with a quadrotor approaching from a random start"><circle cx="240" cy="100" r="70" class="dash"/><circle cx="240" cy="100" r="3" class="fill"/><text x="232" y="122" text-anchor="end">origin</text><rect x="283" y="46" width="30" height="30" class="paper acc" transform="rotate(35 298 61)"/><path d="M80 40l70 38 80 20" class="dash"/><path d="M70 40h20M80 30v20" class="thick"/><text x="14" y="18">CrazyFlie start (random)</text><path d="M240 100h70" /><text x="318" y="104">r = 0.8 m</text><text x="326" y="58">Tumbller</text></svg><figcaption><b>Drawing</b> Top view of the test: the Tumbller drives a 0.8 m circle at 0.38 m/s while the CrazyFlie flies from a random start to the origin and then tracks it.</figcaption></figure>
+<figure class="plate p-quadrotor-landing"><svg viewBox="0 0 480 200" role="img" aria-label="Circular platform path with a quadrotor approaching from a random start"><circle cx="240" cy="100" r="70" class="dash"/><circle cx="240" cy="100" r="3" class="fill"/><text x="240" y="130" text-anchor="middle">origin</text><rect x="283" y="46" width="30" height="30" class="paper acc" transform="rotate(35 298 61)"/><path d="M80 40l70 38 80 20" class="dash"/><path d="M70 40h20M80 30v20" class="thick"/><text x="14" y="18">CrazyFlie start (random)</text><path d="M240 100h70" /><text x="318" y="104">r = 0.8 m</text><text x="326" y="58">Tumbller</text></svg><figcaption><b>Drawing</b> Top view of the test: the Tumbller drives a 0.8 m circle at 0.38 m/s while the CrazyFlie flies from a random start to the origin and then tracks it.</figcaption></figure>
 <h2>Two pads</h2>
 <p>The control algorithm was tested with two landing pads mounted on the Tumbller, a smaller and a larger one.</p>
 <p>The small pad caused 30% less platform instability than the large one. With it, landing success was 100% as long as the platform was stable and moving slower than 0.25 m/s. At the platform&rsquo;s top speed of 0.38 m/s, the drone completed a successful landing in 5.6 s with a position error of 2.5 cm.</p>
