@@ -5,6 +5,14 @@ import os, sys, html, json, re
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 M = "https://static.wixstatic.com/media/"
 def img(id_): return M + id_
+def sized(id_, mode, w, h):
+    """Wix's documented URL transform: <url>/v1/<fill|fit>/w_,h_/file.<ext>. GIFs would lose nothing but risk their animation."""
+    ext = id_.rsplit(".", 1)[1]
+    return img(id_) if ext == "gif" else f"{img(id_)}/v1/{mode}/w_{w},h_{h}/file.{ext}"
+def srcs(id_, mode, w, h):
+    """src attributes; data-full lets site.js retry the original if the resized copy fails."""
+    u = sized(id_, mode, w, h)
+    return f'src="{u}"' + (f' data-full="{img(id_)}"' if u != img(id_) else "")
 
 SITE = "Karthik Karumanchi"
 LINKEDIN = "https://linkedin.com/in/kmkar31"
@@ -18,7 +26,9 @@ ICON_GH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
 # ---------------------------------------------------------------- projects
 def fig(src, cap="", alt="", cls=""):
     c = f"<figcaption>{cap}</figcaption>" if cap else ""
-    return f'<figure class="{cls}"><a class="zoom" href="{img(src)}"><img src="{img(src)}" alt="{html.escape(alt or cap)}" loading="lazy" decoding="async"></a>{c}</figure>'
+    # equations and tables ("plain") stay untouched; the link always opens the original
+    at = f'src="{img(src)}"' if "plain" in cls else srcs(src, "fit", 1440, 2880)
+    return f'<figure class="{cls}"><a class="zoom" href="{img(src)}"><img {at} alt="{html.escape(alt or cap)}" loading="lazy" decoding="async"></a>{c}</figure>'
 
 def row(*figs): return '<div class="fig-row">' + "".join(figs) + "</div>"
 
@@ -45,6 +55,7 @@ PROJECTS = [
 """,
   body=f"""
 <p>Working from pictures would avoid GPS, which has export restrictions, and large ground stations, which are expensive.</p>
+<!--plate-->
 <p>See also <a href="tethered-nanosatellite.html">two CubeSats on a 500 m tether</a>.</p>
 """),
  dict(slug="quadrotor-landing", title="Quadrotor Landing on an Unstable Mobile Platform",
@@ -55,7 +66,7 @@ PROJECTS = [
 """,
   body=f"""
 <h2>Landing on a moving deck</h2>
-<p>Existing autopilots can manage stable environments, but they falter in wind and on unstable landing platforms, and then need a human to step in. This project built an algorithm to land a quadrotor (the CrazyFlie) on a two-wheeled platform (the Tumbller) while the latter follows a trajectory, mimicking the difficulties of landing on a ship in rough seas.</p>
+<p>Autopilots cope with steady conditions. Wind or an unsteady landing platform can defeat them, and then a person has to step in. This project built an algorithm to land a quadrotor (the CrazyFlie) on a two-wheeled platform (the Tumbller) while the latter follows a trajectory, mimicking the difficulties of landing on a ship in rough seas.</p>
 <h2>Search, then land</h2>
 <p>The CrazyFlie&rsquo;s maneuver had two phases, search and land, each with its own high-level model predictive controller to track the landing platform. A finite state machine picked the phase and set its objectives.</p>
 <p>On the Tumbller, a second controller handled disturbance rejection so it could follow its trajectory. The CrazyFlie was sent the Tumbller&rsquo;s position as it drove, but not the trajectory in advance, so a trajectory-prediction routine let it maneuver in anticipation.</p>
@@ -136,13 +147,13 @@ PROJECTS = [
 """),
  dict(slug="tethered-nanosatellite", title="Dynamics and Control of Tethered Nanosatellites",
   thumb="84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", page_title="Tethered Nanosatellite",
-  desc="A project that aims to demonstrate deorbiting space debris with two CubeSats joined by a 500 m electrodynamic tether.",
+  desc="Two CubeSats on a 500 m electrodynamic tether, designed to lower their own orbit without propellant, as a demonstration for clearing space debris.",
   lead=f"""
 {fig("84da68_2cd876c1e7e74e7a8fb302ba48d8acb0~mv2.png", "3U mother satellite (left) and the 1U daughter satellite (right). The daughter satellite is housed within the mother satellite until they are inserted into orbit.", "Mother and daughter nanosatellites")}
 """,
   body=f"""
 <h2>The tethered pair</h2>
-<p>This project aims to demonstrate the use of electrodynamic tethers (EDTs) in deorbiting space debris. Fuel-based de-orbiting is far too expensive, since it requires a large amount of propellant to be carried from Earth. EDTs instead use the Earth's magnetic field and properties of its outer atmosphere.</p>
+<p>Bringing something out of orbit with rockets is expensive, because all the propellant has to be carried up from Earth. An electrodynamic tether (EDT) uses the Earth&rsquo;s magnetic field and its outer atmosphere instead. This project aims to demonstrate EDTs for clearing space debris, and the demonstration de-orbits itself: the orbit being lowered is the pair&rsquo;s own.</p>
 <p>The design is a 3U-1U CubeSat system connected by a thin aluminum tether 500 m long. As the tether moves through the Earth&rsquo;s magnetic field, a voltage builds up along it. A Spindt array on the 1U satellite emits electrons and the ionosphere closes the circuit, so a current flows. The magnetic field then puts a Lorentz force on that current-carrying tether. The force opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up in the atmosphere.</p>
 {fig("84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", "Electrodynamic tethers work by running a current through a thin strip of metal. This current interacts with the Earth's magnetic field, producing a drag force on the satellite.", "Electrodynamic tethers", "tall")}
 <p>Prior to launch, the 1U "daughter" satellite is housed within the 3U "mother" satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
@@ -151,7 +162,7 @@ PROJECTS = [
 <p>Gravity pulls slightly harder on the lower satellite, which tends to hold the tether upright. When disturbed, the tether swings about that line (libration). B-dot control, acting through magnetorquers, damped the swing. A simulation of the satellite in orbit estimated the solar power reaching its panels, for the design of the satellite and its electronics. The thermal profile was calculated too, to protect those electronics from failure.</p>
 {fig("84da68_4399a65e25f947b095b6952a01397297~mv2.png", 'A magnetorquer board (source: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/" target="_blank" rel="noopener">CubeSatShop</a>). The boards work by passing currents through solenoids. The solenoids generate magnetic fields which interact with the Earth&rsquo;s field to create torques.', "Magnetorquer board")}
 <h2>Why debris</h2>
-<p>Kessler syndrome is a runaway: debris collides, the collisions make more debris, and in time orbits become unusable. The US Space Surveillance Network reportedly tracks nearly 40,000 objects in orbit. The largest pieces, classed as &ldquo;cars&rdquo;, are less than 1% of all debris but can each potentially break into millions of pieces of shrapnel, and 98% of debris is shrapnel no larger than 1 cm.</p>
+<p>Debris is the reason to try a way down that burns no propellant. Kessler syndrome is a runaway: debris collides, the collisions make more debris, and in time orbits become unusable. The US Space Surveillance Network reportedly tracks nearly 40,000 objects in orbit. The largest pieces, classed as &ldquo;cars&rdquo;, are less than 1% of all debris but can each potentially break into millions of pieces of shrapnel, and 98% of debris is shrapnel no larger than 1 cm.</p>
 {fig("84da68_683f6cd5ca99486abd282f55566bb60b~mv2.jpg", 'A demonstration of Kessler syndrome. Source: <a href="https://spectrum.ieee.org/weve-already-passed-the-tipping-point-for-orbital-debris" target="_blank" rel="noopener">We&rsquo;ve Already Passed the Tipping Point for Orbital Debris</a>, IEEE Spectrum', "Depiction of orbital debris")}
 """),
  dict(slug="quadrotor-sysid", title="Grey-box System Identification of Quadrotors",
@@ -232,7 +243,7 @@ def _orbits():
     return f'<circle cx="{focus}" cy="100" r="30" class="paper"/><circle cx="{focus}" cy="100" r="42" class="dash"/>{es}'
 PLATES = {
  "snake-robots": (_snake(), "Schematic of a modular snake robot in a serpentine gait. Module count is illustrative.", "Eight joined modules following a sine-wave body shape"),
- "quadrotor-landing": ('<circle cx="240" cy="100" r="70" class="dash"/><circle cx="240" cy="100" r="3" class="fill"/><text x="232" y="122" text-anchor="end">origin</text><rect x="283" y="46" width="30" height="30" class="paper acc" transform="rotate(35 298 61)"/><path d="M80 40l70 38 80 20" class="dash"/><path d="M70 40h20M80 30v20" class="thick"/><text x="20" y="22">start (random)</text><path d="M240 100h70" /><text x="318" y="104">r = 0.8 m</text>',
+ "quadrotor-landing": ('<circle cx="240" cy="100" r="70" class="dash"/><circle cx="240" cy="100" r="3" class="fill"/><text x="232" y="122" text-anchor="end">origin</text><rect x="283" y="46" width="30" height="30" class="paper acc" transform="rotate(35 298 61)"/><path d="M80 40l70 38 80 20" class="dash"/><path d="M70 40h20M80 30v20" class="thick"/><text x="14" y="18">CrazyFlie start (random)</text><path d="M240 100h70" /><text x="318" y="104">r = 0.8 m</text><text x="326" y="58">Tumbller</text>',
    "Top view of the test: the Tumbller drives a 0.8 m circle at 0.38 m/s while the CrazyFlie flies from a random start to the origin and then tracks it.", "Circular platform path with a quadrotor approaching from a random start"),
  "hasselhoff-submarine": ('<rect x="170" y="50" width="140" height="100" rx="40" class="paper"/><circle cx="150" cy="60" r="16" class="acc"/><circle cx="330" cy="60" r="16" class="acc"/><circle cx="150" cy="140" r="16" class="acc"/><circle cx="330" cy="140" r="16" class="acc"/><circle cx="415" cy="100" r="26" class="dash"/><circle cx="415" cy="100" r="10"/><circle cx="415" cy="100" r="2" class="fill"/><path d="M315 100H378" class="dash"/><text x="170" y="176">4 thrusters</text><text x="415" y="148" text-anchor="middle">IR target</text>',
    "Schematic, layout not to scale. Two thrusters move it in the plane, two control depth.", "Submarine seen from above with four thrusters, heading for a target ring"),
@@ -240,6 +251,8 @@ PLATES = {
    "Each pass through the upper atmosphere shrinks the orbit. The agent picks the burns that bring it to the target in 46 orbits.", "Elliptical orbits around an off-centre planet, sharing one low point in the atmosphere while the far side shrinks"),
  "tethered-nanosatellite": ('<path d="M-60 330 A360 360 0 0 1 540 330" class="paper"/><text x="240" y="192" text-anchor="middle">Earth</text><rect x="224" y="108" width="32" height="26" class="paper"/><text x="266" y="126">3U</text><rect x="233" y="20" width="14" height="14" class="paper"/><text x="256" y="32">1U</text><path d="M240 34V108"/><path d="M206 34h20M206 108h20M216 34V108" class="dash"/><text x="262" y="76">500 m tether</text>',
    "A 3U and a 1U CubeSat joined by a 500 m tether, orbiting together. Not to scale: at their true size beside a 500 m tether, both satellites would be too small to see in this drawing.", "Two satellites linked by a long tether above the Earth"),
+ "argus-mission": ('<path d="M-60 330A360 360 0 0 1 540 330" class="paper"/><path d="M20 114A470 470 0 0 1 460 114" class="dash"/><rect x="228" y="46" width="24" height="26" class="paper"/><path d="M234 72L190 172.5M246 72L290 172.5" class="dash"/><path d="M190 172.5A360 360 0 0 1 290 172.5" class="acc thick"/><text x="262" y="42">satellite</text><text x="12" y="50">low Earth orbit</text><text x="292" y="130">pictures</text><text x="240" y="193" text-anchor="middle">Earth</text>',
+   "Not to scale. The satellite photographs the Earth below and aims to work out its own position from those pictures.", "A satellite in low Earth orbit taking pictures of a patch of the Earth under it"),
  "assistive-tricycle": ('<circle cx="170" cy="100" r="62" class="dash"/><ellipse cx="320" cy="100" rx="80" ry="48" class="acc thick"/><circle cx="170" cy="100" r="3" class="fill"/><circle cx="320" cy="100" r="3" class="fill"/><text x="116" y="186">circular</text><text x="274" y="186">elliptical</text>',
    "Foot path of a circular crank (dashed) against the elliptical four-bar path (solid) used to keep the knee within its range of motion.", "Circle beside a wider ellipse"),
 }
@@ -266,8 +279,8 @@ PLATES["aerobraking-result"] = (_result_orbits(),
 VIEWBOX = {"aerobraking-result": "0 -28 480 228"}  # others are 480 by 200
 def feature_thumb(p):
     """Home's first row: the project's real lead image; the line drawing takes over if it cannot load."""
-    src = re.search(r'<img src="([^"]+)"', p["lead"]).group(1)
-    return f'<span class="thumb plate-thumb plate has-photo" data-cap="Drawing &middot; not to scale"><img src="{src}" alt="" decoding="async"><svg viewBox="0 0 480 200" aria-hidden="true">{PLATES[p["slug"]][0]}</svg></span>'
+    src = re.search(r'<a class="zoom" href="([^"]+)"', p["lead"]).group(1)[len(M):]
+    return f'<span class="thumb plate-thumb plate has-photo" data-cap="Drawing &middot; not to scale"><img {srcs(src, "fit", 960, 960)} alt="" decoding="async"><svg viewBox="0 0 480 200" aria-hidden="true">{PLATES[p["slug"]][0]}</svg></span>'
 
 def plate(slug):
     svg, cap, label = PLATES[slug]
@@ -276,18 +289,18 @@ def plate(slug):
 # ---------------------------------------------------------------- redesign layout
 META = {
  "snake-robots": dict(teaser="Compliant gaits for crossing unknown terrain", tags=["Robotics", "Controls"], tldr="Implemented compliant, gait-based controllers on modular snake robots in CMU's Biorobotics Lab, so they can cross unknown terrain.",
-   results=[("Lab", "CMU Biorobotics Lab"), ("Advisor", "Prof. Howie Choset")]),
+   results=[("Lab", "CMU Biorobotics Lab"), ("Advisor", "Prof. Howie Choset"), ("MS at CMU", "2023&ndash;2025")]),
  "argus-mission": dict(teaser="Aims to find its position from pictures of the Earth", tags=["Space"], tldr="A nanosatellite mission that aims to work out where it is in low Earth orbit from pictures of the Earth.",
    results=[("Approach", "Visual orbit determination"), ("Orbit", "LEO")]),
  "quadrotor-landing": dict(teaser="Landing a drone on a robot driving in a circle", tags=["Robotics", "Controls"], tldr="Landed a CrazyFlie on a Tumbller balancing robot driving in a circle, with model predictive control and a state machine.",
    results=[("Landing success", "100% (small pad, stable, under 0.25 m/s)"), ("At 0.38 m/s (top speed)", "5.6 s, 2.5 cm error")]),
  "raftar-formula-racing": dict(teaser="Podium, Formula Bharat 2023", tags=["Build"], tldr="My part on IIT Madras's first electric Formula SAE car: suspension and brakes.",
-   stamp="Podium, Formula Bharat 2023", results=[("Team", "40+ students"), ("Result", "Podium, Formula Bharat 2023")]),
+   stamp="Podium, Formula Bharat 2023", results=[("Team", "40+ students"), ("Result", "Podium, Formula Bharat 2023"), ("B.Tech, IIT Madras", "2019&ndash;2023")]),
  "hasselhoff-submarine": dict(teaser="You get 99 seconds to land on the target", tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote. Four thrusters, and an infrared target to land on.",
    stamp="Time allowed: 99 s", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
  "aerobraking-drl": dict(teaser="Reaches its target in 46 orbits", tags=["Space", "Controls"], tldr="Trained a PPO agent to pick the burns during aerobraking at Mars, then checked its inputs on a physics simulator.",
    stamp="46 orbits to target", results=[("Orbits to target", "46"), ("Training terminal error", "8.4 km"), ("Training", "1.1M steps")]),
- "tethered-nanosatellite": dict(teaser="500 m of tether against space debris", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, meant to drag debris out of orbit using Earth's magnetic field.",
+ "tethered-nanosatellite": dict(teaser="500 m of tether, no propellant", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, designed to pull down their own orbit without propellant, as a demonstration for clearing debris.",
    stamp="500 m of tether", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
  "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Controls", "Robotics"], tldr="A physics-based quadrotor model with four unknown constants, which I fitted from hover and sinusoidal-rotation tests.",
    results=[("Unknowns", "4 coefficients"), ("Tests", "Hover and sinusoidal rotation")]),
@@ -315,7 +328,7 @@ def soft(title):
 def chips(tags): return "".join(f'<span class="chip">{t}</span>' for t in tags)
 
 BASE = "https://kmkar31.github.io/website/"
-OG_V = 258
+OG_V = 259
 OG = (BASE + f"assets/og.png?v={OG_V}", "Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.")
 PAGES = []
 
@@ -406,7 +419,7 @@ def row_item(p, first=False, eager=False, feature=False):
     n = PROJECTS.index(p) + 1
     stamp = f'<span class="stamp s-{p["slug"].split("-")[0]}">{m["stamp"]}</span>' if m.get("stamp") else ""
     if feature: t = feature_thumb(p)
-    else: t = f'<span class="thumb"><img src="{img(p["thumb"])}" alt="" width="96" height="72"{"" if eager else " loading=\"lazy\""}></span>'
+    else: t = f'<span class="thumb"><img {srcs(p["thumb"], "fill", 288, 216)} alt="" width="96" height="72"{"" if eager else " loading=\"lazy\""}></span>'
     return f"""<li data-tags="{' '.join(x.lower() for x in m['tags'])}"><a class="row{' plate-row' if feature else ' has-thumb'}{' start' if first else ''}" href="{p['slug']}.html" aria-labelledby="rt-{p['slug']}" aria-describedby="rd-{p['slug']}">{t}<span class="txt"><h3 id="rt-{p['slug']}">{soft(p['title'])}</h3><p>{html.escape(m['tldr'])}</p></span><span class="tags" id="rd-{p['slug']}"><b class="no" aria-hidden="true">{n:02d}</b>{'<span class="here">Start here</span>' if first else ''}{stamp}<span class="kinds">{' / '.join(m['tags'])}</span></span></a></li>"""
 
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
@@ -433,7 +446,7 @@ home = f"""
     <a class="btn" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
     <a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
   </div>
-  <p class="lede pointer">For results with numbers, see <a href="aerobraking-drl.html">a Mars aerobraking agent that reaches its target in 46 simulated orbits</a> or <a href="quadrotor-landing.html">a CrazyFlie drone landing on a moving robot</a>.</p>
+  <p class="lede pointer">Also here: <a href="aerobraking-drl.html">a Mars aerobraking agent that reaches its target in 46 simulated orbits</a>, and <a href="quadrotor-landing.html">a CrazyFlie drone landing on a moving robot</a>.</p>
 </div>
 <section class="section">
   <div class="section-head"><h2>Projects</h2></div>
@@ -466,7 +479,7 @@ about = f"""
       <p>I earned my Bachelor&rsquo;s in Mechanical Engineering at the Indian Institute of Technology Madras. There I contributed to Raftar Formula Racing, modeling, designing and manufacturing the suspension and brakes for our institution&rsquo;s first electric racecar, the RFR23. In my senior year, I captained the team to a <a href="raftar-formula-racing.html">podium finish</a> at Formula Bharat 2023.</p>
       <p><a class="textlink" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a></p>
     </div>
-    <img class="portrait" src="{PROFILE}" alt="Portrait of Karthik Karumanchi">
+    <img class="portrait" {srcs(PROFILE[len(M):], "fit", 840, 1260)} alt="Portrait of Karthik Karumanchi">
     <aside class="ledger toc" aria-label="On this page"><p class="ledger-h">On this page</p><dl><div><dt><a href="#experience">Experience</a></dt></div><div><dt><a href="#education">Education</a></dt></div><div><dt><a href="#skills">Skills &amp; tools</a></dt></div></dl></aside>
   </div>
 
@@ -679,6 +692,8 @@ h3{font-size:1.3rem}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
 
 .lede.pointer{margin:22px 0 0}
+/* wide, tall screens already show both rows under the intro */
+@media (min-width:621px) and (min-height:700px){.lede.pointer{display:none}}
 .strike{text-decoration:line-through;text-decoration-thickness:2px}
 .ledger{border-top:3px solid var(--ink);padding-top:8px;font-family:var(--mono);font-size:.85rem}
 .ledger .ledger-h{margin:0 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
@@ -833,6 +848,15 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 .pager em{display:block;margin-top:4px;color:var(--muted);font-size:.9rem;line-height:1.4;font-style:normal}
 .pager .next{text-align:right}
 .pager .next:only-child{grid-column:2}
+
+/* project pages on wide screens: one centred text column set a size up; figures break out evenly either side */
+@media screen and (min-width:780px){
+  .section.narrow .facts div{padding-right:28px}
+  .proj-hero,.section.narrow{font-size:1.25rem;max-width:calc(57ch + 40px)}
+  .proj-hero h1{font-size:3.1rem}
+  .section.narrow .project>figure,.section.narrow .project>.fig-row{width:max(100%,720px);margin-left:min(0px,calc(50% - 360px))}
+  .section.narrow .project>figure:not(.plate)>figcaption{max-width:77ch;margin-left:auto;margin-right:auto}
+}
 
 /* footer */
 .site-footer{margin-top:40px;border-top:5px double var(--ink);background:var(--band-bg);color:var(--band-fg);padding:28px 0 24px;font-family:var(--sans)}
@@ -1027,6 +1051,15 @@ js = r"""
     addEventListener('hashchange',fromHash);
   }
 
+  // resized copies fall back to the original once; only if that fails too does the image drop out.
+  // "complete and no width" filters out a stale error event from the copy that was just replaced.
+  function retry(i){var u=i.getAttribute('data-full');if(!u)return false;i.removeAttribute('data-full');i.src=u;return true;}
+  function broken(i){return i.complete&&i.naturalWidth===0;}
+  function watch(i,drop){
+    function check(){if(broken(i)&&!retry(i)){drop();}}
+    i.addEventListener('error',check);check();
+  }
+
   // images that fail to load (e.g. a dead hotlink) drop out instead of leaving empty boxes
   function gone(i){var f=i.closest('figure');
     // equations and tables carry the argument: leave a link in their place so no heading or lead-in is left empty
@@ -1034,23 +1067,21 @@ js = r"""
     if(f){f.classList.add('broken-fig');var q=f.previousElementSibling;if(q&&q.tagName==='P'&&/:\s*$/.test(q.textContent)){q.hidden=true;}var r=f.parentNode;if(r&&r.classList.contains('fig-row')&&!r.querySelector('figure:not(.broken-fig)')){r.style.display='none';}var g=(r&&r.classList.contains('fig-row'))?r:f;if(!g.style||g.style.display==='none'||g.classList.contains('broken-fig')){var c=g.nextElementSibling;if(c&&c.classList.contains('cap')){c.hidden=true;}}}}
   d.querySelectorAll('.about-top .portrait').forEach(function(i){
     function nop(){i.parentNode.classList.add('no-portrait');}
-    if(i.complete&&i.naturalWidth===0){nop();}else{i.addEventListener('error',nop);}
+    watch(i,nop);
   });
   d.querySelectorAll('.row .thumb img').forEach(function(i){
     function nt(){var t=i.parentNode;if(t.classList.contains('plate-thumb')){t.classList.remove('has-photo');i.remove();return;}var a=i.closest('.row');if(a){a.classList.add('no-thumb');}}
-    if(i.complete&&i.naturalWidth===0){nt();}else{i.addEventListener('error',nt);}
+    watch(i,nt);
   });
   d.querySelectorAll('.project figure img').forEach(function(i){
     var za=i.closest('a.zoom');
     function hold(){if(za){za.setAttribute('tabindex','-1');za.setAttribute('aria-hidden','true');}}
     function free(){if(za){za.removeAttribute('tabindex');za.removeAttribute('aria-hidden');}}
     if(i.complete&&i.naturalWidth>0){return;}
-    if(i.complete){hold();gone(i);return;}
     hold();
     if(za){za.classList.add('wait');}
-    i.addEventListener('load',function(){if(za){za.classList.remove('wait');}});
-    i.addEventListener('load',free);
-    i.addEventListener('error',function(){hold();gone(i);});
+    i.addEventListener('load',function(){if(za){za.classList.remove('wait');}free();});
+    watch(i,function(){hold();gone(i);});
   });
 
   // animated GIFs get a Pause button: pausing swaps in a canvas holding the first frame
@@ -1081,7 +1112,7 @@ js = r"""
     function stop(){if(tm){clearInterval(tm);tm=null;}st.textContent=orig;left=99;}
     function go(){if(tm)return;left=99;tm=setInterval(function(){left=Math.max(0,left-1);st.textContent=left?left+' seconds':'Time\u2019s up';if(left===0){clearInterval(tm);tm=null;}},100);}
     st.setAttribute('aria-label',orig+'. Hold to run the clock.');
-    var hint=d.createElement('span');hint.className='hold-hint';hint.textContent='Hold the stamp to run the clock.';dd.parentNode.appendChild(hint);
+    var hint=d.createElement('span');hint.className='hold-hint';hint.textContent='Hold the stamp to run the clock, ten times fast.';dd.parentNode.appendChild(hint);
     st.addEventListener('contextmenu',function(e){e.preventDefault();});
     st.addEventListener('pointerdown',go);
     st.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();go();}});

@@ -11,14 +11,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karthik Karumanchi">
 <meta property="og:url" content="https://kmkar31.github.io/website/quadrotor-sysid.html">
-<meta property="og:image" content="https://kmkar31.github.io/website/assets/og-quadrotor-sysid.png?v=258">
+<meta property="og:image" content="https://kmkar31.github.io/website/assets/og-quadrotor-sysid.png?v=259">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Grey-box System Identification of Quadrotors, a project by Karthik Karumanchi (title card)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Grey-box System Identification of Quadrotors | Karthik Karumanchi">
 <meta name="twitter:description" content="A physics-based quadrotor model with four unknown coefficients, fitted from hover and sinusoidal-rotation flight tests.">
-<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og-quadrotor-sysid.png?v=258">
+<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og-quadrotor-sysid.png?v=259">
 <link rel="canonical" href="https://kmkar31.github.io/website/quadrotor-sysid.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%232b2118' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232b2118' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Grey-box System Identification of Quadrotors", "description": "A physics-based quadrotor model with four unknown coefficients, fitted from hover and sinusoidal-rotation flight tests.", "url": "https://kmkar31.github.io/website/quadrotor-sysid.html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": "https://kmkar31.github.io/website/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kmkar31.github.io/website/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kmkar31.github.io/website/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Grey-box System Identification of Quadrotors", "item": "https://kmkar31.github.io/website/quadrotor-sysid.html"}]}]}</script>
@@ -50,7 +50,7 @@
   <dl class="facts"><div><dt>Unknowns</dt><dd>4 coefficients</dd></div><div><dt>Tests</dt><dd>Hover and sinusoidal rotation</dd></div></dl>
   <article class="prose project">
   <p>The model takes a quadrotor&rsquo;s rotor power inputs and local rotation angles and works out its displacement in the global frame. Propeller theory, 3D rotations and Lagrangian mechanics set its form. That leaves four constants to estimate: the gains on thrust and on the three rotations.</p>
-<figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_6df0228202e74535a5f452c999309ba2~mv2.png"><img src="https://static.wixstatic.com/media/84da68_6df0228202e74535a5f452c999309ba2~mv2.png" alt="Quadrotor axis system" fetchpriority="high" decoding="async"></a><figcaption>Local and global frames of reference in a quadrotor</figcaption></figure>
+<figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_6df0228202e74535a5f452c999309ba2~mv2.png"><img src="https://static.wixstatic.com/media/84da68_6df0228202e74535a5f452c999309ba2~mv2.png/v1/fit/w_1440,h_2880/file.png" data-full="https://static.wixstatic.com/media/84da68_6df0228202e74535a5f452c999309ba2~mv2.png" alt="Quadrotor axis system" fetchpriority="high" decoding="async"></a><figcaption>Local and global frames of reference in a quadrotor</figcaption></figure>
   
 <p>A model built only from physics assumes an ideal interaction between system and environment that rarely exists, and can still be too heavy to compute. A model built only from recorded data can pick up relationships between variables that the physics does not support. Grey-box identification takes from both: build a symbolic physics-based model, then fit test data to it.</p>
 <h2>The symbolic model</h2>
@@ -58,9 +58,9 @@
 <p class="cap">Physics-based symbolic system model. V represents the system bus voltage and the P's are individual %PWM inputs to the rotors. The coefficients C<sub>t</sub>, C<sub>roll</sub>, C<sub>pitch</sub> and C<sub>yaw</sub> have to be estimated using data-driven methods.</p>
 <h2>The tests</h2>
 <p>The three rotational coefficients are determined by commanding a sinusoidal rotation along a specific axis and recording the global displacements. The thrust coefficient is obtained by conducting a hover test and measuring the point at which the rotor thrust balances the drone's weight.</p>
-<div class="fig-row"><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_70750168931845fd892e43d1dc83aeea~mv2.png"><img src="https://static.wixstatic.com/media/84da68_70750168931845fd892e43d1dc83aeea~mv2.png" alt="Thrust coefficient estimation" loading="lazy" decoding="async"></a></figure><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_8ee9aca3e5634025b98b8b4e406feff2~mv2.png"><img src="https://static.wixstatic.com/media/84da68_8ee9aca3e5634025b98b8b4e406feff2~mv2.png" alt="Roll coefficient estimation" loading="lazy" decoding="async"></a></figure></div>
+<div class="fig-row"><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_70750168931845fd892e43d1dc83aeea~mv2.png"><img src="https://static.wixstatic.com/media/84da68_70750168931845fd892e43d1dc83aeea~mv2.png/v1/fit/w_1440,h_2880/file.png" data-full="https://static.wixstatic.com/media/84da68_70750168931845fd892e43d1dc83aeea~mv2.png" alt="Thrust coefficient estimation" loading="lazy" decoding="async"></a></figure><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_8ee9aca3e5634025b98b8b4e406feff2~mv2.png"><img src="https://static.wixstatic.com/media/84da68_8ee9aca3e5634025b98b8b4e406feff2~mv2.png/v1/fit/w_1440,h_2880/file.png" data-full="https://static.wixstatic.com/media/84da68_8ee9aca3e5634025b98b8b4e406feff2~mv2.png" alt="Roll coefficient estimation" loading="lazy" decoding="async"></a></figure></div>
 <p class="cap">Results of the C<sub>t</sub> and C<sub>roll</sub> identification tests. C<sub>t</sub> is calculated by commanding the drone to hover (thrust = weight) and recording the power inputs to each rotor. C<sub>roll</sub> is computed by commanding a sinusoidal roll angle and calculating the roll acceleration.</p>
-<div class="fig-row"><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_6ea167d03a7740e7bbd4c7df13191557~mv2.png"><img src="https://static.wixstatic.com/media/84da68_6ea167d03a7740e7bbd4c7df13191557~mv2.png" alt="Pitch coefficient estimation" loading="lazy" decoding="async"></a></figure><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_4e0bfc31b3dd4d1095e207905b2e2d50~mv2.png"><img src="https://static.wixstatic.com/media/84da68_4e0bfc31b3dd4d1095e207905b2e2d50~mv2.png" alt="Yaw coefficient estimation" loading="lazy" decoding="async"></a></figure></div>
+<div class="fig-row"><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_6ea167d03a7740e7bbd4c7df13191557~mv2.png"><img src="https://static.wixstatic.com/media/84da68_6ea167d03a7740e7bbd4c7df13191557~mv2.png/v1/fit/w_1440,h_2880/file.png" data-full="https://static.wixstatic.com/media/84da68_6ea167d03a7740e7bbd4c7df13191557~mv2.png" alt="Pitch coefficient estimation" loading="lazy" decoding="async"></a></figure><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_4e0bfc31b3dd4d1095e207905b2e2d50~mv2.png"><img src="https://static.wixstatic.com/media/84da68_4e0bfc31b3dd4d1095e207905b2e2d50~mv2.png/v1/fit/w_1440,h_2880/file.png" data-full="https://static.wixstatic.com/media/84da68_4e0bfc31b3dd4d1095e207905b2e2d50~mv2.png" alt="Yaw coefficient estimation" loading="lazy" decoding="async"></a></figure></div>
 <p class="cap">Results of the C<sub>pitch</sub> and C<sub>yaw</sub> identification tests. Both coefficients are computed by commanding sinusoidal angles and calculating the corresponding accelerations.</p>
 <h2>Final model</h2>
 <p>With the four coefficients fitted, the system model is:</p>
@@ -68,7 +68,7 @@
 
   </article>
   <nav class="pager" aria-label="More projects">
-    <a href="tethered-nanosatellite.html"><span>&larr; Previous</span><strong>Dynam&shy;ics and Con&shy;trol of Tethered Nano&shy;satel&shy;lites</strong><em>500 m of tether against space debris</em></a>
+    <a href="tethered-nanosatellite.html"><span>&larr; Previous</span><strong>Dynam&shy;ics and Con&shy;trol of Tethered Nano&shy;satel&shy;lites</strong><em>500 m of tether, no propellant</em></a>
     <a href="assistive-tricycle.html" class="next"><span>Next &rarr;</span><strong>Design of an Assis&shy;tive Tri&shy;cycle</strong><em>For riders with one working leg</em></a>
   </nav>
 </section>

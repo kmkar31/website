@@ -89,6 +89,8 @@ h3{font-size:1.3rem}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
 
 .lede.pointer{margin:22px 0 0}
+/* wide, tall screens already show both rows under the intro */
+@media (min-width:621px) and (min-height:700px){.lede.pointer{display:none}}
 .strike{text-decoration:line-through;text-decoration-thickness:2px}
 .ledger{border-top:3px solid var(--ink);padding-top:8px;font-family:var(--mono);font-size:.85rem}
 .ledger .ledger-h{margin:0 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
@@ -243,6 +245,15 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 .pager em{display:block;margin-top:4px;color:var(--muted);font-size:.9rem;line-height:1.4;font-style:normal}
 .pager .next{text-align:right}
 .pager .next:only-child{grid-column:2}
+
+/* project pages on wide screens: one centred text column set a size up; figures break out evenly either side */
+@media screen and (min-width:780px){
+  .section.narrow .facts div{padding-right:28px}
+  .proj-hero,.section.narrow{font-size:1.25rem;max-width:calc(57ch + 40px)}
+  .proj-hero h1{font-size:3.1rem}
+  .section.narrow .project>figure,.section.narrow .project>.fig-row{width:max(100%,720px);margin-left:min(0px,calc(50% - 360px))}
+  .section.narrow .project>figure:not(.plate)>figcaption{max-width:77ch;margin-left:auto;margin-right:auto}
+}
 
 /* footer */
 .site-footer{margin-top:40px;border-top:5px double var(--ink);background:var(--band-bg);color:var(--band-fg);padding:28px 0 24px;font-family:var(--sans)}

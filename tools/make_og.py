@@ -22,12 +22,14 @@ PLATE_CSS = """<style>.plate svg{display:block;width:100%;height:100%;fill:none;
 .plate text{fill:#2b2118;stroke:none}.plate .paper{fill:#f7f1e3}.plate .thick{stroke-width:5}.plate .dash{stroke-dasharray:6 6;stroke-width:1.5}.plate .acc{stroke:#9c3a22}.plate .fill{fill:#2b2118}</style>"""
 NOTES = {"quadrotor-landing": "TOP VIEW OF THE TEST", "assistive-tricycle": "FOOT PATHS"}
 
-def project_card(title, summary, svg, slug):
+def project_card(title, summary, svg, slug, facts):
     size = 64 if len(title) > 34 else 80
     head = FRAME % "40px 80px" + f"""<div style="font:600 24px monospace;letter-spacing:.08em;color:#9c3a22">KARTHIK KARUMANCHI &middot; PROJECT</div>
 <div style="font-size:{size}px;line-height:1.08;margin-top:22px;max-width:1040px;text-wrap:balance">{html.escape(title)}</div>"""
     if not svg:
-        return head + f'<div style="font-size:36px;line-height:1.4;margin-top:36px;max-width:920px;color:#5b4e40;border-top:3px solid #2b2118;padding-top:24px">{html.escape(summary)}</div></body>'
+        # the page's own facts (not the degree years), stamped along the foot of the card
+        stamps = "".join(f'<div style="border:4px double #9c3a22;color:#9c3a22;padding:10px 18px;max-width:600px"><div style="font:600 17px monospace;letter-spacing:.08em;text-transform:uppercase">{html.escape(k)}</div><div style="font-size:36px;line-height:1.2;margin-top:4px">{html.escape(v)}</div></div>' for k, v in facts if not v.startswith(("2019", "2023")))
+        return head + f'<div style="font-size:36px;line-height:1.4;margin-top:30px;max-width:960px;color:#5b4e40;border-top:3px solid #2b2118;padding-top:22px">{html.escape(summary)}</div><div style="position:absolute;left:80px;right:80px;bottom:48px;display:flex;gap:28px;align-items:stretch">{stamps}</div></body>'
     note = NOTES.get(slug, "DRAWING &middot; NOT TO SCALE")
     return PLATE_CSS + head + f"""<div class="plate" style="position:absolute;left:80px;right:80px;bottom:30px;height:330px;border:3px solid #2b2118;background:#f7f1e3;box-shadow:8px 8px 0 #2b2118;display:flex;flex-direction:column">
 <div style="flex:1;min-height:0;padding:12px 20px">{svg}</div><div style="font:600 17px monospace;letter-spacing:.05em;color:#5b4e40;border-top:3px solid #2b2118;background:#efe7d6;padding:8px 16px">{note}</div></div></body>"""
@@ -44,5 +46,6 @@ with sync_playwright() as p:
         title = html.unescape(re.search(r"<h1>(.*?)</h1>", src).group(1)).replace("­", "")
         summary = html.unescape(re.search(r'<p class="tldr">(.*?)</p>', src).group(1))
         m = re.search(r'<figure class="plate[^"]*">(<svg.*?</svg>)', src, re.S)
-        shot(project_card(title, summary, m.group(1) if m else "", slug), f"og-{slug}.png")
+        facts = [(html.unescape(k), html.unescape(v)) for k, v in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", src)]
+        shot(project_card(title, summary, m.group(1) if m else "", slug, facts), f"og-{slug}.png")
     b.close()

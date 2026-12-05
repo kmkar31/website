@@ -3339,3 +3339,26 @@ Beyond the critique: title-only cards for the three projects without drawings, s
 Verification: build clean; tools/check.py rc=0, 274 OK lines, no failures; tools/focus_check.py OK. Viewed all cards, Home (390, 320, 1366 folds, phone dark, tablet), large-font Home/Projects/aerobraking, tethered and snake desktop, ARGUS tablet, result drawing (320 dark, 390). Web fonts, real images, real phones, social-site previews and the live site were not tested; no web sources were re-fetched (the physics wording is standard and follows the critic's cited sources).
 Owner questions: why episodes start at 10038 km and what 46 compares with; which tethered satellite flies lower; was B-dot damping of libration shown in simulation; snake and ARGUS substance; roles; software list; photo captions; videos, media/ and resume.pdf.
 Next attack: owner blockers above; the empty lower ARGUS page; phone header wrapping to two rows at very large text.
+
+## 2026-12-05: cycle 259 response (designer)
+Fixed:
+- 1 Tether claims: summary (Home, Projects, lede) "designed to pull down their own orbit without propellant, as a demonstration for clearing debris"; pager teaser "500 m of tether, no propellant"; meta description aligned; the opening paragraph says the demonstration de-orbits itself; "Why debris" opens with the link back. No capture concept added or implied.
+- 3 (designer part) Years only where the repo states them: snake "MS at CMU 2023-2025", Raftar "B.Tech, IIT Madras 2019-2023" (both from About). No others inferred.
+- 4 Wix resizing: row thumbnails /v1/fill/w_288,h_216, Home lead picture fit 960, portrait fit 840x1260, in-page figures fit 1440x2880 (2880 tall so portrait-shaped figures are not narrowed); GIFs, equation/table images and every link target stay original. data-full + site.js retries the original once before any drop-out. URL format re-read in Wix's reference this cycle (WebFetch succeeded). Without JS a failed resized copy would not retry. Wix is blocked here, so real responses and file sizes are unmeasured.
+- 9 Quadrotor drawing: "CrazyFlie start (random)", "Tumbller".
+- 10 Title-only cards (Raftar, sysid): the page's own facts stamped along the foot. ARGUS now has a drawing, so its card shows it. ?v=259.
+- 11 Desktop/tablet project pages (screen, 780px+): title, text, facts and pager share one centred 57ch column at 20px; figures, rows and drawings break out evenly to 720px, captions line up with the text. Line length 67-71 characters at 1366. Chosen over margin notes, which would need per-figure placement judged against photos that cannot be seen here.
+- AI-tell residue: quadrotor opening in plainer words; Home "For results with numbers, see" is now "Also here:" and hidden on wide, tall screens where the rows sit just below.
+- Fun nit: stamp hint says the clock runs ten times fast.
+Declined:
+- AI-tell residue (rest): nine-row index is deliberate. "The objective of this project" does not occur in the current source or built pages. Aerobraking "aiming to" states an aim with no measured comparison, so it stays hedged. Snake drawing needs owner gait facts.
+- 2 aerobraking comparison and why 10038 km: owner; no conclusion written for an unseen table.
+- 3 (rest) current status and other project dates/context: owner. 5 snake and ARGUS substance, 6 video, 7 roles, 14 languages and software: owner facts.
+- 8 media/, resume.pdf, image dimensions: no files in the repo.
+- 12 episode-length vs zero action, and sysid roll wording: owner to confirm.
+- 13 photo captions: photos not visible here. 15 equation/table text and other open numbers: source not in the repo.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Beyond the critique: ARGUS line drawing (satellite, low Earth orbit, pictures of the Earth; only what the page says, marked not to scale), which also fills the blank lower page at 820. tools/check.py gained a pass that fails every resized URL and requires the originals to load with nothing dropped.
+Verification: build clean; tools/check.py rc=0, 298 OK lines, no failures (a final meta-description wording edit came after); tools/focus_check.py OK. Viewed aerobraking, quadrotor, ARGUS, snake, Hasselhoff, tether, Home, About, Projects at selected widths and the changed cards. Web fonts, real Wix images, real phones, social previews and the live site were not tested.
+Owner questions: check one live page that thumbnails and figures load and look right; confirm the tether design de-orbits only itself (any capture concept?); what 46 orbits compares with and why 10038 km; current status and year/context per project; roles; snake and ARGUS substance; software list; captions; action-count and roll-coefficient wording; videos, media/ and resume.pdf.
+Next attack: owner blockers above; verify resized images live; phone header wrapping at very large text.

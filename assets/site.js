@@ -42,6 +42,15 @@
     addEventListener('hashchange',fromHash);
   }
 
+  // resized copies fall back to the original once; only if that fails too does the image drop out.
+  // "complete and no width" filters out a stale error event from the copy that was just replaced.
+  function retry(i){var u=i.getAttribute('data-full');if(!u)return false;i.removeAttribute('data-full');i.src=u;return true;}
+  function broken(i){return i.complete&&i.naturalWidth===0;}
+  function watch(i,drop){
+    function check(){if(broken(i)&&!retry(i)){drop();}}
+    i.addEventListener('error',check);check();
+  }
+
   // images that fail to load (e.g. a dead hotlink) drop out instead of leaving empty boxes
   function gone(i){var f=i.closest('figure');
     // equations and tables carry the argument: leave a link in their place so no heading or lead-in is left empty
@@ -49,23 +58,21 @@
     if(f){f.classList.add('broken-fig');var q=f.previousElementSibling;if(q&&q.tagName==='P'&&/:\s*$/.test(q.textContent)){q.hidden=true;}var r=f.parentNode;if(r&&r.classList.contains('fig-row')&&!r.querySelector('figure:not(.broken-fig)')){r.style.display='none';}var g=(r&&r.classList.contains('fig-row'))?r:f;if(!g.style||g.style.display==='none'||g.classList.contains('broken-fig')){var c=g.nextElementSibling;if(c&&c.classList.contains('cap')){c.hidden=true;}}}}
   d.querySelectorAll('.about-top .portrait').forEach(function(i){
     function nop(){i.parentNode.classList.add('no-portrait');}
-    if(i.complete&&i.naturalWidth===0){nop();}else{i.addEventListener('error',nop);}
+    watch(i,nop);
   });
   d.querySelectorAll('.row .thumb img').forEach(function(i){
     function nt(){var t=i.parentNode;if(t.classList.contains('plate-thumb')){t.classList.remove('has-photo');i.remove();return;}var a=i.closest('.row');if(a){a.classList.add('no-thumb');}}
-    if(i.complete&&i.naturalWidth===0){nt();}else{i.addEventListener('error',nt);}
+    watch(i,nt);
   });
   d.querySelectorAll('.project figure img').forEach(function(i){
     var za=i.closest('a.zoom');
     function hold(){if(za){za.setAttribute('tabindex','-1');za.setAttribute('aria-hidden','true');}}
     function free(){if(za){za.removeAttribute('tabindex');za.removeAttribute('aria-hidden');}}
     if(i.complete&&i.naturalWidth>0){return;}
-    if(i.complete){hold();gone(i);return;}
     hold();
     if(za){za.classList.add('wait');}
-    i.addEventListener('load',function(){if(za){za.classList.remove('wait');}});
-    i.addEventListener('load',free);
-    i.addEventListener('error',function(){hold();gone(i);});
+    i.addEventListener('load',function(){if(za){za.classList.remove('wait');}free();});
+    watch(i,function(){hold();gone(i);});
   });
 
   // animated GIFs get a Pause button: pausing swaps in a canvas holding the first frame
@@ -96,7 +103,7 @@
     function stop(){if(tm){clearInterval(tm);tm=null;}st.textContent=orig;left=99;}
     function go(){if(tm)return;left=99;tm=setInterval(function(){left=Math.max(0,left-1);st.textContent=left?left+' seconds':'Time\u2019s up';if(left===0){clearInterval(tm);tm=null;}},100);}
     st.setAttribute('aria-label',orig+'. Hold to run the clock.');
-    var hint=d.createElement('span');hint.className='hold-hint';hint.textContent='Hold the stamp to run the clock.';dd.parentNode.appendChild(hint);
+    var hint=d.createElement('span');hint.className='hold-hint';hint.textContent='Hold the stamp to run the clock, ten times fast.';dd.parentNode.appendChild(hint);
     st.addEventListener('contextmenu',function(e){e.preventDefault();});
     st.addEventListener('pointerdown',go);
     st.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();go();}});

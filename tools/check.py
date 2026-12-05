@@ -338,6 +338,28 @@ def stub_pass(b):
             print(f"[stub/{vp}] {name}: " + ("OK" if not flags else " || ".join(flags)))
         ctx.close()
 
+def fallback_pass(b):
+    # resized Wix copies that fail must be replaced by the original, with nothing dropped
+    def route(r):
+        u = r.request.url
+        if u.startswith("file:"): r.continue_()
+        elif u.startswith("https://static.wixstatic.com/") and "/v1/" not in u: r.fulfill(status=200, content_type="image/png", body=PNG)
+        else: r.abort()
+    for vp in ("phone", "desktop"):
+        w, h = VIEWPORTS[vp]
+        ctx = b.new_context(viewport={"width": w, "height": h}); ctx.route("**/*", route); pg = ctx.new_page()
+        for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
+            if "data-full=" not in open(f).read(): continue
+            pg.goto("file://" + f, wait_until="domcontentloaded")
+            pg.evaluate("[...document.images].forEach(i => { i.loading = 'eager'; })")
+            pg.wait_for_timeout(700)
+            bad = pg.evaluate("""() => { const o = [...document.images].filter(i => i.getAttribute('src') && (!i.naturalWidth || i.src.includes('/v1/'))).map(i => i.src.slice(-50));
+                if (document.querySelector('.no-thumb,.broken-fig,.no-portrait')) o.push('an image dropped out');
+                if (document.querySelector('.project a.zoom.wait,.project a.zoom[aria-hidden]')) o.push('figure link left held');
+                return o }""")
+            print(f"[fallback/{vp}] {os.path.basename(f)[:-5]}: " + ("OK" if not bad else " || ".join(bad)))
+        ctx.close()
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     for vp, (w, h) in VIEWPORTS.items():
@@ -377,5 +399,6 @@ with sync_playwright() as p:
     plate_pass(b)
     word_break_pass(b)
     measure_pass(b)
+    fallback_pass(b)
     b.close()
 print("screenshots in", OUT)
