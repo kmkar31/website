@@ -18,6 +18,7 @@ browser Back, failed-load links) at several image shapes.
 A drawing pass checks that plate labels do not clip, collide or have a line through them, Projects stamps stay on one line and, on phones, sit beside their row number under full-width text.
 A word pass raises the default font size step by step and fails if a heading splits a word without a hyphen; a measure
 pass keeps desktop running text at or under about 80 characters a line.
+A blocked-image pass checks that explanations and source links outlive failed pictures.
 A theme pass compares system dark with toggled dark and checks the current-page and filter cues in forced colours; a pager pass
 checks its width on wide screens. An identity pass requires the owner's name on the first phone screen.
 A synthetic animated GIF covers the Pause/Play control, with and without reduced motion.
@@ -367,6 +368,24 @@ def fallback_pass(b):
             print(f"[fallback/{vp}] {os.path.basename(f)[:-5]}: " + ("OK" if not bad else " || ".join(bad)))
         ctx.close()
 
+def blocked_pass(b):
+    # with every picture blocked, explanations and source links must still be on the page
+    keep = {"tethered-nanosatellite": ["Kessler syndrome", "IEEE Spectrum", "solenoids", "CubeSatShop"], "assistive-tricycle": ["brake rotor"],
+            "aerobraking-drl": ["200,000 steps"], "quadrotor-sysid": ["thrust balances", "accelerations"]}
+    ctx = b.new_context(viewport={"width": 390, "height": 844}); ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else r.abort()); pg = ctx.new_page()
+    for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
+        if 'class="proj-hero"' not in open(f).read(): continue
+        name = os.path.basename(f)[:-5]
+        pg.goto("file://" + f, wait_until="domcontentloaded")
+        pg.evaluate("[...document.images].forEach(i => { i.loading = 'eager'; })")
+        pg.wait_for_function("[...document.images].filter(i => i.getAttribute('src')).every(i => i.complete)"); pg.wait_for_timeout(500)
+        text = pg.evaluate("document.querySelector('main').innerText")
+        bad = [f"text lost: {t}" for t in keep.get(name, []) if t not in text]
+        bad += pg.evaluate("[...document.querySelectorAll('.project a:not(.zoom):not(.open-img)')].filter(a => !a.getClientRects().length).map(a => 'link hidden: ' + a.href)")
+        if name in keep: pg.screenshot(path=os.path.join(OUT, f"blocked-{name}.png"), full_page=True)
+        print(f"[blocked/390] {name}: " + ("OK" if not bad else " || ".join(bad)))
+    ctx.close()
+
 def theme_pass(b):
     # system dark and toggled dark must be one theme; forced colours must keep the current page and active filter marked
     probe = """() => { const r = getComputedStyle(document.documentElement), c = (s, p) => getComputedStyle(document.querySelector(s))[p];
@@ -452,6 +471,7 @@ with sync_playwright() as p:
     word_break_pass(b)
     measure_pass(b)
     fallback_pass(b)
+    blocked_pass(b)
     theme_pass(b)
     pager_pass(b)
     identity_pass(b)

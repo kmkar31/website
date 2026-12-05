@@ -120,7 +120,7 @@ PROJECTS = [
  dict(slug="aerobraking-drl", title="Deep Reinforcement Learning for Aerobraking Maneuvers",
   doc_title="Mars aerobraking with deep reinforcement learning",
   thumb="84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png", page_title="Aerobraking",
-  desc="A PPO agent picks the burns during aerobraking at Mars. On a physics simulator the spacecraft reaches its target orbit after 46 simulated orbits.",
+  desc="A PPO agent picks the burns during aerobraking at Mars and brings the apoapsis to its 4906 km target within 46 orbits in simulation.",
   lead=f"""
 {fig("84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png", "An aerobraking maneuver: one insertion burn, then repeated drag passes.", "Aerobraking maneuver definition")}
 """,
@@ -129,47 +129,48 @@ PROJECTS = [
 <p>An insertion burn first captures the spacecraft from its hyperbolic arrival path into a large ellipse. Aerobraking then shrinks that ellipse using the planet&rsquo;s atmosphere, one drag pass through periapsis (the orbit&rsquo;s near point) at a time, until the apoapsis (the far point) reaches the target; further burns then lift the periapsis back out of the atmosphere.</p>
 <p>Current methods rely on human decisions and continuous ground station monitoring, both slowed by interplanetary distances. This project uses a Proximal Policy Optimization (PPO) agent for lightweight control onboard, aiming to aerobrake faster and on less fuel.</p>
 <h2>Setup</h2>
-<p>Building on <a href="https://doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a>, the agent flies a simulation of the Mars Odyssey orbit insertion mission. The spacecraft&rsquo;s state is given by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of thirteen &Delta;V's that can be applied at each apoapsis: negative ones lower the periapsis, positive ones raise it.</p>
+<p>Building on <a href="https://doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a>, the agent flies a simulation of the Mars Odyssey orbit insertion mission. The spacecraft&rsquo;s state is given by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of thirteen &Delta;Vs that can be applied at each apoapsis: negative ones lower the periapsis, positive ones raise it.</p>
 <div class="notches" role="group" aria-label="Action space: the thirteen burns the agent can pick"><div><p>Lower periapsis, more drag</p><ul><li>&minus;1.0</li><li>&minus;0.5</li><li>&minus;0.3</li><li>&minus;0.2</li><li>&minus;0.1</li><li>&minus;0.05</li></ul></div><div class="zero"><b>0</b> <span>no burn</span></div><div><p>Raise periapsis, less drag</p><ul><li>0.05</li><li>0.1</li><li>0.2</li><li>0.3</li><li>0.5</li><li>1.0</li></ul></div></div>
 <p>Once trained, the agent mostly picks actions at or near 0, meaning little or no burn, in line with the goal of saving fuel.</p>
 <p>Every episode starts at an apoapsis radius of 10038 km and ends on one of three conditions: (a) the apoapsis radius comes down to the 4906 km target, (b) the periapsis altitude falls below 85 km, below which it is bound to crash into the planet's surface, or (c) the periapsis altitude exceeds 135 km, beyond which atmospheric drag is negligible.</p>
 <h2>Method</h2>
 <h3>A faster stand-in for the physics</h3>
-<p>Falcone et al. simulated their agent on a high-fidelity physics-based simulator. Due to the complex physics involved, the authors required a training time of 1 week on a 50 core cluster. To reduce training time, a neural network based system model was trained on the results of the physics based simulator. The trained model was accurate to within 1 km of the physics-based results.</p>
-{fig("84da68_145f9899d7964da680e9f15253708b4f~mv2.png", "A neural network based system model used to model spacecraft physics. The red lines represent the physics based model and the green lines represent the NN model.", "Neural network based state-space model")}
+<p>Falcone et al. simulated their agent on a high-fidelity physics-based simulator. Due to the complex physics involved, the authors required a training time of 1 week on a 50 core cluster. To reduce training time, a neural network based system model was trained on the results of the physics-based simulator. The trained model was accurate to within 1 km of the physics-based results.</p>
+{fig("84da68_145f9899d7964da680e9f15253708b4f~mv2.png", "A neural network based system model used to model spacecraft physics. The red lines represent the physics-based model and the green lines represent the NN model.", "Neural network based state-space model")}
 <h3>Reward</h3>
 <p>The reward combines a continuous term, given at every step, with a terminal one, given when the episode ends. The agent is penalized on the normalized distance to the target and the magnitude of the action used.</p>
 {row(fig("84da68_5c0cf947947a4c6ba2791e7929a9c20f~mv2.png", alt="Equation for the continuous reward, given at every step: a penalty on the normalized distance to the target apoapsis and on the magnitude of the action used", cls="plain"), fig("84da68_01116cd2a7d14a4fa1a629570e846f90~mv2.png", alt="Equation for the terminal reward, given when the episode ends (the three termination conditions listed under Setup)", cls="plain"))}
 <h3>Policy</h3>
 <p>The policy was represented by a neural network with 4 hidden layers and 512 hidden neurons per layer. The policy took the current state as input and gave the softmax-probabilities of each action in the action space. An action was randomly sampled weighted by these probabilities and applied on the system. Policy updates were clipped to 0.2 to maintain the sampling assumptions.</p>
 <h2>Result</h2>
-<p class="result-line">On the physics based simulator, the agent&rsquo;s inputs bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
+<p class="result-line">On the physics-based simulator, the agent&rsquo;s inputs bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
 <!--result-plate-->
 <p>Those inputs were found on the neural-network model of the physics and still reached the target on the simulator itself.</p>
-{fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "The PPO agent&rsquo;s inputs replayed on the physics based simulator.", "PPO agent validation over physics based simulator")}
+{fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "The PPO agent&rsquo;s inputs replayed on the physics-based simulator.", "PPO agent validation over physics-based simulator")}
 <h3>Training</h3>
-<p>After training the PPO agent over 1.1 million steps (where each step is an action applied at the apoapsis, a subsequent drag passage and finally a return to the new apoapsis) with a batch size of 512 steps, the trained agent returned an average episodic reward of +5 with a terminal error of 8.4 km.</p>
+<p>After training the PPO agent over 1.1 million steps (where each step is an action applied at the apoapsis, a subsequent drag passage and finally a return to the new apoapsis) with a batch size of 512 steps, the trained agent returned an average episodic reward of +5 with a terminal error of 8.4 km. The return levels off around +5 after 200,000 steps.</p>
 {row(fig("84da68_65c1b9f82d1540bc88334b9aa0353d12~mv2.png", alt="PPO agent episode length over training steps"), fig("84da68_2b92e643d56c4d3b9b831220e5c674b5~mv2.png", alt="PPO agent average episodic return over training steps"))}
-<p class="cap">Average episode length (number of propulsive maneuvers) and average episodic return over training steps. The agent stabilizes around a return of +5 after 200,000 steps of training.</p>
+<p class="cap">Average episode length (number of propulsive maneuvers) and average episodic return over training steps.</p>
 {fig("84da68_2993bc0429fb432699aadf033f971d08~mv2.png", "Action-use space: the average number of times an action is used across a maneuver.", "PPO agent action selection frequency")}
-{fig("84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png", "Comparison of traditional and RL based methods.", "Image of the comparison; its entries are not repeated in the page text", "plain")}
+{fig("84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png", "Comparison of traditional and RL based methods.", "Methods comparison, full image", "plain")}
 """),
  dict(slug="tethered-nanosatellite", title="Dynamics and Control of Tethered Nanosatellites",
   thumb="84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", page_title="Tethered Nanosatellite",
   desc="Two CubeSats on a 500 m electrodynamic tether, designed to lower their own orbit without propellant, as a demonstration for clearing space debris.",
   lead=f"""
-{fig("84da68_2cd876c1e7e74e7a8fb302ba48d8acb0~mv2.png", "3U mother satellite (left) and the 1U daughter satellite (right). The daughter satellite is housed within the mother satellite until they are inserted into orbit.", "Mother and daughter nanosatellites")}
+{fig("84da68_2cd876c1e7e74e7a8fb302ba48d8acb0~mv2.png", "3U mother satellite (left) and the 1U daughter satellite (right).", "Mother and daughter nanosatellites")}
 """,
   body=f"""
 <h2>The tethered pair</h2>
-<p>Bringing something out of orbit with rockets is expensive, because all the propellant has to be carried up from Earth. An electrodynamic tether (EDT) uses the Earth&rsquo;s magnetic field and its outer atmosphere instead. The only orbit this pair lowers is its own.</p>
+<p>Bringing something out of orbit with rockets is expensive, because all the propellant has to be carried up from Earth. An electrodynamic tether (EDT) uses the Earth&rsquo;s magnetic field and its outer atmosphere instead. The only orbit this pair lowers is its own. Debris matters because of Kessler syndrome: collisions make debris that causes more collisions, until orbits become unusable. More in IEEE Spectrum: <a href="https://spectrum.ieee.org/weve-already-passed-the-tipping-point-for-orbital-debris" target="_blank" rel="noopener">We&rsquo;ve Already Passed the Tipping Point for Orbital Debris</a>.</p>
 <p>A thin aluminum tether joins the two CubeSats. As the tether moves through the Earth&rsquo;s magnetic field, a voltage builds up along it. A Spindt array on the 1U satellite emits electrons and the ionosphere closes the circuit, so a current flows. The magnetic field then puts a Lorentz force on that current-carrying tether. The force opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up in the atmosphere.</p>
 {fig("84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", "An electrodynamic tether.", "Electrodynamic tethers", "tall")}
 <p>Prior to launch, the 1U "daughter" satellite is housed within the 3U "mother" satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
 <h2>Libration, power and heat</h2>
-<p>Gravity pulls slightly harder on the lower satellite, which tends to hold the tether upright. When disturbed, the tether swings about that line (libration). B-dot control, acting through magnetorquers, damped the swing. A simulation of the satellite in orbit estimated the solar power reaching its panels, for the design of the satellite and its electronics. The thermal profile was calculated too, to protect those electronics from failure.</p>
-{fig("84da68_4399a65e25f947b095b6952a01397297~mv2.png", 'A magnetorquer board (source: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/" target="_blank" rel="noopener">CubeSatShop</a>). The boards work by passing currents through solenoids. The solenoids generate magnetic fields which interact with the Earth&rsquo;s field to create torques.', "Magnetorquer board")}
-{fig("84da68_683f6cd5ca99486abd282f55566bb60b~mv2.jpg", 'Why debris matters: in Kessler syndrome, collisions make debris that causes more collisions, until orbits become unusable. Source: <a href="https://spectrum.ieee.org/weve-already-passed-the-tipping-point-for-orbital-debris" target="_blank" rel="noopener">We&rsquo;ve Already Passed the Tipping Point for Orbital Debris</a>, IEEE Spectrum', "Depiction of orbital debris")}
+<p>Gravity pulls slightly harder on the lower satellite, which tends to hold the tether upright. When disturbed, the tether swings about that line (libration). B-dot control, acting through magnetorquers, damped the swing. A magnetorquer board passes current through solenoids, whose magnetic fields interact with the Earth&rsquo;s field to create torques.</p>
+<p>A simulation of the satellite in orbit estimated the solar power reaching its panels, for the design of the satellite and its electronics. The thermal profile was calculated too, to protect those electronics from failure.</p>
+{fig("84da68_4399a65e25f947b095b6952a01397297~mv2.png", 'A magnetorquer board (source: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/" target="_blank" rel="noopener">CubeSatShop</a>).', "Magnetorquer board")}
+{fig("84da68_683f6cd5ca99486abd282f55566bb60b~mv2.jpg", "Orbital debris, from the IEEE Spectrum article linked above.", "Depiction of orbital debris")}
 """),
  dict(slug="quadrotor-sysid", title="Grey-box System Identification of Quadrotors",
   thumb="84da68_723a55c38d2b4c018aaa96108c047e1b~mv2.png", page_title="Grey-box System Identification",
@@ -182,13 +183,19 @@ PROJECTS = [
 <p>A model built only from physics assumes an ideal interaction between system and environment that rarely exists, and can still be too heavy to compute. A model built only from recorded data can pick up relationships between variables that the physics does not support. Grey-box identification takes from both: build a symbolic physics-based model, then fit test data to it.</p>
 <h2>The symbolic model</h2>
 {row(fig("84da68_b6c64d60aa0c44b19ef20fe814c32e4e~mv2.png", alt="Translational dynamics", cls="plain"), fig("84da68_72654718edb04cd1924bca0ff0f755df~mv2.png", alt="Rotational dynamics", cls="plain"))}
-<p class="cap">Physics-based symbolic system model. V represents the system bus voltage and the P's are individual %PWM inputs to the rotors. The coefficients C<sub>t</sub>, C<sub>roll</sub>, C<sub>pitch</sub> and C<sub>yaw</sub> have to be estimated using data-driven methods.</p>
+<p class="cap">Physics-based symbolic system model. V represents the system bus voltage and the P's are individual %PWM inputs to the rotors.</p>
 <h2>The tests</h2>
-<p>The three rotational coefficients are determined by commanding a sinusoidal rotation along a specific axis and recording the global displacements. The thrust coefficient is obtained by conducting a hover test and measuring the point at which the rotor thrust balances the drone's weight.</p>
+<dl class="unknowns">
+<div><dt>C<sub>t</sub></dt><dd>Hover: find where rotor thrust balances the drone&rsquo;s weight, and record the power input to each rotor.</dd></div>
+<div><dt>C<sub>roll</sub></dt><dd>Sinusoidal rotation about the roll axis.</dd></div>
+<div><dt>C<sub>pitch</sub></dt><dd>Sinusoidal rotation about the pitch axis.</dd></div>
+<div><dt>C<sub>yaw</sub></dt><dd>Sinusoidal rotation about the yaw axis.</dd></div>
+</dl>
+<p>Each rotation test commands a sinusoidal angle about one axis. The global displacements are recorded and the corresponding accelerations calculated.</p>
 {row(fig("84da68_70750168931845fd892e43d1dc83aeea~mv2.png", alt="Thrust coefficient estimation"), fig("84da68_8ee9aca3e5634025b98b8b4e406feff2~mv2.png", alt="Roll coefficient estimation"))}
-<p class="cap">Results of the C<sub>t</sub> and C<sub>roll</sub> identification tests. C<sub>t</sub> is calculated by commanding the drone to hover (thrust = weight) and recording the power inputs to each rotor. C<sub>roll</sub> is computed by commanding a sinusoidal roll angle and calculating the roll acceleration.</p>
+<p class="cap">Results of the C<sub>t</sub> and C<sub>roll</sub> identification tests.</p>
 {row(fig("84da68_6ea167d03a7740e7bbd4c7df13191557~mv2.png", alt="Pitch coefficient estimation"), fig("84da68_4e0bfc31b3dd4d1095e207905b2e2d50~mv2.png", alt="Yaw coefficient estimation"))}
-<p class="cap">Results of the C<sub>pitch</sub> and C<sub>yaw</sub> identification tests. Both coefficients are computed by commanding sinusoidal angles and calculating the corresponding accelerations.</p>
+<p class="cap">Results of the C<sub>pitch</sub> and C<sub>yaw</sub> identification tests.</p>
 <h2>Final model</h2>
 <p>With the four coefficients fitted, the system model is:</p>
 {fig("84da68_39971515bfcb45c592a26725ba55f972~mv2.png", alt="Resultant system model", cls="plain")}
@@ -198,7 +205,7 @@ PROJECTS = [
   desc="A tricycle for riders with one working leg, designed for 12 km/h on an elliptical four-bar path, checked with ANSYS FEA.",
   lead="",
   body=f"""
-<p>This tricycle is for people with lower-limb disabilities who have full function in only one leg. It has to:</p>
+<p>For riders with full function in only one leg, it has to:</p>
 <ol>
 <li>Be pedaled with one leg at 12 km/h.</li>
 <li>Stay affordable and durable.</li>
@@ -216,11 +223,11 @@ PROJECTS = [
 <p>Knee range of motion depends on the horizontal position of the seat as well as its height, so the seat adjusts both ways to fit a wide range of users.</p>
 <p>With only one leg pedaling, a flywheel built into the mechanism releases stored energy during the latter half of the pedaling cycle.</p>
 <h2>Strength checks</h2>
-<p>ANSYS FEA simulations put all components through fatigue, 3g bump and 2g torsional loading. The parts were then assembled in Autodesk Inventor, and production and assembly drawings were prepared.</p>
+<p>ANSYS FEA simulations put all components through fatigue, 3g bump and 2g torsional loading. The parts were then assembled in Autodesk Inventor, and production and assembly drawings were prepared. The rear sprocket adapter does three jobs: it acts as a rear brake rotor, transmits power from the rear sprocket to the driveshafts, and works as a flywheel.</p>
 {row(fig("84da68_f4c07fc4120945f79eb0202dc25ff55f~mv2.jpg", alt="FEA deformation of the frame, first of three load cases"), fig("84da68_56c3a8aea23f456bb6afb1afa16f520a~mv2.jpg", alt="FEA deformation of the frame, second of three load cases"), fig("84da68_63b44453b60d4b4284c1febb4993a751~mv2.jpg", alt="FEA deformation of the frame, third of three load cases"))}
 <p class="cap">Frame deformation in static, 3g bump and 2g torsional loading.</p>
 {row(fig("84da68_fe921c32beae496d840313b6092b718f~mv2.jpg", alt="FEA of the rear sprocket adapter: deformation"), fig("84da68_e3bc0775e7db4eab8ceca22bc1747f54~mv2.jpg", alt="FEA of the rear sprocket adapter: stress"))}
-<p class="cap">Deformation and stress on the rear sprocket adapter. The sprocket adapter performs three functions: it acts as a rear brake rotor, it transmits power from the rear sprocket to the driveshafts, and it also acts as a flywheel.</p>
+<p class="cap">Deformation and stress on the rear sprocket adapter.</p>
 """),
 ]
 # listed by how much evidence the page itself shows, thinnest last
@@ -292,7 +299,7 @@ META = {
  "hasselhoff-submarine": dict(teaser="You get 99 seconds to land on the target", tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote, to find an infrared target at the bottom of the tank and land on it.",
    row="A mini submarine you steer with a joystick remote. Four thrusters, and an infrared target to land on.",
    stamp="Time allowed: 99 s", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
- "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a PPO agent to pick the burns during aerobraking at Mars. Replayed on a physics simulator, its inputs reached the target.",
+ "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a PPO agent on a neural-network stand-in for the physics to pick the burns during aerobraking at Mars. Replayed on the physics simulator itself, its inputs reached the target.",
    stamp="46 simulated orbits", results=[("Orbits to target (physics simulator)", "46"), ("Training terminal error", "8.4 km"), ("Training", "1.1M steps")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether, no propellant", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, designed to pull down their own orbit without propellant, as a demonstration for clearing debris.",
    stamp="500 m of tether", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
@@ -345,7 +352,7 @@ DATES = {}
 def fingerprint(doc):
     """What a search engine would call the page: main content and JSON-LD, ignoring cache-busting queries."""
     parts = re.findall(r'<script type="application/ld\+json">.*?</script>|<main id="main">.*?</main>', doc, re.S)
-    return re.sub(r"\?v=\d+", "", "".join(parts))
+    return re.sub(r'\?v=\d+|, "dateModified": "[^"]*"', "", "".join(parts))
 def lastmod(n):
     return f"<lastmod>{DATES[n]}</lastmod>"
 
@@ -418,7 +425,7 @@ def page(fname, title, desc, body, active, ld=None, og=OG):
     same = fingerprint(_read(path)) == fingerprint(full)
     DATES[fname] = (same and OLD_DATES.get(_loc(fname))) or datetime.date.today().isoformat()
     with open(path, "w") as f:
-        f.write(full)
+        f.write(full.replace(MODIFIED, DATES[fname]))
 
 def row_item(p, first=False, eager=False, feature=False):
     m = META[p["slug"]]
@@ -430,12 +437,13 @@ def row_item(p, first=False, eager=False, feature=False):
 
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
 
+MODIFIED = "@modified@"  # page() swaps in the content date
 PERSON = {"@context": "https://schema.org", "@type": "Person", "name": "Karthik Karumanchi", "url": BASE,
   "description": "Mechanical engineer working on control of robots and spacecraft.",
   "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Carnegie Mellon University"}, {"@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Madras"}],
   "sameAs": [LINKEDIN, GITHUB]}
 
-PROFILE_LD = {"@context": "https://schema.org", "@type": "ProfilePage", "url": BASE + "about.html",
+PROFILE_LD = {"@context": "https://schema.org", "@type": "ProfilePage", "url": BASE + "about.html", "dateModified": MODIFIED,
   "mainEntity": {**{k: v for k, v in PERSON.items() if k != "@context"}, "image": PROFILE}}
 
 # ----------------------------------------------------------- home
@@ -483,7 +491,7 @@ about = f"""
     <div class="prose">
       <p>I did my Master&rsquo;s in Mechanical Engineering at Carnegie Mellon University (2023 &ndash; 2025), with a focus on robotics and adaptive control. In the Biorobotics Lab, under <a href="https://www.ri.cmu.edu/ri-faculty/howie-choset/" target="_blank" rel="noopener">Prof. Howie Choset</a>, I implemented compliant, gait-based controllers on <a href="snake-robots.html">modular snake robots</a> so they can cross unknown terrain.</p>
       <p>I earned my Bachelor&rsquo;s in Mechanical Engineering at the Indian Institute of Technology Madras. There I contributed to Raftar Formula Racing, modeling, designing and manufacturing the suspension and brakes for our institution&rsquo;s first electric racecar, the RFR23. In my senior year, I captained the team to a <a href="raftar-formula-racing.html">podium finish</a> at Formula Bharat 2023.</p>
-      <p><a class="textlink" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a></p>
+      <p class="contact"><a class="textlink" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a> <a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
     </div>
     <img class="portrait" {srcs(PROFILE[len(M):], "fit", 840, 1260)} alt="Portrait of Karthik Karumanchi">
     <aside class="ledger toc" aria-label="On this page"><p class="ledger-h">On this page</p><dl><div><dt><a href="#experience">Experience</a></dt></div><div><dt><a href="#education">Education</a></dt></div><div><dt><a href="#skills">Skills &amp; tools</a></dt></div></dl></aside>
@@ -781,7 +789,8 @@ h3{font-size:1.3rem}
 .about-top.no-portrait .portrait{display:none}
 .about-top .toc{display:none}
 .about-top .prose p:last-child{margin-bottom:0}
-.about-top .prose p:last-child .textlink{padding-left:0}
+.about-top .prose .contact{display:flex;flex-wrap:wrap;gap:0 22px}
+.about-top .contact .textlink{padding-left:0}
 .about-top.no-portrait{grid-template-columns:minmax(0,38em) 280px}
 .about-top.no-portrait .toc{display:block}
 .toc dt a{display:flex;align-items:center;min-height:44px;color:var(--fg);text-decoration:none;font-size:.9rem}
@@ -871,6 +880,15 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 .round b{font:700 .78rem/2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .round b::before{content:counter(step) ". "}
 @media (max-width:620px){.round li{grid-template-columns:minmax(0,1fr)}}
+/* the four unknowns, ruled like a ledger: coefficient in the margin, its test beside it */
+.project .unknowns{margin:1.2em 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.unknowns div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.unknowns div:first-child{border-top:0}
+.unknowns dt{font-family:var(--serif);font-size:1.2em;line-height:1.35}
+.unknowns dd{margin:0}
+@media (max-width:19em){.unknowns div{grid-template-columns:minmax(0,1fr)}}
+/* a failed picture whose caption carries a link keeps the caption */
+.project figure.lost-img>a.zoom{display:none}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px;border-top:3px double var(--ink);padding-top:8px}
 .pager a{display:block;padding:12px 8px;text-decoration:none;color:var(--fg);min-height:44px}
 .pager a:hover{background:var(--card);box-shadow:inset 0 -3px 0 var(--a1)}
@@ -1103,6 +1121,8 @@ js = r"""
   function gone(i){var f=i.closest('figure');
     // equations and tables carry the argument: leave a link in their place so no heading or lead-in is left empty
     if(f&&f.classList.contains('plain')){var a=i.closest('a');if(a&&!a.classList.contains('open-img')){a.className='open-img';a.removeAttribute('tabindex');a.removeAttribute('aria-hidden');a.appendChild(d.createTextNode(i.alt+' (open image)'));}return;}
+    // a caption with a link outlives its picture
+    if(f&&f.querySelector('figcaption a')){f.classList.add('lost-img');return;}
     if(f){f.classList.add('broken-fig');var q=f.previousElementSibling;if(q&&q.tagName==='P'&&/:\s*$/.test(q.textContent)){q.hidden=true;}var r=f.parentNode;if(r&&r.classList.contains('fig-row')&&!r.querySelector('figure:not(.broken-fig)')){r.style.display='none';}var g=(r&&r.classList.contains('fig-row'))?r:f;if(!g.style||g.style.display==='none'||g.classList.contains('broken-fig')){var c=g.nextElementSibling;if(c&&c.classList.contains('cap')){c.hidden=true;}}}}
   d.querySelectorAll('.about-top .portrait').forEach(function(i){
     function nop(){i.parentNode.classList.add('no-portrait');}

@@ -3449,3 +3449,24 @@ Beyond the critique: aerobraking "The problem" split into mechanics and motivati
 Verification: build clean; tools/check.py rc=0, 307 OK lines, no failures; tools/focus_check.py OK. Viewed Home (390 and 1366x600 folds, 1366 dark with placeholders, fallback drawing at 320/390/1366), snake (390, 1366 dark, placeholders), tether (390 dark, 1366 placeholders), aerobraking (390, 1366 dark, notch sentence), Raftar and Hasselhoff phone, tricycle 768, Projects phone, five changed cards. Web fonts, real Wix images and GIFs, real phones, outbound links and the live site were not tested; no web sources fetched.
 Owner questions: what 46 orbits compares with (fuel, duration) and why 10038 km; which tethered satellite flies lower, inclination and emitter end; is the York 2022 internship the tethered-satellite work; current status, year/context and your role per project (Raftar suspension/brakes alone or as lead); number of quadrotor landings; 3-4 sentences each for snake and ARGUS; what carries SPI between remote and submarine; sysid values, fit and comparison table as text; action units and episode-length wording; was the tricycle built and what did FEA find; software list; captions; image sources/permission; videos, media/ and resume.pdf.
 Next attack: owner blockers above; snake, ARGUS and Raftar pages are short; tether and tricycle now rely wholly on hotlinked images.
+
+## 2026-12-05: cycle 264 response (designer)
+Fixed:
+- 2 The Kessler sentence is back in tether body text, right after "only orbit this pair lowers is its own", with "More in IEEE Spectrum: <article title>". Debris caption is "Orbital debris, from the IEEE Spectrum article linked above." Magnetorquer explanation moved to body text. site.js: a failed figure whose caption carries a link (CubeSatShop) now hides only the picture. Same risk fixed elsewhere: the tricycle sprocket-adapter functions and "+5 after 200,000 steps" moved from droppable captions to body. New check.py blocked-image pass asserts that text and caption links survive.
+- 3 Aerobraking lede is the critic's wording (stand-in, replayed on the simulator itself); meta/JSON-LD: "brings the apoapsis to its 4906 km target within 46 orbits in simulation".
+- 5 Comparison alt is "Methods comparison, full image".
+- 6 Tether caption cut to one sentence; tricycle list lead-in is "For riders with full function in only one leg, it has to:"; sysid has a ruled four-row ledger (coefficient, test), both result captions cut to one line and the symbolic caption no longer lists the coefficients. One sentence after the ledger keeps both "displacements ... recorded" and "accelerations calculated" without saying how one gives the other.
+- 7 About has a LinkedIn text link beside Resume.
+- 14 "physics-based" hyphenated throughout; "ΔVs".
+- 15 ProfilePage has dateModified, filled from the same content date as the sitemap (the field is excluded from the fingerprint, so it does not bump itself).
+Declined:
+- 1 fuel/duration comparison and why 10038 km; 4 snake and ARGUS substance, captions; 8 dates, status, York/tether link; 9 roles and trial counts; 10 video: owner facts, nothing invented.
+- 11 media/, resume.pdf, image dimensions: no files in the repo. fetchpriority kept.
+- 12 Spindt/orbit arrangement, SPI carrier, action units, tricycle built/FEA findings: owner to confirm.
+- 13 plot re-export, sysid values, reward and comparison tables as text: only in images that cannot be seen here.
+- AI-tell residue: nine evenly built rows are a deliberate contents list; snake prose waits on owner substance.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Also: make_og.py now reads card facts only from the facts strip (the new ledger's dt/dd would otherwise leak onto the sysid card). Cards re-rendered with no pixel change, so ?v stays 263.
+Verification: build clean and stable on a second build; tools/check.py rc=0, no failing lines, including the nine new blocked-image lines; tools/focus_check.py OK. Home Projects heading still at 724px at 390x844. Viewed ledger (320 dark, 390, 1366 dark), sysid tablet, About (390, 820 dark), Home 390 fold, aerobraking (390 dark fold, blocked full page), tether (blocked 390, placeholders desktop), tricycle blocked. Web fonts, real Wix images, real phones, outbound links and the live site were not tested; no web sources fetched.
+Owner questions: unchanged from cycle 263; also confirm the debris image really comes from the IEEE Spectrum article (the old caption's "Source:" is the basis).
+Next attack: owner blockers above; snake, ARGUS and Raftar pages are short; the magnetorquer caption stands without its picture when Wix fails.
