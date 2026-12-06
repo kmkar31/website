@@ -35,7 +35,7 @@ def row(*figs): return '<div class="fig-row">' + "".join(figs) + "</div>"
 START_HERE = "aerobraking-drl"  # listed first and marked "Start here": the page with the most substance (46 orbits, 1 km, method, result)
 
 PROJECTS = [
- dict(slug="snake-robots", title="Gait-based Control of Modular Snake Robots",
+ dict(slug="snake-robots", title="Gait-based Control of Modular Snake Robots", doc_title="Gait-based control of modular snake robots at CMU's Biorobotics Lab",
   thumb="84da68_68a480733b8146feb7ff1fad23072b9d~mv2.jpg", page_title="Snake Robots",
   desc="Gait-based, compliant controllers for modular snake robots, implemented in CMU's Biorobotics Lab so they can cross unknown terrain.",
   lead=f"""
@@ -84,7 +84,7 @@ PROJECTS = [
 {row(fig("84da68_6dc1a48fd9e240f18c13004eedbfb4b1~mv2.webp", alt="Raftar Formula Racing, image 1 of 2"), fig("84da68_601857af9385447db7042112e16c3e30~mv2.png", alt="Raftar Formula Racing, image 2 of 2"))}
 """,
   body=f"""
-<p>My part was modeling, designing and manufacturing the RFR23&rsquo;s suspension and brakes. The car came from Raftar Formula Racing, the FSAE team of IIT Madras, which designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
+<p>My part was modeling, designing and manufacturing the RFR23&rsquo;s suspension and brakes, and I captained the team in my senior year. The car came from Raftar Formula Racing, the FSAE team of IIT Madras, which designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
 <p>Read more on the <a href="https://www.raftariitm.com/" target="_blank" rel="noopener">Raftar Formula Racing website</a>.</p>
 """),
  dict(slug="hasselhoff-submarine", title="Hasselhoff Submarine", doc_title="Hasselhoff Submarine: joystick-controlled mini submarine",
@@ -302,9 +302,9 @@ META = {
  "quadrotor-landing": dict(teaser="Landing a drone on a robot driving in a circle", tags=["Robotics", "Controls"], tldr="Landed a CrazyFlie on a Tumbller balancing robot driving in a circle, with model predictive control and a state machine.",
    stamp="2.5 cm error at 0.38 m/s",
    results=[("Landing success", "100% (small pad, stable, under 0.25 m/s)"), ("At 0.38 m/s (top speed)", "5.6 s, 2.5 cm error")]),
- "raftar-formula-racing": dict(teaser="Podium, Formula Bharat 2023", tags=["Build"], tldr="The RFR23, IIT Madras's first electric Formula SAE car.",
+ "raftar-formula-racing": dict(teaser="Podium, Formula Bharat 2023", tags=["Build"], tldr="The RFR23, IIT Madras's first electric Formula SAE car, which took a podium at Formula Bharat 2023.",
    row="My part on IIT Madras's first electric Formula SAE car: suspension and brakes. I captained the team in my senior year.",
-   stamp="Podium, Formula Bharat 2023", results=[("Result", "Podium, Formula Bharat 2023"), ("My part", "Suspension and brakes"), ("Role", "Captain, senior year"), ("Team", "40+ students"), ("B.Tech, IIT Madras", "2019&ndash;2023")]),
+   stamp="Podium, Formula Bharat 2023", results=[("Team", "40+ students"), ("B.Tech, IIT Madras", "2019&ndash;2023")]),
  "hasselhoff-submarine": dict(teaser="You get 99 seconds to land on the target", tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote, to find an infrared target at the bottom of the tank and land on it.",
    row="A mini submarine you steer with a joystick remote. Four thrusters, and an infrared target to land on.",
    stamp="Time allowed: 99 s", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),

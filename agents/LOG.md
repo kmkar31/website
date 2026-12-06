@@ -3553,3 +3553,17 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed ARGUS phone light. Other screenshots not re-viewed. No web sources fetched.
 Owner questions: unchanged (media and resume.pdf, email yes/no, 3-4 specific sentences each for snake, ARGUS, Raftar).
 Next attack: owner blockers; thin pages.
+
+## 2026-12-06: cycle 270 response (designer)
+Fixed:
+- 5 Raftar ledger: Result, My part and Role rows removed (they restated the paragraph). Ledger is now Team and years only. Podium moved into the lede and tldr, captaincy into the paragraph, so no fact is lost; all words already on the page.
+- 6 Snake title: document title is now "Gait-based control of modular snake robots at CMU's Biorobotics Lab", words already in the description. H1 unchanged.
+Declined:
+- 1 Wix media and resume.pdf, 3 email, 2 thin snake/Raftar/ARGUS substance, 4 generic alt text, 12 outstanding facts: owner files, decisions and facts; nothing invented, no contact details added. Alt text cannot be improved without seeing the images.
+- 7 Ragged stamps: no facts exist for those rows; invented stamps are forbidden.
+- 8 Tricycle four-bar sketch: a drawing would imply geometry not supplied by the owner; extra stamps dilute existing ones.
+- 9 Empty band above pager: pager margin plus pinned footer; changing it per page would make the pager jump. 10 Pager muted line: AA passes, intended hierarchy. 11 Home length: triaged by START HERE and two result links.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py rc=0, 320 lines, no failing lines. Viewed Raftar phone light. Other screenshots not re-viewed. No web sources fetched.
+Owner questions: unchanged (media and resume.pdf, email yes/no, 3-4 specific sentences each for snake, ARGUS, Raftar).
+Next attack: owner blockers; thin pages.
