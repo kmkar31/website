@@ -39,18 +39,18 @@ PROJECTS = [
   thumb="84da68_68a480733b8146feb7ff1fad23072b9d~mv2.jpg", page_title="Snake Robots",
   desc="Gait-based, compliant controllers for modular snake robots, implemented in CMU's Biorobotics Lab so they can cross unknown terrain.",
   lead=f"""
-{fig("84da68_a5113b3b20964268a2cdd86d62ae636d~mv2.png", alt="Photograph of a modular snake robot")}
+{fig("84da68_a5113b3b20964268a2cdd86d62ae636d~mv2.png", alt="Snake robots project, image 1 of 3")}
 """,
   body=f"""
 <p>A snake robot coordinates many joints at once, so it can reach places other machines cannot and conform to irregular terrain. The challenge is coordinating all of them without heavy computation.</p>
-{row(fig("84da68_e3c936de1b1a46ceb67595fe49cd0916~mv2.png", alt="Modular snake robot, second view"), fig("84da68_3757d950eb33495fa760ec4e52ce2fe4~mv2.png", alt="Modular snake robot, third view"))}
+{row(fig("84da68_e3c936de1b1a46ceb67595fe49cd0916~mv2.png", alt="Snake robots project, image 2 of 3"), fig("84da68_3757d950eb33495fa760ec4e52ce2fe4~mv2.png", alt="Snake robots project, image 3 of 3"))}
 <p>Lab research page: <a href="https://biorobotics.ri.cmu.edu/research/BiologicallyInspiredRobots.php" target="_blank" rel="noopener">CMU Biorobotics Lab, biologically inspired robots</a>.</p>
 """),
  dict(slug="argus-mission", title="ARGUS Mission", doc_title="ARGUS: orbit determination from Earth images",
   thumb="84da68_dc84e56af31f48c2975157ca1d0a7b58~mv2.jpg", page_title="ARGUS Mission",
   desc="A nanosatellite mission that aims to find its own position in low Earth orbit from images of the Earth, avoiding GPS export limits and costly ground stations.",
   lead=f"""
-{fig("84da68_d561ef950eb448809236d27460e6052e~mv2.jpg", alt="ARGUS nanosatellite mission figure")}
+{fig("84da68_d561ef950eb448809236d27460e6052e~mv2.jpg", alt="ARGUS Mission project image")}
 """,
   body=f"""
 <p>Working from pictures would avoid GPS, which has export restrictions, and large ground stations, which are expensive.</p>
@@ -81,10 +81,10 @@ PROJECTS = [
   thumb="84da68_2f4866a7d377424f8b71ef3d12529617~mv2.jpg", page_title="Raftar Formula Racing",
   desc="Raftar Formula Racing, IIT Madras: 40+ students built and raced an electric Formula SAE car; podium at Formula Bharat 2023.",
   lead=f"""
-{row(fig("84da68_6dc1a48fd9e240f18c13004eedbfb4b1~mv2.webp", alt="Raftar Formula Racing electric car"), fig("84da68_601857af9385447db7042112e16c3e30~mv2.png", alt="Raftar Formula Racing team figure"))}
+{row(fig("84da68_6dc1a48fd9e240f18c13004eedbfb4b1~mv2.webp", alt="Raftar Formula Racing, image 1 of 2"), fig("84da68_601857af9385447db7042112e16c3e30~mv2.png", alt="Raftar Formula Racing, image 2 of 2"))}
 """,
   body=f"""
-<p>Raftar Formula Racing, the FSAE team of IIT Madras, designs, builds, tests and races an electric formula-style car at Indian and European competitions. My part was modeling, designing and manufacturing the RFR23&rsquo;s suspension and brakes.</p>
+<p>My part was modeling, designing and manufacturing the RFR23&rsquo;s suspension and brakes. The car came from Raftar Formula Racing, the FSAE team of IIT Madras, which designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
 <p>Read more on the <a href="https://www.raftariitm.com/" target="_blank" rel="noopener">Raftar Formula Racing website</a>.</p>
 """),
  dict(slug="hasselhoff-submarine", title="Hasselhoff Submarine",
@@ -105,7 +105,14 @@ PROJECTS = [
 <li><b>Resurface</b> <span>The sub comes back up and returns to waiting.</span></li>
 </ol>
 <h2>Design</h2>
-<p>Four waterproof thrusters, driven by BLDC motors, are arranged radially: two for planar control and two for ballast. The motors are powered by a 4s1p 5000 mAh 21700 battery pack. All communications are executed via SPI. Processing, both on the submarine and the remote, is done using an STM32 microcontroller. The submarine is fitted with a depth sensor as well as an IR receiver. Waterproofing is done using gaskets and bolts arranged circumferentially. Electrical connections are passed via Deutsch and MPT connectors to prevent water leaks.</p>
+<dl class="ruled parts">
+<div><dt>Thrusters</dt><dd>Four, all waterproof and driven by BLDC motors, arranged radially: two for planar control, two for ballast.</dd></div>
+<div><dt>Power</dt><dd>A 4s1p 5000 mAh 21700 battery pack for the motors.</dd></div>
+<div><dt>Compute</dt><dd>STM32 microcontroller, on both the submarine and the remote.</dd></div>
+<div><dt>Link</dt><dd>SPI, for all communications.</dd></div>
+<div><dt>Sensors</dt><dd>Depth sensor and IR receiver on the submarine.</dd></div>
+<div><dt>Sealing</dt><dd>Gaskets and circumferentially arranged bolts. Electrical connections pass through Deutsch and MPT connectors to prevent leaks.</dd></div>
+</dl>
 {row(fig("84da68_4da2e6bf703d4ee48e1d1b202fe5389c~mv2.png", alt="Submarine external CAD schematic"), fig("84da68_a88077295ae7480ab3fc1653ff780517~mv2.png", alt="Submarine internal CAD schematic"))}
 <p class="cap">Submarine CAD (external and internal schematics)</p>
 <h2>State machine</h2>
@@ -132,11 +139,16 @@ PROJECTS = [
 <p>Building on <a href="https://doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a>, the agent flies a simulation of the Mars Odyssey orbit insertion mission. The spacecraft&rsquo;s state is given by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of thirteen &Delta;Vs that can be applied at each apoapsis: negative ones lower the periapsis, positive ones raise it.</p>
 <div class="notches" role="group" aria-label="Action space: the thirteen burns the agent can pick"><div><p>Lower periapsis, more drag</p><ul><li>&minus;1.0</li><li>&minus;0.5</li><li>&minus;0.3</li><li>&minus;0.2</li><li>&minus;0.1</li><li>&minus;0.05</li></ul></div><div class="zero"><b>0</b> <span>no burn</span></div><div><p>Raise periapsis, less drag</p><ul><li>0.05</li><li>0.1</li><li>0.2</li><li>0.3</li><li>0.5</li><li>1.0</li></ul></div></div>
 <p>Once trained, the agent mostly picks actions at or near 0, meaning little or no burn, in line with the goal of saving fuel.</p>
-<p>Every episode starts at an apoapsis radius of 10038 km and ends on one of three conditions: (a) the apoapsis radius comes down to the 4906 km target, (b) the periapsis altitude falls below 85 km, below which it is bound to crash into the planet's surface, or (c) the periapsis altitude exceeds 135 km, beyond which atmospheric drag is negligible.</p>
+<p>Every episode starts at an apoapsis radius of 10038 km and ends on one of three conditions:</p>
+<ol class="ends">
+<li>The apoapsis radius comes down to the 4906 km target.</li>
+<li>The periapsis altitude falls below 85 km, below which it is bound to crash into the planet&rsquo;s surface.</li>
+<li>The periapsis altitude exceeds 135 km, beyond which atmospheric drag is negligible.</li>
+</ol>
 <h2>Method</h2>
 <h3>A faster stand-in for the physics</h3>
-<p>Falcone et al. simulated their agent on a high-fidelity physics-based simulator. Due to the complex physics involved, the authors required a training time of 1 week on a 50 core cluster. To reduce training time, a neural network based system model was trained on the results of the physics-based simulator. The trained model was accurate to within 1 km of the physics-based results.</p>
-{fig("84da68_145f9899d7964da680e9f15253708b4f~mv2.png", "A neural network based system model used to model spacecraft physics. The red lines represent the physics-based model and the green lines represent the NN model.", "Neural network based state-space model")}
+<p>Falcone et al. simulated their agent on a high-fidelity physics-based simulator. Due to the complex physics involved, the authors required a training time of 1 week on a 50 core cluster. To reduce training time, a neural-network-based system model was trained on the results of the physics-based simulator. The trained model was accurate to within 1 km of the physics-based results.</p>
+{fig("84da68_145f9899d7964da680e9f15253708b4f~mv2.png", "The neural-network model of the spacecraft physics. The red lines represent the physics-based model and the green lines represent the NN model.", "Neural-network-based state-space model")}
 <h3>Reward</h3>
 <p>The reward combines a continuous term, given at every step, with a terminal one, given when the episode ends. The agent is penalized on the normalized distance to the target and the magnitude of the action used.</p>
 {row(fig("84da68_5c0cf947947a4c6ba2791e7929a9c20f~mv2.png", alt="Equation for the continuous reward, given at every step: a penalty on the normalized distance to the target apoapsis and on the magnitude of the action used", cls="plain"), fig("84da68_01116cd2a7d14a4fa1a629570e846f90~mv2.png", alt="Equation for the terminal reward, given when the episode ends (the three termination conditions listed under Setup)", cls="plain"))}
@@ -145,7 +157,6 @@ PROJECTS = [
 <h2>Result</h2>
 <p class="result-line">On the physics-based simulator, the agent&rsquo;s inputs bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
 <!--result-plate-->
-<p>Those inputs were found on the neural-network model of the physics and still reached the target on the simulator itself.</p>
 {fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "The PPO agent&rsquo;s inputs replayed on the physics-based simulator.", "PPO agent validation over physics-based simulator")}
 <h3>Training</h3>
 <p>After training the PPO agent over 1.1 million steps (where each step is an action applied at the apoapsis, a subsequent drag passage and finally a return to the new apoapsis) with a batch size of 512 steps, the trained agent returned an average episodic reward of +5 with a terminal error of 8.4 km. The return levels off around +5 after 200,000 steps.</p>
@@ -162,21 +173,22 @@ PROJECTS = [
 """,
   body=f"""
 <h2>The tethered pair</h2>
-<p>Bringing something out of orbit with rockets is expensive, because all the propellant has to be carried up from Earth. An electrodynamic tether (EDT) uses the Earth&rsquo;s magnetic field and its outer atmosphere instead. The only orbit this pair lowers is its own. Debris matters because of Kessler syndrome: collisions make debris that causes more collisions, until orbits become unusable. More in IEEE Spectrum: <a href="https://spectrum.ieee.org/weve-already-passed-the-tipping-point-for-orbital-debris" target="_blank" rel="noopener">We&rsquo;ve Already Passed the Tipping Point for Orbital Debris</a>.</p>
+<p>The motive is debris. In Kessler syndrome, collisions make debris that causes more collisions, until orbits become unusable (IEEE Spectrum: <a href="https://spectrum.ieee.org/weve-already-passed-the-tipping-point-for-orbital-debris" target="_blank" rel="noopener">We&rsquo;ve Already Passed the Tipping Point for Orbital Debris</a>).</p>
+<p>Clearing debris with rockets is expensive, because all the propellant has to be carried up from Earth. An electrodynamic tether (EDT) uses the Earth&rsquo;s magnetic field and its outer atmosphere instead. This pair is a demonstration and lowers only its own orbit.</p>
 <p>A thin aluminum tether joins the two CubeSats. As the tether moves through the Earth&rsquo;s magnetic field, a voltage builds up along it. A Spindt array on the 1U satellite emits electrons and the ionosphere closes the circuit, so a current flows. The magnetic field then puts a Lorentz force on that current-carrying tether. The force opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up in the atmosphere.</p>
 {fig("84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", "An electrodynamic tether.", "Electrodynamic tethers", "tall")}
 <p>Prior to launch, the 1U "daughter" satellite is housed within the 3U "mother" satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
 <h2>Libration, power and heat</h2>
 <p>Gravity pulls slightly harder on the lower satellite, which tends to hold the tether upright. When disturbed, the tether swings about that line (libration). B-dot control, acting through magnetorquers, damped the swing. A magnetorquer board passes current through solenoids, whose magnetic fields interact with the Earth&rsquo;s field to create torques.</p>
 <p>A simulation of the satellite in orbit estimated the solar power reaching its panels, for the design of the satellite and its electronics. The thermal profile was calculated too, to protect those electronics from failure.</p>
-{fig("84da68_4399a65e25f947b095b6952a01397297~mv2.png", 'A magnetorquer board (source: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/" target="_blank" rel="noopener">CubeSatShop</a>).', "Magnetorquer board")}
+{fig("84da68_4399a65e25f947b095b6952a01397297~mv2.png", 'Magnetorquer board picture: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/" target="_blank" rel="noopener">CubeSatShop</a>.', "Magnetorquer board")}
 {fig("84da68_683f6cd5ca99486abd282f55566bb60b~mv2.jpg", "Orbital debris, from the IEEE Spectrum article linked above.", "Depiction of orbital debris")}
 """),
  dict(slug="quadrotor-sysid", title="Grey-box System Identification of Quadrotors",
   thumb="84da68_723a55c38d2b4c018aaa96108c047e1b~mv2.png", page_title="Grey-box System Identification",
   desc="A physics-based quadrotor model with four unknown coefficients, fitted from hover and sinusoidal-rotation flight tests.",
   lead=f"""
-<p>The model takes a quadrotor&rsquo;s rotor power inputs and local rotation angles and works out its displacement in the global frame. Propeller theory, 3D rotations and Lagrangian mechanics set its form. That leaves four constants to estimate: the gains on thrust and on the three rotations.</p>
+<p>The model takes a quadrotor&rsquo;s rotor power inputs and local rotation angles and works out its displacement in the global frame. Propeller theory, 3D rotations and Lagrangian mechanics set its form.</p>
 {fig("84da68_6df0228202e74535a5f452c999309ba2~mv2.png", "Local and global frames of reference in a quadrotor", "Quadrotor axis system")}
 """,
   body=f"""
@@ -185,13 +197,10 @@ PROJECTS = [
 {row(fig("84da68_b6c64d60aa0c44b19ef20fe814c32e4e~mv2.png", alt="Translational dynamics", cls="plain"), fig("84da68_72654718edb04cd1924bca0ff0f755df~mv2.png", alt="Rotational dynamics", cls="plain"))}
 <p class="cap">Physics-based symbolic system model. V represents the system bus voltage and the P's are individual %PWM inputs to the rotors.</p>
 <h2>The tests</h2>
-<dl class="unknowns">
+<dl class="ruled unknowns">
 <div><dt>C<sub>t</sub></dt><dd>Hover: find where rotor thrust balances the drone&rsquo;s weight, and record the power input to each rotor.</dd></div>
-<div><dt>C<sub>roll</sub></dt><dd>Sinusoidal rotation about the roll axis.</dd></div>
-<div><dt>C<sub>pitch</sub></dt><dd>Sinusoidal rotation about the pitch axis.</dd></div>
-<div><dt>C<sub>yaw</sub></dt><dd>Sinusoidal rotation about the yaw axis.</dd></div>
+<div><dt>C<sub>roll</sub><br>C<sub>pitch</sub><br>C<sub>yaw</sub></dt><dd>One sinusoidal rotation test per axis. The global displacements are recorded and the corresponding accelerations calculated.</dd></div>
 </dl>
-<p>Each rotation test commands a sinusoidal angle about one axis. The global displacements are recorded and the corresponding accelerations calculated.</p>
 {row(fig("84da68_70750168931845fd892e43d1dc83aeea~mv2.png", alt="Thrust coefficient estimation"), fig("84da68_8ee9aca3e5634025b98b8b4e406feff2~mv2.png", alt="Roll coefficient estimation"))}
 <p class="cap">Results of the C<sub>t</sub> and C<sub>roll</sub> identification tests.</p>
 {row(fig("84da68_6ea167d03a7740e7bbd4c7df13191557~mv2.png", alt="Pitch coefficient estimation"), fig("84da68_4e0bfc31b3dd4d1095e207905b2e2d50~mv2.png", alt="Yaw coefficient estimation"))}
@@ -303,7 +312,7 @@ META = {
    stamp="46 simulated orbits", results=[("Orbits to target (physics simulator)", "46"), ("Training terminal error", "8.4 km"), ("Training", "1.1M steps")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether, no propellant", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, designed to pull down their own orbit without propellant, as a demonstration for clearing debris.",
    stamp="500 m of tether", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
- "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Controls", "Robotics"], tldr="A physics-based quadrotor model with four unknown constants, which I fitted from hover and sinusoidal-rotation tests.",
+ "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Controls", "Robotics"], tldr="A physics-based quadrotor model with four unknown coefficients, which I fitted from hover and sinusoidal-rotation tests.",
    results=[("Unknowns", "4 coefficients"), ("Tests", "Hover and sinusoidal rotation")]),
  "assistive-tricycle": dict(teaser="For riders with one working leg", tags=["Build"], tldr="A tricycle for riders with one working leg. The pedals follow an elliptical four-bar path so the knee stays within its range of motion.",
    results=[("Target speed", "12 km/h"), ("Sprocket ratio", "2"), ("Checked with", "ANSYS FEA")]),
@@ -329,7 +338,7 @@ def soft(title):
 def chips(tags): return "".join(f'<span class="chip">{t}</span>' for t in tags)
 
 BASE = "https://kmkar31.github.io/website/"
-OG_V = 263
+OG_V = 266
 OG = (BASE + f"assets/og.png?v={OG_V}", "Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.")
 PAGES = []
 # pages whose line drawing appears only on the social card (tools/make_og.py holds it)
@@ -460,7 +469,7 @@ home = f"""
     <a class="btn" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
     <a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
   </div>
-  <p class="lede pointer"><a href="aerobraking-drl.html">A Mars aerobraking agent reaches its target in 46 simulated orbits</a>. <a href="quadrotor-landing.html">A CrazyFlie landed on a robot driving at its 0.38&nbsp;m/s top speed</a>: 5.6&nbsp;s, 2.5&nbsp;cm position error.</p>
+  <ul class="pointer" aria-label="Two results"><li><a href="aerobraking-drl.html">Mars aerobraking: target in 46 simulated orbits</a></li><li><a href="quadrotor-landing.html">Quadrotor landing: 2.5&nbsp;cm error at 0.38&nbsp;m/s</a></li></ul>
 </div>
 <section class="section">
   <div class="section-head"><h2>Projects</h2></div>
@@ -525,7 +534,7 @@ about = f"""
   <div class="skill-cols">{"".join(f'<div><h3 class="skill-group">{g}</h3><ul class="skills">' + "".join(f'<li>{x}</li>' for x in items) + '</ul></div>' for g, items in skills)}</div>
 </section>
 """
-page("about.html", "About Karthik Karumanchi: CMU MS, IIT Madras, Seagate intern", "Education and professional experience of Karthik Karumanchi: CMU, IIT Madras, Seagate, York University and Tube Investments.", about, "about", ld=PROFILE_LD)
+page("about.html", "About Karthik Karumanchi: mechanical engineering, CMU and IIT Madras", "Education and professional experience of Karthik Karumanchi: CMU, IIT Madras, Seagate, York University and Tube Investments.", about, "about", ld=PROFILE_LD)
 
 # ----------------------------------------------------------- projects index
 filters = '<button class="filter active" data-filter="all" type="button" aria-pressed="true">All</button>' + "".join(
@@ -542,7 +551,7 @@ projects = f"""
   <p class="empty" id="empty" hidden>No projects match that filter.</p>
 </section>
 """
-page("projects.html", "Robotics, controls and space projects | Karthik Karumanchi", "Nine projects: aerobraking, quadrotor landing, snake robots, tethered nanosatellites, a Formula SAE car, a mini submarine and more, from CMU and IIT Madras.", projects, "projects", ld={"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": q["title"], "url": BASE + q["slug"] + ".html"} for i, q in enumerate(PROJECTS)]})
+page("projects.html", "Robotics, controls and space projects | Karthik Karumanchi", "Nine projects: aerobraking, quadrotor landing, snake robots, tethered nanosatellites, a Formula SAE car, a mini submarine and more.", projects, "projects", ld={"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": q["title"], "url": BASE + q["slug"] + ".html"} for i, q in enumerate(PROJECTS)]})
 
 # ----------------------------------------------------------- project pages
 def first_fact(slug):
@@ -705,9 +714,11 @@ h3{font-size:1.3rem}
 .lede{font-size:1.2rem;max-width:34em;margin:0 0 1em}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
 
-.lede.pointer{margin:22px 0 0}
+.pointer{list-style:none;max-width:34em;margin:20px 0 0;padding:0;border-top:3px solid var(--ink)}
+.pointer li{border-bottom:1px solid var(--line)}
+.pointer a{display:flex;align-items:center;min-height:44px;padding:6px 0;font-size:1rem;line-height:1.35}
 /* wide, tall screens already show both rows under the intro */
-@media (min-width:621px) and (min-height:700px){.lede.pointer{display:none}}
+@media (min-width:621px) and (min-height:700px){.pointer{display:none}}
 .strike{text-decoration:line-through;text-decoration-thickness:2px}
 .ledger{border-top:3px solid var(--ink);padding-top:8px;font-family:var(--mono);font-size:.85rem}
 .ledger .ledger-h{margin:0 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
@@ -856,7 +867,7 @@ h3{font-size:1.3rem}
 .project>.fig-row:first-child+p:not(.cap){margin-top:1.6em}
 .result-line{font-size:1.25rem;line-height:1.45;border-left:4px solid var(--a1);padding-left:14px}
 .prose p.result-line{margin-top:.6em}
-.hold-hint{display:block;margin-top:6px;color:var(--muted);font:500 .8rem var(--mono)}
+.hold-hint{display:block;max-width:28ch;margin-top:6px;color:var(--muted);font:500 .8rem var(--mono)}
 .project figure img{margin:0 auto;border:1px solid var(--ink)}
 .project figure a.zoom{display:block;min-height:44px;cursor:zoom-in}
 .project figure a.zoom.wait{min-height:220px;background:var(--card);border:1px solid var(--ink)}
@@ -880,13 +891,17 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 .round b{font:700 .78rem/2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .round b::before{content:counter(step) ". "}
 @media (max-width:620px){.round li{grid-template-columns:minmax(0,1fr)}}
-/* the four unknowns, ruled like a ledger: coefficient in the margin, its test beside it */
-.project .unknowns{margin:1.2em 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
-.unknowns div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
-.unknowns div:first-child{border-top:0}
-.unknowns dt{font-family:var(--serif);font-size:1.2em;line-height:1.35}
-.unknowns dd{margin:0}
-@media (max-width:19em){.unknowns div{grid-template-columns:minmax(0,1fr)}}
+/* ruled ledgers: sysid's coefficients and the submarine's parts, name in the margin */
+.project dl.ruled{margin:1.2em 0 1.8em;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.ruled div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.ruled div:first-child{border-top:0}
+.ruled dt{font-family:var(--serif);font-size:1.2em;line-height:1.35}
+.ruled dd{margin:0;max-width:46ch}
+.parts div{grid-template-columns:8.5em minmax(0,1fr);gap:2px 16px}
+.parts dt{font:700 .78rem/2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:620px){.parts div{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:19em){.ruled div{grid-template-columns:minmax(0,1fr)}}
+.project ol.ends li{margin:.35em 0}
 /* a failed picture whose caption carries a link keeps the caption */
 .project figure.lost-img>a.zoom{display:none}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px;border-top:3px double var(--ink);padding-top:8px}
@@ -905,6 +920,9 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .proj-hero h1{font-size:3.1rem}
   .section.narrow .project>figure,.section.narrow .project>.fig-row,.section.narrow .pager{width:max(100%,720px);margin-left:min(0px,calc(50% - 360px))}
   .section.narrow .project>figure:not(.plate)>figcaption{max-width:77ch;margin-left:auto;margin-right:auto}
+  /* a failed equation becomes a text link: back into the text column */
+  .section.narrow .project>.fig-row:has(a.open-img),.section.narrow .project>figure.plain:has(a.open-img){width:auto;margin-left:0;flex-direction:column;align-items:flex-start;gap:0}
+  .project .fig-row:has(a.open-img)>figure{flex:none}
 }
 
 /* footer */
@@ -1164,20 +1182,27 @@ js = r"""
     if(i.complete){ready();}else{i.addEventListener('load',ready);}
   });
 
-  // Hasselhoff stamp: hold it and the 99 seconds run down. Static for reduced motion; text is restored on release.
+  // Hasselhoff stamp: tap or hold it and the 99 seconds run down. Static for reduced motion.
   var st=d.querySelector('.facts div.stamped dd');
   if(st&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
-    var dd=st,orig=dd.textContent,tm=null,left=99;st=d.createElement('button');st.type='button';st.textContent=orig;dd.textContent='';dd.appendChild(st);
-    function stop(){if(tm){clearInterval(tm);tm=null;}st.textContent=orig;left=99;}
-    function go(){if(tm)return;left=99;tm=setInterval(function(){left=Math.max(0,left-1);st.textContent=left?left+' seconds':'Time\u2019s up';if(left===0){clearInterval(tm);tm=null;}},100);}
-    st.setAttribute('aria-label',orig+'. Hold to run the clock.');
-    var hint=d.createElement('span');hint.className='hold-hint';hint.textContent='Hold the stamp to run the clock, ten times fast.';dd.parentNode.appendChild(hint);
+    var dd=st,orig=dd.textContent,tm=null,rest=null,left=99,press=null,ended=0;st=d.createElement('button');st.type='button';st.textContent=orig;dd.textContent='';dd.appendChild(st);
+    function stop(){clearInterval(tm);clearTimeout(rest);tm=rest=null;st.textContent=orig;}
+    function go(){stop();left=99;tm=setInterval(function(){left-=1;st.textContent=left?left+' seconds':'Time’s up';if(!left){clearInterval(tm);tm=null;if(!press){rest=setTimeout(stop,2000);}}},100);}
+    // a quick press leaves the clock running and the next one resets it; a long press runs it only while held
+    function down(){if(press){return;}press={at:Date.now(),was:!!(tm||rest)};if(!press.was){go();}}
+    function up(){if(!press){return;}var p=press;press=null;ended=Date.now();if(p.was||ended-p.at>=350){stop();}else if(!tm){rest=setTimeout(stop,2000);}}
+    function cancel(){if(press){press=null;ended=Date.now();stop();}}
+    st.setAttribute('aria-label',orig+'. Starts or resets the clock.');
+    var hint=d.createElement('span');hint.className='hold-hint';hint.textContent='Tap or hold the stamp to run the clock, ten times fast.';dd.parentNode.appendChild(hint);
     st.addEventListener('contextmenu',function(e){e.preventDefault();});
-    st.addEventListener('pointerdown',go);
-    st.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();go();}});
-    st.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){stop();}});
-    st.addEventListener('blur',stop);
-    ['pointerup','pointerleave','pointercancel'].forEach(function(n){st.addEventListener(n,stop);});
+    st.addEventListener('pointerdown',function(e){if(!e.button){down();}});
+    st.addEventListener('pointerup',up);
+    ['pointerleave','pointercancel'].forEach(function(n){st.addEventListener(n,cancel);});
+    st.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat){down();}}});
+    st.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();up();}});
+    // assistive tools often send only a click; clicks that trail a handled press are ignored
+    st.addEventListener('click',function(){if(press||Date.now()-ended<400){return;}if(tm||rest){stop();}else{go();}});
+    st.addEventListener('blur',function(){press=null;stop();});
   }
 
   // image lightbox: figure images are real links to the full image, so they work without JS.

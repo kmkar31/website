@@ -11,14 +11,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karthik Karumanchi">
 <meta property="og:url" content="https://kmkar31.github.io/website/hasselhoff-submarine.html">
-<meta property="og:image" content="https://kmkar31.github.io/website/assets/og-hasselhoff-submarine.png?v=263">
+<meta property="og:image" content="https://kmkar31.github.io/website/assets/og-hasselhoff-submarine.png?v=266">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hasselhoff Submarine, a project by Karthik Karumanchi (title card)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hasselhoff Submarine | Karthik Karumanchi">
 <meta name="twitter:description" content="A mini submarine with four BLDC thrusters and a joystick remote: the player has 99 seconds to drive it onto an IR target.">
-<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og-hasselhoff-submarine.png?v=263">
+<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og-hasselhoff-submarine.png?v=266">
 <link rel="canonical" href="https://kmkar31.github.io/website/hasselhoff-submarine.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%232b2118' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232b2118' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Hasselhoff Submarine", "description": "A mini submarine with four BLDC thrusters and a joystick remote: the player has 99 seconds to drive it onto an IR target.", "url": "https://kmkar31.github.io/website/hasselhoff-submarine.html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": "https://kmkar31.github.io/website/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kmkar31.github.io/website/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kmkar31.github.io/website/projects.html"}, {"@type": "ListItem", "position": 3, "name": "Hasselhoff Submarine", "item": "https://kmkar31.github.io/website/hasselhoff-submarine.html"}]}]}</script>
@@ -62,7 +62,14 @@
 <li><b>Resurface</b> <span>The sub comes back up and returns to waiting.</span></li>
 </ol>
 <h2>Design</h2>
-<p>Four waterproof thrusters, driven by BLDC motors, are arranged radially: two for planar control and two for ballast. The motors are powered by a 4s1p 5000 mAh 21700 battery pack. All communications are executed via SPI. Processing, both on the submarine and the remote, is done using an STM32 microcontroller. The submarine is fitted with a depth sensor as well as an IR receiver. Waterproofing is done using gaskets and bolts arranged circumferentially. Electrical connections are passed via Deutsch and MPT connectors to prevent water leaks.</p>
+<dl class="ruled parts">
+<div><dt>Thrusters</dt><dd>Four, all waterproof and driven by BLDC motors, arranged radially: two for planar control, two for ballast.</dd></div>
+<div><dt>Power</dt><dd>A 4s1p 5000 mAh 21700 battery pack for the motors.</dd></div>
+<div><dt>Compute</dt><dd>STM32 microcontroller, on both the submarine and the remote.</dd></div>
+<div><dt>Link</dt><dd>SPI, for all communications.</dd></div>
+<div><dt>Sensors</dt><dd>Depth sensor and IR receiver on the submarine.</dd></div>
+<div><dt>Sealing</dt><dd>Gaskets and circumferentially arranged bolts. Electrical connections pass through Deutsch and MPT connectors to prevent leaks.</dd></div>
+</dl>
 <div class="fig-row"><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_4da2e6bf703d4ee48e1d1b202fe5389c~mv2.png"><img src="https://static.wixstatic.com/media/84da68_4da2e6bf703d4ee48e1d1b202fe5389c~mv2.png/v1/fit/w_1440,h_2880/file.png" data-full="https://static.wixstatic.com/media/84da68_4da2e6bf703d4ee48e1d1b202fe5389c~mv2.png" alt="Submarine external CAD schematic" loading="lazy" decoding="async"></a></figure><figure class=""><a class="zoom" href="https://static.wixstatic.com/media/84da68_a88077295ae7480ab3fc1653ff780517~mv2.png"><img src="https://static.wixstatic.com/media/84da68_a88077295ae7480ab3fc1653ff780517~mv2.png/v1/fit/w_1440,h_2880/file.png" data-full="https://static.wixstatic.com/media/84da68_a88077295ae7480ab3fc1653ff780517~mv2.png" alt="Submarine internal CAD schematic" loading="lazy" decoding="async"></a></figure></div>
 <p class="cap">Submarine CAD (external and internal schematics)</p>
 <h2>State machine</h2>

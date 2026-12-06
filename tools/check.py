@@ -21,6 +21,7 @@ pass keeps desktop running text at or under about 80 characters a line.
 A blocked-image pass checks that explanations and source links outlive failed pictures.
 A theme pass compares system dark with toggled dark and checks the current-page and filter cues in forced colours; a pager pass
 checks its width on wide screens. An identity pass requires the owner's name on the first phone screen.
+A stamp pass clicks, taps, holds and keys the Hasselhoff stamp, with and without reduced motion.
 A synthetic animated GIF covers the Pause/Play control, with and without reduced motion.
 Another pass sets a 32px browser default font size and checks for overflow. Placeholders say nothing about photo quality or true aspect ratios.
 """
@@ -431,6 +432,42 @@ def identity_pass(b):
             if not ok: flags.append(os.path.basename(f))
         print(f"[identity/{w}] name on first screen: " + ("OK" if not flags else "MISSING " + ", ".join(flags))); ctx.close()
 
+def stamp_pass(b):
+    # the Hasselhoff stamp: a bare click, a tap, a hold and the keyboard all do something; reduced motion stays static
+    sel = ".facts div.stamped dd"
+    for motion in ("no-preference", "reduce"):
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, reduced_motion=motion); ctx.route("**/*", stub_route); pg = ctx.new_page()
+        pg.goto("file://" + os.path.join(SITE, "hasselhoff-submarine.html"), wait_until="domcontentloaded"); pg.wait_for_timeout(300)
+        text = lambda: pg.evaluate(f"document.querySelector('{sel}').textContent")
+        orig, flags = text(), []
+        if motion == "reduce":
+            if pg.locator(sel + " button").count(): flags.append("button added under reduced motion")
+        else:
+            btn = pg.locator(sel + " button")
+            def running(): a = text(); pg.wait_for_timeout(350); return text() != a
+            def idle(): pg.wait_for_timeout(250); return text() == orig
+            btn.evaluate("e => e.click()")
+            if not running(): flags.append("bare click does not start")
+            pg.wait_for_timeout(450); btn.evaluate("e => e.click()")
+            if not idle(): flags.append("second bare click does not reset")
+            btn.click()
+            if not running(): flags.append("quick click does not keep running")
+            btn.click()
+            if not idle(): flags.append("second quick click does not reset")
+            btn.hover(); pg.mouse.down()
+            if not running(): flags.append("hold does not run")
+            pg.wait_for_timeout(200); pg.mouse.up()
+            if not idle(): flags.append("release after a hold does not reset")
+            pg.mouse.move(0, 0); pg.wait_for_timeout(450); btn.focus(); pg.keyboard.press("Enter")
+            if not running(): flags.append("Enter does not start")
+            pg.keyboard.press("Space")
+            if not idle(): flags.append("Space does not reset")
+            pg.keyboard.down("Space")
+            if not running(): flags.append("held Space does not run")
+            pg.wait_for_timeout(200); pg.keyboard.up("Space")
+            if not idle(): flags.append("releasing held Space does not reset")
+        print(f"[stamp/{motion}] hasselhoff-submarine: " + ("OK" if not flags else " || ".join(flags))); ctx.close()
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     for vp, (w, h) in VIEWPORTS.items():
@@ -475,5 +512,6 @@ with sync_playwright() as p:
     theme_pass(b)
     pager_pass(b)
     identity_pass(b)
+    stamp_pass(b)
     b.close()
 print("screenshots in", OUT)

@@ -98,20 +98,27 @@
     if(i.complete){ready();}else{i.addEventListener('load',ready);}
   });
 
-  // Hasselhoff stamp: hold it and the 99 seconds run down. Static for reduced motion; text is restored on release.
+  // Hasselhoff stamp: tap or hold it and the 99 seconds run down. Static for reduced motion.
   var st=d.querySelector('.facts div.stamped dd');
   if(st&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
-    var dd=st,orig=dd.textContent,tm=null,left=99;st=d.createElement('button');st.type='button';st.textContent=orig;dd.textContent='';dd.appendChild(st);
-    function stop(){if(tm){clearInterval(tm);tm=null;}st.textContent=orig;left=99;}
-    function go(){if(tm)return;left=99;tm=setInterval(function(){left=Math.max(0,left-1);st.textContent=left?left+' seconds':'Time\u2019s up';if(left===0){clearInterval(tm);tm=null;}},100);}
-    st.setAttribute('aria-label',orig+'. Hold to run the clock.');
-    var hint=d.createElement('span');hint.className='hold-hint';hint.textContent='Hold the stamp to run the clock, ten times fast.';dd.parentNode.appendChild(hint);
+    var dd=st,orig=dd.textContent,tm=null,rest=null,left=99,press=null,ended=0;st=d.createElement('button');st.type='button';st.textContent=orig;dd.textContent='';dd.appendChild(st);
+    function stop(){clearInterval(tm);clearTimeout(rest);tm=rest=null;st.textContent=orig;}
+    function go(){stop();left=99;tm=setInterval(function(){left-=1;st.textContent=left?left+' seconds':'Time’s up';if(!left){clearInterval(tm);tm=null;if(!press){rest=setTimeout(stop,2000);}}},100);}
+    // a quick press leaves the clock running and the next one resets it; a long press runs it only while held
+    function down(){if(press){return;}press={at:Date.now(),was:!!(tm||rest)};if(!press.was){go();}}
+    function up(){if(!press){return;}var p=press;press=null;ended=Date.now();if(p.was||ended-p.at>=350){stop();}else if(!tm){rest=setTimeout(stop,2000);}}
+    function cancel(){if(press){press=null;ended=Date.now();stop();}}
+    st.setAttribute('aria-label',orig+'. Starts or resets the clock.');
+    var hint=d.createElement('span');hint.className='hold-hint';hint.textContent='Tap or hold the stamp to run the clock, ten times fast.';dd.parentNode.appendChild(hint);
     st.addEventListener('contextmenu',function(e){e.preventDefault();});
-    st.addEventListener('pointerdown',go);
-    st.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();go();}});
-    st.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){stop();}});
-    st.addEventListener('blur',stop);
-    ['pointerup','pointerleave','pointercancel'].forEach(function(n){st.addEventListener(n,stop);});
+    st.addEventListener('pointerdown',function(e){if(!e.button){down();}});
+    st.addEventListener('pointerup',up);
+    ['pointerleave','pointercancel'].forEach(function(n){st.addEventListener(n,cancel);});
+    st.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat){down();}}});
+    st.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();up();}});
+    // assistive tools often send only a click; clicks that trail a handled press are ignored
+    st.addEventListener('click',function(){if(press||Date.now()-ended<400){return;}if(tm||rest){stop();}else{go();}});
+    st.addEventListener('blur',function(){press=null;stop();});
   }
 
   // image lightbox: figure images are real links to the full image, so they work without JS.

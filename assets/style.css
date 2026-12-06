@@ -86,9 +86,11 @@ h3{font-size:1.3rem}
 .lede{font-size:1.2rem;max-width:34em;margin:0 0 1em}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
 
-.lede.pointer{margin:22px 0 0}
+.pointer{list-style:none;max-width:34em;margin:20px 0 0;padding:0;border-top:3px solid var(--ink)}
+.pointer li{border-bottom:1px solid var(--line)}
+.pointer a{display:flex;align-items:center;min-height:44px;padding:6px 0;font-size:1rem;line-height:1.35}
 /* wide, tall screens already show both rows under the intro */
-@media (min-width:621px) and (min-height:700px){.lede.pointer{display:none}}
+@media (min-width:621px) and (min-height:700px){.pointer{display:none}}
 .strike{text-decoration:line-through;text-decoration-thickness:2px}
 .ledger{border-top:3px solid var(--ink);padding-top:8px;font-family:var(--mono);font-size:.85rem}
 .ledger .ledger-h{margin:0 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
@@ -237,7 +239,7 @@ h3{font-size:1.3rem}
 .project>.fig-row:first-child+p:not(.cap){margin-top:1.6em}
 .result-line{font-size:1.25rem;line-height:1.45;border-left:4px solid var(--a1);padding-left:14px}
 .prose p.result-line{margin-top:.6em}
-.hold-hint{display:block;margin-top:6px;color:var(--muted);font:500 .8rem var(--mono)}
+.hold-hint{display:block;max-width:28ch;margin-top:6px;color:var(--muted);font:500 .8rem var(--mono)}
 .project figure img{margin:0 auto;border:1px solid var(--ink)}
 .project figure a.zoom{display:block;min-height:44px;cursor:zoom-in}
 .project figure a.zoom.wait{min-height:220px;background:var(--card);border:1px solid var(--ink)}
@@ -261,13 +263,17 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 .round b{font:700 .78rem/2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .round b::before{content:counter(step) ". "}
 @media (max-width:620px){.round li{grid-template-columns:minmax(0,1fr)}}
-/* the four unknowns, ruled like a ledger: coefficient in the margin, its test beside it */
-.project .unknowns{margin:1.2em 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
-.unknowns div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
-.unknowns div:first-child{border-top:0}
-.unknowns dt{font-family:var(--serif);font-size:1.2em;line-height:1.35}
-.unknowns dd{margin:0}
-@media (max-width:19em){.unknowns div{grid-template-columns:minmax(0,1fr)}}
+/* ruled ledgers: sysid's coefficients and the submarine's parts, name in the margin */
+.project dl.ruled{margin:1.2em 0 1.8em;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.ruled div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.ruled div:first-child{border-top:0}
+.ruled dt{font-family:var(--serif);font-size:1.2em;line-height:1.35}
+.ruled dd{margin:0;max-width:46ch}
+.parts div{grid-template-columns:8.5em minmax(0,1fr);gap:2px 16px}
+.parts dt{font:700 .78rem/2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:620px){.parts div{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:19em){.ruled div{grid-template-columns:minmax(0,1fr)}}
+.project ol.ends li{margin:.35em 0}
 /* a failed picture whose caption carries a link keeps the caption */
 .project figure.lost-img>a.zoom{display:none}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px;border-top:3px double var(--ink);padding-top:8px}
@@ -286,6 +292,9 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .proj-hero h1{font-size:3.1rem}
   .section.narrow .project>figure,.section.narrow .project>.fig-row,.section.narrow .pager{width:max(100%,720px);margin-left:min(0px,calc(50% - 360px))}
   .section.narrow .project>figure:not(.plate)>figcaption{max-width:77ch;margin-left:auto;margin-right:auto}
+  /* a failed equation becomes a text link: back into the text column */
+  .section.narrow .project>.fig-row:has(a.open-img),.section.narrow .project>figure.plain:has(a.open-img){width:auto;margin-left:0;flex-direction:column;align-items:flex-start;gap:0}
+  .project .fig-row:has(a.open-img)>figure{flex:none}
 }
 
 /* footer */

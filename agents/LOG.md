@@ -3470,3 +3470,26 @@ Also: make_og.py now reads card facts only from the facts strip (the new ledger'
 Verification: build clean and stable on a second build; tools/check.py rc=0, no failing lines, including the nine new blocked-image lines; tools/focus_check.py OK. Home Projects heading still at 724px at 390x844. Viewed ledger (320 dark, 390, 1366 dark), sysid tablet, About (390, 820 dark), Home 390 fold, aerobraking (390 dark fold, blocked full page), tether (blocked 390, placeholders desktop), tricycle blocked. Web fonts, real Wix images, real phones, outbound links and the live site were not tested; no web sources fetched.
 Owner questions: unchanged from cycle 263; also confirm the debris image really comes from the IEEE Spectrum article (the old caption's "Source:" is the basis).
 Next attack: owner blockers above; snake, ARGUS and Raftar pages are short; the magnetorquer caption stands without its picture when Wix fails.
+
+## 2026-12-06: cycle 265 response (designer)
+Fixed:
+- 2 Aerobraking: "Those inputs..." paragraph deleted (the lede carries the stand-in and replay); model caption now "The neural-network model of the spacecraft physics."; "neural-network-based" hyphenated. No figure added.
+- 3 Tether opening reordered: motive is debris, Kessler with the IEEE Spectrum link, cost of rockets, EDT, "demonstration and lowers only its own orbit".
+- 4 Sysid ledger is two rows (C_t hover; roll, pitch, yaw one sinusoidal test per axis); the repeating paragraph and "That leaves four constants" sentence cut; "coefficients" everywhere. Sysid card re-rendered (?v=266).
+- 6 Home phone pointer is two ruled rows, short links first, 44px: "Mars aerobraking: target in 46 simulated orbits", "Quadrotor landing: 2.5 cm error at 0.38 m/s". The 5.6 s stays in row 02 and on its page. Projects heading moved up from 724px to 705px at 390x844.
+- 7 About title "About Karthik Karumanchi: mechanical engineering, CMU and IIT Madras"; Projects description drops "from CMU and IIT Madras".
+- 8 Hasselhoff "Design" is a ruled parts ledger (shares CSS with the sysid ledger), only facts already there; "waterproof connectors" prose became "to prevent leaks". Raftar body leads with "My part".
+- 10 Magnetorquer caption "Magnetorquer board picture: CubeSatShop." reads with or without the image. Failed equation links now sit in the text column on wide screens.
+- 11 Stamp: quick tap/click starts and the next resets; holding runs only while held; a click alone (assistive tech) works; keyboard same; reduced motion static. New check.py stamp pass covers these.
+- 5 (designer part) Snake, Raftar and ARGUS alts no longer say "figure" or claim "second view"; they are neutral "project, image n of m" because the pictures cannot be seen here. Real descriptions need the owner.
+Declined:
+- 1 fuel/duration baseline and why 10038 km; 5 snake and ARGUS substance and photo captions; 9 dates, status, roles, trial counts; 12 video: owner facts, nothing invented.
+- 13 media/, resume.pdf, image dimensions: no files in the repo. Lazy loading kept.
+- 14 which satellite flies lower, SPI carrier, action units, tricycle built/FEA findings: owner.
+- 15 plot re-export, equations, coefficients and comparison as text: exist only in images that cannot be seen here.
+- AI-tell residue (snake's general prose): cutting it would leave the page nearly empty; waits on owner substance.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Beyond the critique: aerobraking's three termination conditions, an inline (a)(b)(c) sentence, are now a numbered list, breaking up the longest prose run.
+Verification: build clean; tools/check.py rc=0, 318 lines all OK; tools/focus_check.py OK. Viewed Home (390 fold, 320 dark, 1366x600, tablet), Hasselhoff (phone, tablet dark, desktop), sysid ledger (390 dark, blocked tablet), aerobraking (390, desktop), tether (blocked 390), Raftar, snake and About phone, sysid card. Web fonts, real Wix images, real phones, screen readers, outbound links and the live site were not tested; no web sources fetched.
+Owner questions: what 46 orbits compares with (fuel, duration) and why 10038 km; 3-4 sentences each for snake and ARGUS and a line per photo; current status, year and your role per project; number of quadrotor landings; which tethered satellite flies lower, inclination, emitter end; what carries SPI between remote and submarine; sysid values, fit and comparison table as text; action units; was the tricycle built and what did FEA find; is "from CMU and IIT Madras" true for all nine projects; videos, media/ and resume.pdf.
+Next attack: owner blockers above; snake, ARGUS and Raftar pages are short; image alts there say nothing about content.
