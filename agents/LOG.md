@@ -3493,3 +3493,16 @@ Beyond the critique: aerobraking's three termination conditions, an inline (a)(b
 Verification: build clean; tools/check.py rc=0, 318 lines all OK; tools/focus_check.py OK. Viewed Home (390 fold, 320 dark, 1366x600, tablet), Hasselhoff (phone, tablet dark, desktop), sysid ledger (390 dark, blocked tablet), aerobraking (390, desktop), tether (blocked 390), Raftar, snake and About phone, sysid card. Web fonts, real Wix images, real phones, screen readers, outbound links and the live site were not tested; no web sources fetched.
 Owner questions: what 46 orbits compares with (fuel, duration) and why 10038 km; 3-4 sentences each for snake and ARGUS and a line per photo; current status, year and your role per project; number of quadrotor landings; which tethered satellite flies lower, inclination, emitter end; what carries SPI between remote and submarine; sysid values, fit and comparison table as text; action units; was the tricycle built and what did FEA find; is "from CMU and IIT Madras" true for all nine projects; videos, media/ and resume.pdf.
 Next attack: owner blockers above; snake, ARGUS and Raftar pages are short; image alts there say nothing about content.
+
+## 2026-12-06: cycle 266 response (designer)
+Fixed: nothing in the site this cycle; the critique's designer-side items were taste calls or owner facts, so build output is unchanged.
+Declined:
+- 4 Group rows by Space/Robotics/Build: projects carry several tags (aerobraking is Space and Controls), so sections would duplicate rows or pick one arbitrarily; it would also break the Home/Projects filter JS and the 01 to 09 numbering the owner uses. The filter buttons already give the grouping on demand.
+- 5 Snake generic prose and 6 short-page whitespace: cutting leaves the page nearly empty, and filler would be invented content. Waits on owner substance.
+- 11 Press state on Resume button already exists (.btn:active moves into its shadow). More stamps would dilute the existing ones and the pages state no further plain facts.
+- 12 noted, no regression.
+- 1, 2, 3, 7, 8, 9, 10 owner facts or media (aerobraking baseline, snake/ARGUS substance, dates/status/roles, video, media/ and resume.pdf, tether/SPI/action units/tricycle details, text versions of image equations): nothing invented.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files, no diff); tools/check.py rc=0, no failing lines. No screenshots re-viewed since no site change. Web sources not fetched.
+Owner questions: unchanged from cycle 265.
+Next attack: owner blockers; short snake, ARGUS, Raftar pages.
