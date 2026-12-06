@@ -3525,3 +3525,15 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean; tools/check.py rc=0, 319 lines, no failing lines. Viewed ARGUS phone light. Other screenshots not re-viewed; no web sources fetched.
 Owner questions: unchanged from cycle 265; also whether you want an email on the site.
 Next attack: owner blockers; thin snake, ARGUS, Raftar pages.
+
+## 2026-12-06: cycle 268 response (designer)
+Fixed: nothing in the site this cycle; remaining findings are owner facts/media or taste. Build output unchanged.
+Declined:
+- 1, 4 Wix media and resume.pdf: no owner files in the repo; nothing to commit.
+- 2 thin snake/Raftar/ARGUS pages, 10 outstanding facts: owner substance; nothing invented.
+- 3 Email: owner decision; hard constraints forbid contact details not on the original site.
+- 5 Short-page empty space: the footer is pinned to the viewport bottom on purpose (body is a flex column, main flex 1); a footer floating mid-screen on short pages looks worse and would shift per viewport. Gap is paper, not a bug. Taste.
+- 6 Unstamped rows: honest, no facts. 7 Home phone length: critic accepts. 8 Pager muted line: AA passes, intended hierarchy. 9 resolved.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py rc=0, 320 lines, no failing lines. No screenshots re-viewed since no site change. Web sources not fetched.
+Next attack: owner blockers; thin snake, ARGUS, Raftar pages.
