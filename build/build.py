@@ -298,7 +298,7 @@ META = {
  "snake-robots": dict(teaser="Compliant gaits for crossing unknown terrain", tags=["Robotics", "Controls"], tldr="Implemented compliant, gait-based controllers on modular snake robots in CMU's Biorobotics Lab, so they can cross unknown terrain.",
    results=[("Lab", "CMU Biorobotics Lab"), ("Advisor", "Prof. Howie Choset"), ("MS at CMU", "2023&ndash;2025")]),
  "argus-mission": dict(teaser="Aims to find its position from pictures of the Earth", tags=["Space"], tldr="A nanosatellite mission that aims to work out where it is in low Earth orbit from pictures of the Earth.",
-   results=[("Approach", "Visual orbit determination"), ("Orbit", "LEO")]),
+   results=[("Approach", "Visual orbit determination")]),
  "quadrotor-landing": dict(teaser="Landing a drone on a robot driving in a circle", tags=["Robotics", "Controls"], tldr="Landed a CrazyFlie on a Tumbller balancing robot driving in a circle, with model predictive control and a state machine.",
    stamp="2.5 cm error at 0.38 m/s",
    results=[("Landing success", "100% (small pad, stable, under 0.25 m/s)"), ("At 0.38 m/s (top speed)", "5.6 s, 2.5 cm error")]),
@@ -423,7 +423,7 @@ def page(fname, title, desc, body, active, ld=None, og=OG):
       <a href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)</a>
     </div>
   </div>
-  <p class="copyright">&copy; Karthik Karumanchi. Set in DM Serif Display and Source Serif 4.</p>
+  <p class="copyright">&copy; Karthik Karumanchi.{" Set in DM Serif Display and Source Serif 4." if fname in ("index.html","about.html") else ""}</p>
 </footer>
 {LIGHTBOX if 'class="zoom"' in body else ""}
 <script src="assets/site.js"></script>
@@ -810,7 +810,7 @@ h3{font-size:1.3rem}
 .skill-cols{max-width:760px;margin-top:6px;border-top:3px solid var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
 .skill-cols .skill-group{margin-top:1em}
 .stamp{display:inline-block;margin:0 0 6px;padding:2px 6px;border:2px solid var(--a1);color:var(--a1);font:700 .75rem var(--mono);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-1.5deg)}
-.stamp.s-raftar{transform:none;border-style:double;border-width:4px;padding:1px 6px}
+.stamp.s-raftar{transform:none}
 .tags .stamp{display:block;width:fit-content;max-width:100%}
 .facts div.stamped dd button{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .facts div.stamped dd{display:inline-block;border:2px solid var(--a1);color:var(--a1);padding:0 8px;transform:rotate(-1.5deg);font-family:var(--mono);font-size:1rem;text-transform:uppercase;letter-spacing:.04em;font-weight:700}

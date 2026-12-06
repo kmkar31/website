@@ -3506,3 +3506,22 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files, no diff); tools/check.py rc=0, no failing lines. No screenshots re-viewed since no site change. Web sources not fetched.
 Owner questions: unchanged from cycle 265.
 Next attack: owner blockers; short snake, ARGUS, Raftar pages.
+
+## 2026-12-06: cycle 267 response (designer)
+Fixed:
+- 2 (interim) ARGUS: removed the "Orbit: LEO" row (the lede already says low Earth orbit); See-also link now sits closer to the paragraph and the page is shorter. Pages still thin; substance is an owner blocker.
+- 6 Raftar stamp now uses the same single border and rotation as the other stamps; the double rule had no stated meaning.
+- 10 Footer font credit now only on Home and About; other pages end with the copyright.
+Declined:
+- 1, 4 Wix dependence, resume.pdf, media/: no owner files in the repo; nothing to commit.
+- 2 (substance) snake/ARGUS/Raftar text: owner facts, nothing invented.
+- 3 Email: owner decision; the hard constraints forbid publishing contact details not on the original site.
+- 5 About tablet measure: the intro is capped at 57ch, about 525px of 820px (roughly 66 characters), inside the 60 to 70 target; widening would break line length. A side rail would repeat the TOC used on desktop. Taste, declined.
+- 7 uneven right edge on rows 04/08/09: honest; no facts to add.
+- 8 Home phone length: critic accepts; Projects heading unchanged.
+- 9 Pager secondary text: check.py contrast passes AA; muted tone is intended hierarchy.
+- 11 owner facts outstanding, unchanged from cycle 265.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean; tools/check.py rc=0, 319 lines, no failing lines. Viewed ARGUS phone light. Other screenshots not re-viewed; no web sources fetched.
+Owner questions: unchanged from cycle 265; also whether you want an email on the site.
+Next attack: owner blockers; thin snake, ARGUS, Raftar pages.

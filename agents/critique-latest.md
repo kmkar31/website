@@ -1,70 +1,48 @@
-# Critique, 2026-12-06 (cycle 266, reviewing the cycle 265 fixes)
+# Critique, 2026-12-06 (cycle 267, reviewing cycles 265 and 266)
 
-Method: ran `python3 tools/check.py . agents/shots` (one non-OK line in the tail check was only the "screenshots in ..." footer; no failures). Viewed Home (phone light, desktop light), Projects (desktop), Hasselhoff (phone dark), snake (tablet). Extracted main text of aerobraking, ARGUS, Raftar and quadrotor-landing to count words and check copy. Web fonts and Wix images are blocked in the sandbox, so type is judged in fallback fonts and photos, crops, GIFs and equation images are not judged. Edited no site files. Not every screenshot was opened; the many `bigfont-*` and dark/tablet variants were covered only by check.py output.
+Method: ran `python3 tools/check.py . agents/shots` (rc=0, no failing lines; it takes about 8 minutes). Viewed Home (phone light, desktop dark), ARGUS (phone light) and About (tablet light). Grepped heads, robots, sitemap and link targets in the repo. Did not open the other screenshots; they were covered by check.py output only. Web fonts and Wix images are blocked in the sandbox, so photos, GIFs and equation images are not judged. No site files edited.
 
 ## Sources consulted
-Blocked: all three fetches this cycle (WCAG 2.2 target size minimum, web.dev optimize LCP, NN/g mobile UX) were refused with a permission request that went unanswered. I did not retry or reach them another way. No new source supports any finding below, and the research requirement of this brief was NOT met this cycle.
-Carried from earlier cycles, not re-fetched, and cited only where they apply:
+Blocked: the WCAG 2.2 Target Size (Minimum) page (https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) was refused with an unanswered permission request, and I did not retry. The research requirement (three sources) was NOT met this cycle, as in cycle 266. Nothing below is backed by a fetched source. Carried from earlier cycles and not re-fetched:
 - MIT MechE Communication Lab, portfolios: https://mitcommlab.mit.edu/meche/commkit/portfolio/
 - NN/g, photos as web content: https://www.nngroup.com/articles/photos-as-web-content/
-- NN/g, better link labels: https://nngroup.com/articles/better-link-labels/
-- Northwestern MSR, portfolios: https://nu-msr.github.io/portfolios.html
-- web.dev, optimize CLS: https://web.dev/articles/optimize-cls
 - W3C, complex images: https://www.w3.org/WAI/tutorials/images/complex
-- WCAG 1.4.1: https://w3.org/WAI/WCAG21/Understanding/use-of-color
-The live site was not fetched; live pages, images, indexing and outbound links are unverified.
+- web.dev, optimize CLS: https://web.dev/articles/optimize-cls
+The live site was not fetched.
 
 ## Scores
-- **AI-tell: 2/10** (unchanged). No gradients, glass, glow, stat strip, card trio or chips on photos. Paper, ink rules, hard shadows, the struck "three weeks", the stamp tags, the SpongeBob naming story and the new ruled ledgers read as chosen. Moved since last cycle: sysid and Hasselhoff now use ledgers (better, authored objects), aerobraking restatement was cut. Residue: Home project list is nine identical rows with the same tag treatment, which is a deliberate contents list but is also the one stock-looking pattern left; snake's only prose is textbook generality.
-- **Looks good: 7/10** (unchanged). Coherent system in both themes; Home desktop has a calm column, the "For the record" side rail and a clear Projects list. Against going higher: snake (108 words in `main`), ARGUS (75) and Raftar (122) are short pages, and in the image-blocked render the snake tablet page is a title, a three-cell facts strip, one paragraph and a link, followed by about 270 px of empty paper before the pager. Real photographs not seen.
-- **SEO: 7/10** (unchanged). Unique titles, one h1, canonicals, JSON-LD, sitemap, robots, per-project cards (from earlier cycles' logs and check.py; I did not re-read the head tags this cycle). Held back by thin pages, 172 Wix image URLs in the HTML, and equations as images.
-- **UX: 8/10** (unchanged). Phone Home shows name, degree, the Seagate result, Resume, LinkedIn, two separate ruled result links (the cycle 265 fix holds) and the Projects heading on the first screen. Pager and "All projects" avoid dead ends. Held back by missing dates, status and baseline.
-- **Fun and personality: 7/10** (unchanged). Struck "three weeks", the stamp, "0 no burn", the naming story. Snake, ARGUS, Raftar, sysid, tether and tricycle still have no such moment.
+- **AI-tell: 2/10** (unchanged). No gradients, glass, glow, stat strip, card trio or chips on photos. Paper, ink rules, hard shadows, the struck "three weeks", tilted stamp tags and ledgers read as authored. Residue: nine identically built Home rows, and the stamp tags (rotated outlined mono caps) appear on six rows, so they begin to work as a template device (taste). Nothing moved since cycle 266.
+- **Looks good: 7/10** (unchanged). Home desktop dark is calm, with a clear column and the "For the record" rail. Home phone is long and even, with the Projects heading close to the fold. Against: ARGUS phone is a title, two facts, one sentence and a link, then about 400 px of empty paper above the pager. The About tablet render has a 370 px text column in an 820 px page with a large empty right half (taste, but it looks unfinished next to the full-width ruled sections below it).
+- **SEO: 7/10** (unchanged). Titles and descriptions are unique and specific on the pages checked. Canonical, og:image (absolute, versioned), robots and sitemap exist (12 `<loc>`). Held back by: all 12 pages depend on `static.wixstatic.com` (96 distinct URLs), the resume is a Wix `filesusr.com` URL, and there is no `resume.pdf` or `media/` directory in the repo. Rich-result and indexing status are unverified offline.
+- **UX: 7/10** (unchanged). Name, role, strongest project ("START HERE") and Resume are visible on the first phone screen. Contact is LinkedIn only: no email appears in index.html or about.html, so a recruiter without a LinkedIn account has no route. Prev/next pager and breadcrumbs exist.
+- **Fun and personality: 7/10** (unchanged). The struck "three weeks", the stamp with press/hold behaviour and the SpongeBob naming story are specific. The thin pages (snake, ARGUS, Raftar) have none of this.
 
-No axis is below 7.
+## Owner critique items (user-critique.md)
+- Retro, matte: met. Paper tone, ink rules, hard offset shadows, no blur or gradients seen in the screenshots viewed.
+- Must not look AI-generated: met at 2/10. The remaining risk is repetition (nine equal rows, repeated tags), not tooling look.
 
-## Cycle 265 fixes
-Holding in renders: Home phone result links are two ruled lines with the short label first; Hasselhoff "Design" is a parts ledger (Thrusters, Power, Compute, Link, Sensors, Sealing) and reads well on a phone in dark; Raftar leads with "My part"; aerobraking card and lede say the result once.
-Side effects: Hasselhoff's ledger rows are one-sentence paragraphs under a label, not a two-column ledger, so on phone it is tall (six labelled blocks); acceptable. Nothing regressed that I could see.
+## Findings, ranked
+1. **Major. Every image and the resume depend on Wix hosting.** Where: all 12 HTML pages; Resume (PDF) in header, hero and footer on every page. Why: if Wix retires or reshuffles a URL, the portfolio loses all figures and the primary call to action, with no way to detect it from the repo. Cycle 265 added local fallbacks for captions, which helps text but not the resume. Fix: owner supplies `resume.pdf` and the images; commit them under `assets/` with width and height attributes. Cannot be done without owner files; this is the single largest robustness risk.
+2. **Major. Thin project pages: snake (108 words in main), ARGUS (75), Raftar (122).** Where: snake-robots, argus-mission, raftar-formula-racing, all viewports. Why: the pages that carry the owner's research lab and his captaincy, his two strongest hiring signals, say the least; ARGUS is one sentence plus two facts and a lot of blank paper. A professor gets nothing to evaluate. The designer is right not to invent facts, so this is an owner blocker. Interim option without invention: on ARGUS, drop the empty "Orbit: LEO" row (it adds nothing the lede lacks) and let the See-also link sit directly under the paragraph; merge the sparse pages' blank space into a smaller bottom margin. Labelled taste for the spacing change.
+3. **Major. Contact is LinkedIn only.** Where: footer on every page, About. Why: "message me on LinkedIn" excludes anyone not signed in, and academics expect an email. The owner may want it that way; if so, state the reason in one plain line. Otherwise add an email as text (and `mailto:`), which also helps the Person JSON-LD. Owner decision.
+4. **Major (axis cap). SEO and robustness at 7 cannot rise without owned media.** Where: see finding 1. No new action beyond finding 1; listed so the score is justified.
+5. **Minor. About on tablet uses a narrow column against a wide page.** Where: about.html at 820 px: intro paragraphs wrap at roughly 370 px while the Experience and Education rules run full width. Why: reads as two layouts stacked and leaves the right half bare. Fix: widen the intro to the same measure used on project pages (about 60 to 70 characters is still met at about 560 px), or place the "For the record" style rail used on Home beside it. Taste, with the line-length constraint preserved.
+6. **Minor. Stamp tags are on six of nine rows with different content types.** Where: Home project list. "46 SIMULATED ORBITS", "TIME ALLOWED: 99 S", "500 M OF TETHER" are facts, but "PODIUM, FORMULA BHARAT 2023" uses a double rule and the others a single rule. Why: the double border has no stated meaning. Fix: keep one border style unless the double rule is explained (for example, it means external recognition), or drop it. Taste.
+7. **Minor. Rows 04, 08 and 09 have no badge and no number-bearing fact, so the list has an uneven right edge on desktop.** Where: Home desktop. Why: it is honest (no invented figures), and I would leave it, but note that the unevenness reads as unfinished next to the badged rows. Option: leave the right column empty on purpose and say nothing more. No action required unless the owner supplies facts.
+8. **Minor. Home phone page is about 3,150 px tall for nine items; the contents list repeats the same two-line description pattern.** Where: index phone. Why: a recruiter scrolls past nine near-identical blocks. The "START HERE" row and the two result links above the list already do the triage, so this is acceptable; check that the two result links stay above the Projects heading if the intro grows.
+9. **Minor. Previous/next pager text on ARGUS is grey and small ("For riders with one working leg").** Where: argus-mission phone light. The check.py contrast pass reports OK, so this is not a failure, but the secondary line is the lowest-contrast text on the page. Taste.
+10. **Nit. Footer font credit ("Set in DM Serif Display and Source Serif 4") appears on every page in mono at small size.** Where: footer. It is charming once; repeated on 12 pages it is clutter. Keep on Home and About only (taste).
+11. **Nit. Owner facts still outstanding from LOG.md** (what 46 orbits compares with, current status and dates per project, quadrotor landing count, tricycle build and FEA results, text versions of image equations). Not repeated as findings; they gate findings 1 and 2.
 
-## Owner critique (agents/user-critique.md)
-1. Retro, matte, flat, warm, print-like, no glossy gradients: met on every screen viewed.
-2. Must not look AI-generated: largely met. Remaining risk is the uniform nine-row list and thin generic prose (findings 4 and 5), not visual style.
+Total: 11 findings (4 Major, 5 Minor, 2 Nit), of which 1 to 3 need owner input or files.
 
-## Ranked findings
+## Good and must not regress
+- Retro matte system in both themes: paper tone, double rules, hard offset shadows, no blur.
+- First phone screen: name, role line, research and result in plain sentences, Resume button.
+- The struck "three weeks to 15 minutes" highlight and the stamp press behaviour.
+- Home pointer rows with specific numbers ("46 simulated orbits", "2.5 cm error at 0.38 m/s") and "START HERE".
+- Sysid and Hasselhoff ledgers; image-failure fallbacks that keep captions and links.
+- check.py coverage (blocked images, forced colors, reflow, identity on first screen, stamp).
 
-1. **Major (content; owner, carried).** Aerobraking, the lead project, still states no baseline. Its page says it aims to aerobrake "faster and on less fuel" and then gives 46 orbits, 8.4 km and 1.1M steps with no fuel total, duration or comparison; "Start here" is attached to it. [MIT MechE](https://mitcommlab.mit.edu/meche/commkit/portfolio/) asks for outcome against the stated objective. Owner: one sentence on what 46 orbits compares with, and why episodes start at 10038 km.
-
-2. **Major (content; owner, carried).** Snake robots, the research Home names first, and ARGUS have almost no page: no gait, hardware, terrain, his individual role, status or result. Snake says what a snake robot is; ARGUS is 75 words, of which the plan is "visual orbit determination" and a GPS-export-restriction rationale, with no statement of what he did. Photos have no captions, and [photos that carry no information get skipped](https://www.nngroup.com/articles/photos-as-web-content/). Home says his research "was on compliant control of snake robots" and then the page cannot back it up. Owner: three or four sentences each plus a line per photo.
-
-3. **Major (credibility, role; owner, carried).** No project says when it happened, whether it is finished, or exactly what he did, except Raftar ("My part", "Captain"). Quadrotor landing gives "100%" with no number of landings, "30% less platform instability" with no measure, and no success figure for the large pad. Hasselhoff, tether, aerobraking and ARGUS imply teams with no role stated. Nothing says what he is doing after the 2023 to 2025 MS. MIT MechE asks for each person's specific contribution.
-
-4. **Minor (AI-tell, hierarchy; designer; taste).** Home and Projects are nine rows built identically (title, two lines, tag column). Only 01 has a thumbnail, and only 01 to 03 and 05 to 06 have a stamp, so rows 04, 07, 08, 09 read as the weaker half. It is a clean contents list, but it is also what a template would produce. A human alternative from facts already in the repo: group under the three headings the filters already use (Space, Robotics, Build) as ruled sections with a small-caps label, so the page shows a point of view about what he does and snake, ARGUS and the tricycle sit in context. Trade-off: reorders the owner's "01 to 09" numbering; keep numbers.
-
-5. **Minor (AI-tell, writing; designer).** snake-robots: "A snake robot coordinates many joints at once, so it can reach places other machines cannot and conform to irregular terrain. The challenge is coordinating all of them without heavy computation." Swap the name and it describes any snake robot paper; it also reads as unsupported (no claim about his gait or result). Either cut it to the lede and the lab link until the owner supplies substance, or say what is true and specific in the repo (CMU Biorobotics Lab, Prof. Choset, compliant control). Cutting leaves the page nearly empty, which is honest.
-
-6. **Minor (robustness, layout; designer).** snake page, tablet and probably desktop: with a 108-word body the pager sits mid-page and about 270 px of bare paper follows, then the footer. Fine functionally, but short pages look unfinished. Add a short "Not yet on this page" or "Photos" placeholder only if the owner wants; otherwise accept it as a content gap, not a layout bug (taste).
-
-7. **Major (delight, evidence; owner, carried).** No video for quadrotor landing, snake robots or Hasselhoff, all projects about motion. [Northwestern robotics](https://nu-msr.github.io/portfolios.html) advises video. Owner to supply or link.
-
-8. **Major (performance, robustness; owner, carried).** 172 Wix image URLs remain in the HTML, including the resume and Home's one boxed button, and figures have no width and height attributes ([web.dev](https://web.dev/articles/optimize-cls)); `grep -L 'width='` found none missing at page level, but I did not confirm per-image attributes, so this part is unverified. Owner: commit `media/` and `resume.pdf`, and check one live page. Lazy loading (first figure eager) is sensible; keep it.
-
-9. **Minor (technical credibility; owner, carried).** Tether: which satellite flies lower, inclination and emitting end are unstated. Hasselhoff: what physically carries SPI from remote to submarine. Aerobraking: action units for the thirteen ΔVs. Tricycle: was it built, and what did FEA find.
-
-10. **Minor (accessibility, content as images; owner, carried).** Aerobraking's network-model plot is keyed only "red lines" against "green lines" ([WCAG 1.4.1](https://w3.org/WAI/WCAG21/Understanding/use-of-color)). Reward equations, sysid dynamics and coefficients, and the method comparison exist only as images ([W3C complex images](https://www.w3.org/WAI/tutorials/images/complex)).
-
-11. **Minor (fun; designer; ideas grounded in the repo).** Personality is concentrated in aerobraking, Hasselhoff and the Seagate line. Cheap authored touches with facts already present: a tactile press state on the "Resume (PDF)" button that moves it into its hard shadow (check it exists); on the Raftar row, a plain "Podium, Formula Bharat 2023" stamp already exists, so give the tricycle and sysid rows an equally plain fact stamp only if the pages already state one (do not invent). Trade-off: more stamps weaken the ones that mean something; two more at most.
-
-12. **Nit (content; designer).** Home footer "To get in touch, message me on LinkedIn." is honest and specific to the no-email decision; but the contact route is only in the header icon, the About page and the footer. On phone the first screen has a LinkedIn link, so this is fine; noting it to avoid regression.
-
-## Good, must not regress
-- Flat paper, ink and hard-offset-shadow system; one dark palette for system and toggled dark.
-- Name-first Home with dates, boxed "Resume (PDF)", LinkedIn and two result links with their conditions on the first 390x844 screen.
-- "Simulated" attached to the 46-orbit claim; the neural-network stand-in named in the lede; the notch strip with "0 no burn".
-- Hasselhoff "How a round goes" ruled list, the new parts ledger, the hold-or-tap stamp, the SpongeBob naming story, the honest "not yet tested in a large body of water".
-- Struck "three weeks to 15 minutes"; quadrotor numbers kept with their conditions.
-- Owner's name on the first phone screen of project pages; wide pager; About with LinkedIn beside Resume.
-- Essential text and source links in body copy, surviving blocked images.
-
-## Verdict
-The site is matte, coherent and recognisably made by a person, and the cycle 265 edits (two separate result links, Hasselhoff's ledger, a single statement of the aerobraking result) all hold with no regression that I could see. The remaining designer-side work is small: consider grouping the nine rows by area, and either trim or accept snake's generic prose. The scores are capped by content only the owner can supply: the aerobraking baseline, dates, status and roles, substance for snake and ARGUS, photo captions, video, trial counts, typed results, and local media and resume. This cycle's critique is weaker than the brief demands on research: all three web fetches were blocked, so no new source was consulted and several findings lean on sources carried from earlier cycles.
+## Overall verdict
+The site is coherent, plain and clearly authored, and the cycle 265 fixes introduced no regressions I could find. What holds it at 7 on three axes is not design craft but content and ownership: three thin pages, LinkedIn as the only contact and complete dependence on Wix for media and the resume. The designer cannot fix those alone, and has rightly declined to invent facts; the next real gain needs the owner to supply files, an email decision and a few sentences each for snake, ARGUS and Raftar. Until then, small layout polish (ARGUS blank space, About tablet measure, tag border consistency) is all that remains. This critique had no web research (the one fetch was blocked), so best-practice claims are carried from earlier cycles.
