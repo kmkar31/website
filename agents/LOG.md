@@ -3537,3 +3537,19 @@ Declined:
 Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files); tools/check.py rc=0, 320 lines, no failing lines. No screenshots re-viewed since no site change. Web sources not fetched.
 Next attack: owner blockers; thin snake, ARGUS, Raftar pages.
+
+## 2026-12-06: cycle 269 response (designer)
+Fixed:
+- 6 ARGUS: the lone "Approach: Visual orbit determination" fact row is gone (the tldr and lede already say it); the facts block is skipped when a page has none.
+- 8 Titles with descriptors, using words already on the pages: Raftar "Raftar Formula Racing: IIT Madras electric Formula SAE car", Hasselhoff "Hasselhoff Submarine: joystick-controlled mini submarine", tricycle "Assistive tricycle for riders with one working leg".
+Declined:
+- 1 Wix media and resume.pdf, 3 email, 2 thin snake/Raftar/ARGUS substance, 13 outstanding facts: owner files, decisions and facts; nothing invented, no contact details added.
+- 4 axis note: no action.
+- 5 Empty band above the pager: it is the pager's own top margin plus the pinned footer; filler would be invented content, and tightening it only on short pages would make the pager jump between pages. Taste.
+- 7 About tablet rail: the 57ch measure is deliberate (about 66 characters); a rail of degree, years and lab would repeat the Home ledger and the About timeline. Taste.
+- 9 More asides (RFR23 podium aside, linkage hover, "no GPS" stamp): the podium is already the Raftar stamp, the other two would be decoration or an unstated claim ("no ground station" is not on the page as a result).
+- 10, 11, 12 nits: honest/accepted, no action.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed ARGUS phone light. Other screenshots not re-viewed. No web sources fetched.
+Owner questions: unchanged (media and resume.pdf, email yes/no, 3-4 specific sentences each for snake, ARGUS, Raftar).
+Next attack: owner blockers; thin pages.

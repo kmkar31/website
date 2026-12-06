@@ -77,7 +77,7 @@ PROJECTS = [
 {fig("84da68_c0b0953450704f3ab136ef72e2d63fad~mv2.jpg", "Smaller landing pad (left) and the larger landing pad (right)", "Two landing pads to compare the effect of instability")}
 <p>For quadrotor modeling rather than landing, see <a href="quadrotor-sysid.html">grey-box system identification</a>.</p>
 """),
- dict(slug="raftar-formula-racing", title="Raftar Formula Racing",
+ dict(slug="raftar-formula-racing", title="Raftar Formula Racing", doc_title="Raftar Formula Racing: IIT Madras electric Formula SAE car",
   thumb="84da68_2f4866a7d377424f8b71ef3d12529617~mv2.jpg", page_title="Raftar Formula Racing",
   desc="Raftar Formula Racing, IIT Madras: 40+ students built and raced an electric Formula SAE car; podium at Formula Bharat 2023.",
   lead=f"""
@@ -87,7 +87,7 @@ PROJECTS = [
 <p>My part was modeling, designing and manufacturing the RFR23&rsquo;s suspension and brakes. The car came from Raftar Formula Racing, the FSAE team of IIT Madras, which designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
 <p>Read more on the <a href="https://www.raftariitm.com/" target="_blank" rel="noopener">Raftar Formula Racing website</a>.</p>
 """),
- dict(slug="hasselhoff-submarine", title="Hasselhoff Submarine",
+ dict(slug="hasselhoff-submarine", title="Hasselhoff Submarine", doc_title="Hasselhoff Submarine: joystick-controlled mini submarine",
   thumb="84da68_c24e062c23de44129b5ec12fadd6e607~mv2.webp", page_title="Hasselhoff Submarine",
   desc="A mini submarine with four BLDC thrusters and a joystick remote: the player has 99 seconds to drive it onto an IR target.",
   lead=f"""
@@ -209,7 +209,7 @@ PROJECTS = [
 <p>With the four coefficients fitted, the system model is:</p>
 {fig("84da68_39971515bfcb45c592a26725ba55f972~mv2.png", alt="Resultant system model", cls="plain")}
 """),
- dict(slug="assistive-tricycle", title="Design of an Assistive Tricycle",
+ dict(slug="assistive-tricycle", title="Design of an Assistive Tricycle", doc_title="Assistive tricycle for riders with one working leg",
   thumb="84da68_05d5033f23aa415484de4567ce426e30~mv2.png", page_title="Assistive Tricycle",
   desc="A tricycle for riders with one working leg, designed for 12 km/h on an elliptical four-bar path, checked with ANSYS FEA.",
   lead="",
@@ -298,7 +298,7 @@ META = {
  "snake-robots": dict(teaser="Compliant gaits for crossing unknown terrain", tags=["Robotics", "Controls"], tldr="Implemented compliant, gait-based controllers on modular snake robots in CMU's Biorobotics Lab, so they can cross unknown terrain.",
    results=[("Lab", "CMU Biorobotics Lab"), ("Advisor", "Prof. Howie Choset"), ("MS at CMU", "2023&ndash;2025")]),
  "argus-mission": dict(teaser="Aims to find its position from pictures of the Earth", tags=["Space"], tldr="A nanosatellite mission that aims to work out where it is in low Earth orbit from pictures of the Earth.",
-   results=[("Approach", "Visual orbit determination")]),
+   results=[]),
  "quadrotor-landing": dict(teaser="Landing a drone on a robot driving in a circle", tags=["Robotics", "Controls"], tldr="Landed a CrazyFlie on a Tumbller balancing robot driving in a circle, with model predictive control and a state machine.",
    stamp="2.5 cm error at 0.38 m/s",
    results=[("Landing success", "100% (small pad, stable, under 0.25 m/s)"), ("At 0.38 m/s (top speed)", "5.6 s, 2.5 cm error")]),
@@ -593,7 +593,7 @@ for i, p in enumerate(PROJECTS):
   <p class="tldr">{html.escape(m['tldr'])}</p>
 </section>
 <section class="section narrow" style="padding-top:0">
-  <dl class="facts">{res}</dl>
+  {f'<dl class="facts">{res}</dl>' if res else ""}
   <article class="prose project">
   {lead}
   {rest}
@@ -856,6 +856,7 @@ h3{font-size:1.3rem}
 .crumbs .sep{margin-bottom:6px;color:var(--muted)}
 .proj-hero .tags{margin:0 0 10px}
 .tldr{font-family:var(--serif);font-size:1.45rem;line-height:1.3;margin:.2em 0 .9em;max-width:30em}
+.section.narrow>.prose.project:first-child{margin-top:22px}
 .facts{display:flex;flex-wrap:wrap;margin:22px 0 28px;padding:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
 .facts div{flex:0 1 auto;min-width:160px;padding:10px 44px 10px 0}
 .facts dt{color:var(--muted);font:500 .8rem var(--mono)}
