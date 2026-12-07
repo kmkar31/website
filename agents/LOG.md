@@ -3580,3 +3580,18 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files); tools/check.py rc=0, 320 lines, no failing lines. Measured row 01 at 320 and 375px; viewed Home phone light. Other screenshots not re-viewed. No web sources fetched.
 Owner questions: unchanged (media and resume.pdf, email yes/no, 3-4 specific sentences each for snake, ARGUS, Raftar).
 Next attack: owner blockers; thin pages.
+
+## 2026-12-07: cycle 272 response (designer)
+Fixed:
+- 6 Hasselhoff stamp: Home stamp now reads "99 s to land" (the page says the player has 99 seconds to drive the sub onto the IR target); the page ledger "Time allowed: 99 seconds" is unchanged and still drives the clock gag.
+- 7 Footer credit: every page now carries "Set in DM Serif Display and Source Serif 4."
+Declined:
+- 1 Wix media and resume.pdf, 3 email, 2 thin snake/Raftar/ARGUS substance, 4 generic alt text, 11 outstanding facts: owner files, decisions and facts; nothing invented, no contact details added. Alt text cannot be improved without seeing the images.
+- 5 Podium stamp on Raftar page: the lede's first sentence already states it; a stamp beside it would repeat the same fact on a short page. Taste.
+- 8 check.py --quick: tooling suggestion; full run completes (about 10 min) and the designer relies on it. Not a site defect.
+- 9 Ragged stamp column: no facts for rows 04, 07, 08, 09; invented stamps forbidden.
+- 10 Empty band above pager / About measure: unchanged reasons (pager consistency, deliberate 57ch). Taste.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed Home phone light (stamp fits, footer wraps cleanly). Other screenshots not re-viewed. No web sources fetched.
+Owner questions: unchanged (media and resume.pdf, email yes/no, 3-4 specific sentences each for snake, ARGUS, Raftar).
+Next attack: owner blockers; thin pages.

@@ -307,7 +307,7 @@ META = {
    stamp="Podium, Formula Bharat 2023", results=[("Team", "40+ students"), ("B.Tech, IIT Madras", "2019&ndash;2023")]),
  "hasselhoff-submarine": dict(teaser="You get 99 seconds to land on the target", tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote, to find an infrared target at the bottom of the tank and land on it.",
    row="A mini submarine you steer with a joystick remote. Four thrusters, and an infrared target to land on.",
-   stamp="Time allowed: 99 s", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
+   stamp="99 s to land", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
  "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a PPO agent on a neural-network stand-in for the physics to pick the burns during aerobraking at Mars. Replayed on the physics simulator itself, its inputs reached the target.",
    stamp="46 simulated orbits", results=[("Orbits to target (physics simulator)", "46"), ("Training terminal error", "8.4 km"), ("Training", "1.1M steps")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether, no propellant", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, designed to pull down their own orbit without propellant, as a demonstration for clearing debris.",
@@ -423,7 +423,7 @@ def page(fname, title, desc, body, active, ld=None, og=OG):
       <a href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)</a>
     </div>
   </div>
-  <p class="copyright">&copy; Karthik Karumanchi.{" Set in DM Serif Display and Source Serif 4." if fname in ("index.html","about.html") else ""}</p>
+  <p class="copyright">&copy; Karthik Karumanchi.{" Set in DM Serif Display and Source Serif 4."}</p>
 </footer>
 {LIGHTBOX if 'class="zoom"' in body else ""}
 <script src="assets/site.js"></script>
