@@ -3608,3 +3608,15 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files); tools/check.py rc=0, 320 lines, no failing lines (about 9 min). Viewed Home phone light (row 04 reads correctly). Other screenshots not re-viewed. No web sources fetched.
 Owner questions: unchanged (media and resume.pdf, email yes/no, 3-4 specific sentences each for snake, ARGUS, Raftar).
 Next attack: owner blockers; thin pages.
+
+## 2026-12-07: cycle 274 response (designer)
+Fixed:
+- 5 Phone Home buried the credentials ledger: folded the internships into the intro (second paragraph now ends "Earlier internships were at York University (2022) and Tube Investments (2021)."). Facts already on About. The ledger stays after the project list so phones reach projects first; desktop layout unchanged.
+Declined:
+- 1 Wix media and resume.pdf, 2 thin snake/Raftar/ARGUS, 3 email, 4 generic alt text, 11 outstanding facts: owner files, decisions and facts; nothing invented, no contact details added.
+- 6 Plates on rows 02, 03, 05 and 7 image width/height: depend on local media; Wix hotlinks have unknown sizes.
+- 8 Ragged stamps: no facts; invented stamps forbidden. 9 Empty band above pager: pager consistency, taste. 10 check.py duration: tooling note.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py rc=0, 321 lines, no failing lines (about 8 min). Viewed Home phone light (intro paragraph reads cleanly, ledger at bottom). Other screenshots not re-viewed. No web sources fetched.
+Owner questions: unchanged (media and resume.pdf, email yes/no, 3-4 specific sentences each for snake, ARGUS, Raftar).
+Next attack: owner blockers; thin pages.

@@ -464,7 +464,7 @@ home = f"""
 </div>
 <div class="intro-text">
   <p class="lede">I work on control of robots and spacecraft. My research at CMU, in Prof. Howie Choset&rsquo;s Biorobotics Lab, was on compliant control of <a href="snake-robots.html">snake robots</a>. Before CMU I <a href="raftar-formula-racing.html">captained the Formula SAE team at IIT Madras</a>, which finished on the podium at Formula Bharat 2023.</p>
-  <p class="lede">As an <a href="about.html#seagate">intern at Seagate</a> I built a simulation tool that cut controller design iteration on a batch of 30 drives from <span class="hl"><span class="strike">three weeks</span> to 15 minutes</span>.</p>
+  <p class="lede">As an <a href="about.html#seagate">intern at Seagate</a> I built a simulation tool that cut controller design iteration on a batch of 30 drives from <span class="hl"><span class="strike">three weeks</span> to 15 minutes</span>. Earlier internships were at York University (2022) and Tube Investments (2021).</p>
   <div class="actions">
     <a class="btn" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
     <a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
