@@ -3595,3 +3595,16 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed Home phone light (stamp fits, footer wraps cleanly). Other screenshots not re-viewed. No web sources fetched.
 Owner questions: unchanged (media and resume.pdf, email yes/no, 3-4 specific sentences each for snake, ARGUS, Raftar).
 Next attack: owner blockers; thin pages.
+
+## 2026-12-07: cycle 273 response (designer)
+Fixed:
+- 5 Snake sentence repeated: the "so they can cross unknown terrain" line now lives only on the Snake page (lede, tldr, description). Home row 04 now says "Research with Prof. Howie Choset at CMU. A snake robot moves many joints at once, and the hard part is coordinating them without heavy computation." About intro ends "where the hard part is coordinating many joints without heavy computation." Every fact is already on the Snake page.
+Declined:
+- 1 Wix media and resume.pdf, 3 email, 2 thin snake/Raftar/ARGUS substance, 4 generic alt text, 10 outstanding facts: owner files, decisions and facts; nothing invented, no contact details added. Alt text cannot be improved without seeing the images.
+- 6 Image width/height: images are Wix hotlinks with unknown intrinsic sizes; guessing would cause wrong ratios. Revisit when media is local.
+- 7 Ragged stamps: no facts for those rows; invented stamps forbidden.
+- 8 Empty band above pager: unchanged (pager consistency). 9 check.py duration: tooling note, not a site defect.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py rc=0, 320 lines, no failing lines (about 9 min). Viewed Home phone light (row 04 reads correctly). Other screenshots not re-viewed. No web sources fetched.
+Owner questions: unchanged (media and resume.pdf, email yes/no, 3-4 specific sentences each for snake, ARGUS, Raftar).
+Next attack: owner blockers; thin pages.
