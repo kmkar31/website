@@ -42,7 +42,7 @@ PROJECTS = [
 {fig("84da68_a5113b3b20964268a2cdd86d62ae636d~mv2.png", alt="Snake robots project, image 1 of 3")}
 """,
   body=f"""
-<p>A snake robot coordinates many joints at once, so it can reach places other machines cannot and conform to irregular terrain. The challenge is coordinating all of them without heavy computation.</p>
+<p>With this many joints moving at once, the hard part is coordinating them without heavy computation.</p>
 {row(fig("84da68_e3c936de1b1a46ceb67595fe49cd0916~mv2.png", alt="Snake robots project, image 2 of 3"), fig("84da68_3757d950eb33495fa760ec4e52ce2fe4~mv2.png", alt="Snake robots project, image 3 of 3"))}
 <p>Lab research page: <a href="https://biorobotics.ri.cmu.edu/research/BiologicallyInspiredRobots.php" target="_blank" rel="noopener">CMU Biorobotics Lab, biologically inspired robots</a>.</p>
 """),
