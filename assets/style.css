@@ -143,7 +143,7 @@ h3{font-size:1.3rem}
 .plate-thumb::after{content:attr(data-cap);display:block;padding:5px 8px;border-top:1px solid var(--ink);background:var(--bg);font:500 .75rem var(--mono);letter-spacing:.04em;color:var(--fg)}
 .plate-thumb .paper{fill:var(--card)}.plate-thumb .thick{stroke-width:3}.plate-thumb .acc{stroke:var(--a1)}.plate-thumb .fill{fill:var(--fg)}.plate-thumb .dash{stroke-dasharray:4 4;stroke-width:1.5}
 .header-tools{margin-left:6px;padding-left:10px;border-left:1px solid var(--line)}
-.tags .here{display:block;margin:0 0 8px;padding:3px 8px;font:700 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--fg);border:2px solid var(--fg);box-shadow:3px 3px 0 var(--a1);transform:rotate(1deg);width:max-content;max-width:100%}
+.tags .here{display:block;margin:0 0 8px;padding:0 0 2px;font:700 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);border-bottom:3px solid var(--a1);width:max-content;max-width:100%}
 .facts div.stamped dd{cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .filter:active{transform:translate(2px,2px)}
 @media (max-width:480px){.filters{gap:6px}.filter{flex:1 1 auto;min-width:44px;padding:0 6px;font-size:.85rem}}

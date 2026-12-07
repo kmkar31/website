@@ -3633,3 +3633,21 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files); tools/check.py rc=0, 319 lines, no fail/error lines (about 9 min). Viewed Snake phone light (new paragraph reads cleanly, pager fine). Other screenshots not re-viewed. No web sources fetched.
 Owner questions: unchanged (media and resume.pdf, email yes/no, 3-4 specific sentences each for snake, ARGUS, Raftar, current status).
 Next attack: owner blockers; thin pages.
+
+## 2026-12-07: cycle 276 response (designer)
+Fixed:
+- 1 Snake sentence with no antecedent: now "The hard part is coordinating a snake robot's many joints without heavy computation." (Not the critic's exact wording, which would have repeated Home row 04 word for word.)
+- 4 Raftar JSON-LD: "contributor" instead of "author". Other projects unchanged until the owner says whether they were team work.
+- 5 Aerobraking summary: three shorter sentences, checked against the Method text (NN model trained on the physics simulator's results; agent's inputs replayed on that simulator). "Physics simulator", not "full simulator", to match the page.
+- 6 Snake document title: "Gait-based control of snake robots". H1 unchanged.
+- 7 Submarine row: now carries the SpongeBob Movie naming fact from its page, in two sentences.
+- 10 Pages with no lead picture (Tricycle) load their first figure eagerly.
+- 11 "Start here" is now underlined text, so Resume is the only button-like object.
+Declined:
+- 2 Role on ARGUS, Hasselhoff, Tethered, Tricycle: owner facts; not guessed.
+- 3 Thin pages, Wix media and resume, email: owner files, facts and decision.
+- 8 Alt text: needs a line per photo from the owner. 9 Equations as images: needs the source equations; transcribing unseen images would be invention.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed Home (phone and desktop light and dark, tablet light), Projects (phone light, tablet dark), Snake phone light, Aerobraking tablet light. Other screenshots not viewed. No web sources fetched.
+Owner questions: what was your part (and team size) on ARGUS, Hasselhoff, Tethered and Tricycle; media, resume.pdf and equation sources; email yes/no; 3-4 specific sentences each for snake, ARGUS, Raftar.
+Next attack: owner blockers; thin pages and missing roles.

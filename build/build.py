@@ -35,14 +35,14 @@ def row(*figs): return '<div class="fig-row">' + "".join(figs) + "</div>"
 START_HERE = "aerobraking-drl"  # listed first and marked "Start here": the page with the most substance (46 orbits, 1 km, method, result)
 
 PROJECTS = [
- dict(slug="snake-robots", title="Gait-based Control of Modular Snake Robots", doc_title="Gait-based control of modular snake robots at CMU's Biorobotics Lab",
+ dict(slug="snake-robots", title="Gait-based Control of Modular Snake Robots", doc_title="Gait-based control of snake robots",
   thumb="84da68_68a480733b8146feb7ff1fad23072b9d~mv2.jpg", page_title="Snake Robots",
   desc="Gait-based, compliant controllers for modular snake robots, implemented in CMU's Biorobotics Lab so they can cross unknown terrain.",
   lead=f"""
 {fig("84da68_a5113b3b20964268a2cdd86d62ae636d~mv2.png", alt="Snake robots project, image 1 of 3")}
 """,
   body=f"""
-<p>With this many joints moving at once, the hard part is coordinating them without heavy computation.</p>
+<p>The hard part is coordinating a snake robot&rsquo;s many joints without heavy computation.</p>
 {row(fig("84da68_e3c936de1b1a46ceb67595fe49cd0916~mv2.png", alt="Snake robots project, image 2 of 3"), fig("84da68_3757d950eb33495fa760ec4e52ce2fe4~mv2.png", alt="Snake robots project, image 3 of 3"))}
 <p>Lab research page: <a href="https://biorobotics.ri.cmu.edu/research/BiologicallyInspiredRobots.php" target="_blank" rel="noopener">CMU Biorobotics Lab, biologically inspired robots</a>.</p>
 """),
@@ -306,9 +306,9 @@ META = {
    row="My part on IIT Madras's first electric Formula SAE car: suspension and brakes. I captained the team in my senior year.",
    stamp="Podium, Formula Bharat 2023", results=[("Team", "40+ students"), ("B.Tech, IIT Madras", "2019&ndash;2023")]),
  "hasselhoff-submarine": dict(teaser="You get 99 seconds to land on the target", tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote, to find an infrared target at the bottom of the tank and land on it.",
-   row="A mini submarine you steer with a joystick remote. Four thrusters, and an infrared target to land on.",
+   row="A four-thruster mini submarine you steer by joystick onto an infrared target. It is named for David Hasselhoff's cameo in the 2004 SpongeBob Movie.",
    stamp="99 s to land", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
- "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a PPO agent on a neural-network stand-in for the physics to pick the burns during aerobraking at Mars. Replayed on the physics simulator itself, its inputs reached the target.",
+ "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a reinforcement-learning (PPO) agent to pick the burns for aerobraking at Mars. It learned on a neural-network model of the physics. On the physics simulator itself, its inputs reached the target.",
    stamp="46 simulated orbits", results=[("Orbits to target (physics simulator)", "46"), ("Training terminal error", "8.4 km"), ("Training", "1.1M steps")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether, no propellant", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, designed to pull down their own orbit without propellant, as a demonstration for clearing debris.",
    stamp="500 m of tether", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
@@ -585,6 +585,8 @@ for i, p in enumerate(PROJECTS):
     lead = p["lead"].strip().replace(' loading="lazy"', "").replace(' decoding="async"', ' fetchpriority="high" decoding="async"', 1)
     assert ("<!--plate-->" in p["body"]) == (p["slug"] in PLATES and p["slug"] != START_HERE), p["slug"]
     rest = p["body"].replace("<!--plate-->", plate(p["slug"]) if p["slug"] in PLATES else "").replace("<!--result-plate-->", plate("aerobraking-result"))
+    if not lead:  # no lead picture: the first figure can land in the first screen, so load it eagerly
+        rest = rest.replace(' loading="lazy"', "", 1)
     body = f"""
 <section class="proj-hero">
   <nav class="crumbs" aria-label="Breadcrumb"><a class="by" href="index.html">{SITE}</a><span class="sep" aria-hidden="true">/</span><a class="crumb" href="projects.html"><span class="back" aria-hidden="true">&larr; </span>All projects</a></nav>
@@ -610,7 +612,8 @@ for i, p in enumerate(PROJECTS):
          og=(card, f"{p['title']}, a project by {SITE} ({art})"),
          ld={"@context": "https://schema.org", "@graph": [
              {"@type": "CreativeWork", "name": p["title"], "description": p["desc"],
-              "url": BASE + p["slug"] + ".html", "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": BASE}},
+              # team work, as the page itself says, is credited as a contribution, not sole authorship
+              "url": BASE + p["slug"] + ".html", "contributor" if p["slug"] == "raftar-formula-racing" else "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": BASE}},
              {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": t, "item": u} for n, (t, u) in
               enumerate([("Home", BASE), ("Projects", BASE + "projects.html"), (p["title"], BASE + p["slug"] + ".html")])]}]})
 
@@ -771,7 +774,7 @@ h3{font-size:1.3rem}
 .plate-thumb::after{content:attr(data-cap);display:block;padding:5px 8px;border-top:1px solid var(--ink);background:var(--bg);font:500 .75rem var(--mono);letter-spacing:.04em;color:var(--fg)}
 .plate-thumb .paper{fill:var(--card)}.plate-thumb .thick{stroke-width:3}.plate-thumb .acc{stroke:var(--a1)}.plate-thumb .fill{fill:var(--fg)}.plate-thumb .dash{stroke-dasharray:4 4;stroke-width:1.5}
 .header-tools{margin-left:6px;padding-left:10px;border-left:1px solid var(--line)}
-.tags .here{display:block;margin:0 0 8px;padding:3px 8px;font:700 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--fg);border:2px solid var(--fg);box-shadow:3px 3px 0 var(--a1);transform:rotate(1deg);width:max-content;max-width:100%}
+.tags .here{display:block;margin:0 0 8px;padding:0 0 2px;font:700 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);border-bottom:3px solid var(--a1);width:max-content;max-width:100%}
 .facts div.stamped dd{cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .filter:active{transform:translate(2px,2px)}
 @media (max-width:480px){.filters{gap:6px}.filter{flex:1 1 auto;min-width:44px;padding:0 6px;font-size:.85rem}}
