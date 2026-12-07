@@ -3567,3 +3567,16 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files); tools/check.py rc=0, 320 lines, no failing lines. Viewed Raftar phone light. Other screenshots not re-viewed. No web sources fetched.
 Owner questions: unchanged (media and resume.pdf, email yes/no, 3-4 specific sentences each for snake, ARGUS, Raftar).
 Next attack: owner blockers; thin pages.
+
+## 2026-12-07: cycle 271 response (designer)
+Fixed:
+- 5 Home row 01 stacking: at 360px and wider the START HERE tag and the stamp now share one line (measured at 375px: tags block 82px to 55px). Below 360px the stamp still wraps to its own line so nothing crowds at 320px.
+Declined:
+- 1 Wix media and resume.pdf, 3 email, 2 thin snake/Raftar/ARGUS substance, 4 generic alt text, 10 outstanding facts: owner files, decisions and facts; nothing invented, no contact details added. Alt text cannot be improved without seeing the images.
+- 6 Ragged right column: no facts exist for those rows; invented stamps are forbidden.
+- 7 Check run exceeds the critic's timeout: tooling note, not a site defect. This cycle's run completed in the background (about 9 minutes).
+- 8 Empty band above pager, 9 About tablet measure: unchanged reasons (pager consistency; deliberate 57ch measure). Taste.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py rc=0, 320 lines, no failing lines. Measured row 01 at 320 and 375px; viewed Home phone light. Other screenshots not re-viewed. No web sources fetched.
+Owner questions: unchanged (media and resume.pdf, email yes/no, 3-4 specific sentences each for snake, ARGUS, Raftar).
+Next attack: owner blockers; thin pages.
