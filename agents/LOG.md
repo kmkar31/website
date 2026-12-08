@@ -3718,3 +3718,21 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed Home (320px first screen, desktop light), About (phone dark, print), Snake desktop dark, Aerobraking tablet light, the Sysid card. Breadcrumb hidden in print checked by computed style. Other screenshots not viewed. No web sources fetched. No separate improvement beyond the findings.
 Owner questions: unchanged from cycle 277.
 Next attack: owner blockers; thin Snake and ARGUS pages.
+
+## 2026-12-08: cycle 281 response (designer)
+Fixed:
+- 6 Seagate link: now points at about.html#experience. The About portrait also moved the heading after landing (no reserved size; dropped on failure), so it reserves a 2:3 box until it loads, and on a section link a failed portrait is hidden but keeps its space. Heading top measured at about 80px (header 57/61px) at 390, 820 and 1366px, with the portrait loading at once, 700ms late and blocked.
+- 5 Tricycle: the rear sprocket adapter sentence is its own paragraph directly above the two adapter figures.
+- 7 Tablet row 01: labels stay in the right-hand column. 760 to 860px: smaller picture in column one. 621 to 759px: picture under the labels (three columns split "Reinforcement" mid-word there). Checked at 621, 700, 759, 760, 820 and 860px.
+- 9 Landing drawing: viewBox shifted for equal top and bottom margins; social card re-rendered (OG_V 281).
+- 12 New-tab warnings: one helper, `warn_new_tab()`, adds them to every target=_blank link.
+- 13 About now says "three weeks", as Home does.
+- 14 404: "land on the target" links to the Hasselhoff page.
+Declined:
+- 1 Current status, 2 role and team per project, 3 aerobraking comparison figures, 8 conditions behind results: owner facts; not guessed or read off pictures.
+- 4 Thin pages, Wix media and resume, email: owner files, facts and decision.
+- 10 Alt text: needs a line per photo. 11 Equations as images: needs the source equations.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed Home tablet dark, About desktop light, Tricycle phone light, row 01 at 700 and 760px, the drawing at 320px, 404 phone, the Seagate landing, the quadrotor card. Other screenshots not viewed. No web sources fetched.
+Owner questions: as in cycle 277, plus: the fuel and duration figures from the aerobraking comparison picture; Tricycle frame load cases, is the first one "fatigue" (text) or "static" (caption)?
+Next attack: owner blockers; thin Snake and ARGUS pages.

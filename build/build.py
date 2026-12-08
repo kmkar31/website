@@ -232,9 +232,10 @@ PROJECTS = [
 <p>Knee range of motion depends on the horizontal position of the seat as well as its height, so the seat adjusts both ways to fit a wide range of users.</p>
 <p>With only one leg pedaling, a flywheel built into the mechanism releases stored energy during the latter half of the pedaling cycle.</p>
 <h2>Strength checks</h2>
-<p>ANSYS FEA simulations put all components through fatigue, 3g bump and 2g torsional loading. The parts were then assembled in Autodesk Inventor, and production and assembly drawings were prepared. The rear sprocket adapter does three jobs: it acts as a rear brake rotor, transmits power from the rear sprocket to the driveshafts, and works as a flywheel.</p>
+<p>ANSYS FEA simulations put all components through fatigue, 3g bump and 2g torsional loading. The parts were then assembled in Autodesk Inventor, and production and assembly drawings were prepared.</p>
 {row(fig("84da68_f4c07fc4120945f79eb0202dc25ff55f~mv2.jpg", alt="FEA deformation of the frame, first of three load cases"), fig("84da68_56c3a8aea23f456bb6afb1afa16f520a~mv2.jpg", alt="FEA deformation of the frame, second of three load cases"), fig("84da68_63b44453b60d4b4284c1febb4993a751~mv2.jpg", alt="FEA deformation of the frame, third of three load cases"))}
 <p class="cap">Frame deformation in static, 3g bump and 2g torsional loading.</p>
+<p>The rear sprocket adapter does three jobs: it acts as a rear brake rotor, transmits power from the rear sprocket to the driveshafts, and works as a flywheel.</p>
 {row(fig("84da68_fe921c32beae496d840313b6092b718f~mv2.jpg", alt="FEA of the rear sprocket adapter: deformation"), fig("84da68_e3bc0775e7db4eab8ceca22bc1747f54~mv2.jpg", alt="FEA of the rear sprocket adapter: stress"))}
 <p class="cap">Deformation and stress on the rear sprocket adapter.</p>
 """),
@@ -283,7 +284,8 @@ def _result_orbits():
 PLATES["aerobraking-result"] = (_result_orbits(),
   "Not to scale, except that the two apoapsis distances from the planet\u2019s centre are in proportion.",
   "Two ellipses around Mars sharing a low point in its atmosphere: the starting orbit, apoapsis 10038 km, and the smaller target orbit, apoapsis 4906 km")
-VIEWBOX = {"aerobraking-result": "0 -28 480 228"}  # others are 480 by 200
+VIEWBOX = {"aerobraking-result": "0 -28 480 228",
+           "quadrotor-landing": "0 -12 480 200"}  # equal margins above the label and below the circle; others are 480 by 200
 def feature_thumb(p):
     """Home's first row: the project's real lead image; the line drawing takes over if it cannot load."""
     src = re.search(r'<a class="zoom" href="([^"]+)"', p["lead"]).group(1)[len(M):]
@@ -339,7 +341,7 @@ def soft(title):
 def chips(tags): return "".join(f'<span class="chip">{t}</span>' for t in tags)
 
 BASE = "https://kmkar31.github.io/website/"
-OG_V = 280
+OG_V = 281
 OG = (BASE + f"assets/og.png?v={OG_V}", "Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.")
 PAGES = []
 # pages whose line drawing appears only on the social card (tools/make_og.py holds it)
@@ -362,7 +364,7 @@ DATES = {}
 def fingerprint(doc):
     """What a search engine would call the page: main content and JSON-LD, ignoring cache-busting queries."""
     parts = re.findall(r'<script type="application/ld\+json">.*?</script>|<main id="main">.*?</main>', doc, re.S)
-    return re.sub(r'\?v=\d+|, "dateModified": "[^"]*"', "", "".join(parts))
+    return re.sub(r'\?v=\d+|, "dateModified": "[^"]*"|<span class="sr-only"> \(opens in a new tab\)</span>', "", "".join(parts))
 def lastmod(n):
     return f"<lastmod>{DATES[n]}</lastmod>"
 
@@ -373,6 +375,19 @@ def bind_units(markup):
     parts[::2] = [re.sub(r"(\d%?M?)\s+(?=(?:" + UNITS + r")(?![\w/]))", "\\1\u00a0", t) for t in parts[::2]]
     parts[::2] = [re.sub(r"(?<!\d)((?:19|20)\d\d&ndash;(?:19|20)\d\d)(?!\d)", r'<span class="nw">\1</span>', t) for t in parts[::2]]
     return "".join(parts)
+
+NEW_TAB = " (opens in a new tab)"
+NEW_TAB_SR = f'<span class="sr-only">{NEW_TAB}</span>'
+def warn_new_tab(markup):
+    """Every link that opens a new tab says so to screen readers: in its aria-label if it has one, else in hidden text."""
+    def fix(m):
+        tag, inner = m.group(1), m.group(2)
+        if 'target="_blank"' not in tag or NEW_TAB in tag + inner:
+            return m.group(0)
+        if ' aria-label="' in tag:
+            return re.sub(r'( aria-label="[^"]*)', lambda a: a.group(1) + NEW_TAB, tag) + inner + "</a>"
+        return tag + inner + NEW_TAB_SR + "</a>"
+    return re.sub(r"(<a\b[^>]*>)(.*?)</a>", fix, markup, flags=re.S)
 
 def page(fname, title, desc, body, active, ld=None, og=OG):
     PAGES.append(fname)
@@ -439,6 +454,7 @@ def page(fname, title, desc, body, active, ld=None, og=OG):
 </body>
 </html>
 """
+    full = warn_new_tab(full)
     path = os.path.join(OUT, fname)
     same = fingerprint(_read(path)) == fingerprint(full)
     DATES[fname] = (same and OLD_DATES.get(_loc(fname))) or datetime.date.today().isoformat()
@@ -473,7 +489,7 @@ home = f"""
 </div>
 <div class="intro-text">
   <p class="lede">I work on control of robots and spacecraft. My research at CMU, in Prof. Howie Choset&rsquo;s Biorobotics Lab, was on compliant control of <a href="snake-robots.html">snake robots</a>. Before CMU I <a href="raftar-formula-racing.html">captained the Formula SAE team at IIT Madras</a>, which finished on the podium at Formula Bharat 2023.</p>
-  <p class="lede">As an <a href="about.html#seagate">intern at Seagate</a> I built a simulation tool that cut controller design iteration on a batch of 30 drives from <span class="hl"><span class="strike">three weeks</span> to 15 minutes</span>. Earlier: a CubeSat pin-puller at York University (2022) and a three-wheeler axle check at Tube Investments (2021).</p>
+  <p class="lede">As an <a href="about.html#experience">intern at Seagate</a> I built a simulation tool that cut controller design iteration on a batch of 30 drives from <span class="hl"><span class="strike">three weeks</span> to 15 minutes</span>. Earlier: a CubeSat pin-puller at York University (2022) and a three-wheeler axle check at Tube Investments (2021).</p>
   <div class="actions">
     <a class="btn" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
     <a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
@@ -520,7 +536,7 @@ about = f"""
     {tl("May &ndash; Aug 2024", "Advanced Control Engineer Intern", "Seagate Technology &middot; Shakopee, MN",
         bullets=["Built a tool that simulates HDD head tiering tests, so track-follow controllers can be tuned without the factory in the loop.",
                  "Designed a server-client architecture over JSON-formatted TCP/IP so the tool is accessible globally.",
-                 "Cut controller design iteration time on a batch of 30 drives from <strong><span class='strike'>3 weeks</span> to 15 minutes</strong>."], id_="seagate")}
+                 "Cut controller design iteration time on a batch of 30 drives from <strong><span class='strike'>three weeks</span> to 15 minutes</strong>."], id_="seagate")}
     {tl("May &ndash; Aug 2022", "MITACS Globalink Research Intern", "York University &middot; Toronto, Canada",
         bullets=["Implemented a pin-puller mechanism to reliably provide the impulse that deploys a 3U CubeSat in LEO.",
                  "Found the CubeSat&rsquo;s power limits by computing the solar energy incident on it in orbit.",
@@ -627,7 +643,7 @@ for i, p in enumerate(PROJECTS):
               enumerate([("Home", BASE), ("Projects", BASE + "projects.html"), (p["title"], BASE + p["slug"] + ".html")])]}]})
 
 page("404.html", "Page not found | Karthik Karumanchi", "This page does not exist. Go back home or see the projects.",
-     '<section class="page-head"><h1>That page doesn&rsquo;t exist.</h1><p class="lede" style="margin-top:16px">This page failed to land on the target.</p><p class="actions"><a class="btn" href="index.html">Back home</a> <a class="textlink" href="projects.html">See the projects</a></p></section>', "")
+     '<section class="page-head"><h1>That page doesn&rsquo;t exist.</h1><p class="lede" style="margin-top:16px">This page failed to <a href="hasselhoff-submarine.html">land on the target</a>.</p><p class="actions"><a class="btn" href="index.html">Back home</a> <a class="textlink" href="projects.html">See the projects</a></p></section>', "")
 
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE if n == 'index.html' else BASE + n}</loc>{lastmod(n)}</url>\n" for n in PAGES if n != "404.html") + "</urlset>\n")
@@ -819,7 +835,7 @@ h3{font-size:1.3rem}
 .about-top.no-portrait .toc{display:block}
 .toc dt a{display:flex;align-items:center;min-height:44px;color:var(--fg);text-decoration:none;font-size:.9rem}
 .toc dt a:hover{color:var(--a1);text-decoration:underline}
-.about-top .portrait{width:100%;max-width:280px;margin-top:.4em;border:1px solid var(--ink)}
+.about-top .portrait{width:100%;height:auto;aspect-ratio:auto 2/3;max-width:280px;margin-top:.4em;border:1px solid var(--ink)}
 .skill-cols{max-width:760px;margin-top:6px;border-top:3px solid var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
 .skill-cols .skill-group{margin-top:1em}
 .stamp{display:inline-block;margin:0 0 6px;padding:2px 6px;border:2px solid var(--a1);color:var(--a1);font:700 .75rem var(--mono);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-1.5deg)}
@@ -990,15 +1006,17 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .home>.section{grid-row:4}
   .home>.ledger dl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 20px}
 }
+/* tablet: row 01 keeps its labels in the same right-hand column as the other rows; its picture gives up the room */
 @media (min-width:621px) and (max-width:860px){
-  .row.plate-row{grid-template-columns:220px minmax(0,1fr)}
-  .row.plate-row .thumb{grid-row:span 2}
-  .row.plate-row .tags{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-  /* number and "Start here" on one line, stamp and subjects on the next */
-  .row.plate-row .tags .here,.row.plate-row .tags .stamp{margin:0}
-  .row.plate-row .tags .no{margin:0}
-  .row.plate-row .tags::after{content:"";flex-basis:100%;order:1;margin-top:-6px}
-  .row.plate-row .tags .stamp,.row.plate-row .tags .kinds{order:2}
+  .row.plate-row{grid-template-columns:minmax(0,20vw) minmax(0,1fr) 240px}
+  .row .thumb.plate-thumb{width:100%}
+}
+/* narrower still, three columns would break the long title mid-word: the picture moves under the labels */
+@media (min-width:621px) and (max-width:759px){
+  .row.plate-row{grid-template-columns:minmax(0,1fr) 240px;grid-template-rows:auto 1fr}
+  .row.plate-row .txt{grid-area:1/1/3/2}
+  .row.plate-row .tags{grid-area:1/2}
+  .row.plate-row .thumb{grid-area:2/2}
 }
 /* narrow tablets: tighten the masthead so the icon buttons keep their 44px */
 @media (min-width:621px) and (max-width:760px){
@@ -1169,7 +1187,11 @@ js = r"""
     if(f&&f.querySelector('figcaption a')){f.classList.add('lost-img');return;}
     if(f){f.classList.add('broken-fig');var q=f.previousElementSibling;if(q&&q.tagName==='P'&&/:\s*$/.test(q.textContent)){q.hidden=true;}var r=f.parentNode;if(r&&r.classList.contains('fig-row')&&!r.querySelector('figure:not(.broken-fig)')){r.style.display='none';}var g=(r&&r.classList.contains('fig-row'))?r:f;if(!g.style||g.style.display==='none'||g.classList.contains('broken-fig')){var c=g.nextElementSibling;if(c&&c.classList.contains('cap')){c.hidden=true;}}}}
   d.querySelectorAll('.about-top .portrait').forEach(function(i){
-    function nop(){i.parentNode.classList.add('no-portrait');}
+    function nop(){
+      // arriving by a link to a section: keep the picture's space, so the heading does not move under the header
+      if(location.hash){i.style.visibility='hidden';return;}
+      i.parentNode.classList.add('no-portrait');
+    }
     watch(i,nop);
   });
   d.querySelectorAll('.row .thumb img').forEach(function(i){

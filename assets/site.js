@@ -59,7 +59,11 @@
     if(f&&f.querySelector('figcaption a')){f.classList.add('lost-img');return;}
     if(f){f.classList.add('broken-fig');var q=f.previousElementSibling;if(q&&q.tagName==='P'&&/:\s*$/.test(q.textContent)){q.hidden=true;}var r=f.parentNode;if(r&&r.classList.contains('fig-row')&&!r.querySelector('figure:not(.broken-fig)')){r.style.display='none';}var g=(r&&r.classList.contains('fig-row'))?r:f;if(!g.style||g.style.display==='none'||g.classList.contains('broken-fig')){var c=g.nextElementSibling;if(c&&c.classList.contains('cap')){c.hidden=true;}}}}
   d.querySelectorAll('.about-top .portrait').forEach(function(i){
-    function nop(){i.parentNode.classList.add('no-portrait');}
+    function nop(){
+      // arriving by a link to a section: keep the picture's space, so the heading does not move under the header
+      if(location.hash){i.style.visibility='hidden';return;}
+      i.parentNode.classList.add('no-portrait');
+    }
     watch(i,nop);
   });
   d.querySelectorAll('.row .thumb img').forEach(function(i){
