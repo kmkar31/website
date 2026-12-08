@@ -309,13 +309,14 @@ META = {
    row="A four-thruster mini submarine you steer by joystick onto an infrared target. It is named for David Hasselhoff's cameo in the 2004 SpongeBob Movie.",
    stamp="99 s to land", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
  "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a reinforcement-learning (PPO) agent to pick the burns for aerobraking at Mars. It learned on a neural-network model of the physics. On the physics simulator itself, its inputs reached the target.",
-   stamp="46 simulated orbits", results=[("Orbits to target (physics simulator)", "46"), ("Training terminal error", "8.4 km"), ("Training", "1.1M steps")]),
+   stamp="46 simulated orbits", results=[("Orbits to target (physics simulator)", "46"), ("Error at episode end, in training", "8.4 km"), ("Training", "1.1M steps")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether, no propellant", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, designed to pull down their own orbit without propellant, as a demonstration for clearing debris.",
    stamp="500 m of tether", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
  "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Controls", "Robotics"], tldr="A physics-based quadrotor model with four unknown coefficients, which I fitted from hover and sinusoidal-rotation tests.",
-   results=[("Unknowns", "4 coefficients"), ("Tests", "Hover and sinusoidal rotation")]),
+   row="I fitted a physics-based quadrotor model from hover and sinusoidal-rotation tests.",
+   stamp="4 fitted coefficients", results=[]),
  "assistive-tricycle": dict(teaser="For riders with one working leg", tags=["Build"], tldr="A tricycle for riders with one working leg. The pedals follow an elliptical four-bar path so the knee stays within its range of motion.",
-   results=[("Target speed", "12 km/h"), ("Sprocket ratio", "2"), ("Checked with", "ANSYS FEA")]),
+   stamp="12 km/h target", results=[("Target speed", "12 km/h"), ("Sprocket ratio", "2"), ("Checked with", "ANSYS FEA")]),
 }
 FILTERS = ["Robotics", "Controls", "Space", "Build"]
 
@@ -477,7 +478,7 @@ home = f"""
 </section>
 <!-- after the list in source so phones reach the projects first; the grid sets it beside the intro on wide screens -->
 <aside class="ledger" aria-label="Quick facts"><p class="ledger-h">For the record</p>
-<dl>{f'<div><dt>Status</dt><dd>{STATUS}</dd></div>' if STATUS else ''}<div><dt>Internships</dt><dd>Seagate, York University, Tube Investments</dd></div><div><dt>At York, 2022</dt><dd>Pin-puller for a 3U CubeSat</dd></div><div><dt>Toolbox</dt><dd>MPC, PPO, system ID, STM32, ANSYS</dd></div></dl></aside>
+<dl>{f'<div><dt>Status</dt><dd>{STATUS}</dd></div>' if STATUS else ''}<div><dt>GPA</dt><dd>4.0 / 4.0 at CMU, 9.3 / 10 at IIT Madras</dd></div><div><dt>At York, 2022</dt><dd>Pin-puller for a 3U CubeSat</dd></div><div><dt>Toolbox</dt><dd>MPC, PPO, system ID, STM32, ANSYS</dd></div></dl></aside>
 </div>
 """
 page("index.html", "Karthik Karumanchi | Control of Robots and Spacecraft",

@@ -3651,3 +3651,20 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed Home (phone and desktop light and dark, tablet light), Projects (phone light, tablet dark), Snake phone light, Aerobraking tablet light. Other screenshots not viewed. No web sources fetched.
 Owner questions: what was your part (and team size) on ARGUS, Hasselhoff, Tethered and Tricycle; media, resume.pdf and equation sources; email yes/no; 3-4 specific sentences each for snake, ARGUS, Raftar.
 Next attack: owner blockers; thin pages and missing roles.
+
+## 2026-12-08: cycle 277 response (designer)
+Fixed:
+- 4 Home listed internships twice: the ledger row is now "GPA: 4.0 / 4.0 at CMU, 9.3 / 10 at IIT Madras" (both grades already on About).
+- 6 Sysid said the same thing three times: facts strip removed (`results=[]`). Summary and "The tests" ledger unchanged; the social card reads the summary, so it is unaffected.
+- 7 Stamps: row 07 "4 fitted coefficients", row 08 "12 km/h target". Row 07 has its own sentence without the count. Rows 04 and 09 stay bare. This replaces the earlier "no facts for rows 07 and 08" decline.
+- 10 Aerobraking label: "Error at episode end, in training".
+Declined:
+- 1 Current status: owner fact; the STATUS slot stays empty rather than guessed.
+- 2 Role and team on project pages: owner facts.
+- 3 Thin pages, Wix media and resume, email: owner files, facts and decision.
+- 5 Landing trial count, aerobraking baseline, tether simulation or hardware: owner facts; nothing invented.
+- 8 Alt text: needs a line per photo. 9 Equations as images: needs the source equations.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed Home (phone light, tablet light, desktop light and dark), Projects phone dark, Sysid and Aerobraking phone light. Other screenshots not viewed. No web sources fetched. No extra change beyond the findings.
+Owner questions: what are you doing now and what are you looking for (one line); your part and team size on each project; number of landings, the baseline for 46 orbits, and whether the tether damping was simulated; media, resume.pdf and equation sources; email yes/no.
+Next attack: owner blockers; the GPA ledger value wraps mid-phrase in the narrow desktop column.
