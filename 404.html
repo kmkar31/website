@@ -12,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karthik Karumanchi">
 <meta property="og:url" content="https://kmkar31.github.io/website/404.html">
-<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png?v=279">
+<meta property="og:image" content="https://kmkar31.github.io/website/assets/og.png?v=280">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Page not found | Karthik Karumanchi">
 <meta name="twitter:description" content="This page does not exist. Go back home or see the projects.">
-<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png?v=279">
+<meta name="twitter:image" content="https://kmkar31.github.io/website/assets/og.png?v=280">
 <link rel="canonical" href="https://kmkar31.github.io/website/404.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%232b2118' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232b2118' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
@@ -108,6 +108,7 @@ h3{font-size:1.3rem}
 .intro-text{grid-column:1;grid-row:2;padding-bottom:8px}
 .home>.ledger{grid-column:2;grid-row:2}
 .home>.section{grid-column:1/-1;grid-row:3;width:100%;padding-left:0;padding-right:0}
+.nw{white-space:nowrap}
 .subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:0 0 26px}
 .lede{font-size:1.2rem;max-width:34em;margin:0 0 1em}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
@@ -467,9 +468,10 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light;--bg:#fff;--bg2:#fff;--fg:#1a140e;--muted:#3d342a;--ink:#2b2118;--line:#b9ab8a;--card:#fff;--a1:#7d2d19;--grid:#fff}
   body{background:#fff;min-height:0;display:block}
   .site-header{position:static}
-  .site-header nav,.header-tools,.filters,.actions .btn,.pager,.toc,.skip,.hold-hint,.gif-toggle,.lightbox{display:none!important}
+  .site-header nav,.header-tools,.filters,.actions .btn,.pager,.toc,.skip,.hold-hint,.gif-toggle,.lightbox,.crumbs,.about .contact,.footer-links a:not(.addr){display:none!important}
   .site-footer{background:#fff;color:var(--fg);margin-top:16px;padding:12px 0}
   .footer-links a{color:var(--a1)}
+  .footer-links a.addr::after{content:": " attr(href);white-space:pre-wrap;overflow-wrap:anywhere}
   .copyright{color:var(--muted)}
   h2,h3{break-after:avoid}
   figure,.tl-item{break-inside:avoid}
@@ -505,8 +507,8 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   <div class="footer-inner">
     <p>To get in touch, message me on LinkedIn.</p>
     <div class="footer-links">
-      <a href="https://linkedin.com/in/kmkar31" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/kmkar31" target="_blank" rel="noopener">GitHub</a>
+      <a class="addr" href="https://linkedin.com/in/kmkar31" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="addr" href="https://github.com/kmkar31" target="_blank" rel="noopener">GitHub</a>
       <a href="https://686e8b1f-e8dd-4e34-9c3c-5ccc4d7af65d.filesusr.com/ugd/84da68_6a1c4dc4a15a4d4389d6b6b6fa727665.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
     </div>
   </div>

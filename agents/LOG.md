@@ -3701,3 +3701,20 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean; tools/check.py rc=0, no failing lines. Viewed Home (phone light, desktop dark), Quadrotor phone light, Aerobraking (tablet dark, desktop facts strip, failed-equation links), three social cards. Other screenshots not viewed. No web sources fetched.
 Owner questions: unchanged from cycle 277.
 Next attack: owner blockers; the Sysid social card has an empty lower third now that it has no facts.
+
+## 2026-12-08: cycle 280 response (designer)
+Fixed:
+- 4 Year ranges: one closed style on Home, About, Snake and Raftar, wrapped unbreakable by `bind_units()`. The typeset pass in tools/check.py now fails a spaced or breakable year range. Month ranges stay spaced. Measured one line each at 320px (Home, Snake, Raftar) and 344px (About).
+- 5 Print: footer shows the LinkedIn and GitHub addresses; the Resume link, About's contact links and the breadcrumb are hidden on paper.
+- 6 Sysid social card: ruled strip with C_t (hover test) and C_roll, C_pitch, C_yaw (rotation test), as listed on the page. OG_V 280.
+- 7 Aerobraking "Training": three sentences, same figures, "+5" once.
+- 11 About now says "IIT Madras’s first electric Formula SAE car, the RFR23".
+Also: tools/make_og.py strips the new span from facts, so its degree-year filter still works.
+Declined:
+- 1 Current status, 2 role and team per project, 8 conditions behind headline results: owner facts; not guessed.
+- 3 Thin pages, Wix media and resume, email: owner files, facts and decision.
+- 9 Alt text: needs a line per photo. 10 Equations as images: needs the source equations.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed Home (320px first screen, desktop light), About (phone dark, print), Snake desktop dark, Aerobraking tablet light, the Sysid card. Breadcrumb hidden in print checked by computed style. Other screenshots not viewed. No web sources fetched. No separate improvement beyond the findings.
+Owner questions: unchanged from cycle 277.
+Next attack: owner blockers; thin Snake and ARGUS pages.

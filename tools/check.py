@@ -22,7 +22,7 @@ A blocked-image pass checks that explanations and source links outlive failed pi
 A theme pass compares system dark with toggled dark and checks the current-page and filter cues in forced colours; a pager pass
 checks its width on wide screens. An identity pass requires the owner's name on the first phone screen.
 A stamp pass clicks, taps, holds and keys the Hasselhoff stamp, with and without reduced motion.
-A typeset pass fails a figure that can wrap away from its unit, or a straight quote, in visible text.
+A typeset pass fails a figure that can wrap away from its unit, a year range that is spaced or can wrap, or a straight quote, in visible text.
 A synthetic animated GIF covers the Pause/Play control, with and without reduced motion.
 Another pass sets a 32px browser default font size and checks for overflow. Placeholders say nothing about photo quality or true aspect ratios.
 """
@@ -470,7 +470,7 @@ def stamp_pass(b):
         print(f"[stamp/{motion}] hasselhoff-submarine: " + ("OK" if not flags else " || ".join(flags))); ctx.close()
 
 def typeset_pass(b):
-    """Visible text keeps each figure with its unit (non-breaking space) and uses curly quotes."""
+    """Visible text keeps each figure with its unit (non-breaking space), sets year ranges closed and unbreakable, and uses curly quotes."""
     pg = b.new_page(java_script_enabled=True)
     pg.route("**/*", lambda route: route.continue_() if route.request.url.startswith("file:") else route.abort())
     for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
@@ -478,6 +478,7 @@ def typeset_pass(b):
         bad = pg.evaluate("""() => { const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
           for (let n; (n = w.nextNode());) { if (n.parentElement.closest('script,style,svg')) continue; const t = n.textContent;
             if (/[0-9]%?M?[ \\t\\n]+(m\\/s|km\\/h|km|cm|mm|mAh|m|s|gal|seconds|minutes|weeks?|orbits|steps|million|core|bit)(?![A-Za-z0-9_\\/])/.test(t)) out.push('loose unit: ' + t.trim().slice(0, 60));
+            if (/(19|20)[0-9]{2}\\s*–\\s*(19|20)[0-9]{2}/.test(t) && (/\\s–|–\\s/.test(t.match(/(19|20)[0-9]{2}\\s*–\\s*(19|20)[0-9]{2}/)[0]) || getComputedStyle(n.parentElement).whiteSpace !== 'nowrap')) out.push('loose year range: ' + t.trim().slice(0, 60));
             if (/['"]/.test(t)) out.push('straight quote: ' + t.trim().slice(0, 60)); }
           return out; }""")
         print(f"[typeset] {os.path.basename(f)[:-5]}: " + ("OK" if not bad else " || ".join(bad[:5])))

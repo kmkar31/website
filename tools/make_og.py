@@ -24,6 +24,9 @@ PLATE_CSS = """<style>.plate svg{display:block;width:100%;height:100%;fill:none;
 CARD_ONLY = {"argus-mission": '<svg viewBox="0 0 480 200"><path d="M-60 330A360 360 0 0 1 540 330" class="paper"/><path d="M20 114A470 470 0 0 1 460 114" class="dash"/><rect x="228" y="46" width="24" height="26" class="paper"/><path d="M234 72L190 172.5M246 72L290 172.5" class="dash"/><path d="M190 172.5A360 360 0 0 1 290 172.5" class="acc thick"/><text x="262" y="42">satellite</text><text x="12" y="50">low Earth orbit</text><text x="292" y="130">pictures</text><text x="240" y="193" text-anchor="middle">Earth</text></svg>'}
 NOTES = {"quadrotor-landing": "TOP VIEW OF THE TEST"}
 
+# a ruled strip for a card with neither drawing nor facts: symbols and tests as listed on the page
+STRIPS = {"quadrotor-sysid": [("t", "hover test"), ("roll", "rotation test"), ("pitch", "rotation test"), ("yaw", "rotation test")]}
+
 def project_card(title, summary, svg, slug, facts):
     size = 64 if len(title) > 34 else 80
     head = FRAME % "40px 80px" + f"""<div style="font:600 24px monospace;letter-spacing:.08em;color:#9c3a22">KARTHIK KARUMANCHI &middot; PROJECT</div>
@@ -31,6 +34,9 @@ def project_card(title, summary, svg, slug, facts):
     if not svg:
         # the page's own facts (not the degree years), stamped along the foot of the card
         stamps = "".join(f'<div style="border:4px double #9c3a22;color:#9c3a22;padding:10px 18px;max-width:600px"><div style="font:600 17px monospace;letter-spacing:.08em;text-transform:uppercase">{html.escape(k)}</div><div style="font-size:36px;line-height:1.2;margin-top:4px">{html.escape(v)}</div></div>' for k, v in facts if not v.startswith(("2019", "2023")))
+        if slug in STRIPS:
+            cells = "".join(f'<div style="flex:1;padding:14px 22px;{"border-left:3px solid #2b2118;" if n else ""}"><div style="font-size:64px;line-height:1.1">C<sub style="font-size:34px">{k}</sub></div><div style="font:600 18px monospace;letter-spacing:.05em;text-transform:uppercase;color:#5b4e40;margin-top:12px">{v}</div></div>' for n, (k, v) in enumerate(STRIPS[slug]))
+            stamps = f'<div style="flex:1;display:flex;border:3px solid #2b2118;background:#f7f1e3;box-shadow:8px 8px 0 #2b2118">{cells}</div>'
         return head + f'<div style="font-size:36px;line-height:1.4;margin-top:30px;max-width:960px;padding-right:80px;color:#5b4e40;border-top:3px solid #2b2118;padding-top:22px">{html.escape(summary)}</div><div style="position:absolute;left:80px;right:80px;bottom:48px;display:flex;gap:28px;align-items:stretch">{stamps}</div></body>'
     note = NOTES.get(slug, "DRAWING &middot; NOT TO SCALE")
     return PLATE_CSS + head + f"""<div class="plate" style="position:absolute;left:80px;right:80px;bottom:30px;height:312px;border:3px solid #2b2118;background:#f7f1e3;box-shadow:8px 8px 0 #2b2118;display:flex;flex-direction:column">
@@ -48,7 +54,7 @@ with sync_playwright() as p:
         title = html.unescape(re.search(r"<h1>(.*?)</h1>", src).group(1)).replace("­", "")
         summary = html.unescape(re.search(r'<p class="tldr">(.*?)</p>', src).group(1))
         m = re.search(r'<figure class="plate[^"]*">(<svg.*?</svg>)', src, re.S)
-        facts = [(html.unescape(k), html.unescape(v)) for k, v in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", "".join(re.findall(r'<dl class="facts">(.*?)</dl>', src, re.S)))]
+        facts = [(html.unescape(k), html.unescape(v)) for k, v in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", re.sub(r"</?span[^>]*>", "", "".join(re.findall(r'<dl class="facts">(.*?)</dl>', src, re.S))))]
         if len(facts) > 3: facts = [x for x in facts if x[0] != "Team"]  # four stamps squeeze each other
         shot(project_card(title, summary, m.group(1) if m else CARD_ONLY.get(slug, ""), slug, facts), f"og-{slug}.png")
     b.close()

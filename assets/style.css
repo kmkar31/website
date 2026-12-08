@@ -82,6 +82,7 @@ h3{font-size:1.3rem}
 .intro-text{grid-column:1;grid-row:2;padding-bottom:8px}
 .home>.ledger{grid-column:2;grid-row:2}
 .home>.section{grid-column:1/-1;grid-row:3;width:100%;padding-left:0;padding-right:0}
+.nw{white-space:nowrap}
 .subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:0 0 26px}
 .lede{font-size:1.2rem;max-width:34em;margin:0 0 1em}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
@@ -441,9 +442,10 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light;--bg:#fff;--bg2:#fff;--fg:#1a140e;--muted:#3d342a;--ink:#2b2118;--line:#b9ab8a;--card:#fff;--a1:#7d2d19;--grid:#fff}
   body{background:#fff;min-height:0;display:block}
   .site-header{position:static}
-  .site-header nav,.header-tools,.filters,.actions .btn,.pager,.toc,.skip,.hold-hint,.gif-toggle,.lightbox{display:none!important}
+  .site-header nav,.header-tools,.filters,.actions .btn,.pager,.toc,.skip,.hold-hint,.gif-toggle,.lightbox,.crumbs,.about .contact,.footer-links a:not(.addr){display:none!important}
   .site-footer{background:#fff;color:var(--fg);margin-top:16px;padding:12px 0}
   .footer-links a{color:var(--a1)}
+  .footer-links a.addr::after{content:": " attr(href);white-space:pre-wrap;overflow-wrap:anywhere}
   .copyright{color:var(--muted)}
   h2,h3{break-after:avoid}
   figure,.tl-item{break-inside:avoid}

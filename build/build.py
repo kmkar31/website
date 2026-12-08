@@ -159,7 +159,7 @@ PROJECTS = [
 <!--result-plate-->
 {fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "The PPO agent&rsquo;s inputs replayed on the physics-based simulator.", "PPO agent validation over physics-based simulator")}
 <h3>Training</h3>
-<p>After training the PPO agent over 1.1 million steps (where each step is an action applied at the apoapsis, a subsequent drag passage and finally a return to the new apoapsis) with a batch size of 512 steps, the trained agent returned an average episodic reward of +5 with a terminal error of 8.4 km. The return levels off around +5 after 200,000 steps.</p>
+<p>The PPO agent trained for 1.1 million steps, with a batch size of 512 steps. One step is an action at the apoapsis, a drag pass and the return to the new apoapsis. The average episodic return levels off around +5 after 200,000 steps, and the trained agent&rsquo;s terminal error was 8.4 km.</p>
 {row(fig("84da68_65c1b9f82d1540bc88334b9aa0353d12~mv2.png", alt="PPO agent episode length over training steps"), fig("84da68_2b92e643d56c4d3b9b831220e5c674b5~mv2.png", alt="PPO agent average episodic return over training steps"))}
 <p class="cap">Average episode length (number of propulsive maneuvers) and average episodic return over training steps.</p>
 {fig("84da68_2993bc0429fb432699aadf033f971d08~mv2.png", "Action-use space: the average number of times an action is used across a maneuver.", "PPO agent action selection frequency")}
@@ -339,7 +339,7 @@ def soft(title):
 def chips(tags): return "".join(f'<span class="chip">{t}</span>' for t in tags)
 
 BASE = "https://kmkar31.github.io/website/"
-OG_V = 279
+OG_V = 280
 OG = (BASE + f"assets/og.png?v={OG_V}", "Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.")
 PAGES = []
 # pages whose line drawing appears only on the social card (tools/make_og.py holds it)
@@ -366,11 +366,12 @@ def fingerprint(doc):
 def lastmod(n):
     return f"<lastmod>{DATES[n]}</lastmod>"
 
-# a figure and its unit never part at a line end; text only, so tags, attributes, scripts and drawings are left alone
+# a figure and its unit, or the two years of a range, never part at a line end; text only, so tags, attributes, scripts and drawings are left alone
 UNITS = r"m/s|km/h|km|cm|mm|mAh|m|s|gal|seconds|minutes|weeks?|orbits|steps|million|core|bit"
 def bind_units(markup):
     parts = re.split(r"(<(?:script|style|svg)\b.*?</(?:script|style|svg)>|<[^>]*>)", markup, flags=re.S)
     parts[::2] = [re.sub(r"(\d%?M?)\s+(?=(?:" + UNITS + r")(?![\w/]))", "\\1\u00a0", t) for t in parts[::2]]
+    parts[::2] = [re.sub(r"(?<!\d)((?:19|20)\d\d&ndash;(?:19|20)\d\d)(?!\d)", r'<span class="nw">\1</span>', t) for t in parts[::2]]
     return "".join(parts)
 
 def page(fname, title, desc, body, active, ld=None, og=OG):
@@ -426,8 +427,8 @@ def page(fname, title, desc, body, active, ld=None, og=OG):
   <div class="footer-inner">
     <p>To get in touch, message me on LinkedIn.</p>
     <div class="footer-links">
-      <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
+      <a class="addr" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="addr" href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
       <a href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)</a>
     </div>
   </div>
@@ -506,8 +507,8 @@ about = f"""
 <section class="section about">
   <div class="about-top">
     <div class="prose">
-      <p>I did my Master&rsquo;s in Mechanical Engineering at Carnegie Mellon University (2023 &ndash; 2025), with a focus on robotics and adaptive control. In the Biorobotics Lab, under <a href="https://www.ri.cmu.edu/ri-faculty/howie-choset/" target="_blank" rel="noopener">Prof. Howie Choset</a>, I implemented compliant, gait-based controllers on <a href="snake-robots.html">modular snake robots</a>, where the hard part is coordinating many joints without heavy computation.</p>
-      <p>I earned my Bachelor&rsquo;s in Mechanical Engineering at the Indian Institute of Technology Madras. There I contributed to Raftar Formula Racing, modeling, designing and manufacturing the suspension and brakes for our institution&rsquo;s first electric racecar, the RFR23. In my senior year, I captained the team to a <a href="raftar-formula-racing.html">podium finish</a> at Formula Bharat 2023.</p>
+      <p>I did my Master&rsquo;s in Mechanical Engineering at Carnegie Mellon University (2023&ndash;2025), with a focus on robotics and adaptive control. In the Biorobotics Lab, under <a href="https://www.ri.cmu.edu/ri-faculty/howie-choset/" target="_blank" rel="noopener">Prof. Howie Choset</a>, I implemented compliant, gait-based controllers on <a href="snake-robots.html">modular snake robots</a>, where the hard part is coordinating many joints without heavy computation.</p>
+      <p>I earned my Bachelor&rsquo;s in Mechanical Engineering at the Indian Institute of Technology Madras. There I contributed to Raftar Formula Racing, modeling, designing and manufacturing the suspension and brakes for IIT Madras&rsquo;s first electric Formula SAE car, the RFR23. In my senior year, I captained the team to a <a href="raftar-formula-racing.html">podium finish</a> at Formula Bharat 2023.</p>
       <p class="contact"><a class="textlink" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a> <a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
     </div>
     <img class="portrait" {srcs(PROFILE[len(M):], "fit", 840, 1260)} alt="Portrait of Karthik Karumanchi">
@@ -532,9 +533,9 @@ about = f"""
 
   <h2 id="education">Education</h2>
   <div class="timeline">
-    {tl("2023 &ndash; 2025", "MS Mechanical Engineering", "Carnegie Mellon University &middot; Pittsburgh, PA",
+    {tl("2023&ndash;2025", "MS Mechanical Engineering", "Carnegie Mellon University &middot; Pittsburgh, PA",
         lines=["<strong>Research:</strong> Compliant control of snake robots, Biorobotics Lab", "<strong>Courses:</strong> Advanced Control Systems Integration, Intro to Robot Learning", "<strong>GPA:</strong> 4.0 / 4.0"])}
-    {tl("2019 &ndash; 2023", "B.Tech Mechanical Engineering", "Indian Institute of Technology Madras &middot; Chennai, India",
+    {tl("2019&ndash;2023", "B.Tech Mechanical Engineering", "Indian Institute of Technology Madras &middot; Chennai, India",
         lines=["<strong>Courses:</strong> Optimal Control, Multibody Dynamics, System Identification", "<strong>Activities:</strong> Captain of Raftar Formula Racing, the Formula SAE team of IIT Madras", "<strong>GPA:</strong> 9.3 / 10"])}
   </div>
 
@@ -721,6 +722,7 @@ h3{font-size:1.3rem}
 .intro-text{grid-column:1;grid-row:2;padding-bottom:8px}
 .home>.ledger{grid-column:2;grid-row:2}
 .home>.section{grid-column:1/-1;grid-row:3;width:100%;padding-left:0;padding-right:0}
+.nw{white-space:nowrap}
 .subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:0 0 26px}
 .lede{font-size:1.2rem;max-width:34em;margin:0 0 1em}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
@@ -1080,9 +1082,10 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light;--bg:#fff;--bg2:#fff;--fg:#1a140e;--muted:#3d342a;--ink:#2b2118;--line:#b9ab8a;--card:#fff;--a1:#7d2d19;--grid:#fff}
   body{background:#fff;min-height:0;display:block}
   .site-header{position:static}
-  .site-header nav,.header-tools,.filters,.actions .btn,.pager,.toc,.skip,.hold-hint,.gif-toggle,.lightbox{display:none!important}
+  .site-header nav,.header-tools,.filters,.actions .btn,.pager,.toc,.skip,.hold-hint,.gif-toggle,.lightbox,.crumbs,.about .contact,.footer-links a:not(.addr){display:none!important}
   .site-footer{background:#fff;color:var(--fg);margin-top:16px;padding:12px 0}
   .footer-links a{color:var(--a1)}
+  .footer-links a.addr::after{content:": " attr(href);white-space:pre-wrap;overflow-wrap:anywhere}
   .copyright{color:var(--muted)}
   h2,h3{break-after:avoid}
   figure,.tl-item{break-inside:avoid}
