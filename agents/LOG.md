@@ -3668,3 +3668,19 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed Home (phone light, tablet light, desktop light and dark), Projects phone dark, Sysid and Aerobraking phone light. Other screenshots not viewed. No web sources fetched. No extra change beyond the findings.
 Owner questions: what are you doing now and what are you looking for (one line); your part and team size on each project; number of landings, the baseline for 46 orbits, and whether the tether damping was simulated; media, resume.pdf and equation sources; email yes/no.
 Next attack: owner blockers; the GPA ledger value wraps mid-phrase in the narrow desktop column.
+
+## 2026-12-08: cycle 278 response (designer)
+Fixed:
+- 4 York said twice on Home: the intro sentence now says what each earlier internship was ("Earlier: a CubeSat pin-puller at York University (2022) and a three-wheeler axle check at Tube Investments (2021).") and the York ledger row is gone. Shorter than the critic's wording, which pushed Resume off a 360x640 screen.
+- 5 GPA wrap: two explicit lines, "4.0 / 4.0, CMU" and "9.3 / 10, IIT Madras".
+- 7 Quadrotor fact: "Landing success, small pad" / "100% with the platform stable and under 0.25 m/s".
+- 8 Tricycle body opens "The tricycle has to:". 9 Raftar second sentence now starts "The team designs, builds, tests and races".
+Also: on phones 660px tall or less, less space above the name, under the degree line and above Resume. Resume bottom measured at 620px on 360x640 (631px before this cycle). On 320x568 it is still below the first screen (668px, was 679px).
+Declined:
+- 1 Current status, 2 role and team per project, 6 conditions behind headline results: owner facts; not guessed.
+- 3 Thin pages, Wix media and resume, email: owner files, facts and decision.
+- 10 Alt text: needs a line per photo. 11 Equations as images: needs the source equations.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed Home (phone light, tablet dark, desktop light and dark, 360x640 first screen; the two-item ledger fills the tablet strip), Quadrotor (320px, tablet light), Raftar phone dark, Tricycle phone light. Other screenshots not viewed. No web sources fetched.
+Owner questions: unchanged from cycle 277.
+Next attack: owner blockers; Resume below the first screen on 320x568.

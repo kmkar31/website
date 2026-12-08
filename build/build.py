@@ -84,7 +84,7 @@ PROJECTS = [
 {row(fig("84da68_6dc1a48fd9e240f18c13004eedbfb4b1~mv2.webp", alt="Raftar Formula Racing, image 1 of 2"), fig("84da68_601857af9385447db7042112e16c3e30~mv2.png", alt="Raftar Formula Racing, image 2 of 2"))}
 """,
   body=f"""
-<p>My part was modeling, designing and manufacturing the RFR23&rsquo;s suspension and brakes, and I captained the team in my senior year. The car came from Raftar Formula Racing, the FSAE team of IIT Madras, which designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
+<p>My part was modeling, designing and manufacturing the RFR23&rsquo;s suspension and brakes, and I captained the team in my senior year. The team designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
 <p>Read more on the <a href="https://www.raftariitm.com/" target="_blank" rel="noopener">Raftar Formula Racing website</a>.</p>
 """),
  dict(slug="hasselhoff-submarine", title="Hasselhoff Submarine", doc_title="Hasselhoff Submarine: joystick-controlled mini submarine",
@@ -214,7 +214,7 @@ PROJECTS = [
   desc="A tricycle for riders with one working leg, designed for 12 km/h on an elliptical four-bar path, checked with ANSYS FEA.",
   lead="",
   body=f"""
-<p>For riders with full function in only one leg, it has to:</p>
+<p>The tricycle has to:</p>
 <ol>
 <li>Be pedaled with one leg at 12 km/h.</li>
 <li>Stay affordable and durable.</li>
@@ -301,7 +301,7 @@ META = {
    results=[]),
  "quadrotor-landing": dict(teaser="Landing a drone on a robot driving in a circle", tags=["Robotics", "Controls"], tldr="Landed a CrazyFlie on a Tumbller balancing robot driving in a circle, with model predictive control and a state machine.",
    stamp="2.5 cm error at 0.38 m/s",
-   results=[("Landing success", "100% (small pad, stable, under 0.25 m/s)"), ("At 0.38 m/s (top speed)", "5.6 s, 2.5 cm error")]),
+   results=[("Landing success, small pad", "100% with the platform stable and under 0.25 m/s"), ("At 0.38 m/s (top speed)", "5.6 s, 2.5 cm error")]),
  "raftar-formula-racing": dict(teaser="Podium, Formula Bharat 2023", tags=["Build"], tldr="The RFR23, IIT Madras's first electric Formula SAE car, which took a podium at Formula Bharat 2023.",
    row="My part on IIT Madras's first electric Formula SAE car: suspension and brakes. I captained the team in my senior year.",
    stamp="Podium, Formula Bharat 2023", results=[("Team", "40+ students"), ("B.Tech, IIT Madras", "2019&ndash;2023")]),
@@ -465,7 +465,7 @@ home = f"""
 </div>
 <div class="intro-text">
   <p class="lede">I work on control of robots and spacecraft. My research at CMU, in Prof. Howie Choset&rsquo;s Biorobotics Lab, was on compliant control of <a href="snake-robots.html">snake robots</a>. Before CMU I <a href="raftar-formula-racing.html">captained the Formula SAE team at IIT Madras</a>, which finished on the podium at Formula Bharat 2023.</p>
-  <p class="lede">As an <a href="about.html#seagate">intern at Seagate</a> I built a simulation tool that cut controller design iteration on a batch of 30 drives from <span class="hl"><span class="strike">three weeks</span> to 15 minutes</span>. Earlier internships were at York University (2022) and Tube Investments (2021).</p>
+  <p class="lede">As an <a href="about.html#seagate">intern at Seagate</a> I built a simulation tool that cut controller design iteration on a batch of 30 drives from <span class="hl"><span class="strike">three weeks</span> to 15 minutes</span>. Earlier: a CubeSat pin-puller at York University (2022) and a three-wheeler axle check at Tube Investments (2021).</p>
   <div class="actions">
     <a class="btn" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
     <a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
@@ -478,7 +478,7 @@ home = f"""
 </section>
 <!-- after the list in source so phones reach the projects first; the grid sets it beside the intro on wide screens -->
 <aside class="ledger" aria-label="Quick facts"><p class="ledger-h">For the record</p>
-<dl>{f'<div><dt>Status</dt><dd>{STATUS}</dd></div>' if STATUS else ''}<div><dt>GPA</dt><dd>4.0 / 4.0 at CMU, 9.3 / 10 at IIT Madras</dd></div><div><dt>At York, 2022</dt><dd>Pin-puller for a 3U CubeSat</dd></div><div><dt>Toolbox</dt><dd>MPC, PPO, system ID, STM32, ANSYS</dd></div></dl></aside>
+<dl>{f'<div><dt>Status</dt><dd>{STATUS}</dd></div>' if STATUS else ''}<div><dt>GPA</dt><dd>4.0 / 4.0, CMU<br>9.3 / 10, IIT Madras</dd></div><div><dt>Toolbox</dt><dd>MPC, PPO, system ID, STM32, ANSYS</dd></div></dl></aside>
 </div>
 """
 page("index.html", "Karthik Karumanchi | Control of Robots and Spacecraft",
@@ -971,7 +971,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .about-top .portrait{max-width:240px}
   .skill-cols{grid-template-columns:1fr}
 }
-/* tablet has the width for the ledger as a three-column strip under the intro; phones keep it below the list */
+/* tablet has the width for the ledger as a strip of columns under the intro; phones keep it below the list */
 @media (min-width:621px) and (max-width:860px){
   .home>.ledger{grid-row:3;margin-top:24px}
   .home>.section{grid-row:4}
@@ -1048,6 +1048,12 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .facts{margin:12px 0 20px}
   .section-head{flex-wrap:wrap}
   .footer-inner{flex-direction:column;align-items:flex-start}
+}
+/* short phones: tighten the intro so Resume stays on the first screen */
+@media (max-width:620px) and (max-height:660px){
+  .home{padding-top:16px}
+  .subhead{margin-bottom:16px}
+  .actions{margin-top:12px}
 }
 @media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
 /* em query: a large default font makes the wrapped header tall, so let it scroll away */

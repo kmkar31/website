@@ -1,45 +1,54 @@
-# Critique, 2026-12-08 (cycle 277, reviewing cycle 276)
+# Critique, 2026-12-08 (cycle 278, reviewing cycle 277)
 
-Method: `tools/check.py . agents/shots` finished with rc=0, no failing lines (about 9 minutes). Viewed as contact sheets: Home, Projects, About, Aerobraking, Quadrotor landing, Sysid at phone light; the other six project pages at phone dark; Home at phone dark; Home, Projects, About, Snake, Hasselhoff, ARGUS at tablet light; Home, Projects, About at desktop light; Home, Aerobraking, 404 at desktop dark. Not every page was viewed in every theme and width. Web fonts and Wix photos do not load in these renders, so type pairing, photo quality and cropping are not judged. Live site not fetched.
+Method: `tools/check.py . agents/shots` ran to completion (about 8 minutes); every check line reads OK. Screenshots viewed:
+- Home: phone light, tablet dark, desktop light.
+- Projects: phone dark, desktop light. About: phone light, desktop light.
+- All nine project pages on phone (mixed themes). ARGUS desktop light, Raftar tablet dark, Sysid tablet light, Hasselhoff desktop dark.
+- 404: phone light, desktop dark.
+- Placeholder-image renders: Home desktop, Projects phone, About, Tether and Aerobraking desktop.
+- A separate no-JS phone pass on Projects, Hasselhoff and Sysid.
 
-## Sources consulted (fetched this cycle)
-- NN/g, UX design portfolios: https://nngroup.com/articles/ux-design-portfolios/ (about UX portfolios; applied here by analogy to engineering ones)
-- web.dev, optimize CLS: https://web.dev/articles/optimize-cls (image sizes and font fallbacks; both already declined with reasons, not reopened)
-- W3C, Focus Not Obscured (Minimum): https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html (no new defect raised)
+Not every page was viewed in every theme and width. Web fonts and Wix photos do not load here, so type pairing, photo quality and cropping are not judged. Live site not fetched.
+
+## Sources consulted (fetched this cycle; the fetch tool served stored copies)
+- Google Search Central, ProfilePage structured data: https://developers.google.com/search/docs/appearance/structured-data/profile-page (About already has `mainEntity`, `name`, `image`, `sameAs`, `dateModified`; no defect)
+- NN/g, inverted pyramid: https://www.nngroup.com/articles/inverted-pyramid/ (used in findings 4 and 8)
+- W3C, Link Purpose (In Context): https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context (pager, row and fallback links have enough context; no defect)
 
 ## Scores
-- **AI-tell: 2/10** (unchanged). No gradients, glass, glow, stat strip or card trio. The struck "three weeks", mono ledgers, ruled rows and ink stamps are specific to him. Residue (taste): nine rows share one template. No tells moved.
-- **Looks good: 7/10** (unchanged). One matte system in both themes, clear hierarchy, steady rules. Against: Snake and ARGUS are mostly empty page at tablet; stamp column is ragged.
-- **SEO: 7/10** (unchanged). Unique title and description per page, canonical, social cards, JSON-LD, sitemap, robots. Against: generic alt text, equations as images, hotlinked media.
-- **UX: 7/10** (unchanged). Phone first screen gives name, field, the Seagate result, Resume and two direct result links. Against: nothing says what he is doing now (1); contact is LinkedIn only.
-- **Fun and personality: 7/10** (unchanged). Stamp clock, "99 s to land", the SpongeBob aside and "This page failed to land on the target." are earned.
+- **AI-tell: 2/10** (unchanged). No gradients, glass, glow, stat strip or card trio. The struck "three weeks", ruled ledgers and ink stamps are specific to him. Residue (taste): nine rows share one template. No tells moved.
+- **Looks good: 7/10** (unchanged). One matte system in both themes with clear hierarchy. Against: Snake, ARGUS and Raftar read as stubs; the GPA ledger value breaks mid-phrase (finding 5).
+- **SEO: 7/10** (unchanged). Unique title and description per page, one h1, canonical and social tags, JSON-LD, sitemap. Against: generic alt text on three pages, equations as images, hotlinked media, and `robots.txt` under `/website/` is not at the host root (known host limit).
+- **UX: 7/10** (unchanged). The phone first screen gives name, field, the Seagate result, Resume, LinkedIn and two result links. No-JS pages read correctly. Against: no current status; LinkedIn is the only contact.
+- **Fun and personality: 7/10** (unchanged). The stamp clock, "99 s to land", the SpongeBob aside and "This page failed to land on the target." are earned.
 
 ## Owner critique items (user-critique.md)
 - Retro, matte: met. Paper and warm near-black, ink rules, hard offset shadows, no blur or gradient.
 - Not AI-looking: met at 2/10.
 
-## Cycle 276 fixes
-No regression seen. The Snake sentence reads correctly, the aerobraking summary is easier, the submarine row has its aside, and "Start here" no longer competes with Resume.
+## Cycle 277 fixes
+No regression in checks or screenshots. Sysid now starts on its text, the two new stamps fit at all widths viewed, and the aerobraking label is clearer. The GPA row removed the internship repeat only partly (finding 4).
 
 ## Findings, ranked
-1. **Major. Nothing says what Karthik is doing now or what he wants.** Where: Home and About, all widths. The newest dated item is the MS, 2023 to 2025, and the newest job is summer 2024. It is December 2026. "I work on control of robots and spacecraft" is present tense with no employer, lab or "looking for". A recruiter cannot tell whether he is available. `build/build.py` already has an empty `STATUS` slot for this. Owner fact: one line. The designer must not guess.
-2. **Major. Most project pages do not say who did what.** Where: ARGUS, Hasselhoff, Tethered and Tricycle have no "I", role or team size. The two flagship pages (Aerobraking, Quadrotor landing) are passive or subjectless and never say solo or team. NN/g lists "your role and collaboration" among the things hiring managers want. Owner fact: one sentence per page, as Raftar already has.
-3. **Major (carried, owner-blocked). Thin pages, hotlinked media and resume, no email.** Snake and ARGUS have almost no body. Every photo and the Resume link depend on Wix, so one change there removes them. Needed: `resume.pdf` and photos under `assets/` (with reuse permission for the third-party tether, debris and magnetorquer pictures), 3 or 4 specific sentences per thin page, a yes or no on email.
-4. **Minor. Regression from cycle 274: Home lists the internships twice.** Where: Home, all widths; side by side on desktop, stacked on tablet. The intro ends "Earlier internships were at York University (2022) and Tube Investments (2021)" and names Seagate; the "For the record" ledger then says "Internships: Seagate, York University, Tube Investments". The repeat costs a ledger row and reads as unedited. Fix, no new facts: replace that row with grades already on About ("GPA: 4.0 / 4.0 at CMU, 9.3 / 10 at IIT Madras"), which Home currently lacks. Change `build/build.py` (the Home ledger, near line 480).
-5. **Minor (owner). Headline results lack the conditions that make them believable.** "2.5 cm error at 0.38 m/s" reads like one run, and "100%" has no trial count. Aerobraking states an aim of "faster and on less fuel" but the only comparison is an image. The tether page says B-dot control "damped the swing" without saying whether that was in simulation. A professor will ask all three. Needed: number of landings, the baseline for 46 orbits, simulation or hardware for the tether.
-6. **Minor. The Sysid page says the same thing three times in the first two screens.** Where: lede ("four unknown coefficients... hover and sinusoidal-rotation tests"), then the facts strip ("Unknowns 4 coefficients / Tests Hover and sinusoidal rotation"), then "The tests" ledger. The strip adds nothing. Fix: remove `results` for this project in `build/build.py` (around line 316) so the text starts sooner. Check the social card still builds.
-7. **Minor (reopened; looks and scanning). The decline "no facts for rows 07 and 08" is not accurate.** Sysid has "4 coefficients" and Tricycle has "12 km/h" (its stated target) on their own pages. Fix: stamp row 07 "4 fitted coefficients" and row 08 "12 km/h target", and take the count out of row 07's sentence so it is not said twice ("I fitted a physics-based quadrotor model from hover and sinusoidal-rotation tests."). Keep the word "target": it is a requirement, not a measured result. Rows 04 and 09 stay bare. Trade-off (taste): more stamps slightly dilute the three result stamps; if the designer keeps stamps for outcomes only, say that as the reason instead.
-8. **Minor (carried, owner). Generic alt text** ("image 1 of 3" and the like). Needs one line per photo.
-9. **Minor (carried, owner). Equations exist only as images** on Sysid and Aerobraking. Needs the source equations.
-10. **Nit. "Training terminal error" is an opaque label.** Where: Aerobraking facts strip, second item, beside the plainer "Orbits to target". Fix without new claims: "Error at episode end, in training".
+1. **Major (carried, owner). Nothing says what Karthik is doing now or what he wants.** Home and About, all widths. The newest dated item is the MS ending 2025, and it is December 2026. "I work on control of robots and spacecraft" names no employer, lab or search. A recruiter cannot tell whether he is available. The `STATUS` slot in `build/build.py` is empty. One line from the owner; do not guess.
+2. **Major (carried, owner). Most project pages do not say who did what.** ARGUS, Hasselhoff, Tethered and Tricycle give no role or team size; Aerobraking and Quadrotor landing never say solo or team. Hasselhoff's code link goes to another person's account (`scott-wade`), which makes the question sharper. Needed: one sentence per page, as Raftar has. For Tethered, About's York bullets (pin-puller, solar power, temperature range) look close to the page, but nothing in the repo says they are the same work, so ask rather than link.
+3. **Major (carried, owner). Thin pages, hotlinked media and resume, no email.** Snake and ARGUS are two or three sentences of body. Every photo and the Resume link depend on Wix. Needed: `resume.pdf` and photos under `assets/` (with reuse permission for third-party pictures), a few specific sentences per thin page, and a yes or no on email.
+4. **Minor. York is still said twice on Home, and the intro sentence carries no information.** All widths. The intro ends "Earlier internships were at York University (2022) and Tube Investments (2021)", then the ledger says "At York, 2022: Pin-puller for a 3U CubeSat". The reader has to join them, and Tube Investments gets a name with no work. NN/g: put the substance in the sentence people actually read. Fix, using About's facts only: "Earlier, I implemented a CubeSat pin-puller at York University (2022) and checked an electric three-wheeler's rear axle at Tube Investments (2021)." Then drop the York ledger row. Check that the two-item ledger does not leave a hole in the tablet three-column layout, and that Resume stays on the first phone screen.
+5. **Minor. The GPA value breaks mid-phrase.** Home desktop and tablet: "4.0 / 4.0 at CMU, 9.3 / 10 at / IIT Madras". It reads as an accident in the one block meant to be scanned. Fix: two explicit lines in the `dd`, "4.0 / 4.0, CMU" and "9.3 / 10, IIT Madras" (`build/build.py`, Home ledger, about line 481).
+6. **Minor (carried, owner). Headline results lack their conditions.** Number of landings behind "100%" and "2.5 cm"; what 46 orbits compares with, given the page's own aim of "faster and on less fuel"; whether the tether damping was simulated; whether the tricycle was built. A professor will ask all four.
+7. **Minor. "Stable" in the Quadrotor facts strip has no subject.** Quadrotor landing, all widths: "100% (small pad, stable, under 0.25 m/s)". A skimmer cannot tell what was stable; the body says it was the platform. Fix: label "Landing success, small pad", value "100% with the platform stable and under 0.25 m/s" (`build/build.py` about line 304). Check the wrap at 320px.
+8. **Nit. Tricycle body opens on "it" with nothing to point to.** "For riders with full function in only one leg, it has to:" follows the facts strip and repeats the summary's rider description. Fix: "The tricycle has to:" (`build/build.py` about line 217).
+9. **Nit. Raftar's second sentence circles back.** "The car came from Raftar Formula Racing, the FSAE team of IIT Madras, which..." repeats the title and the summary. Fix: "The team designs, builds, tests and races an electric formula-style car at Indian and European competitions."
+10. **Minor (carried, owner). Generic alt text** ("image 1 of 3") on Snake, Raftar and ARGUS. Needs one line per photo.
+11. **Minor (carried, owner). Equations exist only as images** on Sysid and Aerobraking. Needs the source equations.
 
 ## Good, must not regress
-- Home: running-text intro, struck "three weeks", Resume as the one filled button, direct links to the two results on phone, ledger after projects on phone.
-- Honest wording: "simulated orbits", "not to scale", "has not yet been tested in a large body of water".
-- Drawings and image-failure fallbacks that keep explanations and links.
+- Home: running-text intro, struck "three weeks", Resume as the one filled button, two direct result links, ledger after projects on phone.
+- Honest wording: "simulated orbits", "12 km/h target", "not to scale", "has not yet been tested in a large body of water".
+- Drawings, image-failure fallbacks and the no-JS behavior.
 - Warm dark palette, hard shadows, double-rule header and footer.
 - Hasselhoff stamp clock, SpongeBob aside, the 404 line.
-- Titles, canonical and social tags, sitemap, robots.
+- Titles, canonical and social tags, JSON-LD, sitemap.
 
 ## Verdict
-The site is coherent, matte and reads as authored, and all four axes hold at 7. The designer can take 4, 6, 7 and 10; they are small. The things that would raise the scores need the owner: what he is doing now, what his part was on each project, how the headline numbers were measured, and his own copies of the media and resume.
+The site is coherent, matte and reads as authored, and all four axes hold at 7. Nothing is broken. The designer can take 4, 5, 7, 8 and 9; they are small copy and layout fixes. What would raise the scores is still with the owner: current status, his part on each project, how the headline numbers were measured, and his own copies of the media and resume.

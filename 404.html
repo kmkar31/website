@@ -365,7 +365,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .about-top .portrait{max-width:240px}
   .skill-cols{grid-template-columns:1fr}
 }
-/* tablet has the width for the ledger as a three-column strip under the intro; phones keep it below the list */
+/* tablet has the width for the ledger as a strip of columns under the intro; phones keep it below the list */
 @media (min-width:621px) and (max-width:860px){
   .home>.ledger{grid-row:3;margin-top:24px}
   .home>.section{grid-row:4}
@@ -442,6 +442,12 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .facts{margin:12px 0 20px}
   .section-head{flex-wrap:wrap}
   .footer-inner{flex-direction:column;align-items:flex-start}
+}
+/* short phones: tighten the intro so Resume stays on the first screen */
+@media (max-width:620px) and (max-height:660px){
+  .home{padding-top:16px}
+  .subhead{margin-bottom:16px}
+  .actions{margin-top:12px}
 }
 @media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
 /* em query: a large default font makes the wrapped header tall, so let it scroll away */
