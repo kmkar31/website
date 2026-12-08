@@ -22,6 +22,7 @@ A blocked-image pass checks that explanations and source links outlive failed pi
 A theme pass compares system dark with toggled dark and checks the current-page and filter cues in forced colours; a pager pass
 checks its width on wide screens. An identity pass requires the owner's name on the first phone screen.
 A stamp pass clicks, taps, holds and keys the Hasselhoff stamp, with and without reduced motion.
+A typeset pass fails a figure that can wrap away from its unit, or a straight quote, in visible text.
 A synthetic animated GIF covers the Pause/Play control, with and without reduced motion.
 Another pass sets a 32px browser default font size and checks for overflow. Placeholders say nothing about photo quality or true aspect ratios.
 """
@@ -380,7 +381,7 @@ def blocked_pass(b):
         pg.goto("file://" + f, wait_until="domcontentloaded")
         pg.evaluate("[...document.images].forEach(i => { i.loading = 'eager'; })")
         pg.wait_for_function("[...document.images].filter(i => i.getAttribute('src')).every(i => i.complete)"); pg.wait_for_timeout(500)
-        text = pg.evaluate("document.querySelector('main').innerText")
+        text = pg.evaluate("document.querySelector('main').innerText").replace("\u00a0", " ")
         bad = [f"text lost: {t}" for t in keep.get(name, []) if t not in text]
         bad += pg.evaluate("[...document.querySelectorAll('.project a:not(.zoom):not(.open-img)')].filter(a => !a.getClientRects().length).map(a => 'link hidden: ' + a.href)")
         if name in keep: pg.screenshot(path=os.path.join(OUT, f"blocked-{name}.png"), full_page=True)
@@ -468,6 +469,20 @@ def stamp_pass(b):
             if not idle(): flags.append("releasing held Space does not reset")
         print(f"[stamp/{motion}] hasselhoff-submarine: " + ("OK" if not flags else " || ".join(flags))); ctx.close()
 
+def typeset_pass(b):
+    """Visible text keeps each figure with its unit (non-breaking space) and uses curly quotes."""
+    pg = b.new_page(java_script_enabled=True)
+    pg.route("**/*", lambda route: route.continue_() if route.request.url.startswith("file:") else route.abort())
+    for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
+        pg.goto("file://" + f, wait_until="domcontentloaded")
+        bad = pg.evaluate("""() => { const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          for (let n; (n = w.nextNode());) { if (n.parentElement.closest('script,style,svg')) continue; const t = n.textContent;
+            if (/[0-9]%?M?[ \\t\\n]+(m\\/s|km\\/h|km|cm|mm|mAh|m|s|gal|seconds|minutes|weeks?|orbits|steps|million|core|bit)(?![A-Za-z0-9_\\/])/.test(t)) out.push('loose unit: ' + t.trim().slice(0, 60));
+            if (/['"]/.test(t)) out.push('straight quote: ' + t.trim().slice(0, 60)); }
+          return out; }""")
+        print(f"[typeset] {os.path.basename(f)[:-5]}: " + ("OK" if not bad else " || ".join(bad[:5])))
+    pg.close()
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     for vp, (w, h) in VIEWPORTS.items():
@@ -513,5 +528,6 @@ with sync_playwright() as p:
     pager_pass(b)
     identity_pass(b)
     stamp_pass(b)
+    typeset_pass(b)
     b.close()
 print("screenshots in", OUT)

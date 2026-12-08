@@ -33,7 +33,7 @@ def project_card(title, summary, svg, slug, facts):
         stamps = "".join(f'<div style="border:4px double #9c3a22;color:#9c3a22;padding:10px 18px;max-width:600px"><div style="font:600 17px monospace;letter-spacing:.08em;text-transform:uppercase">{html.escape(k)}</div><div style="font-size:36px;line-height:1.2;margin-top:4px">{html.escape(v)}</div></div>' for k, v in facts if not v.startswith(("2019", "2023")))
         return head + f'<div style="font-size:36px;line-height:1.4;margin-top:30px;max-width:960px;padding-right:80px;color:#5b4e40;border-top:3px solid #2b2118;padding-top:22px">{html.escape(summary)}</div><div style="position:absolute;left:80px;right:80px;bottom:48px;display:flex;gap:28px;align-items:stretch">{stamps}</div></body>'
     note = NOTES.get(slug, "DRAWING &middot; NOT TO SCALE")
-    return PLATE_CSS + head + f"""<div class="plate" style="position:absolute;left:80px;right:80px;bottom:30px;height:330px;border:3px solid #2b2118;background:#f7f1e3;box-shadow:8px 8px 0 #2b2118;display:flex;flex-direction:column">
+    return PLATE_CSS + head + f"""<div class="plate" style="position:absolute;left:80px;right:80px;bottom:30px;height:312px;border:3px solid #2b2118;background:#f7f1e3;box-shadow:8px 8px 0 #2b2118;display:flex;flex-direction:column">
 <div style="flex:1;min-height:0;padding:12px 20px">{svg}</div><div style="font:600 17px monospace;letter-spacing:.05em;color:#5b4e40;border-top:3px solid #2b2118;background:#efe7d6;padding:8px 16px">{note}</div></div></body>"""
 
 with sync_playwright() as p:
@@ -48,7 +48,7 @@ with sync_playwright() as p:
         title = html.unescape(re.search(r"<h1>(.*?)</h1>", src).group(1)).replace("­", "")
         summary = html.unescape(re.search(r'<p class="tldr">(.*?)</p>', src).group(1))
         m = re.search(r'<figure class="plate[^"]*">(<svg.*?</svg>)', src, re.S)
-        facts = [(html.unescape(k), html.unescape(v)) for k, v in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", re.search(r'<dl class="facts">(.*?)</dl>', src, re.S).group(1))]
+        facts = [(html.unescape(k), html.unescape(v)) for k, v in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", "".join(re.findall(r'<dl class="facts">(.*?)</dl>', src, re.S)))]
         if len(facts) > 3: facts = [x for x in facts if x[0] != "Team"]  # four stamps squeeze each other
         shot(project_card(title, summary, m.group(1) if m else CARD_ONLY.get(slug, ""), slug, facts), f"og-{slug}.png")
     b.close()

@@ -37,7 +37,7 @@ START_HERE = "aerobraking-drl"  # listed first and marked "Start here": the page
 PROJECTS = [
  dict(slug="snake-robots", title="Gait-based Control of Modular Snake Robots", doc_title="Gait-based control of snake robots",
   thumb="84da68_68a480733b8146feb7ff1fad23072b9d~mv2.jpg", page_title="Snake Robots",
-  desc="Gait-based, compliant controllers for modular snake robots, implemented in CMU's Biorobotics Lab so they can cross unknown terrain.",
+  desc="Gait-based, compliant controllers for modular snake robots, implemented in CMU’s Biorobotics Lab so they can cross unknown terrain.",
   lead=f"""
 {fig("84da68_a5113b3b20964268a2cdd86d62ae636d~mv2.png", alt="Snake robots project, image 1 of 3")}
 """,
@@ -95,7 +95,7 @@ PROJECTS = [
 <p class="cap">The submarine and its remote control.</p>
 """,
   body=f"""
-<p>The Hasselhoff Bot is named for David Hasselhoff's cameo in the 2004 SpongeBob Movie, where he is the last "vehicle" that carries SpongeBob and Patrick back to Bikini Bottom.</p>
+<p>The Hasselhoff Bot is named for David Hasselhoff’s cameo in the 2004 SpongeBob Movie, where he is the last “vehicle” that carries SpongeBob and Patrick back to Bikini Bottom.</p>
 <h2>How a round goes</h2>
 <ol class="round">
 <li><b>Waiting</b> <span>The submarine spins in place and the remote flashes LEDs, waiting for a player.</span></li>
@@ -177,7 +177,7 @@ PROJECTS = [
 <p>Clearing debris with rockets is expensive, because all the propellant has to be carried up from Earth. An electrodynamic tether (EDT) uses the Earth&rsquo;s magnetic field and its outer atmosphere instead. This pair is a demonstration and lowers only its own orbit.</p>
 <p>A thin aluminum tether joins the two CubeSats. As the tether moves through the Earth&rsquo;s magnetic field, a voltage builds up along it. A Spindt array on the 1U satellite emits electrons and the ionosphere closes the circuit, so a current flows. The magnetic field then puts a Lorentz force on that current-carrying tether. The force opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up in the atmosphere.</p>
 {fig("84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", "An electrodynamic tether.", "Electrodynamic tethers", "tall")}
-<p>Prior to launch, the 1U "daughter" satellite is housed within the 3U "mother" satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
+<p>Prior to launch, the 1U “daughter” satellite is housed within the 3U “mother” satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
 <h2>Libration, power and heat</h2>
 <p>Gravity pulls slightly harder on the lower satellite, which tends to hold the tether upright. When disturbed, the tether swings about that line (libration). B-dot control, acting through magnetorquers, damped the swing. A magnetorquer board passes current through solenoids, whose magnetic fields interact with the Earth&rsquo;s field to create torques.</p>
 <p>A simulation of the satellite in orbit estimated the solar power reaching its panels, for the design of the satellite and its electronics. The thermal profile was calculated too, to protect those electronics from failure.</p>
@@ -195,7 +195,7 @@ PROJECTS = [
 <p>A model built only from physics assumes an ideal interaction between system and environment that rarely exists, and can still be too heavy to compute. A model built only from recorded data can pick up relationships between variables that the physics does not support. Grey-box identification takes from both: build a symbolic physics-based model, then fit test data to it.</p>
 <h2>The symbolic model</h2>
 {row(fig("84da68_b6c64d60aa0c44b19ef20fe814c32e4e~mv2.png", alt="Translational dynamics", cls="plain"), fig("84da68_72654718edb04cd1924bca0ff0f755df~mv2.png", alt="Rotational dynamics", cls="plain"))}
-<p class="cap">Physics-based symbolic system model. V represents the system bus voltage and the P's are individual %PWM inputs to the rotors.</p>
+<p class="cap">Physics-based symbolic system model. V represents the system bus voltage and the P’s are individual %PWM inputs to the rotors.</p>
 <h2>The tests</h2>
 <dl class="ruled unknowns">
 <div><dt>C<sub>t</sub></dt><dd>Hover: find where rotor thrust balances the drone&rsquo;s weight, and record the power input to each rotor.</dd></div>
@@ -295,21 +295,21 @@ def plate(slug):
 
 # ---------------------------------------------------------------- redesign layout
 META = {
- "snake-robots": dict(teaser="Compliant gaits for crossing unknown terrain", tags=["Robotics", "Controls"], row="Research with Prof. Howie Choset at CMU. A snake robot moves many joints at once, and the hard part is coordinating them without heavy computation.", tldr="Implemented compliant, gait-based controllers on modular snake robots in CMU's Biorobotics Lab, so they can cross unknown terrain.",
+ "snake-robots": dict(teaser="Compliant gaits for crossing unknown terrain", tags=["Robotics", "Controls"], row="Research with Prof. Howie Choset at CMU. A snake robot moves many joints at once, and the hard part is coordinating them without heavy computation.", tldr="Implemented compliant, gait-based controllers on modular snake robots in CMU’s Biorobotics Lab, so they can cross unknown terrain.",
    results=[("Lab", "CMU Biorobotics Lab"), ("Advisor", "Prof. Howie Choset"), ("MS at CMU", "2023&ndash;2025")]),
  "argus-mission": dict(teaser="Aims to find its position from pictures of the Earth", tags=["Space"], tldr="A nanosatellite mission that aims to work out where it is in low Earth orbit from pictures of the Earth.",
    results=[]),
  "quadrotor-landing": dict(teaser="Landing a drone on a robot driving in a circle", tags=["Robotics", "Controls"], tldr="Landed a CrazyFlie on a Tumbller balancing robot driving in a circle, with model predictive control and a state machine.",
    stamp="2.5 cm error at 0.38 m/s",
    results=[("Landing success, small pad", "100% with the platform stable and under 0.25 m/s"), ("At 0.38 m/s (top speed)", "5.6 s, 2.5 cm error")]),
- "raftar-formula-racing": dict(teaser="Podium, Formula Bharat 2023", tags=["Build"], tldr="The RFR23, IIT Madras's first electric Formula SAE car, which took a podium at Formula Bharat 2023.",
-   row="My part on IIT Madras's first electric Formula SAE car: suspension and brakes. I captained the team in my senior year.",
+ "raftar-formula-racing": dict(teaser="Podium, Formula Bharat 2023", tags=["Build"], tldr="The RFR23, IIT Madras’s first electric Formula SAE car, which took a podium at Formula Bharat 2023.",
+   row="My part on IIT Madras’s first electric Formula SAE car: suspension and brakes. I captained the team in my senior year.",
    stamp="Podium, Formula Bharat 2023", results=[("Team", "40+ students"), ("B.Tech, IIT Madras", "2019&ndash;2023")]),
  "hasselhoff-submarine": dict(teaser="You get 99 seconds to land on the target", tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote, to find an infrared target at the bottom of the tank and land on it.",
-   row="A four-thruster mini submarine you steer by joystick onto an infrared target. It is named for David Hasselhoff's cameo in the 2004 SpongeBob Movie.",
+   row="A four-thruster mini submarine you steer by joystick onto an infrared target. It is named for David Hasselhoff’s cameo in the 2004 SpongeBob Movie.",
    stamp="99 s to land", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
  "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a reinforcement-learning (PPO) agent to pick the burns for aerobraking at Mars. It learned on a neural-network model of the physics. On the physics simulator itself, its inputs reached the target.",
-   stamp="46 simulated orbits", results=[("Orbits to target (physics simulator)", "46"), ("Error at episode end, in training", "8.4 km"), ("Training", "1.1M steps")]),
+   stamp="46 simulated orbits", results=[("Simulated orbits to target", "46"), ("Error at episode end, in training", "8.4 km"), ("Training", "1.1M steps")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether, no propellant", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, designed to pull down their own orbit without propellant, as a demonstration for clearing debris.",
    stamp="500 m of tether", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
  "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Controls", "Robotics"], tldr="A physics-based quadrotor model with four unknown coefficients, which I fitted from hover and sinusoidal-rotation tests.",
@@ -339,7 +339,7 @@ def soft(title):
 def chips(tags): return "".join(f'<span class="chip">{t}</span>' for t in tags)
 
 BASE = "https://kmkar31.github.io/website/"
-OG_V = 266
+OG_V = 279
 OG = (BASE + f"assets/og.png?v={OG_V}", "Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.")
 PAGES = []
 # pages whose line drawing appears only on the social card (tools/make_og.py holds it)
@@ -365,6 +365,13 @@ def fingerprint(doc):
     return re.sub(r'\?v=\d+|, "dateModified": "[^"]*"', "", "".join(parts))
 def lastmod(n):
     return f"<lastmod>{DATES[n]}</lastmod>"
+
+# a figure and its unit never part at a line end; text only, so tags, attributes, scripts and drawings are left alone
+UNITS = r"m/s|km/h|km|cm|mm|mAh|m|s|gal|seconds|minutes|weeks?|orbits|steps|million|core|bit"
+def bind_units(markup):
+    parts = re.split(r"(<(?:script|style|svg)\b.*?</(?:script|style|svg)>|<[^>]*>)", markup, flags=re.S)
+    parts[::2] = [re.sub(r"(\d%?M?)\s+(?=(?:" + UNITS + r")(?![\w/]))", "\\1\u00a0", t) for t in parts[::2]]
+    return "".join(parts)
 
 def page(fname, title, desc, body, active, ld=None, og=OG):
     PAGES.append(fname)
@@ -413,7 +420,7 @@ def page(fname, title, desc, body, active, ld=None, og=OG):
   </div>
 </header>
 <main id="main">
-{body}
+{bind_units(body)}
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -921,12 +928,16 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 /* project pages on wide screens: one centred text column set a size up; figures and the pager break out evenly either side */
 @media screen and (min-width:780px){
   .section.narrow .facts div{padding-right:28px}
+  /* three facts share one row: long labels take two lines and the values line up along the foot */
+  .section.narrow .facts:has(>div:nth-child(3))>div{display:flex;flex-direction:column;justify-content:space-between}
+  .section.narrow .facts:has(>div:nth-child(3)) dt{max-width:20ch}
   .proj-hero,.section.narrow{font-size:1.25rem;max-width:calc(57ch + 40px)}
   .proj-hero h1{font-size:3.1rem}
   .section.narrow .project>figure,.section.narrow .project>.fig-row,.section.narrow .pager{width:max(100%,720px);margin-left:min(0px,calc(50% - 360px))}
   .section.narrow .project>figure:not(.plate)>figcaption{max-width:77ch;margin-left:auto;margin-right:auto}
   /* a failed equation becomes a text link: back into the text column */
   .section.narrow .project>.fig-row:has(a.open-img),.section.narrow .project>figure.plain:has(a.open-img){width:auto;margin-left:0;flex-direction:column;align-items:flex-start;gap:0}
+  .section.narrow .project>.fig-row:has(a.open-img){gap:20px}
   .project .fig-row:has(a.open-img)>figure{flex:none}
 }
 
@@ -1199,7 +1210,7 @@ js = r"""
   if(st&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
     var dd=st,orig=dd.textContent,tm=null,rest=null,left=99,press=null,ended=0;st=d.createElement('button');st.type='button';st.textContent=orig;dd.textContent='';dd.appendChild(st);
     function stop(){clearInterval(tm);clearTimeout(rest);tm=rest=null;st.textContent=orig;}
-    function go(){stop();left=99;tm=setInterval(function(){left-=1;st.textContent=left?left+' seconds':'Time’s up';if(!left){clearInterval(tm);tm=null;if(!press){rest=setTimeout(stop,2000);}}},100);}
+    function go(){stop();left=99;tm=setInterval(function(){left-=1;st.textContent=left?left+'\u00a0seconds':'Time’s up';if(!left){clearInterval(tm);tm=null;if(!press){rest=setTimeout(stop,2000);}}},100);}
     // a quick press leaves the clock running and the next one resets it; a long press runs it only while held
     function down(){if(press){return;}press={at:Date.now(),was:!!(tm||rest)};if(!press.was){go();}}
     function up(){if(!press){return;}var p=press;press=null;ended=Date.now();if(p.was||ended-p.at>=350){stop();}else if(!tm){rest=setTimeout(stop,2000);}}

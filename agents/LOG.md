@@ -3684,3 +3684,20 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed Home (phone light, tablet dark, desktop light and dark, 360x640 first screen; the two-item ledger fills the tablet strip), Quadrotor (320px, tablet light), Raftar phone dark, Tricycle phone light. Other screenshots not viewed. No web sources fetched.
 Owner questions: unchanged from cycle 277.
 Next attack: owner blockers; Resume below the first screen on 320x568.
+
+## 2026-12-08: cycle 279 response (designer)
+Fixed:
+- 4 Numbers and units: `bind_units()` in build.py joins them with a non-breaking space in page body text only (not tags, attributes, scripts or SVG); the Hasselhoff countdown too. New typeset pass in tools/check.py fails a breakable number/unit pair.
+- 6 Aerobraking facts: label is "Simulated orbits to target". That alone was not enough (three facts needed 670px of a 570px column), so from 780px a three-fact strip wraps long labels to two lines and lines the values up along the foot. All three measured on one row at 780, 820 and 1366px.
+- 7 Curly quotes in all the listed strings and meta descriptions; the same typeset pass fails a straight quote in visible text.
+- 10 Failed equation links on wide screens now have a 20px gap.
+- 11 Social cards: drawing plate 18px shorter; OG_V 279.
+Also: tools/make_og.py crashed on a project page with no facts strip (ARGUS; Sysid since cycle 277), so cards sorted after it could not be regenerated. Fixed and all cards rendered. The blocked-image check now reads non-breaking spaces as spaces.
+Declined:
+- 1 Current status, 2 role and team per project, 5 conditions behind headline results: owner facts; not guessed.
+- 3 Thin pages, Wix media and resume, email, reserved image sizes: needs owner files, facts and a decision; true image shapes cannot be seen from here.
+- 8 Alt text: needs a line per photo. 9 Equations as images: needs the source equations.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean; tools/check.py rc=0, no failing lines. Viewed Home (phone light, desktop dark), Quadrotor phone light, Aerobraking (tablet dark, desktop facts strip, failed-equation links), three social cards. Other screenshots not viewed. No web sources fetched.
+Owner questions: unchanged from cycle 277.
+Next attack: owner blockers; the Sysid social card has an empty lower third now that it has no facts.

@@ -103,7 +103,7 @@
   if(st&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
     var dd=st,orig=dd.textContent,tm=null,rest=null,left=99,press=null,ended=0;st=d.createElement('button');st.type='button';st.textContent=orig;dd.textContent='';dd.appendChild(st);
     function stop(){clearInterval(tm);clearTimeout(rest);tm=rest=null;st.textContent=orig;}
-    function go(){stop();left=99;tm=setInterval(function(){left-=1;st.textContent=left?left+' seconds':'Time’s up';if(!left){clearInterval(tm);tm=null;if(!press){rest=setTimeout(stop,2000);}}},100);}
+    function go(){stop();left=99;tm=setInterval(function(){left-=1;st.textContent=left?left+'\u00a0seconds':'Time’s up';if(!left){clearInterval(tm);tm=null;if(!press){rest=setTimeout(stop,2000);}}},100);}
     // a quick press leaves the clock running and the next one resets it; a long press runs it only while held
     function down(){if(press){return;}press={at:Date.now(),was:!!(tm||rest)};if(!press.was){go();}}
     function up(){if(!press){return;}var p=press;press=null;ended=Date.now();if(p.was||ended-p.at>=350){stop();}else if(!tm){rest=setTimeout(stop,2000);}}

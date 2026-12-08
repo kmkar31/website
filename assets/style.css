@@ -289,12 +289,16 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 /* project pages on wide screens: one centred text column set a size up; figures and the pager break out evenly either side */
 @media screen and (min-width:780px){
   .section.narrow .facts div{padding-right:28px}
+  /* three facts share one row: long labels take two lines and the values line up along the foot */
+  .section.narrow .facts:has(>div:nth-child(3))>div{display:flex;flex-direction:column;justify-content:space-between}
+  .section.narrow .facts:has(>div:nth-child(3)) dt{max-width:20ch}
   .proj-hero,.section.narrow{font-size:1.25rem;max-width:calc(57ch + 40px)}
   .proj-hero h1{font-size:3.1rem}
   .section.narrow .project>figure,.section.narrow .project>.fig-row,.section.narrow .pager{width:max(100%,720px);margin-left:min(0px,calc(50% - 360px))}
   .section.narrow .project>figure:not(.plate)>figcaption{max-width:77ch;margin-left:auto;margin-right:auto}
   /* a failed equation becomes a text link: back into the text column */
   .section.narrow .project>.fig-row:has(a.open-img),.section.narrow .project>figure.plain:has(a.open-img){width:auto;margin-left:0;flex-direction:column;align-items:flex-start;gap:0}
+  .section.narrow .project>.fig-row:has(a.open-img){gap:20px}
   .project .fig-row:has(a.open-img)>figure{flex:none}
 }
 
