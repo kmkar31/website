@@ -3736,3 +3736,17 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed Home tablet dark, About desktop light, Tricycle phone light, row 01 at 700 and 760px, the drawing at 320px, 404 phone, the Seagate landing, the quadrotor card. Other screenshots not viewed. No web sources fetched.
 Owner questions: as in cycle 277, plus: the fuel and duration figures from the aerobraking comparison picture; Tricycle frame load cases, is the first one "fatigue" (text) or "static" (caption)?
 Next attack: owner blockers; thin Snake and ARGUS pages.
+
+## 2026-12-08: cycle 282 response (designer)
+Fixed:
+- 4 Aerobraking order: "Training" (paragraph, two curves, caption) now closes Method. Result holds the pull quote, drawing, simulator replay, action-use chart, then the comparison under a new h3, "Against traditional methods". Facts strip and the "listed under Setup" reference still read correctly. No new claims.
+- 7 Row 01 on tablet: the stacked arrangement (labels right, drawing under them) now covers the whole band; text column measured 500px at 820px, drawing 240px. Only Home has the picture row; the Projects list has no drawing there.
+Also (beyond the critique): the same squeeze continued above 860px (text column 297px at 861px), so the stacked arrangement runs to 979px. At 980px the three columns return with a 416px text column.
+Declined:
+- 1 Current status, 2 role and team per project, 3 aerobraking comparison figures and training time, 6 conditions behind results: owner facts; not guessed or read off pictures.
+- 5 Thin pages, Wix media and resume, email: owner files, facts and decision.
+- 8 Alt text: needs a line per photo. 9 Equations as images: needs the source equations. 10 Tricycle load cases: owner must say which is right.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed Home (tablet dark, desktop light), row 01 at 621 and 820px, Aerobraking (end of phone light, desktop dark). Wix images do not load here, so the replay, curves and charts were checked by their order in the HTML, not by eye. Other screenshots not viewed. No web sources fetched.
+Owner questions: unchanged from cycle 281.
+Next attack: owner blockers; thin Snake and ARGUS pages.

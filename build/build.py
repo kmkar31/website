@@ -154,15 +154,16 @@ PROJECTS = [
 {row(fig("84da68_5c0cf947947a4c6ba2791e7929a9c20f~mv2.png", alt="Equation for the continuous reward, given at every step: a penalty on the normalized distance to the target apoapsis and on the magnitude of the action used", cls="plain"), fig("84da68_01116cd2a7d14a4fa1a629570e846f90~mv2.png", alt="Equation for the terminal reward, given when the episode ends (the three termination conditions listed under Setup)", cls="plain"))}
 <h3>Policy</h3>
 <p>The policy was represented by a neural network with 4 hidden layers and 512 hidden neurons per layer. The policy took the current state as input and gave the softmax-probabilities of each action in the action space. An action was randomly sampled weighted by these probabilities and applied on the system. Policy updates were clipped to 0.2 to maintain the sampling assumptions.</p>
-<h2>Result</h2>
-<p class="result-line">On the physics-based simulator, the agent&rsquo;s inputs bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
-<!--result-plate-->
-{fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "The PPO agent&rsquo;s inputs replayed on the physics-based simulator.", "PPO agent validation over physics-based simulator")}
 <h3>Training</h3>
 <p>The PPO agent trained for 1.1 million steps, with a batch size of 512 steps. One step is an action at the apoapsis, a drag pass and the return to the new apoapsis. The average episodic return levels off around +5 after 200,000 steps, and the trained agent&rsquo;s terminal error was 8.4 km.</p>
 {row(fig("84da68_65c1b9f82d1540bc88334b9aa0353d12~mv2.png", alt="PPO agent episode length over training steps"), fig("84da68_2b92e643d56c4d3b9b831220e5c674b5~mv2.png", alt="PPO agent average episodic return over training steps"))}
 <p class="cap">Average episode length (number of propulsive maneuvers) and average episodic return over training steps.</p>
+<h2>Result</h2>
+<p class="result-line">On the physics-based simulator, the agent&rsquo;s inputs bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
+<!--result-plate-->
+{fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "The PPO agent&rsquo;s inputs replayed on the physics-based simulator.", "PPO agent validation over physics-based simulator")}
 {fig("84da68_2993bc0429fb432699aadf033f971d08~mv2.png", "Action-use space: the average number of times an action is used across a maneuver.", "PPO agent action selection frequency")}
+<h3>Against traditional methods</h3>
 {fig("84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png", "Comparison of traditional and RL based methods.", "Methods comparison, full image", "plain")}
 """),
  dict(slug="tethered-nanosatellite", title="Dynamics and Control of Tethered Nanosatellites",
@@ -1006,17 +1007,13 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .home>.section{grid-row:4}
   .home>.ledger dl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 20px}
 }
-/* tablet: row 01 keeps its labels in the same right-hand column as the other rows; its picture gives up the room */
-@media (min-width:621px) and (max-width:860px){
-  .row.plate-row{grid-template-columns:minmax(0,20vw) minmax(0,1fr) 240px}
-  .row .thumb.plate-thumb{width:100%}
-}
-/* narrower still, three columns would break the long title mid-word: the picture moves under the labels */
-@media (min-width:621px) and (max-width:759px){
+/* tablet: row 01 keeps its labels in the right-hand column and its picture sits under them, so the summary keeps its width (up to 979px: three columns leave it only about 300px at 861px) */
+@media (min-width:621px) and (max-width:979px){
   .row.plate-row{grid-template-columns:minmax(0,1fr) 240px;grid-template-rows:auto 1fr}
   .row.plate-row .txt{grid-area:1/1/3/2}
   .row.plate-row .tags{grid-area:1/2}
   .row.plate-row .thumb{grid-area:2/2}
+  .row .thumb.plate-thumb{width:100%}
 }
 /* narrow tablets: tighten the masthead so the icon buttons keep their 44px */
 @media (min-width:621px) and (max-width:760px){
