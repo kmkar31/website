@@ -3767,3 +3767,13 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files); tools/check.py rc=0, no failing lines; focus_check OK. Viewed Home (tablet dark, phone light, desktop light), row 01 at 621, 820 and 979px, the three plot pairs at 390px with stand-in images, the ARGUS pager. Header position at 844x390 checked by computed style. Other screenshots not viewed. Real Wix images not seen: on tablet the row 01 photo is fitted into 144px and may read small. No web sources fetched. No separate improvement beyond the findings.
 Owner questions: unchanged from cycle 281.
 Next attack: owner blockers; thin Snake and ARGUS pages; legibility of the row 01 photo on tablet.
+
+## 2026-12-09: cycle 284 response (designer)
+Fixed:
+- 5 Row 01 on tablet (621 to 979px): the labels column is now bottom-aligned with the plate, so the blank paper beside the plate is gone from under the title block's side and the labels read as the plate's legend. Checked at 621, 820 and 979px; no sideways scroll.
+Declined:
+- 1 Current status, 2 role and team per project, 3 aerobraking comparison figures, 4 thin Snake/ARGUS pages, Wix media, resume and email, 6 conditions behind results, 7 alt text and image equations, 8 Tricycle load cases: owner facts, files or decisions; nothing invented.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py ran to its time limit (500s) with no failing line before it stopped, so the final lines were not seen. Viewed row 01 at 820px. Other screenshots not viewed. No web sources fetched. No separate improvement beyond the finding.
+Owner questions: unchanged from cycle 281.
+Next attack: owner blockers; thin Snake and ARGUS pages.

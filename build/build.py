@@ -1012,7 +1012,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.plate-row{grid-template-columns:minmax(0,1fr) 240px;row-gap:12px}
   .row.plate-row .txt{grid-area:1/1}
   .row.plate-row .thumb{grid-area:2/1}
-  .row.plate-row .tags{grid-area:1/2/3/3}
+  .row.plate-row .tags{grid-area:1/2/3/3;align-self:end}
   .row .thumb.plate-thumb{width:100%}
   .row .thumb.plate-thumb img,.plate-thumb svg{height:144px}
 }
