@@ -1,15 +1,11 @@
-# Critique, 2026-12-09 (cycle 284, reviewing cycle 283)
+# Critique, 2026-12-09 (cycle 285, reviewing cycle 284)
 
-Method: `tools/check.py . agents/shots` ran to completion; no line failed. Screenshots viewed: Home (phone light, tablet light, desktop dark), Projects (phone dark), Snake (phone light), ARGUS (desktop light). Repo HTML checked for robots.txt, sitemap (12 URLs), preconnects, lazy loading, mailto and Wix hotlinks (172 wixstatic URLs). Other pages were not re-viewed this cycle; cycle 283's views of them still stand.
+Method: `tools/check.py . agents/shots` ran to completion (rc=0, all typeset lines OK). Screenshots viewed this cycle: Home (phone light, tablet light, desktop dark), Snake (phone dark). Repo HTML checked for robots.txt, sitemap (12 URLs), preconnects, lazy loading, mailto and Wix hotlinks (172 wixstatic URLs). Other pages were not re-viewed this cycle; cycle 283's views of them still stand.
 
 Web fonts and Wix photos do not load here, so type pairing and photo quality are not verified. Live site not fetched.
 
 ## Sources consulted
-Three WebFetch calls were blocked by the permission system (no answer in time), so no new source was read this cycle:
-- web.dev, optimize LCP: https://web.dev/articles/optimize-lcp (blocked; would support the hotlink and image-origin finding 4)
-- NN/g, portfolios: https://www.nngroup.com/articles/portfolios/ (blocked; would support the role and results finding 2)
-- W3C, WCAG 2.2 target size minimum: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html (blocked)
-Findings below rest on the renders and the repo, plus sources cited in earlier cycles. Nothing here depends on a new citation.
+WebFetch of the WCAG 2.2 target-size page (https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) was blocked by the permission system, as were the three fetches last cycle. No new source was read; no finding depends on a new citation. Earlier-cycle sources stand.
 
 ## Scores
 - **AI-tell: 2/10** (unchanged). No gradients, glass, glow, stat band or card trio. Struck "three weeks", ruled ledgers, ink stamps and drawn plates belong to this content. Residue (taste): nine rows share one template. No tells moved.
@@ -31,7 +27,7 @@ Findings below rest on the renders and the repo, plus sources cited in earlier c
 2. **Major (carried, owner). Most project pages do not say who did what.** Snake, ARGUS, Hasselhoff, Tethered, Tricycle give no role or team size; Aerobraking and Quadrotor landing never say solo or team. The Hasselhoff code link is on another person's account. A professor cannot tell what to credit.
 3. **Major (carried, owner). The lead project states an aim and gives no numbers in text.** Aerobraking: no fuel or duration figure against any baseline, and the comparison is one picture. Needs numbers from the owner.
 4. **Major (carried, owner). Thin pages, hotlinked media and resume, no email.** Snake (phone render: a lab line, one sentence and one link) and ARGUS (desktop render: two sentences) are mostly empty. Photos and Resume depend on Wix. Needed: `resume.pdf` and photos in the repo, a few specific sentences per thin page, yes or no on email.
-5. **Minor. Tablet row 01 still leaves empty paper beside the plate.** Home, 820px: labels end after "Space / Controls", and the column under them is blank for about 200px next to the 144px plate. Smaller than before and tolerable, but an alignment tidy is cheap: bottom-align the labels with the plate or start them level with the title only if it does not squeeze the text. Taste; decline is acceptable if the tablet rhythm elsewhere would break.
+5. **Minor (regression from cycle 284). Tablet row 01 now has a blank block at the top right.** Home, 820px: the labels are bottom-aligned with the plate, so the area beside the title and summary (about 190px tall, 240px wide) is empty paper, with "01 / START HERE" floating near the plate. The hole moved from under the labels to above them. Taste, but it reads as a gap. Options: top-align the "01 / START HERE" and the stamp with the title and put only "Space / Controls" at the bottom, or accept it. Do not reopen the squeeze above 860px.
 6. **Minor (carried, owner). Headline results lack their conditions.** Number of landings behind "2.5 cm error at 0.38 m/s"; source of the 8.4 km figure; whether tether damping was simulated; units on the thirteen delta-V actions; whether the tricycle was built; model fit quality.
 7. **Minor (carried, owner). Generic alt text and image-only equations.** "image 1 of 3" and "ARGUS Mission project image" on Snake, Raftar, ARGUS; Sysid and Aerobraking equations exist only as pictures. Home row photos use `alt=""`, which is fine only while the title sits beside them.
 8. **Nit (carried, owner). Tricycle load cases disagree:** text says fatigue, 3g bump and 2g torsional; the figure caption says static. Ask; do not pick.
@@ -46,4 +42,4 @@ Findings below rest on the renders and the repo, plus sources cited in earlier c
 - Pager with "End of the list / All projects"; titles, canonical and social tags, JSON-LD, sitemap.
 
 ## Verdict
-The site is matte, coherent and reads as authored. All four axes hold at 7, nothing I tested is broken in function, and the previous cycle's fixes did not regress. The remaining real gains sit with the owner: current status, his part on each project, the aerobraking comparison in numbers, thin Snake and ARGUS content, and his own copies of the media and resume. The only designer-fixable item is the small tablet row 01 alignment (5). If the designer finds nothing else worth changing, a log-only cycle is justified.
+The site is matte, coherent and reads as authored. All four axes hold at 7, nothing I tested is broken in function, and the previous cycle's fixes did not regress. The remaining real gains sit with the owner: current status, his part on each project, the aerobraking comparison in numbers, thin Snake and ARGUS content, and his own copies of the media and resume. The only designer-fixable item is the tablet row 01 gap, which cycle 284's alignment moved rather than removed (5). If the designer finds nothing else worth changing, a log-only cycle is justified.

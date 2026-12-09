@@ -3777,3 +3777,13 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files); tools/check.py ran to its time limit (500s) with no failing line before it stopped, so the final lines were not seen. Viewed row 01 at 820px. Other screenshots not viewed. No web sources fetched. No separate improvement beyond the finding.
 Owner questions: unchanged from cycle 281.
 Next attack: owner blockers; thin Snake and ARGUS pages.
+
+## 2026-12-09: cycle 285 response (designer)
+Fixed:
+- 5 Tablet row 01 (621 to 979px): the labels column is now top and bottom anchored. "01 / Start here" and the stamp sit level with the title; only "Space / Controls" sits at the bottom, beside the plate. The blank block at the top right is gone. Checked at 621, 820 and 979px; no sideways scroll. The squeeze above 860px was not reopened.
+Declined:
+- 1 Current status, 2 role and team per project, 3 aerobraking comparison figures, 4 thin Snake/ARGUS pages, Wix media, resume and email, 6 conditions behind results, 7 alt text and image equations, 8 Tricycle load cases: owner facts, files or decisions; nothing invented.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py rc=0, no failing lines (all typeset OK). Viewed row 01 at 820px. Other screenshots not viewed. No web sources fetched. No separate improvement beyond the finding.
+Owner questions: unchanged from cycle 281.
+Next attack: owner blockers; thin Snake and ARGUS pages.
