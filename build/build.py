@@ -138,7 +138,6 @@ PROJECTS = [
 <h2>Setup</h2>
 <p>Building on <a href="https://doi.org/10.2514/6.2022-2497" target="_blank" rel="noopener">Falcone et al.</a>, the agent flies a simulation of the Mars Odyssey orbit insertion mission. The spacecraft&rsquo;s state is given by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of thirteen &Delta;Vs that can be applied at each apoapsis: negative ones lower the periapsis, positive ones raise it.</p>
 <div class="notches" role="group" aria-label="Action space: the thirteen burns the agent can pick"><div><p>Lower periapsis, more drag</p><ul><li>&minus;1.0</li><li>&minus;0.5</li><li>&minus;0.3</li><li>&minus;0.2</li><li>&minus;0.1</li><li>&minus;0.05</li></ul></div><div class="zero"><b>0</b> <span>no burn</span></div><div><p>Raise periapsis, less drag</p><ul><li>0.05</li><li>0.1</li><li>0.2</li><li>0.3</li><li>0.5</li><li>1.0</li></ul></div></div>
-<p>Once trained, the agent mostly picks actions at or near 0, meaning little or no burn, in line with the goal of saving fuel.</p>
 <p>Every episode starts at an apoapsis radius of 10038 km and ends on one of three conditions:</p>
 <ol class="ends">
 <li>The apoapsis radius comes down to the 4906 km target.</li>
@@ -156,12 +155,13 @@ PROJECTS = [
 <p>The policy was represented by a neural network with 4 hidden layers and 512 hidden neurons per layer. The policy took the current state as input and gave the softmax-probabilities of each action in the action space. An action was randomly sampled weighted by these probabilities and applied on the system. Policy updates were clipped to 0.2 to maintain the sampling assumptions.</p>
 <h3>Training</h3>
 <p>The PPO agent trained for 1.1 million steps, with a batch size of 512 steps. One step is an action at the apoapsis, a drag pass and the return to the new apoapsis. The average episodic return levels off around +5 after 200,000 steps, and the trained agent&rsquo;s terminal error was 8.4 km.</p>
-{row(fig("84da68_65c1b9f82d1540bc88334b9aa0353d12~mv2.png", alt="PPO agent episode length over training steps"), fig("84da68_2b92e643d56c4d3b9b831220e5c674b5~mv2.png", alt="PPO agent average episodic return over training steps"))}
+{row(fig("84da68_65c1b9f82d1540bc88334b9aa0353d12~mv2.png", cap="Episode length", alt="PPO agent episode length over training steps"), fig("84da68_2b92e643d56c4d3b9b831220e5c674b5~mv2.png", cap="Average episodic return", alt="PPO agent average episodic return over training steps"))}
 <p class="cap">Average episode length (number of propulsive maneuvers) and average episodic return over training steps.</p>
 <h2>Result</h2>
 <p class="result-line">On the physics-based simulator, the agent&rsquo;s inputs bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
 <!--result-plate-->
 {fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "The PPO agent&rsquo;s inputs replayed on the physics-based simulator.", "PPO agent validation over physics-based simulator")}
+<p>Once trained, the agent mostly picks actions at or near 0, meaning little or no burn, in line with the goal of saving fuel.</p>
 {fig("84da68_2993bc0429fb432699aadf033f971d08~mv2.png", "Action-use space: the average number of times an action is used across a maneuver.", "PPO agent action selection frequency")}
 <h3>Against traditional methods</h3>
 {fig("84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png", "Comparison of traditional and RL based methods.", "Methods comparison, full image", "plain")}
@@ -187,7 +187,7 @@ PROJECTS = [
 """),
  dict(slug="quadrotor-sysid", title="Grey-box System Identification of Quadrotors",
   thumb="84da68_723a55c38d2b4c018aaa96108c047e1b~mv2.png", page_title="Grey-box System Identification",
-  desc="A physics-based quadrotor model with four unknown coefficients, fitted from hover and sinusoidal-rotation flight tests.",
+  desc="A physics-based quadrotor model with four unknown coefficients, fitted from hover and sinusoidal-rotation tests.",
   lead=f"""
 <p>The model takes a quadrotor&rsquo;s rotor power inputs and local rotation angles and works out its displacement in the global frame. Propeller theory, 3D rotations and Lagrangian mechanics set its form.</p>
 {fig("84da68_6df0228202e74535a5f452c999309ba2~mv2.png", "Local and global frames of reference in a quadrotor", "Quadrotor axis system")}
@@ -202,10 +202,8 @@ PROJECTS = [
 <div><dt>C<sub>t</sub></dt><dd>Hover: find where rotor thrust balances the drone&rsquo;s weight, and record the power input to each rotor.</dd></div>
 <div><dt>C<sub>roll</sub><br>C<sub>pitch</sub><br>C<sub>yaw</sub></dt><dd>One sinusoidal rotation test per axis. The global displacements are recorded and the corresponding accelerations calculated.</dd></div>
 </dl>
-{row(fig("84da68_70750168931845fd892e43d1dc83aeea~mv2.png", alt="Thrust coefficient estimation"), fig("84da68_8ee9aca3e5634025b98b8b4e406feff2~mv2.png", alt="Roll coefficient estimation"))}
-<p class="cap">Results of the C<sub>t</sub> and C<sub>roll</sub> identification tests.</p>
-{row(fig("84da68_6ea167d03a7740e7bbd4c7df13191557~mv2.png", alt="Pitch coefficient estimation"), fig("84da68_4e0bfc31b3dd4d1095e207905b2e2d50~mv2.png", alt="Yaw coefficient estimation"))}
-<p class="cap">Results of the C<sub>pitch</sub> and C<sub>yaw</sub> identification tests.</p>
+{row(fig("84da68_70750168931845fd892e43d1dc83aeea~mv2.png", cap="Thrust coefficient estimation", alt="Thrust coefficient estimation"), fig("84da68_8ee9aca3e5634025b98b8b4e406feff2~mv2.png", cap="Roll coefficient estimation", alt="Roll coefficient estimation"))}
+{row(fig("84da68_6ea167d03a7740e7bbd4c7df13191557~mv2.png", cap="Pitch coefficient estimation", alt="Pitch coefficient estimation"), fig("84da68_4e0bfc31b3dd4d1095e207905b2e2d50~mv2.png", cap="Yaw coefficient estimation", alt="Yaw coefficient estimation"))}
 <h2>Final model</h2>
 <p>With the four coefficients fitted, the system model is:</p>
 {fig("84da68_39971515bfcb45c592a26725ba55f972~mv2.png", alt="Resultant system model", cls="plain")}
@@ -237,7 +235,7 @@ PROJECTS = [
 {row(fig("84da68_f4c07fc4120945f79eb0202dc25ff55f~mv2.jpg", alt="FEA deformation of the frame, first of three load cases"), fig("84da68_56c3a8aea23f456bb6afb1afa16f520a~mv2.jpg", alt="FEA deformation of the frame, second of three load cases"), fig("84da68_63b44453b60d4b4284c1febb4993a751~mv2.jpg", alt="FEA deformation of the frame, third of three load cases"))}
 <p class="cap">Frame deformation in static, 3g bump and 2g torsional loading.</p>
 <p>The rear sprocket adapter does three jobs: it acts as a rear brake rotor, transmits power from the rear sprocket to the driveshafts, and works as a flywheel.</p>
-{row(fig("84da68_fe921c32beae496d840313b6092b718f~mv2.jpg", alt="FEA of the rear sprocket adapter: deformation"), fig("84da68_e3bc0775e7db4eab8ceca22bc1747f54~mv2.jpg", alt="FEA of the rear sprocket adapter: stress"))}
+{row(fig("84da68_fe921c32beae496d840313b6092b718f~mv2.jpg", cap="Deformation", alt="FEA of the rear sprocket adapter: deformation"), fig("84da68_e3bc0775e7db4eab8ceca22bc1747f54~mv2.jpg", cap="Stress", alt="FEA of the rear sprocket adapter: stress"))}
 <p class="cap">Deformation and stress on the rear sprocket adapter.</p>
 """),
 ]
@@ -608,6 +606,8 @@ for i, p in enumerate(PROJECTS):
     if i < len(PROJECTS) - 1:
         q = PROJECTS[i + 1]
         pager_next = f'<a href="{q["slug"]}.html" class="next"><span>Next &rarr;</span><strong>{soft(q["title"])}</strong><em>{html.escape(first_fact(q["slug"]))}</em></a>'
+    else:  # last page: the empty slot leads back to the index
+        pager_next = '<a href="projects.html" class="next"><span>End of the list &rarr;</span><strong>All projects</strong></a>'
     lead = p["lead"].strip().replace(' loading="lazy"', "").replace(' decoding="async"', ' fetchpriority="high" decoding="async"', 1)
     assert ("<!--plate-->" in p["body"]) == (p["slug"] in PLATES and p["slug"] != START_HERE), p["slug"]
     rest = p["body"].replace("<!--plate-->", plate(p["slug"]) if p["slug"] in PLATES else "").replace("<!--result-plate-->", plate("aerobraking-result"))
@@ -1007,13 +1007,14 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .home>.section{grid-row:4}
   .home>.ledger dl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 20px}
 }
-/* tablet: row 01 keeps its labels in the right-hand column and its picture sits under them, so the summary keeps its width (up to 979px: three columns leave it only about 300px at 861px) */
+/* tablet: row 01 stacks its picture, as a shallow plate, under the summary; the labels keep the right-hand column (up to 979px: three columns leave the summary only about 300px at 861px) */
 @media (min-width:621px) and (max-width:979px){
-  .row.plate-row{grid-template-columns:minmax(0,1fr) 240px;grid-template-rows:auto 1fr}
-  .row.plate-row .txt{grid-area:1/1/3/2}
-  .row.plate-row .tags{grid-area:1/2}
-  .row.plate-row .thumb{grid-area:2/2}
+  .row.plate-row{grid-template-columns:minmax(0,1fr) 240px;row-gap:12px}
+  .row.plate-row .txt{grid-area:1/1}
+  .row.plate-row .thumb{grid-area:2/1}
+  .row.plate-row .tags{grid-area:1/2/3/3}
   .row .thumb.plate-thumb{width:100%}
+  .row .thumb.plate-thumb img,.plate-thumb svg{height:144px}
 }
 /* narrow tablets: tighten the masthead so the icon buttons keep their 44px */
 @media (min-width:621px) and (max-width:760px){
@@ -1086,6 +1087,8 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 @media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
 /* em query: a large default font makes the wrapped header tall, so let it scroll away */
 @media (max-width:19.9em){.site-header{position:static}}
+/* a phone on its side has little height to spare: the header scrolls away with the page */
+@media (max-height:500px) and (orientation:landscape){.site-header{position:static}html{scroll-padding-top:12px}}
 /* forced colours paint transparent borders and flatten fills, which erased "where am I": restore both cues */
 @media (forced-colors: active){
   .site-header nav a:not([aria-current]):not(:hover),.hdr-resume:not(:hover){border-bottom-color:Canvas}

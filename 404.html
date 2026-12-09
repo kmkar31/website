@@ -376,13 +376,14 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .home>.section{grid-row:4}
   .home>.ledger dl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 20px}
 }
-/* tablet: row 01 keeps its labels in the right-hand column and its picture sits under them, so the summary keeps its width (up to 979px: three columns leave it only about 300px at 861px) */
+/* tablet: row 01 stacks its picture, as a shallow plate, under the summary; the labels keep the right-hand column (up to 979px: three columns leave the summary only about 300px at 861px) */
 @media (min-width:621px) and (max-width:979px){
-  .row.plate-row{grid-template-columns:minmax(0,1fr) 240px;grid-template-rows:auto 1fr}
-  .row.plate-row .txt{grid-area:1/1/3/2}
-  .row.plate-row .tags{grid-area:1/2}
-  .row.plate-row .thumb{grid-area:2/2}
+  .row.plate-row{grid-template-columns:minmax(0,1fr) 240px;row-gap:12px}
+  .row.plate-row .txt{grid-area:1/1}
+  .row.plate-row .thumb{grid-area:2/1}
+  .row.plate-row .tags{grid-area:1/2/3/3}
   .row .thumb.plate-thumb{width:100%}
+  .row .thumb.plate-thumb img,.plate-thumb svg{height:144px}
 }
 /* narrow tablets: tighten the masthead so the icon buttons keep their 44px */
 @media (min-width:621px) and (max-width:760px){
@@ -455,6 +456,8 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 @media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
 /* em query: a large default font makes the wrapped header tall, so let it scroll away */
 @media (max-width:19.9em){.site-header{position:static}}
+/* a phone on its side has little height to spare: the header scrolls away with the page */
+@media (max-height:500px) and (orientation:landscape){.site-header{position:static}html{scroll-padding-top:12px}}
 /* forced colours paint transparent borders and flatten fills, which erased "where am I": restore both cues */
 @media (forced-colors: active){
   .site-header nav a:not([aria-current]):not(:hover),.hdr-resume:not(:hover){border-bottom-color:Canvas}

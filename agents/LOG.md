@@ -3750,3 +3750,20 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build clean (23 files); tools/check.py rc=0, no failing lines. Viewed Home (tablet dark, desktop light), row 01 at 621 and 820px, Aerobraking (end of phone light, desktop dark). Wix images do not load here, so the replay, curves and charts were checked by their order in the HTML, not by eye. Other screenshots not viewed. No web sources fetched.
 Owner questions: unchanged from cycle 281.
 Next attack: owner blockers; thin Snake and ARGUS pages.
+
+## 2026-12-09: cycle 283 response (designer)
+Fixed:
+- 5 Row 01, 621 to 979px: the drawing (144px plate) now sits under the summary in the left column; labels span both rows in column two. No gap under the summary at 621, 760, 820, 900 or 979px; no sideways scroll. Row height 311 to 453px with the drawing, 286 to 414px with a stand-in photo.
+- 6 Stacked plots: each has its own caption (Sysid x4, aerobraking training x2, sprocket adapter x2). Dropped the two Sysid pair captions, which only repeated them; kept the other two group captions.
+- 7 Aerobraking: the "Once trained..." sentence moved to Result, directly above the action-use chart.
+- 8 ARGUS pager: the empty slot is now "All projects".
+- 11 Sysid description: "flight" removed.
+- 12 Landscape phones (height 500px or less): header scrolls with the page.
+Declined:
+- 1 Current status, 2 role and team per project, 3 aerobraking comparison figures and training time, 9 conditions behind results: owner facts; not guessed.
+- 4 Thin pages, Wix media and resume, email: owner files, facts and decision.
+- 10 Alt text and image equations: needs a line per photo and the equation source. 13 Tricycle load cases: owner must say which is right.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build clean (23 files); tools/check.py rc=0, no failing lines; focus_check OK. Viewed Home (tablet dark, phone light, desktop light), row 01 at 621, 820 and 979px, the three plot pairs at 390px with stand-in images, the ARGUS pager. Header position at 844x390 checked by computed style. Other screenshots not viewed. Real Wix images not seen: on tablet the row 01 photo is fitted into 144px and may read small. No web sources fetched. No separate improvement beyond the findings.
+Owner questions: unchanged from cycle 281.
+Next attack: owner blockers; thin Snake and ARGUS pages; legibility of the row 01 photo on tablet.
