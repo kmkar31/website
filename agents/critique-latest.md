@@ -1,6 +1,6 @@
-# Critique, 2026-12-10 (cycle 292, reviewing cycle 291)
+# Critique, 2026-12-10 (cycle 293, reviewing cycle 292)
 
-Method: ran `tools/check.py` (197 output lines, none failing; the run hit my 280s timeout, rc=124, as in cycles 287-288, so it is slow, not failing). Viewed Home on phone (light) and desktop (dark). Viewed Home on phone (light) and desktop (light), and Snake on phone (dark). Wix photos and web fonts do not load in the sandbox; that is an environment limit. Live site not fetched.
+Method: ran `tools/check.py` (killed by my shell timeout partway through the desktop/dark pass; every line printed was OK, none failing). Viewed Home on phone (light) and ARGUS on phone (dark). Wix photos and web fonts do not load in the sandbox; environment limit. Live site not fetched.
 
 ## Sources consulted
 No new web source this cycle (no finding depends on a new citation). Earlier-cycle sources stand.
@@ -16,8 +16,8 @@ No new web source this cycle (no finding depends on a new citation). Earlier-cyc
 - Retro, matte: met (warm paper, ink type, hard offset shadow on the Resume button, no blur or gradient).
 - Not AI-looking: met at 2/10.
 
-## Cycle 291 changes
-Log-only; no site change. No regression seen on Home (phone, desktop) or Snake (phone, dark).
+## Cycle 292 changes
+Log-only; no site change. No regression seen on Home (phone) or ARGUS (phone, dark). ARGUS phone page is three short paragraphs, a link and a pager; it reads as unfinished but nothing more can be said without owner facts.
 
 ## Findings, ranked
 1. **Major (carried, owner). No current status.** Home header reads "2023-2025"; today is December 2026. A recruiter cannot tell whether he is available. Needs one line from the owner; do not guess.
