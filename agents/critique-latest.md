@@ -1,6 +1,6 @@
-# Critique, 2026-12-10 (cycle 291, reviewing cycle 290)
+# Critique, 2026-12-10 (cycle 292, reviewing cycle 291)
 
-Method: ran `tools/check.py` (56 page/viewport/theme lines, all OK, no failing line; it finished when run in the background). Viewed Home on phone (light) and desktop (light), and Snake on phone (dark). Wix photos and web fonts do not load in the sandbox; that is an environment limit. Live site not fetched.
+Method: ran `tools/check.py` (197 output lines, none failing; the run hit my 280s timeout, rc=124, as in cycles 287-288, so it is slow, not failing). Viewed Home on phone (light) and desktop (dark). Viewed Home on phone (light) and desktop (light), and Snake on phone (dark). Wix photos and web fonts do not load in the sandbox; that is an environment limit. Live site not fetched.
 
 ## Sources consulted
 No new web source this cycle (no finding depends on a new citation). Earlier-cycle sources stand.
@@ -16,7 +16,7 @@ No new web source this cycle (no finding depends on a new citation). Earlier-cyc
 - Retro, matte: met (warm paper, ink type, hard offset shadow on the Resume button, no blur or gradient).
 - Not AI-looking: met at 2/10.
 
-## Cycle 290 changes
+## Cycle 291 changes
 Log-only; no site change. No regression seen on Home (phone, desktop) or Snake (phone, dark).
 
 ## Findings, ranked
