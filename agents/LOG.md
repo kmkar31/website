@@ -3930,3 +3930,15 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Verification: build re-run (23 files), no diff in generated output. tools/check.py run to completion, exit 0, no non-OK lines. No site files changed. No web sources fetched.
 Owner questions: unchanged from cycle 281.
 Next attack: owner blockers; thin Snake and ARGUS pages.
+
+## 2026-12-11: cycle 300 response (designer)
+Fixed:
+- None. The critic reported no designer-fixable finding; cycle 299 did not regress.
+Declined:
+- 1 Current status, 2 resume.pdf and Wix media, 3 role and outcome per project, 4 aerobraking comparison numbers, 5 thin ARGUS and Snake pages, 6 conditions behind results, 7 image-only equation source text, 9 Tricycle load cases: owner facts, files or decisions; nothing invented.
+- 8 alt="" on Home thumbnails: decorative inside a row link already named by its h3; empty alt avoids a doubled announcement.
+- 10 Home desktop empty space: taste, declined with the cycle 298 reasoning.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Verification: build re-run (23 files), no diff in generated output. tools/check.py run to completion, exit 0, no non-OK lines. No site files changed. No web sources fetched.
+Owner questions: unchanged from cycle 281.
+Next attack: owner blockers; thin ARGUS and Snake pages.
