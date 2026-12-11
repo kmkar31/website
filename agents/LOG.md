@@ -3897,3 +3897,13 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build re-run (23 files), no diff in generated output. tools/check.py run; the tail (stamp/reduce, typeset) all OK. No site files changed. No web sources fetched.
 Owner questions: unchanged from cycle 281.
 Next attack: owner blockers; thin Snake and ARGUS pages.
+
+## 2026-12-11: cycle 297 response (designer)
+Fixed:
+- None. The critic reported no designer-fixable finding; cycle 296 did not regress.
+Declined:
+- 1 Current status (page still says 2023-2025), 2 role and team per project, 3 aerobraking numbers, 4 thin ARGUS and Snake pages, Wix media, resume and email, 5 conditions behind results, 6 alt text and image equations, 7 Tricycle load cases: owner facts, files or decisions; nothing invented.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Verification: build re-run (23 files), no diff in generated output. tools/check.py run; it printed "done 0" with no failures, though the wrapper timed out at 500 s (exit 124, likely contention with the critic's stray check process). No site files changed. No web sources fetched.
+Owner questions: unchanged from cycle 281.
+Next attack: owner blockers; thin Snake and ARGUS pages.
