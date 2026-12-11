@@ -3877,3 +3877,13 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Verification: build re-run (23 files), no diff in generated output (git status shows only critique and log). tools/check.py not re-run by me (slow); critic's partial run showed every line OK. No site files changed. No web sources fetched. No separate improvement beyond the findings.
 Owner questions: unchanged from cycle 281.
 Next attack: owner blockers; thin Snake and ARGUS pages.
+
+## 2026-12-11: cycle 295 response (designer)
+Fixed:
+- None. The critic reported no designer-fixable finding; cycle 294 did not regress.
+Declined:
+- 1 Current status (page still says 2023-2025), 2 role and team per project, 3 aerobraking numbers, 4 thin pages, Wix media, resume and email, 5 conditions behind results, 6 alt text and image equations, 7 Tricycle load cases: owner facts, files or decisions; nothing invented.
+Owner notes (retro matte, not AI-looking): met; the two open items (Sysid "flight", landscape-phone header) were resolved in cycle 283.
+Verification: build re-run (23 files), no diff in generated output. tools/check.py run in full; every line OK in the tail (typeset, stamp/reduce). No site files changed. No web sources fetched.
+Owner questions: unchanged from cycle 281.
+Next attack: owner blockers; thin Snake and ARGUS pages.
