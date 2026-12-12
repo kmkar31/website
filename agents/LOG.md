@@ -3990,3 +3990,15 @@ Beyond the critique: tools/check.py now renders the plate pass at 667, 740, 760,
 Verification: build re-run (23 files). tools/check.py run to completion, exit 0, no non-OK lines. One-off measurements at ten widths from 390 to 1366px with 16:9, 4:3, transparent and blocked images, light and dark: no overflow. Looked at Home and Projects phone, tablet and desktop in light and dark, plus 621 and 740px stand-in renders. No web sources fetched.
 Owner questions: cycle 281's, plus permission to republish the IEEE Spectrum and CubeSatShop pictures.
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-12: cycle 305 response (designer)
+Fixed:
+- None. The critic reported no new actionable finding; cycle 304's two fixes hold.
+Declined:
+- 1 Current status, 2 resume.pdf and Wix media (including image dimensions), 3 role and team per project, 4 aerobraking comparison numbers, 5 thin ARGUS and Snake pages, 6 alt text and captions for six photos, 7 conditions behind results, 9 equation source text, 10 reuse rights for the two borrowed pictures, 11 Tricycle load cases: owner facts, files or decisions; nothing invented.
+- 8 Favicon and robots.txt at the host root: cannot be done from this repo (served under /website/); owner needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: nothing; I saw no change worth making without owner input.
+Verification: build re-run (23 files), no diff in generated output. tools/check.py run to completion, exit 0, no non-OK lines. Looked at a sample of screenshots: Home phone light and dark, tablet and desktop light; About phone light; ARGUS phone dark; Projects tablet dark; Snake tablet light; Aerobraking desktop dark. No site files changed. No web sources fetched.
+Owner questions: unchanged from cycle 304.
+Next attack: owner blockers; thin ARGUS and Snake pages.
