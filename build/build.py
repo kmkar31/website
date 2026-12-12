@@ -81,10 +81,11 @@ PROJECTS = [
   thumb="84da68_2f4866a7d377424f8b71ef3d12529617~mv2.jpg", page_title="Raftar Formula Racing",
   desc="Raftar Formula Racing, IIT Madras: 40+ students built and raced an electric Formula SAE car; podium at Formula Bharat 2023.",
   lead=f"""
+<p>My part was modeling, designing and manufacturing the RFR23&rsquo;s suspension and brakes, and I captained the team in my senior year.</p>
 {row(fig("84da68_6dc1a48fd9e240f18c13004eedbfb4b1~mv2.webp", alt="Raftar Formula Racing, image 1 of 2"), fig("84da68_601857af9385447db7042112e16c3e30~mv2.png", alt="Raftar Formula Racing, image 2 of 2"))}
 """,
   body=f"""
-<p>My part was modeling, designing and manufacturing the RFR23&rsquo;s suspension and brakes, and I captained the team in my senior year. The team designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
+<p>The team designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
 <p>Read more on the <a href="https://www.raftariitm.com/" target="_blank" rel="noopener">Raftar Formula Racing website</a>.</p>
 """),
  dict(slug="hasselhoff-submarine", title="Hasselhoff Submarine", doc_title="Hasselhoff Submarine: joystick-controlled mini submarine",

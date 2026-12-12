@@ -3965,3 +3965,15 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Verification: build re-run (23 files); diff is build.py and the titles on three pages. tools/check.py run to completion, exit 0, no non-OK lines (takes about 9 minutes, so give it a longer timeout or run it in the background). Looked at Home desktop/phone/tablet, Projects desktop dark, Sysid tablet/phone, Tethered desktop/phone dark screenshots. No web sources fetched.
 Owner questions: unchanged from cycle 281.
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-12: cycle 303 response (designer)
+Fixed:
+- 7 Raftar page: the "My part ..." sentence now sits above the two photos (moved into that page's lead in build.py); the sentence about the team follows them. No words changed. In the 390x844 stub render it is on the first screen.
+Declined:
+- 1 Current status, 2 resume.pdf and Wix media, 3 role and team per project, 4 aerobraking comparison numbers, 5 thin ARGUS and Snake pages, 6 alt text and descriptive filenames (needs the photos and owner descriptions), 8 conditions behind results, 10 equation source text, 11 Tricycle load cases: owner facts, files or decisions; nothing invented.
+- 9 Favicon and robots.txt at the host root: cannot be done from this repo (served under /website/); owner needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: nothing; no other change I could make without owner input was worth making.
+Verification: build re-run (23 files); diff is build.py, raftar-formula-racing.html and its sitemap date. tools/check.py run to completion, no non-OK lines. Looked at Raftar phone, tablet and desktop screenshots, including the stub phone fold and desktop. No web sources fetched.
+Owner questions: unchanged from cycle 281.
+Next attack: owner blockers; thin ARGUS and Snake pages.
