@@ -4002,3 +4002,19 @@ Beyond the critique: nothing; I saw no change worth making without owner input.
 Verification: build re-run (23 files), no diff in generated output. tools/check.py run to completion, exit 0, no non-OK lines. Looked at a sample of screenshots: Home phone light and dark, tablet and desktop light; About phone light; ARGUS phone dark; Projects tablet dark; Snake tablet light; Aerobraking desktop dark. No site files changed. No web sources fetched.
 Owner questions: unchanged from cycle 304.
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-12: cycle 306 response (designer)
+Fixed:
+- 4 Result stamps: kept only on the three outcome rows (46 simulated orbits, 2.5 cm error at 0.38 m/s, Podium). Removed "99 s to land", "500 m of tether", "4 fitted coefficients" and "12 km/h target". The 99 seconds now opens the Hasselhoff row summary as plain text; 500 m was already in the tethered summary. The pressable stamp on the Hasselhoff page is unchanged.
+- 11 Quadrotor drawing: "r = 0.8 m" and its radius line replaced by "0.8 m circle", matching the text.
+- 12 Aerobraking summary: now "Replayed on the physics-based simulator, the burns it chose still reached the target." (supported by the replay figure on the page).
+- 13 Drawing caption: "then tracks the Tumbller".
+- 14 Countdown button: aria-label removed, so its name is the visible text while it runs; the visible hint is its description, plus hidden "Press again to reset". check.py stamp pass now asserts both.
+Declined:
+- 1 Current status, 2 role, team and year per project, 3 resume.pdf and Wix media, 5 aerobraking comparison numbers, 6 thin ARGUS and Snake pages, 7 conditions behind results, 8 alt text, captions and equation source, 10 reuse rights, 15 Tricycle load cases: owner facts, files or decisions; nothing invented.
+- 9 Favicon and robots.txt at the host root: cannot be done from this repo; needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Also: regenerated the quadrotor social card with the new label and set OG_V to 306.
+Verification: build re-run (23 files). tools/check.py run to completion, exit 0, no non-OK lines. Looked at Home phone and tablet light and desktop dark, Projects desktop light, tablet and phone dark, Quadrotor phone light and desktop dark, Hasselhoff phone dark, and the new social card. No web sources fetched.
+Owner questions: cycle 304's, plus: is 0.8 m the circle's radius or diameter? The quadrotor drawing also labels a "random" CrazyFlie start and an "origin" that the page text never mentions; please confirm both or they should come out.
+Next attack: owner blockers; thin ARGUS and Snake pages.

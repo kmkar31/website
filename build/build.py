@@ -259,8 +259,8 @@ def _orbits():
         es += f'<ellipse cx="{peri+a:g}" cy="100" rx="{a:g}" ry="{b:.1f}"{" class=\"acc\"" if k == 0 else ""}/>'
     return f'<circle cx="{focus}" cy="100" r="30" class="paper"/><circle cx="{focus}" cy="100" r="42" class="dash"/>{es}'
 PLATES = {
- "quadrotor-landing": ('<circle cx="240" cy="100" r="70" class="dash"/><circle cx="240" cy="100" r="3" class="fill"/><text x="240" y="130" text-anchor="middle">origin</text><rect x="283" y="46" width="30" height="30" class="paper acc" transform="rotate(35 298 61)"/><path d="M80 40l70 38 80 20" class="dash"/><path d="M70 40h20M80 30v20" class="thick"/><text x="14" y="18">CrazyFlie start (random)</text><path d="M240 100h70" /><text x="318" y="104">r = 0.8 m</text><text x="326" y="58">Tumbller</text>',
-   "Top view of the test: the Tumbller drives a 0.8 m circle at 0.38 m/s while the CrazyFlie flies from a random start to the origin and then tracks it.", "Circular platform path with a quadrotor approaching from a random start"),
+ "quadrotor-landing": ('<circle cx="240" cy="100" r="70" class="dash"/><circle cx="240" cy="100" r="3" class="fill"/><text x="240" y="130" text-anchor="middle">origin</text><rect x="283" y="46" width="30" height="30" class="paper acc" transform="rotate(35 298 61)"/><path d="M80 40l70 38 80 20" class="dash"/><path d="M70 40h20M80 30v20" class="thick"/><text x="14" y="18">CrazyFlie start (random)</text><text x="318" y="104">0.8 m circle</text><text x="326" y="58">Tumbller</text>',
+   "Top view of the test: the Tumbller drives a 0.8 m circle at 0.38 m/s while the CrazyFlie flies from a random start to the origin and then tracks the Tumbller.", "Circular platform path with a quadrotor approaching from a random start"),
  "aerobraking-drl": (_orbits(),
    "Each pass through the upper atmosphere shrinks the orbit. The agent picks the burns that bring it to the target in 46 orbits.", "Elliptical orbits around an off-centre planet, sharing one low point in the atmosphere while the far side shrinks"),
 }
@@ -308,17 +308,17 @@ META = {
    row="My part on IIT Madras’s first electric Formula SAE car: suspension and brakes. I captained the team in my senior year.",
    stamp="Podium, Formula Bharat 2023", results=[("Team", "40+ students"), ("B.Tech, IIT Madras", "2019&ndash;2023")]),
  "hasselhoff-submarine": dict(teaser="You get 99 seconds to land on the target", tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote, to find an infrared target at the bottom of the tank and land on it.",
-   row="A four-thruster mini submarine you steer by joystick onto an infrared target. It is named for David Hasselhoff’s cameo in the 2004 SpongeBob Movie.",
-   stamp="99 s to land", results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
- "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a reinforcement-learning (PPO) agent to pick the burns for aerobraking at Mars. It learned on a neural-network model of the physics. On the physics simulator itself, its inputs reached the target.",
+   row="You get 99\u00a0seconds to steer a four-thruster mini submarine onto an infrared target. It is named for David Hasselhoff’s cameo in the 2004 SpongeBob Movie.",
+   results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
+ "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a reinforcement-learning (PPO) agent to pick the burns for aerobraking at Mars. It learned on a neural-network model of the physics. Replayed on the physics-based simulator, the burns it chose still reached the target.",
    stamp="46 simulated orbits", results=[("Simulated orbits to target", "46"), ("Error at episode end, in training", "8.4 km"), ("Training", "1.1M steps")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether, no propellant", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, designed to pull down their own orbit without propellant, as a demonstration for clearing debris.",
-   stamp="500 m of tether", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
+   results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
  "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Controls", "Robotics"], tldr="A physics-based quadrotor model with four unknown coefficients, which I fitted from hover and sinusoidal-rotation tests.",
    row="I fitted a physics-based quadrotor model from hover and sinusoidal-rotation tests.",
-   stamp="4 fitted coefficients", results=[]),
+   results=[]),
  "assistive-tricycle": dict(teaser="For riders with one working leg", tags=["Build"], tldr="A tricycle for riders with one working leg. The pedals follow an elliptical four-bar path so the knee stays within its range of motion.",
-   stamp="12 km/h target", results=[("Target speed", "12 km/h"), ("Sprocket ratio", "2"), ("Checked with", "ANSYS FEA")]),
+   results=[("Target speed", "12 km/h"), ("Sprocket ratio", "2"), ("Checked with", "ANSYS FEA")]),
 }
 FILTERS = ["Robotics", "Controls", "Space", "Build"]
 
@@ -341,7 +341,7 @@ def soft(title):
 def chips(tags): return "".join(f'<span class="chip">{t}</span>' for t in tags)
 
 BASE = "https://kmkar31.github.io/website/"
-OG_V = 281
+OG_V = 306
 OG = (BASE + f"assets/og.png?v={OG_V}", "Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.")
 PAGES = []
 # pages whose line drawing appears only on the social card (tools/make_og.py holds it)
@@ -1258,8 +1258,8 @@ js = r"""
     function down(){if(press){return;}press={at:Date.now(),was:!!(tm||rest)};if(!press.was){go();}}
     function up(){if(!press){return;}var p=press;press=null;ended=Date.now();if(p.was||ended-p.at>=350){stop();}else if(!tm){rest=setTimeout(stop,2000);}}
     function cancel(){if(press){press=null;ended=Date.now();stop();}}
-    st.setAttribute('aria-label',orig+'. Starts or resets the clock.');
-    var hint=d.createElement('span');hint.className='hold-hint';hint.textContent='Tap or hold the stamp to run the clock, ten times fast.';dd.parentNode.appendChild(hint);
+    var hint=d.createElement('span');hint.className='hold-hint';hint.id='clock-hint';hint.textContent='Tap or hold the stamp to run the clock, ten times fast.';st.setAttribute('aria-describedby',hint.id);
+    var more=d.createElement('span');more.className='sr-only';more.textContent=' Press again to reset.';hint.appendChild(more);dd.parentNode.appendChild(hint);
     st.addEventListener('contextmenu',function(e){e.preventDefault();});
     st.addEventListener('pointerdown',function(e){if(!e.button){down();}});
     st.addEventListener('pointerup',up);

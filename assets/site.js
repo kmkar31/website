@@ -112,8 +112,8 @@
     function down(){if(press){return;}press={at:Date.now(),was:!!(tm||rest)};if(!press.was){go();}}
     function up(){if(!press){return;}var p=press;press=null;ended=Date.now();if(p.was||ended-p.at>=350){stop();}else if(!tm){rest=setTimeout(stop,2000);}}
     function cancel(){if(press){press=null;ended=Date.now();stop();}}
-    st.setAttribute('aria-label',orig+'. Starts or resets the clock.');
-    var hint=d.createElement('span');hint.className='hold-hint';hint.textContent='Tap or hold the stamp to run the clock, ten times fast.';dd.parentNode.appendChild(hint);
+    var hint=d.createElement('span');hint.className='hold-hint';hint.id='clock-hint';hint.textContent='Tap or hold the stamp to run the clock, ten times fast.';st.setAttribute('aria-describedby',hint.id);
+    var more=d.createElement('span');more.className='sr-only';more.textContent=' Press again to reset.';hint.appendChild(more);dd.parentNode.appendChild(hint);
     st.addEventListener('contextmenu',function(e){e.preventDefault();});
     st.addEventListener('pointerdown',function(e){if(!e.button){down();}});
     st.addEventListener('pointerup',up);

@@ -454,6 +454,9 @@ def stamp_pass(b):
             if pg.locator(sel + " button").count(): flags.append("button added under reduced motion")
         else:
             btn = pg.locator(sel + " button")
+            # the name is the visible text, also while the clock runs; the instructions are a description
+            if btn.get_attribute("aria-label") is not None: flags.append("aria-label overrides the visible countdown")
+            if not btn.evaluate("e => (document.getElementById(e.getAttribute('aria-describedby') || '') || {}).textContent || ''"): flags.append("no description")
             def running(): a = text(); pg.wait_for_timeout(350); return text() != a
             def idle(): pg.wait_for_timeout(250); return text() == orig
             btn.evaluate("e => e.click()")
