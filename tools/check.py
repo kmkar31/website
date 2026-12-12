@@ -216,7 +216,7 @@ def gif_pass(b):
 def plate_pass(b):
     # drawing labels stay inside their plate and clear of each other; stamps on Projects stay on one line
     pages = sorted(os.path.basename(f) for f in glob.glob(os.path.join(SITE, "*.html")))
-    for w in (320, 390, 620, 621, 1366):
+    for w in (320, 390, 620, 621, 667, 740, 760, 819, 820, 979, 1366):
         ctx = b.new_context(viewport={"width": w, "height": 844})
         ctx.route("**/*", stub_route)
         pg = ctx.new_page(); flags = []
@@ -237,6 +237,15 @@ def plate_pass(b):
                 if (st) { const r = st.getBoundingClientRect(); if (r.top >= no.bottom || r.bottom <= no.top) bad.push('stamp not beside its number: ' + name); }
                 if (Math.abs(p.left - th.left) > 1 || no.top < p.bottom - 1) bad.push('row text or number not full width below: ' + name); });
               return bad; }""", n)
+        # rows: the summary is never narrower than on a 390px phone, and the lead picture's box has its own shape
+        for n in ("index.html", "projects.html"):
+            pg.goto("file://" + os.path.join(SITE, n), wait_until="domcontentloaded")
+            pg.wait_for_function("[...document.images].filter(i => i.getAttribute('src') && i.loading !== 'lazy').every(i => i.complete)")
+            flags += pg.evaluate("""() => { const bad = [];
+              if (innerWidth >= 390) document.querySelectorAll('.row p').forEach(p => { const q = p.getBoundingClientRect().width; if (q < 349) bad.push('row summary only ' + Math.round(q) + 'px wide'); });
+              const i = document.querySelector('.plate-thumb img');
+              if (i && innerWidth > 620 && innerWidth <= 979) { const r = i.getBoundingClientRect(); if (Math.abs(r.width / r.height - i.naturalWidth / i.naturalHeight) > .03) bad.push('lead picture box does not hug the picture'); }
+              return bad; }""")
         print(f"[plates/{w}] labels and stamps: " + ("OK" if not flags else " || ".join(flags)))
         ctx.close()
 

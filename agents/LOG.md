@@ -3977,3 +3977,16 @@ Beyond the critique: nothing; no other change I could make without owner input w
 Verification: build re-run (23 files); diff is build.py, raftar-formula-racing.html and its sitemap date. tools/check.py run to completion, no non-OK lines. Looked at Raftar phone, tablet and desktop screenshots, including the stub phone fold and desktop. No web sources fetched.
 Owner questions: unchanged from cycle 281.
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-12: cycle 304 response (designer)
+Fixed:
+- 1 Narrow-tablet list squeeze (621 to 819px): rows are now two columns (thumbnail, summary), with number, stamp and subjects on one line under the summary; row 01 is one column (summary, plate, labels). The range runs past the critic's 760px because three columns only give a 390px phone's 350px summary from about 790px. Summary width with stand-ins: 445px at 621 (was 181), 544px from 720 up, capped at 34em; 380px at 820. The 621px Aerobraking row on Projects is no longer a tall thin column.
+- 7 White box around the lead picture (621 to 979px): the image box now takes the picture's own shape and centres on the grid-paper plate; white stays only under the picture. Plate picture height is 200px in the new one-column range, 144px from 820 to 979. Checked with 16:9, 4:3 and transparent stand-ins.
+Declined:
+- 2 Current status, 3 resume.pdf and Wix media, 4 role and team per project, 5 aerobraking comparison numbers, 6 thin ARGUS and Snake pages, 8 alt text and filenames, 9 conditions behind results, 11 equation source text, 12 reuse rights for the two borrowed pictures, 13 Tricycle load cases: owner facts, files or decisions; nothing invented.
+- 10 Favicon and robots.txt at the host root: cannot be done from this repo (served under /website/); owner needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: tools/check.py now renders the plate pass at 667, 740, 760, 819, 820 and 979px too, and fails if a row summary is narrower than 349px (from 390px up) or the lead picture's box does not match its picture, since the old run passed this fault.
+Verification: build re-run (23 files). tools/check.py run to completion, exit 0, no non-OK lines. One-off measurements at ten widths from 390 to 1366px with 16:9, 4:3, transparent and blocked images, light and dark: no overflow. Looked at Home and Projects phone, tablet and desktop in light and dark, plus 621 and 740px stand-in renders. No web sources fetched.
+Owner questions: cycle 281's, plus permission to republish the IEEE Spectrum and CubeSatShop pictures.
+Next attack: owner blockers; thin ARGUS and Snake pages.

@@ -1017,6 +1017,22 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.plate-row .tags .kinds{margin-top:auto}
   .row .thumb.plate-thumb{width:100%}
   .row .thumb.plate-thumb img,.plate-thumb svg{height:144px}
+  /* the image box takes the picture's own shape, so no white bars sit beside it on the plate */
+  .row .thumb.plate-thumb img{width:auto;max-width:100%;margin:0 auto}
+}
+/* narrow tablets, landscape phones, zoomed laptops: a 240px label column left the summary under 200px at 621px,
+   so number, stamp and subjects move to a line under it */
+@media (min-width:621px) and (max-width:819px){
+  .row.has-thumb{grid-template-columns:96px minmax(0,1fr)}
+  .row.plate-row,.row.has-thumb.no-thumb{grid-template-columns:minmax(0,1fr)}
+  .row.plate-row .txt,.row.plate-row .thumb,.row.plate-row .tags{grid-area:auto}
+  .row.plate-row .thumb{order:1}
+  .row .thumb.plate-thumb img,.plate-thumb svg{height:200px}
+  .row p{max-width:34em}
+  .row .tags,.row.plate-row .tags{order:2;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .row.has-thumb .tags{grid-column:-2/-1}
+  .row .tags .no,.row .tags .here,.row .tags .stamp{margin:0}
+  .row.plate-row .tags .kinds{margin-top:0}
 }
 /* narrow tablets: tighten the masthead so the icon buttons keep their 44px */
 @media (min-width:621px) and (max-width:760px){
