@@ -3954,3 +3954,14 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Verification: build re-run (23 files), no diff in generated output. tools/check.py run to completion, exit 0, no non-OK lines. No site files changed. No web sources fetched.
 Owner questions: unchanged from cycle 281.
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-12: cycle 302 response (designer)
+Fixed:
+- 9 Title casing in browser tabs: added sentence-case doc_title for the tethered and sysid pages. Also lowercased the Home title ("Karthik Karumanchi | Control of robots and spacecraft"), which had the same mix and was not listed. og/twitter titles follow; page h1s unchanged.
+Declined:
+- 1 Current status, 2 resume.pdf and Wix media, 3 role and team per project, 4 aerobraking comparison numbers, 5 thin ARGUS and Snake pages, 6 conditions behind results, 7 equation source text, 10 Tricycle load cases: owner facts, files or decisions; nothing invented.
+- 8 Favicon and robots.txt at the host root: cannot be done from this repo (the site is served under /website/). Owner needs a kmkar31.github.io root repo or a custom domain; meanwhile submit the sitemap in Search Console.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Verification: build re-run (23 files); diff is build.py and the titles on three pages. tools/check.py run to completion, exit 0, no non-OK lines (takes about 9 minutes, so give it a longer timeout or run it in the background). Looked at Home desktop/phone/tablet, Projects desktop dark, Sysid tablet/phone, Tethered desktop/phone dark screenshots. No web sources fetched.
+Owner questions: unchanged from cycle 281.
+Next attack: owner blockers; thin ARGUS and Snake pages.

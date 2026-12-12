@@ -166,7 +166,7 @@ PROJECTS = [
 <h3>Against traditional methods</h3>
 {fig("84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png", "Comparison of traditional and RL based methods.", "Methods comparison, full image", "plain")}
 """),
- dict(slug="tethered-nanosatellite", title="Dynamics and Control of Tethered Nanosatellites",
+ dict(slug="tethered-nanosatellite", title="Dynamics and Control of Tethered Nanosatellites", doc_title="Dynamics and control of tethered nanosatellites",
   thumb="84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", page_title="Tethered Nanosatellite",
   desc="Two CubeSats on a 500 m electrodynamic tether, designed to lower their own orbit without propellant, as a demonstration for clearing space debris.",
   lead=f"""
@@ -185,7 +185,7 @@ PROJECTS = [
 {fig("84da68_4399a65e25f947b095b6952a01397297~mv2.png", 'Magnetorquer board picture: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/" target="_blank" rel="noopener">CubeSatShop</a>.', "Magnetorquer board")}
 {fig("84da68_683f6cd5ca99486abd282f55566bb60b~mv2.jpg", "Orbital debris, from the IEEE Spectrum article linked above.", "Depiction of orbital debris")}
 """),
- dict(slug="quadrotor-sysid", title="Grey-box System Identification of Quadrotors",
+ dict(slug="quadrotor-sysid", title="Grey-box System Identification of Quadrotors", doc_title="Grey-box system identification of quadrotors",
   thumb="84da68_723a55c38d2b4c018aaa96108c047e1b~mv2.png", page_title="Grey-box System Identification",
   desc="A physics-based quadrotor model with four unknown coefficients, fitted from hover and sinusoidal-rotation tests.",
   lead=f"""
@@ -504,7 +504,7 @@ home = f"""
 <dl>{f'<div><dt>Status</dt><dd>{STATUS}</dd></div>' if STATUS else ''}<div><dt>GPA</dt><dd>4.0 / 4.0, CMU<br>9.3 / 10, IIT Madras</dd></div><div><dt>Toolbox</dt><dd>MPC, PPO, system ID, STM32, ANSYS</dd></div></dl></aside>
 </div>
 """
-page("index.html", "Karthik Karumanchi | Control of Robots and Spacecraft",
+page("index.html", "Karthik Karumanchi | Control of robots and spacecraft",
      "Karthik Karumanchi, MS Mechanical Engineering at Carnegie Mellon. Control of robots and spacecraft: aerobraking, quadrotor landing, snake robots.", home, "home", ld=PERSON)
 
 # ----------------------------------------------------------- about
