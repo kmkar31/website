@@ -8,8 +8,9 @@ Renders every page at phone / tablet / desktop in light and dark themes, saves
 screenshots, and prints objective findings: horizontal overflow, tap targets
 under 44px, low text contrast (WCAG AA), missing alt text, images that failed
 to load, missing <h1>, console errors.
-Note: external requests (Wix images, Google Fonts) are blocked on purpose so the
-run is fast; broken images are reported separately and are not layout bugs.
+Note: external requests (Wix images) are blocked on purpose so the run is fast; broken images are
+reported separately and are not layout bugs. Fonts are local files, so every pass renders the real type;
+a font pass fails if a face does not load or Home's Resume button leaves a short phone's first screen.
 A second "stub" pass answers every Wix image request with a grey 1600x900
 placeholder (screenshots stub-*.png) so image layout, order and the lightbox can
 be checked, at 320, 340, phone, 621 (narrow tablet) and desktop widths.
@@ -488,7 +489,7 @@ def stamp_pass(b):
 def nested_404_pass():
     # GitHub Pages serves 404.html at any missing URL, however deep, so a relative link there is another 404
     with open(os.path.join(SITE, "404.html")) as f: page = f.read()
-    bad = re.findall(r'\b(?:href|src)="(?![a-z]+:|/|#)([^"]*)"', page)
+    bad = re.findall(r'\b(?:href|src)="(?![a-z]+:|/|#)([^"]*)"', page) + re.findall(r'url\((fonts/[^)]*)\)', page)
     print("[404] no relative links: " + ("OK" if not bad else "RELATIVE " + ", ".join(bad)))
 
 def print_pass(b):
@@ -524,8 +525,24 @@ def typeset_pass(b):
         print(f"[typeset] {os.path.basename(f)[:-5]}: " + ("OK" if not bad else " || ".join(bad[:5])))
     pg.close()
 
+def font_pass(b):
+    ctx = b.new_context(); ctx.route("**/*", stub_route); pg = ctx.new_page(); flags = []
+    for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
+        if os.path.basename(f) == "404.html": continue  # root-prefixed paths: they resolve only on the host
+        pg.goto("file://" + f)
+        bad = pg.evaluate("""async () => { const want = ['400 16px "DM Serif Display"', '400 16px "Source Serif 4"', '600 16px "Source Serif 4"', 'italic 400 16px "Source Serif 4"'];
+          const out = []; for (const w of want) { try { const got = await document.fonts.load(w); if (!got.length || got.some(x => x.status !== 'loaded')) out.push(w); } catch (e) { out.push(w); } } return out }""")
+        if bad: flags.append(f"{os.path.basename(f)}: not loaded {bad}")
+    print("[fonts] local faces load: " + ("OK" if not flags else " || ".join(flags))); ctx.close()
+    for w, h in ((375, 667), (360, 640), (390, 664)):
+        ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=True, is_mobile=True); ctx.route("**/*", stub_route); pg = ctx.new_page()
+        pg.goto("file://" + os.path.join(SITE, "index.html")); pg.evaluate("document.fonts.ready.then(() => 1)"); pg.wait_for_timeout(200)
+        bottom = pg.evaluate("document.querySelector('.actions .btn').getBoundingClientRect().bottom")
+        print(f"[fonts/{w}x{h}] Resume button on first screen: " + ("OK" if bottom <= h else f"NO, ends at {bottom:.0f}")); ctx.close()
+
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = p.chromium.launch(args=["--allow-file-access-from-files"])  # lets file: pages load the preloaded fonts
+    font_pass(b)
     for vp, (w, h) in VIEWPORTS.items():
         for theme in ("light", "dark"):
             ctx = b.new_context(viewport={"width": w, "height": h}, color_scheme=theme, has_touch=(vp == "phone"), is_mobile=(vp == "phone"), device_scale_factor=2 if vp == "phone" else 1)

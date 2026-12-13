@@ -37,7 +37,7 @@ START_HERE = "aerobraking-drl"  # listed first and marked "Start here": the page
 PROJECTS = [
  dict(slug="snake-robots", title="Gait-based Control of Modular Snake Robots", doc_title="Gait-based control of snake robots",
   thumb="84da68_68a480733b8146feb7ff1fad23072b9d~mv2.jpg", page_title="Snake Robots",
-  desc="Gait-based, compliant controllers for modular snake robots, implemented in CMU’s Biorobotics Lab so they can cross unknown terrain.",
+  desc="Gait-based, compliant controllers for modular snake robots, implemented in CMU’s Biorobotics Lab with the aim of crossing unknown terrain.",
   lead=f"""
 {fig("84da68_a5113b3b20964268a2cdd86d62ae636d~mv2.png", alt="Snake robots project, image 1 of 3")}
 """,
@@ -297,7 +297,7 @@ def plate(slug):
 
 # ---------------------------------------------------------------- redesign layout
 META = {
- "snake-robots": dict(teaser="Compliant gaits for crossing unknown terrain", tags=["Robotics", "Controls"], row="Research with Prof. Howie Choset at CMU. A snake robot moves many joints at once, and the hard part is coordinating them without heavy computation.", tldr="Implemented compliant, gait-based controllers on modular snake robots in CMU’s Biorobotics Lab, so they can cross unknown terrain.",
+ "snake-robots": dict(teaser="Compliant gaits for crossing unknown terrain", tags=["Robotics", "Controls"], row="Research with Prof. Howie Choset at CMU. A snake robot moves many joints at once, and the hard part is coordinating them without heavy computation.", tldr="Implemented compliant, gait-based controllers on modular snake robots in CMU’s Biorobotics Lab, with the aim of crossing unknown terrain.",
    results=[("Lab", "CMU Biorobotics Lab"), ("Advisor", "Prof. Howie Choset"), ("MS at CMU", "2023&ndash;2025")]),
  "argus-mission": dict(teaser="Aims to find its position from pictures of the Earth", tags=["Space"], tldr="A nanosatellite mission that aims to work out where it is in low Earth orbit from pictures of the Earth.",
    results=[]),
@@ -322,7 +322,19 @@ META = {
 }
 FILTERS = ["Robotics", "Controls", "Space", "Build"]
 
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">'
+# fonts are served from the repo (assets/fonts, SIL OFL), so readers and tools/check.py see the same type
+FONTS = "".join(f'<link rel="preload" href="assets/fonts/{n}.woff2" as="font" type="font/woff2" crossorigin>' for n in ("dm-serif-display-latin-400-normal", "source-serif-4-latin-400-normal"))
+_LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+_GREEK = "U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF"
+FACES = "".join(f'@font-face{{font-family:"{fam}";font-style:{st};font-weight:{wt};font-display:swap;src:url(fonts/{f}.woff2) format("woff2");unicode-range:{rng}}}\n' for fam, st, wt, f, rng in [
+    ("DM Serif Display", "normal", 400, "dm-serif-display-latin-400-normal", _LATIN),
+    ("Source Serif 4", "normal", 400, "source-serif-4-latin-400-normal", _LATIN),
+    ("Source Serif 4", "italic", 400, "source-serif-4-latin-400-italic", _LATIN),
+    ("Source Serif 4", "normal", 600, "source-serif-4-latin-600-normal", _LATIN),
+    ("Source Serif 4", "normal", 400, "source-serif-4-greek-400-normal", _GREEK)])
+# Times New Roman (or its metric twin) resized to each web face, so little moves when the font arrives
+FACES += "".join(f'@font-face{{font-family:"{fam}";src:local("Times New Roman"),local("Liberation Serif");size-adjust:{sa}%;ascent-override:{asc}%;descent-override:{desc}%;line-gap-override:0%}}\n' for fam, sa, asc, desc in [
+    ("DM Serif fallback", 109.5, 94.6, 30.6), ("Source Serif fallback", 117.4, 88.3, 28.5)])
 FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%232b2118' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232b2118' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E"
 ARROW = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>'
 SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
@@ -341,7 +353,7 @@ def soft(title):
 def chips(tags): return "".join(f'<span class="chip">{t}</span>' for t in tags)
 
 BASE = "https://kmkar31.github.io/website/"
-OG_V = 306
+OG_V = 309
 OG = (BASE + f"assets/og.png?v={OG_V}", "Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.")
 PAGES = []
 # pages whose line drawing appears only on the social card (tools/make_og.py holds it)
@@ -661,9 +673,9 @@ css = r"""
   --bg:#efe7d6; --bg2:#e5dbc3; --fg:#2b2118; --muted:#5b4e40; --ink:#2b2118; --line:#b9ab8a; --card:#f7f1e3;
   --a1:#9c3a22; --a2:#2f6f62; --hi:#d9a441; --btn-bg:#b4452b; --btn-fg:#f7f1e3; --shadowc:#2b2118;
   --maxw:1040px; --grid:#e3d9c1; --band-bg:#2b2118; --band-fg:#efe7d6; --band-mute:#c9bca2; --band-link:#e8a652;
-  --serif:"DM Serif Display",Georgia,"Times New Roman",serif;
-  --text:"Source Serif 4",Georgia,"Times New Roman",serif;
-  --sans:"Source Serif 4",Georgia,"Times New Roman",serif; /* UI chrome uses the print text face, not a system sans */
+  --serif:"DM Serif Display","DM Serif fallback",Georgia,"Times New Roman",serif;
+  --text:"Source Serif 4","Source Serif fallback",Georgia,"Times New Roman",serif;
+  --sans:"Source Serif 4","Source Serif fallback",Georgia,"Times New Roman",serif; /* UI chrome uses the print text face, not a system sans */
   --mono:ui-monospace,Menlo,Consolas,monospace;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .13 0 0 0 0 .09 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -729,6 +741,8 @@ h3{font-size:1.3rem}
 .more-link{display:inline-flex;align-items:center;min-height:44px;color:var(--a1);font:500 .95rem var(--sans)}
 .more-link:hover{background:var(--hi);color:#2b2118;text-decoration:none}
 .hl{background:var(--hi);color:#2b2118;padding:0 3px}
+/* one unbroken marker band, unless large reader text needs the line back (em follows the font setting) */
+@media (min-width:19em){.hl{white-space:nowrap}}
 .skill-group{font:600 .8rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:1.4em 0 .4em}
 .skills{margin:0;padding:0;list-style:none;font-size:1rem}
 .skills li{padding:5px 0;border-bottom:1px solid var(--line);break-inside:avoid}
@@ -886,7 +900,7 @@ h3{font-size:1.3rem}
 .crumbs .by{align-items:center;min-height:44px;color:var(--fg);font:400 1.1rem var(--serif);text-underline-offset:4px}
 .crumbs .sep{margin-bottom:6px;color:var(--muted)}
 .proj-hero .tags{margin:0 0 10px}
-.tldr{font-family:var(--serif);font-size:1.45rem;line-height:1.3;margin:.2em 0 .9em;max-width:30em}
+.tldr{font-family:var(--text);font-size:1.3rem;line-height:1.45;margin:.2em 0 .9em;max-width:30em}
 .section.narrow>.prose.project:first-child{margin-top:22px}
 .facts{display:flex;flex-wrap:wrap;margin:22px 0 28px;padding:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
 .facts div{flex:0 1 auto;min-width:160px;padding:10px 44px 10px 0}
@@ -1089,15 +1103,17 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   /* tighter running head: the first picture comes up the screen */
   .proj-hero .tags{margin-bottom:6px}
   .proj-hero h1{font-size:clamp(1.85rem,8.4vw,2.4rem);margin-bottom:.35em}
-  .tldr{font-size:1.2rem;margin-bottom:.4em}
+  .tldr{font-size:1.2rem;line-height:1.42;margin-bottom:.4em}
   .facts{margin:12px 0 20px}
   .section-head{flex-wrap:wrap}
   .footer-inner{flex-direction:column;align-items:flex-start}
 }
-/* short phones: tighten the intro so Resume stays on the first screen */
-@media (max-width:620px) and (max-height:660px){
+/* short phones (375x667 and down): tighten the intro so Resume stays on the first screen */
+@media (max-width:620px) and (max-height:700px){
   .home{padding-top:16px}
-  .subhead{margin-bottom:16px}
+  .home h1{margin-bottom:.3em}
+  .subhead{margin-bottom:14px}
+  .lede{font-size:1rem;line-height:1.5;margin-bottom:.7em}
   .actions{margin-top:12px}
 }
 @media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
@@ -1115,7 +1131,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 @media print{
   :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light;--bg:#fff;--bg2:#fff;--fg:#1a140e;--muted:#3d342a;--ink:#2b2118;--line:#b9ab8a;--card:#fff;--a1:#7d2d19;--grid:#fff}
   html{font-size:87.5%}
-  body{background:#fff;min-height:0;display:block}
+  body{background:#fff;min-height:0;display:block;line-height:1.4}
   .site-header{position:static}
   .site-header nav,.header-tools,.filters,.actions .btn,.pager,.toc,.skip,.hold-hint,.gif-toggle,.lightbox,.crumbs,.about .contact,.footer-links a:not(.addr){display:none!important}
   .site-footer{background:#fff;color:var(--fg);margin-top:10px;padding:6px 0}
@@ -1136,8 +1152,9 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .section{padding-top:16px;padding-bottom:0}
   .about-top,.about-top.no-portrait{grid-template-columns:minmax(0,1fr) 160px;gap:24px}
   .about-top .portrait{max-width:160px}
-  .section.about>h2{margin-top:.8em}
-  .tl-item{padding:8px 0 4px}
+  .section.about>h2{margin-top:.5em}
+  .tl-item{padding:4px 0 0}
+  .tl-item p,.tl-item ul{margin-top:.15em;margin-bottom:.15em}
   .tl-item li{margin:.1em 0}
   .skills li{padding:2px 0}
   .skill-cols .skill-group{margin-top:.6em}
@@ -1155,7 +1172,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .pager{grid-template-columns:1fr}
 }
 """
-css = css.replace("/*DARK*/", DARK)
+css = FACES + css.replace("/*DARK*/", DARK)
 with open(os.path.join(OUT, "assets", "style.css"), "w") as f:
     f.write(css.strip() + "\n")
 
@@ -1362,7 +1379,7 @@ with open(os.path.join(OUT, "assets", "site.js"), "w") as f:
 ROOT = "/" + BASE.split("/", 3)[3]
 with open(os.path.join(OUT, "404.html")) as f:
     nf = f.read()
-nf = nf.replace('<link rel="stylesheet" href="assets/style.css">', "<style>" + css.strip() + "</style>")
+nf = nf.replace('<link rel="stylesheet" href="assets/style.css">', "<style>" + css.strip().replace("url(fonts/", f"url({ROOT}assets/fonts/") + "</style>")
 # every relative link: anything without a scheme that does not start with "/" or "#"
 nf = re.sub(r'(href|src)="(?![a-z]+:|/|#)([^"]*)"', lambda m: f'{m[1]}="{ROOT}{"" if m[2] == "index.html" else m[2]}"', nf)
 with open(os.path.join(OUT, "404.html"), "w") as f:

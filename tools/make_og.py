@@ -4,7 +4,7 @@
 assets/og.png is the site card. assets/og-<slug>.png is one per project: its title, the
 line drawing from its page or CARD_ONLY (or its one-line summary and facts where there is no drawing) and the name.
 Run after build/build.py."""
-import glob, html, os, re
+import base64, glob, html, os, re
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -12,7 +12,7 @@ ASSETS = os.path.join(ROOT, "assets")
 # same geometry as _orbits() in build/build.py: planet at a focus, one shared periapsis, shrinking apoapsis
 ORBITS = '<circle cx="140" cy="100" r="30" fill="#efe7d6"/><circle cx="140" cy="100" r="42" stroke-dasharray="6 6" stroke-width="3"/>' + "".join(
     f'<ellipse cx="{102+a:g}" cy="100" rx="{a:g}" ry="{(38*(2*a-38))**.5:.1f}"{" stroke=\'#9c3a22\'" if a == 139 else ""}/>' for a in (139, 109, 81.5, 59))
-FRAME = """<body style="margin:0;position:relative;width:1200px;height:630px;background:#efe7d6;color:#2b2118;font-family:Georgia,'Times New Roman',serif;box-sizing:border-box;padding:%s;border-top:14px double #2b2118;border-bottom:14px double #2b2118">"""
+FRAME = """<body style="margin:0;position:relative;width:1200px;height:630px;background:#efe7d6;color:#2b2118;font-family:'DM Serif Display',Georgia,serif;box-sizing:border-box;padding:%s;border-top:14px double #2b2118;border-bottom:14px double #2b2118">"""
 SITE_CARD = FRAME % "70px 80px" + """
 <div style="font:600 26px monospace;letter-spacing:.08em;color:#9c3a22">PORTFOLIO</div>
 <div style="font-size:110px;line-height:1.05;margin-top:50px">Karthik Karumanchi</div>
@@ -37,15 +37,23 @@ def project_card(title, summary, svg, slug, facts):
         if slug in STRIPS:
             cells = "".join(f'<div style="flex:1;padding:14px 22px;{"border-left:3px solid #2b2118;" if n else ""}"><div style="font-size:64px;line-height:1.1">C<sub style="font-size:34px">{k}</sub></div><div style="font:600 18px monospace;letter-spacing:.05em;text-transform:uppercase;color:#5b4e40;margin-top:12px">{v}</div></div>' for n, (k, v) in enumerate(STRIPS[slug]))
             stamps = f'<div style="flex:1;display:flex;border:3px solid #2b2118;background:#f7f1e3;box-shadow:8px 8px 0 #2b2118">{cells}</div>'
-        return head + f'<div style="font-size:36px;line-height:1.4;margin-top:30px;max-width:960px;padding-right:80px;color:#5b4e40;border-top:3px solid #2b2118;padding-top:22px">{html.escape(summary)}</div><div style="position:absolute;left:80px;right:80px;bottom:48px;display:flex;gap:28px;align-items:stretch">{stamps}</div></body>'
+        return head + f'<div class="sum" style="font-family:\'Source Serif 4\',serif;font-size:32px;line-height:1.4;margin-top:30px;max-width:1040px;color:#5b4e40;border-top:3px solid #2b2118;padding-top:22px">{html.escape(summary)}</div><div class="foot" style="position:absolute;left:80px;right:80px;bottom:48px;display:flex;gap:28px;align-items:stretch">{stamps}</div></body>'
     note = NOTES.get(slug, "DRAWING &middot; NOT TO SCALE")
     return PLATE_CSS + head + f"""<div class="plate" style="position:absolute;left:80px;right:80px;bottom:30px;height:312px;border:3px solid #2b2118;background:#f7f1e3;box-shadow:8px 8px 0 #2b2118;display:flex;flex-direction:column">
 <div style="flex:1;min-height:0;padding:12px 20px">{svg}</div><div style="font:600 17px monospace;letter-spacing:.05em;color:#5b4e40;border-top:3px solid #2b2118;background:#efe7d6;padding:8px 16px">{note}</div></div></body>"""
 
+def face(name, family, style="normal"):
+    # the site's own fonts, inlined: set_content has no base URL to load them from
+    with open(os.path.join(ASSETS, "fonts", name + ".woff2"), "rb") as f: data = base64.b64encode(f.read()).decode()
+    return f'@font-face{{font-family:"{family}";font-style:{style};src:url(data:font/woff2;base64,{data}) format("woff2")}}'
+FACES = "<style>" + face("dm-serif-display-latin-400-normal", "DM Serif Display") + face("source-serif-4-latin-400-normal", "Source Serif 4") + "</style>"
+
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1200, "height": 630})
     def shot(markup, name):
-        pg.set_content('<!doctype html><meta charset="utf-8">' + markup); pg.screenshot(path=os.path.join(ASSETS, name))
+        pg.set_content('<!doctype html><meta charset="utf-8">' + FACES + markup); pg.evaluate("document.fonts.ready.then(() => 1)"); 
+        assert pg.evaluate("(() => { const a = document.querySelector('.sum'), b = document.querySelector('.foot'); return !a || a.getBoundingClientRect().bottom + 8 < b.getBoundingClientRect().top })()"), name + ": summary runs into the foot of the card"
+        pg.screenshot(path=os.path.join(ASSETS, name))
     shot(SITE_CARD, "og.png")
     for f in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
         src = open(f).read()

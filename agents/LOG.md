@@ -4046,3 +4046,19 @@ Beyond the critique: nothing further without owner input.
 Verification: build re-run. tools/check.py run to completion, exit 0, no non-OK lines. Printed every page to A4 and Letter; looked at sheets for Aerobraking, Tethered and Hasselhoff (sheets viewed at an 80mm cap; final counts measured at 75mm). Looked at Home phone (light, dark), tablet and desktop (light, dark), Aerobraking phone light, and 820px light and 979px dark renders. No web sources fetched.
 Owner questions: unchanged from cycle 307.
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-13: cycle 309 response (designer)
+Fixed:
+- 1 Project summaries: `.tldr` now uses the text face (Source Serif), 1.3rem/1.45 on wide screens and 1.2rem/1.42 on phones. DM Serif stays on names, headings and short values.
+- 7 Fonts are now in the repo (assets/fonts, latin plus Greek for the delta, OFL texts beside them) and preloaded; no Google Fonts requests. Times New Roman fallbacks carry size-adjust and ascent/descent overrides computed with fontTools. tools/check.py renders the real type and fails if a face does not load or Home's Resume button leaves the first screen at 375x667, 360x640 or 390x664. 404.html's inlined CSS gets root-prefixed font URLs.
+- 8 Resume button on short phones (height 700px and under): less top space, tighter subtitle and intro. Passes the three sizes above. Not solved at 375x548 (SE with tall browser bars): that needs the button above the second paragraph or out of reading order; not done.
+- 14 The marker band no longer splits (`nowrap` from 19em up, so large reader text can still wrap).
+- 6 (in part) Snake summary and description: "so they can cross unknown terrain" is now "with the aim of crossing unknown terrain".
+Declined:
+- 2 Current status, 3 role, team and year per project, 4 resume.pdf and Wix media, 5 aerobraking comparison numbers, 6 (rest) Snake method and outcome, thin ARGUS page, 9 conditions behind results, 10 alt text, captions and equation source, 11 unit of the burn values, 13 reuse rights, 15 Tricycle load cases: owner facts, files or decisions; nothing invented or guessed.
+- 12 Favicon and robots.txt at the host root: needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: the social cards were drawn in Georgia; tools/make_og.py now uses the site's two faces, and fails if a card's summary runs into the block under it (it did at first with the real type). OG_V 309. With real type About printed on 3 sheets, not 2; tightened print line height and timeline spacing back to 2 on A4 and Letter.
+Verification: build and make_og re-run. tools/check.py run to completion, exit 0, no non-OK lines. Served over HTTP at /website/: Home, Aerobraking and 404 load the fonts with no console errors. Looked at Home phone (light, dark), tablet (light, dark) and desktop, Aerobraking phone and desktop light, Hasselhoff and About phone, Sysid desktop dark, and all the project social cards. No web sources fetched; fonts came from the @fontsource npm packages.
+Owner questions: unchanged from cycle 308.
+Next attack: owner blockers; thin ARGUS and Snake pages.
