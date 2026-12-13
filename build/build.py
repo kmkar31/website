@@ -353,7 +353,7 @@ def soft(title):
 def chips(tags): return "".join(f'<span class="chip">{t}</span>' for t in tags)
 
 BASE = "https://kmkar31.github.io/website/"
-OG_V = 309
+OG_V = 310
 OG = (BASE + f"assets/og.png?v={OG_V}", "Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.")
 PAGES = []
 # pages whose line drawing appears only on the social card (tools/make_og.py holds it)
@@ -931,7 +931,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 .fig-row:has(.gif-toggle){row-gap:32px}
 .project ol,.project ul{padding-left:1.3em}
 /* a round, set like the rules on the inside of a game box: ruled lines, each step named in the margin */
-.project ol.round{list-style:none;counter-reset:step;margin:1.2em 0 1.8em;padding:0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.project ol.round{max-width:none;list-style:none;counter-reset:step;margin:1.2em 0 1.8em;padding:0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
 .round li{counter-increment:step;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 16px;padding:10px 0;border-top:1px solid var(--line)}
 .round li:first-child{border-top:0}
 .round b{font:700 .78rem/2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
@@ -1046,13 +1046,25 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.has-thumb .tags{grid-column:-2/-1}
   .row .tags .no,.row .tags .here,.row .tags .stamp{margin:0}
 }
-/* narrow tablets: tighten the masthead so the icon buttons keep their 44px */
-@media (min-width:621px) and (max-width:760px){
+/* tablets: tighten the masthead so it stays on one row (a wrapped sticky header covers linked headings).
+   em bounds, so a larger default font widens the range: 51.1875em is 819px and 42.4375em is 679px at 16px */
+@media (min-width:621px) and (max-width:51.1875em){
   .site-header{gap:8px;padding-left:12px;padding-right:12px}
   .site-header nav{gap:0}
   .site-header nav a,.hdr-resume{padding:0 6px}
   .brand{font-size:1.05rem;gap:6px}
   .header-tools{gap:0;margin-left:0;padding-left:4px}
+}
+/* narrower still: keep the name and Resume; LinkedIn and GitHub are in the footer, as on phones */
+@media (min-width:621px) and (max-width:42.4375em){
+  .header-tools a.icon-btn{display:none}
+}
+/* only reached with a larger default font (34em is under 621px at 16px): the running head takes over the name */
+@media (min-width:621px) and (max-width:34em){
+  .brand-name{display:none}
+  .crumbs .by{display:inline-flex}
+  .crumbs .sep{display:inline}
+  .crumbs .back{display:none}
 }
 @media (max-width:620px){
   body{font-size:1.0625rem}

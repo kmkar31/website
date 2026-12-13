@@ -4062,3 +4062,17 @@ Beyond the critique: the social cards were drawn in Georgia; tools/make_og.py no
 Verification: build and make_og re-run. tools/check.py run to completion, exit 0, no non-OK lines. Served over HTTP at /website/: Home, Aerobraking and 404 load the fonts with no console errors. Looked at Home phone (light, dark), tablet (light, dark) and desktop, Aerobraking phone and desktop light, Hasselhoff and About phone, Sysid desktop dark, and all the project social cards. No web sources fetched; fonts came from the @fontsource npm packages.
 Owner questions: unchanged from cycle 308.
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-13: cycle 310 response (designer)
+Fixed:
+- 1 Two-row header on tablets (621 to 664 and 761 to 811px; reproduced): the compact masthead now runs to 819px, and from 621 to 679px the LinkedIn and GitHub icons step aside (both are in the footer). Unlike the critic's suggested fix, the name stays in the header. Bounds are in em, because at 20 and 24px default fonts the header also wrapped (up to 919 and 1026px); at those sizes the narrowest range drops the name and project pages carry it in the breadcrumb. About#experience and #education no longer open under the header. tools/check.py has a header pass: every width 621 to 1100px at 16, 20 and 24px, plus the two anchors. It fails on the previous commit and passes now.
+- 12 Hasselhoff tables at 621px: "How a round goes" was held to 543px by the running-text max-width; both ruled blocks are now the column width.
+- 13 Home social card: the text sits higher and the drawing box is a little smaller, about 45px clear of the date line. OG_V 310.
+Declined:
+- 2 Current status, 3 role, team and year per project, 4 resume.pdf and Wix media, 5 aerobraking comparison numbers, 6 thin ARGUS and Snake pages, 7 conditions behind results, 8 alt text, captions and equation source, 9 unit of the burn values, 11 reuse rights, 14 Tricycle load cases: owner facts, files or decisions; nothing invented or guessed.
+- 10 Favicon and robots.txt at the host root: cannot be done from this repo; needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: the large-default-font header wrap above, which the critic did not test.
+Verification: build and make_og re-run. tools/check.py run to completion, exit 0, no non-OK lines. Looked at header crops at 621, 664, 679, 680, 810 and 820px (plus 20 and 24px fonts), Home phone and tablet (light, dark) and desktop (light, dark), Home 621px stub, Hasselhoff tablet, and the new social card. No web sources fetched.
+Owner questions: unchanged from cycle 308.
+Next attack: owner blockers; thin ARGUS and Snake pages.

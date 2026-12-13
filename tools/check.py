@@ -23,6 +23,7 @@ A blocked-image pass checks that explanations and source links outlive failed pi
 A theme pass compares system dark with toggled dark and checks the current-page and filter cues in forced colours; a pager pass
 checks its width on wide screens. An identity pass requires the owner's name on the first phone screen.
 A stamp pass clicks, taps, holds and keys the Hasselhoff stamp, with and without reduced motion.
+A header pass fails a masthead that wraps at any width from 621 to 1100px (16, 20 and 24px default fonts) or a section anchor hidden under it.
 A typeset pass fails a figure that can wrap away from its unit, a year range that is spaced or can wrap, or a straight quote, in visible text.
 A 404 pass fails any relative link in 404.html. A print pass keeps each list row and About's skill columns on one sheet and About to two A4 sheets.
 A synthetic animated GIF covers the Pause/Play control, with and without reduced motion.
@@ -447,6 +448,32 @@ def identity_pass(b):
             if not ok: flags.append(os.path.basename(f))
         print(f"[identity/{w}] name on first screen: " + ("OK" if not flags else "MISSING " + ", ".join(flags))); ctx.close()
 
+def header_pass(b):
+    # the sticky header stays on one row at every width (a wrapped one covers linked headings), also with a 20px or 24px
+    # default font, and a jump to a section on About leaves its heading clear of it
+    ctx = b.new_context(); ctx.route("**/*", stub_route); pg = ctx.new_page()
+    cdp = ctx.new_cdp_session(pg); cdp.send("Page.enable")
+    for size in (16, 20, 24):
+        cdp.send("Page.setFontSizes", {"fontSizes": {"standard": size, "fixed": size}})
+        for n in ("index", "about", "aerobraking-drl"):
+            pg.set_viewport_size({"width": 621, "height": 900})
+            pg.goto("file://" + os.path.join(SITE, n + ".html")); pg.evaluate("document.fonts.ready.then(() => 1)")
+            tall = []
+            for w in range(621, 1101):
+                pg.set_viewport_size({"width": w, "height": 900})
+                h = pg.evaluate("document.querySelector('.site-header').offsetHeight")
+                if h >= 80: tall.append(w)
+            print(f"[header/{size}px] {n} one row, 621 to 1100px: " + ("OK" if not tall else f"WRAPS at {len(tall)} widths, {tall[0]} to {tall[-1]}"))
+    cdp.send("Page.setFontSizes", {"fontSizes": {"standard": 16, "fixed": 16}})
+    for w in (621, 768, 810):
+        pg.set_viewport_size({"width": w, "height": 1000}); flags = []
+        for anchor in ("experience", "education"):
+            pg.goto("about:blank"); pg.goto("file://" + os.path.join(SITE, "about.html") + "#" + anchor); pg.wait_for_timeout(900)
+            top, head = pg.evaluate(f"[document.getElementById('{anchor}').getBoundingClientRect().top, document.querySelector('.site-header').getBoundingClientRect().bottom]")
+            if top < head - 1: flags.append(f"#{anchor} starts at {top:.0f}, header ends at {head:.0f}")
+        print(f"[header/anchor {w}px] about: " + ("OK" if not flags else " || ".join(flags)))
+    ctx.close()
+
 def stamp_pass(b):
     # the Hasselhoff stamp: a bare click, a tap, a hold and the keyboard all do something; reduced motion stays static
     sel = ".facts div.stamped dd"
@@ -586,6 +613,7 @@ with sync_playwright() as p:
     pager_pass(b)
     identity_pass(b)
     stamp_pass(b)
+    header_pass(b)
     typeset_pass(b)
     nested_404_pass()
     print_pass(b)
