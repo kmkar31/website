@@ -203,7 +203,7 @@ h3{font-size:1.3rem}
 .project figure.broken-fig{display:none}
 .prose p{margin:0 0 1.1em}
 /* running text stays under about 80 characters a line; figures and rules keep the full column */
-.project>p:not(.mono-block),.project>ol,.project>ul,.project>.cap,.project>figure:not(.plate)>figcaption,.about .prose p{max-width:57ch}
+.project>p:not(.mono-block),.project>ol,.project>ul,.project>figure:not(.plate)>figcaption,.about .prose p{max-width:57ch}
 .timeline{margin-top:6px}
 .tl-item{padding:16px 0 12px;border-top:1px solid var(--line)}
 .tl-item:first-child{border-top:3px solid var(--ink)}
@@ -257,16 +257,18 @@ h3{font-size:1.3rem}
 .project figure a.zoom.wait{min-height:220px;background:var(--card);border:1px solid var(--ink)}
 .project figure.plain img{background:#fff;padding:8px}
 .project figure canvas.still{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid var(--ink)}
-.gif-toggle{display:block;margin-top:8px;min-width:88px;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--card);color:var(--fg);font:600 .9rem var(--sans);cursor:pointer}
+.gif-toggle{display:block;align-self:flex-start;margin-top:auto;min-width:88px;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--card);color:var(--fg);font:600 .9rem var(--sans);cursor:pointer}
 .gif-toggle:hover{background:var(--hi);color:#2b2118}
 .project figure.narrow img{max-width:min(320px,100%)}
 .project figure.tall img{max-height:520px;width:auto}
 figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.7em;line-height:1.5}
 .fig-row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:center;margin:1.8em 0}
-/* a shared caption stays tight under its row */
-.fig-row:has(+.cap){margin-bottom:.4em}
 .fig-row figure{flex:1 1 220px;margin:0}
-.fig-row:has(.gif-toggle){row-gap:32px}
+/* a shared caption is the row's last line: its left edge, tight under the figures */
+.fig-row>.cap{flex:0 0 100%;margin:-12px auto 0 0}
+.fig-row:has(.gif-toggle){row-gap:32px;align-items:stretch}
+.fig-row figure:has(.gif-toggle){display:flex;flex-direction:column}
+.fig-row figure:has(.gif-toggle) figcaption{margin-bottom:8px}
 .project ol,.project ul{padding-left:1.3em}
 /* a round, set like the rules on the inside of a game box: ruled lines, each step named in the margin */
 .project ol.round{max-width:none;list-style:none;counter-reset:step;margin:1.2em 0 1.8em;padding:0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}

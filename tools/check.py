@@ -534,6 +534,33 @@ def nested_404_pass():
     bad = re.findall(r'\b(?:href|src)="(?![a-z]+:|/|#)([^"]*)"', page) + re.findall(r'url\((fonts/[^)]*)\)', page)
     print("[404] no relative links: " + ("OK" if not bad else "RELATIVE " + ", ".join(bad)))
 
+def link_pass(b):
+    # links open in the same tab (Back works); a caption shared by a figure row starts at the row's left edge;
+    # paired GIF buttons share a line; the open image viewer makes the page behind it inert
+    ctx = b.new_context(viewport={"width": 1366, "height": 900}); ctx.route("**/*", stub_route); pg = ctx.new_page(); flags = []
+    for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
+        name = os.path.basename(f)[:-5]
+        if 'target="_blank"' in open(f).read(): flags.append(f"{name}: a link opens a new tab")
+        for w in (390, 768, 1366):
+            pg.set_viewport_size({"width": w, "height": 900}); pg.goto("file://" + f, wait_until="domcontentloaded")
+            off = pg.evaluate("[...document.querySelectorAll('.project .cap')].filter(c => { const r = c.closest('.fig-row'); return !r || Math.abs(c.getBoundingClientRect().left - r.querySelector('figure').getBoundingClientRect().left) > 1 }).length")
+            if off: flags.append(f"{name} {w}px: {off} shared caption(s) off the row's edge")
+    print("[links/captions] same tab, captions aligned: " + ("OK" if not flags else " || ".join(flags)))
+    gif = anim_gif(); flags = []
+    ctx.route("**/*.gif", lambda r: r.fulfill(status=200, content_type="image/gif", body=gif))
+    for w in (768, 900, 1366):
+        pg.set_viewport_size({"width": w, "height": 900}); pg.goto("file://" + os.path.join(SITE, "assistive-tricycle.html")); pg.wait_for_timeout(500)
+        tops = pg.evaluate("[...document.querySelectorAll('.gif-toggle')].map(x => x.getBoundingClientRect().top)")
+        if len(tops) != 2 or abs(tops[0] - tops[1]) > 1: flags.append(f"{w}px: {tops}")
+    print("[gif] paired buttons on one line: " + ("OK" if not flags else " || ".join(flags)))
+    pg.goto("file://" + os.path.join(SITE, "snake-robots.html"), wait_until="domcontentloaded")
+    pg.wait_for_function("document.querySelector('.project a.zoom img').naturalWidth > 0")
+    live = "[...document.body.children].filter(e => e.id !== 'lightbox' && !e.inert).length"
+    pg.click(".project a.zoom >> nth=0"); shut = pg.evaluate(live); pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
+    back = pg.evaluate("[document.querySelectorAll('[inert]').length, document.activeElement.className]")
+    print("[lightbox] page inert while open, restored after: " + ("OK" if shut == 0 and back == [0, "zoom"] else f"open leaves {shut} live, after {back}"))
+    ctx.close()
+
 def print_pass(b):
     # paper: a list row never splits across sheets, About keeps its three skill columns and fits two sheets
     ctx = b.new_context(); ctx.route("**/*", stub_route); pg = ctx.new_page()
@@ -631,6 +658,7 @@ with sync_playwright() as p:
     header_pass(b)
     typeset_pass(b)
     nested_404_pass()
+    link_pass(b)
     print_pass(b)
     b.close()
 print("screenshots in", OUT)

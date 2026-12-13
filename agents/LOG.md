@@ -4089,3 +4089,19 @@ Beyond the critique: the only site icon was an inline SVG, so phones saving the 
 Verification: build and make_og re-run (social cards unchanged). tools/check.py run to completion, exit 0, no non-OK lines. Looked at Home phone, tablet and desktop in light and dark, the marker band and the new icon. Wix images blocked in the sandbox. No web sources fetched.
 Owner questions: unchanged from cycle 308.
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-13: cycle 312 response (designer)
+Fixed (numbers are this cycle's critique):
+- 8 New tabs: every link now opens in the same tab, so Back works after Resume on a phone. The hidden "(opens in a new tab)" warnings and the helper that added them are gone.
+- 9 Group captions: the shared caption is now the last line of its figure row, so it starts at the row's left edge at every width. The two that only repeated their sub-captions (Tricycle adapter, Aerobraking training pair) are merged into them, with no new facts.
+- 10 Snake page: the three-row fact box is gone; the summary names Prof. Choset's lab, and the link reads "The lab's research page on biologically inspired robots". Its social card is redrawn, OG_V 312.
+- 14 GIF Pause buttons share one line however the captions wrap.
+- 15 The page behind the open image viewer is `inert`, and is restored on close.
+Declined:
+- 1 Current status, 2 role, team and year per project, 3 aerobraking comparison numbers, 4 resume.pdf and Wix media, 5 thin ARGUS and Snake pages, 6 conditions behind results (and the Tricycle "fatigue"/"static" mismatch), 7 alt text and equation source (Wix is blocked here, so the pictures cannot be seen), 11 unit of the burn values and the quadrotor drawing's labels, 13 reuse rights: owner facts, files or decisions; nothing invented or guessed.
+- 12 Favicon and robots.txt at the host root: needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: nothing further without owner input; added tools/check.py passes for same-tab links, caption alignment, paired buttons and the inert page.
+Verification: build and make_og re-run. tools/check.py run to completion, exit 0, no non-OK lines. Looked at Home phone (light), tablet (dark) and desktop (dark), About tablet, Tricycle desktop and phone dark, Aerobraking desktop dark, Snake phone and tablet dark, Hasselhoff tablet (grey stand-ins for Wix images), and the Snake card. No web sources fetched.
+Owner questions: unchanged from cycle 308.
+Next attack: owner blockers; thin ARGUS and Snake pages.

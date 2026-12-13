@@ -61,7 +61,7 @@
     if(f&&f.classList.contains('plain')){var a=i.closest('a');if(a&&!a.classList.contains('open-img')){a.className='open-img';a.removeAttribute('tabindex');a.removeAttribute('aria-hidden');a.appendChild(d.createTextNode(i.alt+' (open image)'));}return;}
     // a caption with a link outlives its picture
     if(f&&f.querySelector('figcaption a')){f.classList.add('lost-img');return;}
-    if(f){f.classList.add('broken-fig');var q=f.previousElementSibling;if(q&&q.tagName==='P'&&/:\s*$/.test(q.textContent)){q.hidden=true;}var r=f.parentNode;if(r&&r.classList.contains('fig-row')&&!r.querySelector('figure:not(.broken-fig)')){r.style.display='none';}var g=(r&&r.classList.contains('fig-row'))?r:f;if(!g.style||g.style.display==='none'||g.classList.contains('broken-fig')){var c=g.nextElementSibling;if(c&&c.classList.contains('cap')){c.hidden=true;}}}}
+    if(f){f.classList.add('broken-fig');var q=f.previousElementSibling;if(q&&q.tagName==='P'&&/:\s*$/.test(q.textContent)){q.hidden=true;}var r=f.parentNode;if(r&&r.classList.contains('fig-row')&&!r.querySelector('figure:not(.broken-fig)')){r.style.display='none';}}}
   d.querySelectorAll('.about-top .portrait').forEach(function(i){
     function nop(){
       // arriving by a link to a section: keep the picture's space, so the heading does not move under the header
@@ -163,8 +163,9 @@
     function mark(){try{history.pushState({lb:1,i:links().indexOf(opener)},'');pushed=true;}catch(e){pushed=false;}}
     function show(a){var im=a.querySelector('img');opener=a;lbi.src=a.href;lbi.alt=im?im.alt:'';
       plain=!!a.closest('figure.plain');lb.classList.toggle('plain',plain);lb.classList.remove('zoomable');
-      lb.hidden=false;size(false);closeBtn.focus({preventScroll:true});}
-    function hide(){lb.hidden=true;if(opener){opener.focus({preventScroll:true});opener=null;}}
+      lb.hidden=false;inert(true);size(false);closeBtn.focus({preventScroll:true});}
+    function inert(on){[].forEach.call(d.body.children,function(el){if(el!==lb){el.inert=on;}});}
+    function hide(){lb.hidden=true;inert(false);if(opener){opener.focus({preventScroll:true});opener=null;}}
     function close(){hide();if(pushed){pushed=false;leaving=true;history.back();}}
     addEventListener('popstate',function(){
       if(leaving){leaving=false;if(!lb.hidden){mark();}return;}
