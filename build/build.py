@@ -159,7 +159,7 @@ PROJECTS = [
 {row(fig("84da68_65c1b9f82d1540bc88334b9aa0353d12~mv2.png", cap="Episode length", alt="PPO agent episode length over training steps"), fig("84da68_2b92e643d56c4d3b9b831220e5c674b5~mv2.png", cap="Average episodic return", alt="PPO agent average episodic return over training steps"))}
 <p class="cap">Average episode length (number of propulsive maneuvers) and average episodic return over training steps.</p>
 <h2>Result</h2>
-<p class="result-line">On the physics-based simulator, the agent&rsquo;s inputs bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
+<p class="result-line">On the physics-based simulator, the burns the agent chose bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
 <!--result-plate-->
 {fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "The PPO agent&rsquo;s inputs replayed on the physics-based simulator.", "PPO agent validation over physics-based simulator")}
 <p>Once trained, the agent mostly picks actions at or near 0, meaning little or no burn, in line with the goal of saving fuel.</p>
@@ -1116,15 +1116,31 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 /* print: always the light sheet, whatever theme is on screen */
 @media print{
   :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light;--bg:#fff;--bg2:#fff;--fg:#1a140e;--muted:#3d342a;--ink:#2b2118;--line:#b9ab8a;--card:#fff;--a1:#7d2d19;--grid:#fff}
+  html{font-size:87.5%}
   body{background:#fff;min-height:0;display:block}
   .site-header{position:static}
   .site-header nav,.header-tools,.filters,.actions .btn,.pager,.toc,.skip,.hold-hint,.gif-toggle,.lightbox,.crumbs,.about .contact,.footer-links a:not(.addr){display:none!important}
-  .site-footer{background:#fff;color:var(--fg);margin-top:16px;padding:12px 0}
+  .site-footer{background:#fff;color:var(--fg);margin-top:10px;padding:6px 0}
+  .site-footer{break-inside:avoid}
+  .site-footer p{margin:2px 0}
+  .footer-inner{flex-direction:row;align-items:baseline}
+  .footer-links a{min-height:0}
   .footer-links a{color:var(--a1)}
   .footer-links a.addr::after{content:": " attr(href);white-space:pre-wrap;overflow-wrap:anywhere}
   .copyright{color:var(--muted)}
   h2,h3{break-after:avoid}
-  figure,.tl-item{break-inside:avoid}
+  figure,.tl-item,.row,.skill-cols{break-inside:avoid}
+  .section-head{break-after:avoid}
+  .page-head{padding-top:14px}
+  .section{padding-top:16px;padding-bottom:0}
+  .about-top,.about-top.no-portrait{grid-template-columns:minmax(0,1fr) 160px;gap:24px}
+  .about-top .portrait{max-width:160px}
+  .section.about>h2{margin-top:.8em}
+  .tl-item{padding:8px 0 4px}
+  .tl-item li{margin:.1em 0}
+  .skills li{padding:2px 0}
+  .skill-cols .skill-group{margin-top:.6em}
+  .skill-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
 }
 /* large reader text on a narrow screen (em follows the browser's font size; 19em is 304px at the default):
    thumbnails step aside, headings hyphenate and stop growing with the width */
@@ -1346,7 +1362,8 @@ ROOT = "/" + BASE.split("/", 3)[3]
 with open(os.path.join(OUT, "404.html")) as f:
     nf = f.read()
 nf = nf.replace('<link rel="stylesheet" href="assets/style.css">', "<style>" + css.strip() + "</style>")
-nf = re.sub(r'(href|src)="(index\.html|about\.html|projects\.html|assets/site\.js)"', lambda m: f'{m[1]}="{ROOT}{"" if m[2] == "index.html" else m[2]}"', nf)
+# every relative link: anything without a scheme that does not start with "/" or "#"
+nf = re.sub(r'(href|src)="(?![a-z]+:|/|#)([^"]*)"', lambda m: f'{m[1]}="{ROOT}{"" if m[2] == "index.html" else m[2]}"', nf)
 with open(os.path.join(OUT, "404.html"), "w") as f:
     f.write(nf)
 

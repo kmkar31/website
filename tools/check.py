@@ -23,10 +23,11 @@ A theme pass compares system dark with toggled dark and checks the current-page 
 checks its width on wide screens. An identity pass requires the owner's name on the first phone screen.
 A stamp pass clicks, taps, holds and keys the Hasselhoff stamp, with and without reduced motion.
 A typeset pass fails a figure that can wrap away from its unit, a year range that is spaced or can wrap, or a straight quote, in visible text.
+A 404 pass fails any relative link in 404.html. A print pass keeps each list row and About's skill columns on one sheet and About to two A4 sheets.
 A synthetic animated GIF covers the Pause/Play control, with and without reduced motion.
 Another pass sets a 32px browser default font size and checks for overflow. Placeholders say nothing about photo quality or true aspect ratios.
 """
-import glob, os, struct, sys, zlib
+import glob, os, re, struct, sys, zlib
 from playwright.sync_api import sync_playwright
 
 SITE = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
@@ -481,6 +482,30 @@ def stamp_pass(b):
             if not idle(): flags.append("releasing held Space does not reset")
         print(f"[stamp/{motion}] hasselhoff-submarine: " + ("OK" if not flags else " || ".join(flags))); ctx.close()
 
+def nested_404_pass():
+    # GitHub Pages serves 404.html at any missing URL, however deep, so a relative link there is another 404
+    with open(os.path.join(SITE, "404.html")) as f: page = f.read()
+    bad = re.findall(r'\b(?:href|src)="(?![a-z]+:|/|#)([^"]*)"', page)
+    print("[404] no relative links: " + ("OK" if not bad else "RELATIVE " + ", ".join(bad)))
+
+def print_pass(b):
+    # paper: a list row never splits across sheets, About keeps its three skill columns and fits two sheets
+    ctx = b.new_context(); ctx.route("**/*", stub_route); pg = ctx.new_page()
+    for n, fmt in (("index", "A4"), ("projects", "A4"), ("about", "A4"), ("about", "Letter")):
+        pg.goto("file://" + os.path.join(SITE, n + ".html"))
+        pg.evaluate("[...document.images].forEach(i => { i.loading = 'eager'; })")
+        pg.wait_for_function("[...document.images].filter(i => i.getAttribute('src')).every(i => i.complete)")
+        pg.emulate_media(media="print")
+        flags = pg.evaluate("""() => { const bad = [];
+            if ([...document.querySelectorAll('.row')].some(r => getComputedStyle(r).breakInside !== 'avoid')) bad.push('a list row can split');
+            const s = document.querySelector('.skill-cols'); if (s && getComputedStyle(s).gridTemplateColumns.split(' ').length !== 3) bad.push('skills not in three columns');
+            return bad; }""")
+        sheets = len(re.findall(rb"/Type\s*/Page\b", pg.pdf(format=fmt, margin={k: "12mm" for k in ("top", "bottom", "left", "right")})))
+        if n == "about" and not 1 <= sheets <= 2: flags.append(f"{sheets} sheets")
+        pg.emulate_media(media="screen")
+        print(f"[print/{fmt}] {n}: " + ("OK" if not flags else " || ".join(flags)))
+    ctx.close()
+
 def typeset_pass(b):
     """Visible text keeps each figure with its unit (non-breaking space), sets year ranges closed and unbreakable, and uses curly quotes."""
     pg = b.new_page(java_script_enabled=True)
@@ -542,5 +567,7 @@ with sync_playwright() as p:
     identity_pass(b)
     stamp_pass(b)
     typeset_pass(b)
+    nested_404_pass()
+    print_pass(b)
     b.close()
 print("screenshots in", OUT)

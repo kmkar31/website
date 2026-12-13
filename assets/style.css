@@ -458,15 +458,31 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 /* print: always the light sheet, whatever theme is on screen */
 @media print{
   :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light;--bg:#fff;--bg2:#fff;--fg:#1a140e;--muted:#3d342a;--ink:#2b2118;--line:#b9ab8a;--card:#fff;--a1:#7d2d19;--grid:#fff}
+  html{font-size:87.5%}
   body{background:#fff;min-height:0;display:block}
   .site-header{position:static}
   .site-header nav,.header-tools,.filters,.actions .btn,.pager,.toc,.skip,.hold-hint,.gif-toggle,.lightbox,.crumbs,.about .contact,.footer-links a:not(.addr){display:none!important}
-  .site-footer{background:#fff;color:var(--fg);margin-top:16px;padding:12px 0}
+  .site-footer{background:#fff;color:var(--fg);margin-top:10px;padding:6px 0}
+  .site-footer{break-inside:avoid}
+  .site-footer p{margin:2px 0}
+  .footer-inner{flex-direction:row;align-items:baseline}
+  .footer-links a{min-height:0}
   .footer-links a{color:var(--a1)}
   .footer-links a.addr::after{content:": " attr(href);white-space:pre-wrap;overflow-wrap:anywhere}
   .copyright{color:var(--muted)}
   h2,h3{break-after:avoid}
-  figure,.tl-item{break-inside:avoid}
+  figure,.tl-item,.row,.skill-cols{break-inside:avoid}
+  .section-head{break-after:avoid}
+  .page-head{padding-top:14px}
+  .section{padding-top:16px;padding-bottom:0}
+  .about-top,.about-top.no-portrait{grid-template-columns:minmax(0,1fr) 160px;gap:24px}
+  .about-top .portrait{max-width:160px}
+  .section.about>h2{margin-top:.8em}
+  .tl-item{padding:8px 0 4px}
+  .tl-item li{margin:.1em 0}
+  .skills li{padding:2px 0}
+  .skill-cols .skill-group{margin-top:.6em}
+  .skill-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
 }
 /* large reader text on a narrow screen (em follows the browser's font size; 19em is 304px at the default):
    thumbnails step aside, headings hyphenate and stop growing with the width */

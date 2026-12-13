@@ -4018,3 +4018,17 @@ Also: regenerated the quadrotor social card with the new label and set OG_V to 3
 Verification: build re-run (23 files). tools/check.py run to completion, exit 0, no non-OK lines. Looked at Home phone and tablet light and desktop dark, Projects desktop light, tablet and phone dark, Quadrotor phone light and desktop dark, Hasselhoff phone dark, and the new social card. No web sources fetched.
 Owner questions: cycle 304's, plus: is 0.8 m the circle's radius or diameter? The quadrotor drawing also labels a "random" CrazyFlie start and an "origin" that the page text never mentions; please confirm both or they should come out.
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-13: cycle 307 response (designer)
+Fixed:
+- 6 404 link on nested URLs: build.py now root-prefixes every relative href/src in 404.html (was a list of four names, which missed hasselhoff-submarine.html). tools/check.py fails on any relative one.
+- 10 Print: list rows, skill columns and the footer no longer split; the "Projects" heading stays with its first row. Print uses 87.5% root size, tighter section and timeline spacing, a 160px portrait beside the About text and three skill columns. With stand-in images and fallback fonts, About went from 4 sheets to 2 on A4 and Letter; Home stays at 3 with the lead project whole on sheet 2. New print pass in check.py.
+- 13 Result quote: "the agent's inputs" is now "the burns the agent chose".
+Declined:
+- 1 Current status, 2 role, team and year per project, 3 resume.pdf and Wix media, 4 aerobraking comparison numbers, 5 thin ARGUS and Snake pages, 7 conditions behind results, 8 alt text, captions and equation source, 9 unit of the burn values, 12 reuse rights, 14 Tricycle load cases: owner facts, files or decisions; nothing invented or guessed.
+- 11 Favicon and robots.txt at the host root: cannot be done from this repo; needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: the print fix was checked on US Letter as well as A4 (the critic tested A4 only).
+Verification: build re-run (23 files). tools/check.py run to completion, exit 0, no non-OK lines. Printed every page to A4 and Letter; looked at sheets for Home, About, Aerobraking and Hasselhoff. Looked at Home phone (light, dark), tablet light and desktop dark, About phone and desktop light, 404 phone dark, Aerobraking tablet dark. No web sources fetched.
+Owner questions: cycle 306's, plus: what unit are the thirteen burn values (-1.0 to 1.0) in?
+Next attack: owner blockers; thin ARGUS and Snake pages. On paper, Aerobraking can leave the footer alone on its last sheet.
