@@ -161,7 +161,7 @@ PROJECTS = [
 <h2>Result</h2>
 <p class="result-line">On the physics-based simulator, the burns the agent chose bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
 <!--result-plate-->
-{fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "The PPO agent&rsquo;s inputs replayed on the physics-based simulator.", "PPO agent validation over physics-based simulator")}
+{fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "The burns chosen by the PPO agent, replayed on the physics-based simulator.", "PPO agent validation over physics-based simulator")}
 <p>Once trained, the agent mostly picks actions at or near 0, meaning little or no burn, in line with the goal of saving fuel.</p>
 {fig("84da68_2993bc0429fb432699aadf033f971d08~mv2.png", "Action-use space: the average number of times an action is used across a maneuver.", "PPO agent action selection frequency")}
 <h3>Against traditional methods</h3>
@@ -1014,7 +1014,6 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.plate-row .txt{grid-area:1/1}
   .row.plate-row .thumb{grid-area:2/1}
   .row.plate-row .tags{grid-area:1/2/3/3;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start}
-  .row.plate-row .tags .kinds{margin-top:auto}
   .row .thumb.plate-thumb{width:100%}
   .row .thumb.plate-thumb img,.plate-thumb svg{height:144px}
   /* the image box takes the picture's own shape, so no white bars sit beside it on the plate */
@@ -1032,7 +1031,6 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row .tags,.row.plate-row .tags{order:2;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}
   .row.has-thumb .tags{grid-column:-2/-1}
   .row .tags .no,.row .tags .here,.row .tags .stamp{margin:0}
-  .row.plate-row .tags .kinds{margin-top:0}
 }
 /* narrow tablets: tighten the masthead so the icon buttons keep their 44px */
 @media (min-width:621px) and (max-width:760px){
@@ -1130,6 +1128,9 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .copyright{color:var(--muted)}
   h2,h3{break-after:avoid}
   figure,.tl-item,.row,.skill-cols{break-inside:avoid}
+  /* a capped picture leaves fewer half-empty sheets */
+  .project figure img,.project figure canvas.still{max-height:75mm;width:auto}
+  .project figure,.project .fig-row{margin-top:1em;margin-bottom:1em}
   .section-head{break-after:avoid}
   .page-head{padding-top:14px}
   .section{padding-top:16px;padding-bottom:0}

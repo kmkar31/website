@@ -356,7 +356,6 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.plate-row .txt{grid-area:1/1}
   .row.plate-row .thumb{grid-area:2/1}
   .row.plate-row .tags{grid-area:1/2/3/3;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start}
-  .row.plate-row .tags .kinds{margin-top:auto}
   .row .thumb.plate-thumb{width:100%}
   .row .thumb.plate-thumb img,.plate-thumb svg{height:144px}
   /* the image box takes the picture's own shape, so no white bars sit beside it on the plate */
@@ -374,7 +373,6 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row .tags,.row.plate-row .tags{order:2;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}
   .row.has-thumb .tags{grid-column:-2/-1}
   .row .tags .no,.row .tags .here,.row .tags .stamp{margin:0}
-  .row.plate-row .tags .kinds{margin-top:0}
 }
 /* narrow tablets: tighten the masthead so the icon buttons keep their 44px */
 @media (min-width:621px) and (max-width:760px){
@@ -472,6 +470,9 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .copyright{color:var(--muted)}
   h2,h3{break-after:avoid}
   figure,.tl-item,.row,.skill-cols{break-inside:avoid}
+  /* a capped picture leaves fewer half-empty sheets */
+  .project figure img,.project figure canvas.still{max-height:75mm;width:auto}
+  .project figure,.project .fig-row{margin-top:1em;margin-bottom:1em}
   .section-head{break-after:avoid}
   .page-head{padding-top:14px}
   .section{padding-top:16px;padding-bottom:0}

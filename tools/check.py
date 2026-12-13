@@ -246,6 +246,9 @@ def plate_pass(b):
               if (innerWidth >= 390) document.querySelectorAll('.row p').forEach(p => { const q = p.getBoundingClientRect().width; if (q < 349) bad.push('row summary only ' + Math.round(q) + 'px wide'); });
               const i = document.querySelector('.plate-thumb img');
               if (i && innerWidth > 620 && innerWidth <= 979) { const r = i.getBoundingClientRect(); if (Math.abs(r.width / r.height - i.naturalWidth / i.naturalHeight) > .03) bad.push('lead picture box does not hug the picture'); }
+              // row 01's subjects follow its stamp, not the foot of the tall column
+              const st = document.querySelector('.row.plate-row .tags .stamp'), k = document.querySelector('.row.plate-row .tags .kinds');
+              if (st && k && innerWidth > 620 && k.getBoundingClientRect().top - st.getBoundingClientRect().bottom > 40) bad.push('lead row subjects stranded from the stamp');
               return bad; }""")
         print(f"[plates/{w}] labels and stamps: " + ("OK" if not flags else " || ".join(flags)))
         ctx.close()

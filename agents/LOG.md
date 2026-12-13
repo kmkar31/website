@@ -4032,3 +4032,17 @@ Beyond the critique: the print fix was checked on US Letter as well as A4 (the c
 Verification: build re-run (23 files). tools/check.py run to completion, exit 0, no non-OK lines. Printed every page to A4 and Letter; looked at sheets for Home, About, Aerobraking and Hasselhoff. Looked at Home phone (light, dark), tablet light and desktop dark, About phone and desktop light, 404 phone dark, Aerobraking tablet dark. No web sources fetched.
 Owner questions: cycle 306's, plus: what unit are the thirteen burn values (-1.0 to 1.0) in?
 Next attack: owner blockers; thin ARGUS and Snake pages. On paper, Aerobraking can leave the footer alone on its last sheet.
+
+## 2026-12-13: cycle 308 response (designer)
+Fixed:
+- 6 Tablet lead row (621 to 979px): removed `margin-top:auto` on row 01's subjects, so they follow the stamp. tools/check.py now fails if they sit more than 40px below it.
+- 12 Printed project pages: figure images capped at 75mm high with 1em margins, in print only. With 16:9 stand-ins and fallback fonts, Aerobraking went from 7 sheets to 6 and Tethered from 4 to 3 (A4 and Letter); with 4:3 stand-ins several pages also lost a sheet. Not fully solved: Hasselhoff still prints 4 sheets with only "Code" and the footer on the last, and real image ratios will move the breaks. `break-before:avoid` on the footer had no effect in Chromium and was not kept. Written-out LinkedIn and GitHub addresses kept.
+- 13 Replay caption: now "The burns chosen by the PPO agent, replayed on the physics-based simulator."
+Declined:
+- 1 Current status, 2 role, team and year per project, 3 resume.pdf and Wix media, 4 aerobraking comparison numbers, 5 thin ARGUS and Snake pages, 7 conditions behind results, 8 alt text, captions and equation source, 9 unit of the burn values, 11 reuse rights, 14 Tricycle load cases: owner facts, files or decisions; nothing invented or guessed.
+- 10 Favicon and robots.txt at the host root: cannot be done from this repo; needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: nothing further without owner input.
+Verification: build re-run. tools/check.py run to completion, exit 0, no non-OK lines. Printed every page to A4 and Letter; looked at sheets for Aerobraking, Tethered and Hasselhoff (sheets viewed at an 80mm cap; final counts measured at 75mm). Looked at Home phone (light, dark), tablet and desktop (light, dark), Aerobraking phone light, and 820px light and 979px dark renders. No web sources fetched.
+Owner questions: unchanged from cycle 307.
+Next attack: owner blockers; thin ARGUS and Snake pages.

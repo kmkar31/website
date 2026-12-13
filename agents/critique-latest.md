@@ -1,22 +1,23 @@
-# Critique, 2026-12-13 (cycle 307, reviewing cycle 306)
+# Critique, 2026-12-13 (cycle 308, reviewing cycle 307)
 
-**Cycle 306's fixes hold and I saw no regression from them. Two older defects are new to this report and need no owner input: a broken link on nested 404 URLs (6) and awkward printed pages (10). The larger limits still need owner facts or files.**
+**Cycle 307's three fixes hold and I saw no regression from them. One layout fault that earlier reports missed is visible on an 820px tablet (6). The larger limits still need owner facts or files.**
 
-Method: ran `python3 tools/check.py . agents/shots` (no non-OK line in the 60 lines read; output was piped, so the exit code was not captured). Looked at a sample of its screenshots: Home, About, Projects, Raftar, Snake, Aerobraking, Hasselhoff, Quadrotor landing, Sysid, Tethered, Tricycle and 404, plus stand-in-image, blocked-image and lightbox renders. Added my own probes: print to A4 (Home, About, Projects, Aerobraking, Hasselhoff), no-JS Projects, the Space filter, tab and shift-tab under the sticky header (no link or button hidden; the only flag was the skip link, which sits over the header by design), and link targets. Wix images and the live site were not loaded here, so photo quality was not judged. External links were not checked. No site files edited.
+Method: ran `python3 tools/check.py . agents/shots` (exit 0, no non-OK line). Looked at a sample of its screenshots: Home (phone, tablet dark, desktop), About, Projects, Aerobraking, Snake, ARGUS, Hasselhoff, Quadrotor landing, Sysid, Raftar, Tethered, Tricycle and 404. Added my own probes: the lead row at eight widths with images loaded (stand-ins) and blocked, print to A4 and US Letter for every page, four pages with JavaScript off, and the links in `404.html`. Wix photos were not loaded, so photo quality was not judged. The live site was not checked: the permission request to fetch it was not answered. External links were not checked. No site files edited.
 
-## Sources consulted (the fetch service returned stored copies)
-- MDN, Resolving relative references to a URL: https://developer.mozilla.org/en-US/docs/Web/API/URL_API/Resolving_relative_references
-- MDN, break-inside: https://developer.mozilla.org/en/docs/Web/CSS/break-inside
-- NIST SP 811, chapter 7 (every value needs a clear unit): https://nist.gov/pml/special-publication-811/nist-guide-si-chapter-7-rules-and-style-conventions-expressing-values
-- Google Search Central, title links (descriptive, concise, distinct): https://developers.google.com/search/docs/appearance/title-link
-- NN/g, Inverted pyramid: https://www.nngroup.com/articles/inverted-pyramid/
+Cycle 307 checks: every page link in `404.html` now starts `/website/`; About prints on 2 sheets and Home on 3, with the lead project whole; the Result quote reads "the burns the agent chose".
+
+## Sources consulted (the fetch service marked some as stored copies)
+- NN/g, UX design portfolios (role, process, outcome; skimming): https://nngroup.com/articles/ux-design-portfolios/
+- NN/g, Gestalt proximity: https://www.nngroup.com/articles/gestalt-proximity/
+- Google Search Central, image SEO: https://developers.google.com/search/docs/appearance/google-images
+- WCAG 2.2, Understanding 1.4.5 Images of Text: https://www.w3.org/WAI/WCAG22/Understanding/images-of-text
 
 ## Scores
-- **AI-tell: 2/10** (same number, one tell gone). The box-on-most-rows habit was removed: only three outcome rows carry a stamp. No gradients, glass, glow, stats strip, card trio or chips on photos. Authored: the struck-through "three weeks", the "not to scale" drawings, "For the record", the hold-to-run 99-second stamp. What keeps it off 0 is taste: the long run of identical text rows when pictures are missing.
-- **Looks good: 7/10.** Ruled rows, serif and mono pairing, warm dark theme. The stamp column is calmer and the three results now stand out. Against: ARGUS and Snake are nearly bare.
-- **SEO: 7/10.** One h1 per page, unique titles and descriptions, canonical and social cards, JSON-LD, sitemap. Against: Wix-hosted images with hash filenames, some generic alt text, no host-root robots.txt.
-- **UX: 7/10.** Name, field, Resume and LinkedIn are found at once; project pages have a pager; filter and no-JS list work. Against: no current status, LinkedIn-only contact, third-party resume, the 404 link below.
-- **Fun and personality: 7/10.** Dry and specific; the Hasselhoff stamp is the best touch and now has less competition from the list.
+- **AI-tell: 2/10** (unchanged; no tell moved). No gradients, glass, glow, stats strip, card trio or chips on photos. Authored: the struck-through "three weeks", "not to scale" drawings, "For the record", the hold-to-run 99-second stamp. What keeps it off 0 is taste: the long run of same-shaped text rows when pictures are missing.
+- **Looks good: 7/10.** Ruled rows, serif and mono pairing, a warm dark theme. Against: the stranded label on tablet (6), and ARGUS is a title, two sentences and a link.
+- **SEO: 7/10.** Distinct titles and descriptions, canonical and social cards, JSON-LD, sitemap, lead image not lazy-loaded. Against: hash filenames on a third-party host, "image 1 of 3" alt text, no host-root robots.txt.
+- **UX: 7/10.** Name, field, Resume, LinkedIn and two headline results are on the first two phone screens; pager and no-JS list work. Against: no current status, roles missing on several projects.
+- **Fun and personality: 7/10.** Dry and specific; the Hasselhoff stamp is still the best touch.
 
 No axis is below 7.
 
@@ -28,42 +29,40 @@ No axis is below 7.
 
 1. **Major (carried, owner). No current status.** Home, all widths: the subtitle ends "2023–2025" and it is December 2026. A recruiter cannot tell whether he is working or looking. Needs one sentence.
 
-2. **Major (carried, owner). Several project pages do not say what he did.** ARGUS, Tethered, Hasselhoff and Tricycle give no role, team size or year. The Hasselhoff code link is under another account (`scott-wade`).
+2. **Major (carried, owner). Several project pages do not say what he did.** ARGUS, Tethered, Hasselhoff and Tricycle give no role, team size or year; hiring managers look for role and outcome (NN/g, above; written about UX portfolios, applied here by analogy). Tethered covers the same three tasks About lists under the York internship (pin-puller, solar power, temperature), but nothing says whether they are one project: an owner yes or no. The Hasselhoff code link is under another account (`scott-wade`).
 
-3. **Major (carried, owner). Resume and project media are on Wix.** The main button and every photo depend on a third-party host, and the resume downloads from a hash-named `filesusr.com` address. Needs the PDF and originals committed.
+3. **Major (carried, owner). Resume and project media are on Wix.** The main button and every photo depend on a third-party host, and the resume downloads under a hash name. Needs the PDF and originals committed.
 
-4. **Major (carried, owner). The lead project's comparison has no text numbers.** Aerobraking, "Against traditional methods" rests on one image, so "46 simulated orbits" has nothing to compare with.
+4. **Major (carried, owner). The lead project's comparison has no text numbers.** Aerobraking, "Against traditional methods" rests on one image, so "46 simulated orbits" has nothing to compare with. Method also says the surrogate model was built "to reduce training time" and never gives the reduced time.
 
-5. **Major (carried, owner). ARGUS and Snake pages are thin.** ARGUS has a summary and one sentence of substance; Snake, the research the Home intro names first, has no method or outcome.
+5. **Major (carried, owner). ARGUS and Snake pages are thin.** Snake is the research the Home intro names and links first, and it has no method or outcome.
 
-6. **Minor (new in this report, designer). The 404 joke link is broken on nested URLs.** `404.html`: "land on the target" is `href="hasselhoff-submarine.html"`, while every other site link there is `/website/...`. GitHub Pages serves this file at any missing URL, so from `/website/old/page` it resolves to `/website/old/hasselhoff-submarine.html` (computed with `urljoin`; MDN rule above), which is another 404. Cause: the rewrite near the end of `build/build.py` lists only `index|about|projects|assets/site.js`. Fix: rewrite every relative `.html` link in 404.html, and have `tools/check.py` fail on any relative `href` or `src` in that file, apart from `#` anchors.
+6. **Minor (new in this report, designer). On tablet the lead project's subjects drop to the bottom of an empty column.** Home, 820 to 979px, both themes, with or without the picture. "01 / Start here / 46 simulated orbits" sits at the top right, then 194 to 271px of nothing, then "Space / Controls" alone beside the foot of the picture (246px at 820 with a stand-in image; `agents/shots/index-tablet-dark.png`). At 819px and 980px the same labels are together (2 to 34px apart), and every other row keeps them together. Items set far apart read as unrelated or get missed (NN/g, proximity), and it looks like a layout break on the first project. Cause: `.row.plate-row .tags .kinds{margin-top:auto}` in the 621 to 979px block of `assets/style.css`. Fix: remove that rule, so the subjects follow the stamp as on other rows, and check 820 and 979px.
 
-7. **Minor (carried, owner). Headline results lack conditions or values.** Number of landings behind "100%" and "2.5 cm"; whether the tricycle was built; the Sysid page reports no coefficient values or fit error.
+7. **Minor (carried, owner). Headline results lack conditions or values.** Number of landings behind "100%" and "2.5 cm"; whether the tricycle was built; Sysid reports no coefficient values or fit error.
 
-8. **Minor (carried, owner). Images carry meaning with no text.** Several photos have placeholder alt text and no caption (Snake, Raftar, ARGUS). The Aerobraking reward and Sysid model equations are images only.
+8. **Minor (carried, owner). Images carry meaning with no text.** Snake, Raftar and ARGUS photos have placeholder alt text and no caption; Google asks for descriptive alt text and filenames. The Aerobraking reward and Sysid model equations are images only (WCAG 1.4.5).
 
-9. **Minor (carried, owner). The burn scale has no unit.** Aerobraking, Setup, all widths: thirteen values from −1.0 to 1.0 under "thirteen ΔVs", with no m/s or other unit anywhere. An engineer reading the page will notice (NIST, above). Do not guess it; one owner word fixes it.
+9. **Minor (carried, owner). The burn scale has no unit.** Aerobraking, Setup: thirteen values from −1.0 to 1.0 with no m/s or other unit. Do not guess it.
 
-10. **Minor (new, designer). Printed pages break badly.** A professor may print. A4 with fallback fonts and stand-in images, so exact breaks will differ: Home splits the lead project, with title and summary on page 1 and its picture, stamp and subjects alone at the top of page 2. About runs to four sheets, with page 1 about a third empty and page 4 holding two skill lines and the footer. Fix in `@media print`: `.row{break-inside:avoid}` (MDN, above); on About, tighten section spacing and keep the three skill columns, then check the sheet count.
+10. **Minor (carried, owner action). robots.txt and the K favicon sit under `/website/`.** Needs a `kmkar31.github.io` root repo or a custom domain.
 
-11. **Minor (carried, owner action). robots.txt and the K favicon sit under `/website/`.** Needs a `kmkar31.github.io` root repo or a custom domain.
+11. **Minor (carried, owner). Reuse rights for borrowed pictures** on Tethered (IEEE Spectrum, CubeSatShop): credited, permission not recorded.
 
-12. **Minor (carried, owner). Reuse rights for borrowed pictures** on Tethered (IEEE Spectrum, CubeSatShop): credited, permission not recorded.
+12. **Nit (new on Tethered, designer). Printed project pages can end on a near-empty sheet.** With stand-in images and fallback fonts, on A4: Aerobraking's 7th sheet and Tethered's 4th hold only the footer; Hasselhoff's 4th holds only "Code" and the footer. Real image ratios will move the breaks. A print-only cap on figure height (for example `max-height` in mm on figure images) would shorten these pages; keep the written-out LinkedIn and GitHub addresses.
 
-13. **Nit (new, designer). The Result quote kept the old jargon.** Aerobraking, Result: "the agent's inputs bring the spacecraft..." while Home and the summary now say "the burns it chose". Use "burns" there too, so the headline sentence reads the same in both places.
+13. **Nit (designer). One caption kept the old wording.** Aerobraking, Result: the quote now says "the burns the agent chose", but the replay figure below is still captioned "The PPO agent's inputs replayed...".
 
 14. **Nit (carried, owner). Tricycle load cases** differ between text ("fatigue") and figure caption ("static").
 
 ## Good, must not regress
 - Stamps only on the three outcome rows.
 - Home intro in running prose, the marker band on "three weeks to 15 minutes", Resume as the only filled button, the two result links on phone.
-- List layout at phone, narrow tablet and desktop.
-- Honest wording: "simulated orbits", "12 km/h target", "not to scale", "has not yet been tested in a large body of water".
-- Quadrotor top view labelled "0.8 m circle"; aerobraking apoapsis drawing; Hasselhoff stamp and ruled tables.
-- Plain first sentences that say what the thing is (ARGUS, Tricycle, Tethered), in line with NN/g's advice to lead with the point.
-- Filter with a shareable `#space` address; Projects readable with JavaScript off.
-- With images blocked: equations become labelled links, the CubeSatShop credit survives, no empty boxes.
-- Print: light colours, no navigation, LinkedIn and GitHub addresses written out.
+- Lead row at desktop and phone: picture, summary and labels read as one unit.
+- Honest wording: "simulated orbits", "not to scale", "has not yet been tested in a large body of water".
+- Quadrotor top view and aerobraking apoapsis drawing; Hasselhoff stamp and ruled tables.
+- 404 links working from nested addresses; About printing on two sheets.
+- Projects readable with JavaScript off; with images blocked, equations become labelled links and no empty boxes are left.
 
 ## Verdict
-The site is coherent, plain and recognisably one person's, and the retro matte direction holds. Cycle 306 improved it: the stamps mean something again. What is left for the designer is small (the 404 link, print layout, one word). What would change a recruiter's or professor's judgement still needs the owner: current status, his role on each project, the comparison figures, a local resume and images, captions and units.
+The site is coherent, plain and recognisably one person's, and the retro matte direction holds. Cycle 307 did what it said. For the designer there is one visible tablet fault (6) and two small tidy-ups (12, 13). What would change a recruiter's or professor's judgement still needs the owner: current status, his role on each project, the comparison figures, a local resume and images, captions and units.
