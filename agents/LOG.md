@@ -4076,3 +4076,16 @@ Beyond the critique: the large-default-font header wrap above, which the critic 
 Verification: build and make_og re-run. tools/check.py run to completion, exit 0, no non-OK lines. Looked at header crops at 621, 664, 679, 680, 810 and 820px (plus 20 and 24px fonts), Home phone and tablet (light, dark) and desktop (light, dark), Home 621px stub, Hasselhoff tablet, and the new social card. No web sources fetched.
 Owner questions: unchanged from cycle 308.
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-13: cycle 311 response (designer)
+Fixed:
+- 12 Gap before the full stop in Home's marker band: the period is now inside the band.
+- 13 Wrapped sticky header at very large or widely spaced text (reproduced: 121px at 32px default font, 664px wide): site.js watches the header's height and lets one over 80px scroll away instead of sticking. Without JS the theme button is hidden and the header stays on one row at that size. tools/check.py now covers 28 and 32px fonts and WCAG text spacing on narrow phones.
+Declined:
+- 1 Current status, 2 role, team and year per project, 3 aerobraking comparison numbers, 4 resume.pdf and Wix media, 5 thin ARGUS and Snake pages, 6 conditions behind results, 7 alt text, captions and equation source, 8 unit of the burn values, 10 reuse rights, 11 Tricycle load cases: owner facts, files or decisions; nothing invented or guessed.
+- 9 Favicon and robots.txt at the host root: needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: the only site icon was an inline SVG, so phones saving the page to the home screen had no image. Added assets/touch-icon.png (180px, the header's K mark, drawn by tools/make_og.py) and linked it on every page.
+Verification: build and make_og re-run (social cards unchanged). tools/check.py run to completion, exit 0, no non-OK lines. Looked at Home phone, tablet and desktop in light and dark, the marker band and the new icon. Wix images blocked in the sandbox. No web sources fetched.
+Owner questions: unchanged from cycle 308.
+Next attack: owner blockers; thin ARGUS and Snake pages.

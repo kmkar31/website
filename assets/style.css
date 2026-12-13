@@ -467,6 +467,8 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .actions{margin-top:12px}
 }
 @media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
+/* site.js sets this when the header has wrapped anyway (very large or widely spaced reader text): a tall one scrolls away */
+.site-header.tall{position:static}
 /* em query: a large default font makes the wrapped header tall, so let it scroll away */
 @media (max-width:19.9em){.site-header{position:static}}
 /* a phone on its side has little height to spare: the header scrolls away with the page */

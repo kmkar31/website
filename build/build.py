@@ -430,7 +430,8 @@ def page(fname, title, desc, body, active, ld=None, og=OG):
 <meta name="twitter:description" content="{html.escape(desc)}">
 <meta name="twitter:image" content="{og[0]}">
 <link rel="canonical" href="{URL}">
-<link rel="icon" href="{FAVICON}">{ldtag}
+<link rel="icon" href="{FAVICON}">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">{ldtag}
 {FONTS}{'<link rel="preconnect" href="https://static.wixstatic.com">' if 'static.wixstatic.com' in body else ""}
 <script>document.documentElement.classList.add('js');try{{var t=localStorage.getItem('theme');if(t){{document.documentElement.setAttribute('data-theme',t);document.querySelectorAll('meta[name=theme-color]').forEach(function(m){{m.setAttribute('content',t==='dark'?'#1f1a15':'#efe7d6')}})}}}}catch(e){{}}</script>
 <link rel="stylesheet" href="assets/style.css">
@@ -501,7 +502,7 @@ home = f"""
 </div>
 <div class="intro-text">
   <p class="lede">I work on control of robots and spacecraft. My research at CMU, in Prof. Howie Choset&rsquo;s Biorobotics Lab, was on compliant control of <a href="snake-robots.html">snake robots</a>. Before CMU I <a href="raftar-formula-racing.html">captained the Formula SAE team at IIT Madras</a>, which finished on the podium at Formula Bharat 2023.</p>
-  <p class="lede">As an <a href="about.html#experience">intern at Seagate</a> I built a simulation tool that cut controller design iteration on a batch of 30 drives from <span class="hl"><span class="strike">three weeks</span> to 15 minutes</span>. Earlier: a CubeSat pin-puller at York University (2022) and a three-wheeler axle check at Tube Investments (2021).</p>
+  <p class="lede">As an <a href="about.html#experience">intern at Seagate</a> I built a simulation tool that cut controller design iteration on a batch of 30 drives from <span class="hl"><span class="strike">three weeks</span> to 15 minutes.</span> Earlier: a CubeSat pin-puller at York University (2022) and a three-wheeler axle check at Tube Investments (2021).</p>
   <div class="actions">
     <a class="btn" href="{RESUME}" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
     <a class="textlink" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
@@ -1129,6 +1130,8 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .actions{margin-top:12px}
 }
 @media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
+/* site.js sets this when the header has wrapped anyway (very large or widely spaced reader text): a tall one scrolls away */
+.site-header.tall{position:static}
 /* em query: a large default font makes the wrapped header tall, so let it scroll away */
 @media (max-width:19.9em){.site-header{position:static}}
 /* a phone on its side has little height to spare: the header scrolls away with the page */
@@ -1192,6 +1195,10 @@ with open(os.path.join(OUT, "assets", "style.css"), "w") as f:
 js = r"""
 (function(){
   var d=document, root=d.documentElement;
+
+  // a header that has wrapped past the 80px kept clear above linked headings stops sticking
+  var hd=d.querySelector('.site-header');
+  if(hd&&window.ResizeObserver){new ResizeObserver(function(){hd.classList.toggle('tall',hd.offsetHeight>80);}).observe(hd);}
 
   // theme toggle
   var tb=d.getElementById('theme');

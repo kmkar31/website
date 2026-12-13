@@ -23,7 +23,8 @@ A blocked-image pass checks that explanations and source links outlive failed pi
 A theme pass compares system dark with toggled dark and checks the current-page and filter cues in forced colours; a pager pass
 checks its width on wide screens. An identity pass requires the owner's name on the first phone screen.
 A stamp pass clicks, taps, holds and keys the Hasselhoff stamp, with and without reduced motion.
-A header pass fails a masthead that wraps at any width from 621 to 1100px (16, 20 and 24px default fonts) or a section anchor hidden under it.
+A header pass fails a masthead that wraps at any width from 621 to 1100px (16, 20 and 24px default fonts) or a section anchor hidden under it,
+and a wrapped one that stays sticky (28 and 32px fonts, WCAG text spacing on narrow phones).
 A typeset pass fails a figure that can wrap away from its unit, a year range that is spaced or can wrap, or a straight quote, in visible text.
 A 404 pass fails any relative link in 404.html. A print pass keeps each list row and About's skill columns on one sheet and About to two A4 sheets.
 A synthetic animated GIF covers the Pause/Play control, with and without reduced motion.
@@ -464,6 +465,20 @@ def header_pass(b):
                 h = pg.evaluate("document.querySelector('.site-header').offsetHeight")
                 if h >= 80: tall.append(w)
             print(f"[header/{size}px] {n} one row, 621 to 1100px: " + ("OK" if not tall else f"WRAPS at {len(tall)} widths, {tall[0]} to {tall[-1]}"))
+    # beyond that the header may wrap, but a wrapped one must not stick
+    state = """() => new Promise(r => requestAnimationFrame(() => setTimeout(() => { const h = document.querySelector('.site-header'); r([h.offsetHeight, getComputedStyle(h).position]) }, 30)))"""
+    spacing = "*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}"
+    for size, widths, css in ((28, range(621, 1101, 8), ""), (32, range(621, 1101, 8), ""), (16, (320, 360, 390, 664), spacing)):
+        cdp.send("Page.setFontSizes", {"fontSizes": {"standard": size, "fixed": size}})
+        pg.set_viewport_size({"width": 621, "height": 900})
+        pg.goto("file://" + os.path.join(SITE, "about.html")); pg.evaluate("document.fonts.ready.then(() => 1)")
+        if css: pg.add_style_tag(content=css)
+        stuck = []
+        for w in widths:
+            pg.set_viewport_size({"width": w, "height": 900})
+            h, pos = pg.evaluate(state)
+            if h > 80 and pos == "sticky": stuck.append(f"{w}px ({h}px tall)")
+        print(f"[header/{size}px{' spaced' if css else ''}] about, no sticky wrapped header: " + ("OK" if not stuck else "STICKY at " + ", ".join(stuck[:5])))
     cdp.send("Page.setFontSizes", {"fontSizes": {"standard": 16, "fixed": 16}})
     for w in (621, 768, 810):
         pg.set_viewport_size({"width": w, "height": 1000}); flags = []

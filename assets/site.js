@@ -1,6 +1,10 @@
 (function(){
   var d=document, root=d.documentElement;
 
+  // a header that has wrapped past the 80px kept clear above linked headings stops sticking
+  var hd=d.querySelector('.site-header');
+  if(hd&&window.ResizeObserver){new ResizeObserver(function(){hd.classList.toggle('tall',hd.offsetHeight>80);}).observe(hd);}
+
   // theme toggle
   var tb=d.getElementById('theme');
   if(tb){tb.addEventListener('click',function(){

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Renders the social cards (1200x630) from the built pages; no remote assets.
 
-assets/og.png is the site card. assets/og-<slug>.png is one per project: its title, the
+assets/og.png is the site card, assets/touch-icon.png the home-screen icon. assets/og-<slug>.png is one per project: its title, the
 line drawing from its page or CARD_ONLY (or its one-line summary and facts where there is no drawing) and the name.
 Run after build/build.py."""
 import base64, glob, html, os, re
@@ -55,6 +55,10 @@ with sync_playwright() as p:
         assert pg.evaluate("(() => { const a = document.querySelector('.sum'), b = document.querySelector('.foot'); return !a || a.getBoundingClientRect().bottom + 8 < b.getBoundingClientRect().top })()"), name + ": summary runs into the foot of the card"
         pg.screenshot(path=os.path.join(ASSETS, name))
     shot(SITE_CARD, "og.png")
+    # home-screen and bookmark icon: the header's K mark, inset so rounded corners do not cut the ink border
+    pg.set_viewport_size({"width": 180, "height": 180})
+    shot("""<body style="margin:0;width:180px;height:180px;background:#d9a441;display:grid;place-items:center"><div style="width:136px;height:136px;border:8px solid #2b2118;display:grid;place-items:center;font:108px/1 'DM Serif Display',serif;color:#2b2118">K</div></body>""", "touch-icon.png")
+    pg.set_viewport_size({"width": 1200, "height": 630})
     for f in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
         src = open(f).read()
         if 'class="proj-hero"' not in src: continue
