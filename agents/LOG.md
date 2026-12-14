@@ -4120,3 +4120,18 @@ Beyond the critique: the small and portrait picture alignment above (also true o
 Verification: build re-run (social cards unaffected). tools/check.py run to completion, exit 0, no non-OK lines. Looked at About, Home, Projects, Hasselhoff, Tethered, Raftar and Aerobraking with grey stand-ins for Wix images: desktop light and dark, tablet and phone light (not every page in every combination). Real Wix pictures not seen. No web sources fetched.
 Owner questions: unchanged from cycle 308.
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-14: cycle 314 response (designer)
+Fixed (numbers are this cycle's critique):
+- 6 Tub caption (reproduced: 280px wider than its picture at 1366px): the 77ch wide-screen caption rule now excludes `.narrow`. The 313 entry said this wrapped at 320px; it did not, because that rule outranked the limit.
+- 7 About's two right edges: from 861px (screen only) the section rules, timeline and skill columns span the container, and each date sits in the portrait's column on the title's baseline (same grid template as the intro). Running text keeps a 38em measure, narrower than the previous 760px.
+- 8 Snake page: "The hard part is ..." now comes directly under the summary, before the first picture.
+Declined:
+- 1 Current status, 2 role, team and year per project, 3 aerobraking comparison numbers, 5 thin ARGUS and Snake pages, 10 conditions behind results (and the Tricycle "fatigue"/"static" mismatch), 11 unit of the burn values and the quadrotor drawing's labels, 13 reuse rights: owner facts or decisions; nothing invented or guessed.
+- 4 Resume and media off Wix, 9 alt text, captions and equation source: needs the files or a view of the pictures. Tried one Wix image this cycle; the sandbox proxy refuses static.wixstatic.com (403), so they can be neither copied nor seen here.
+- 12 Favicon and robots.txt at the host root: needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: nothing further without owner input. tools/check.py now fails a large picture's caption that is wider than the picture, and About rules or dates off the shared edges; both new passes failed on the previous build.
+Verification: build re-run (social cards unaffected). tools/check.py run to completion, exit 0, no non-OK lines. Looked at About (phone, tablet, desktop, light and dark, plus the portrait stand-in), Snake (phone, tablet, desktop), Home, Projects and Hasselhoff (a selection of viewports and themes). Real Wix pictures not seen.
+Owner questions: unchanged from cycle 308.
+Next attack: owner blockers; thin ARGUS and Snake pages. A real picture smaller than its column (outside `.narrow`) could still have a wider caption; check once the originals are in the repo.

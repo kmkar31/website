@@ -41,10 +41,10 @@ PROJECTS = [
   thumb="84da68_68a480733b8146feb7ff1fad23072b9d~mv2.jpg", page_title="Snake Robots",
   desc="Gait-based, compliant controllers for modular snake robots, implemented in CMU’s Biorobotics Lab with the aim of crossing unknown terrain.",
   lead=f"""
+<p>The hard part is coordinating a snake robot&rsquo;s many joints without heavy computation.</p>
 {fig("84da68_a5113b3b20964268a2cdd86d62ae636d~mv2.png", alt="Snake robots project, image 1 of 3")}
 """,
   body=f"""
-<p>The hard part is coordinating a snake robot&rsquo;s many joints without heavy computation.</p>
 {row(fig("84da68_e3c936de1b1a46ceb67595fe49cd0916~mv2.png", alt="Snake robots project, image 2 of 3"), fig("84da68_3757d950eb33495fa760ec4e52ce2fe4~mv2.png", alt="Snake robots project, image 3 of 3"))}
 <p><a href="https://biorobotics.ri.cmu.edu/research/BiologicallyInspiredRobots.php">The lab’s research page on biologically inspired robots</a>.</p>
 """),
@@ -823,6 +823,13 @@ h3{font-size:1.3rem}
 
 /* about */
 .section.about .timeline,.section.about>h2{max-width:760px}
+/* wide screens: rules run the full width like Home's, and each date sits in the portrait's column (same template as .about-top) */
+@media screen and (min-width:861px){
+  .section.about .timeline,.section.about>h2,.section.about .skill-cols{max-width:none}
+  .about .tl-item{display:grid;grid-template-columns:minmax(0,38em) 280px;column-gap:56px;align-items:baseline}
+  .about .tl-item>*{grid-column:1}
+  .about .tl-item>.when{grid-column:2;grid-row:1}
+}
 .section.about>h2{border-top:1px solid var(--line);padding-top:.6em;position:relative}
 .about-top{display:grid;grid-template-columns:minmax(0,38em) 280px;gap:24px 56px;align-items:start}
 .about-top.no-portrait .portrait{display:none}
@@ -956,7 +963,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .proj-hero,.section.narrow{font-size:1.25rem;max-width:calc(57ch + 40px)}
   .proj-hero h1{font-size:3.1rem}
   .section.narrow .project>figure,.section.narrow .project>.fig-row,.section.narrow .pager{width:max(100%,720px);margin-left:min(0px,calc(50% - 360px))}
-  .section.narrow .project>figure:not(.plate)>figcaption{max-width:77ch}
+  .section.narrow .project>figure:not(.plate):not(.narrow)>figcaption{max-width:77ch}
   /* small and portrait pictures need no break-out: flush with the text */
   .section.narrow .project>figure:is(.narrow,.tall){width:auto;margin-left:0}
   /* a failed equation becomes a text link: back into the text column */
