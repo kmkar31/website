@@ -293,7 +293,7 @@ def plate(slug):
 
 # ---------------------------------------------------------------- redesign layout
 META = {
- "snake-robots": dict(teaser="Compliant gaits for crossing unknown terrain", tags=["Robotics", "Controls"], row="I implemented compliant, gait-based controllers on modular snake robots, with the aim of crossing unknown terrain.", tldr="Implemented compliant, gait-based controllers on modular snake robots in Prof. Howie Choset’s Biorobotics Lab at CMU, with the aim of crossing unknown terrain.",
+ "snake-robots": dict(teaser="Compliant gaits on modular snake robots", tags=["Robotics", "Controls"], row="I implemented compliant, gait-based controllers on modular snake robots, with the aim of crossing unknown terrain.", tldr="Implemented compliant, gait-based controllers on modular snake robots in Prof. Howie Choset’s Biorobotics Lab at CMU, with the aim of crossing unknown terrain.",
    results=[]),
  "argus-mission": dict(teaser="Aims to find its position from pictures of the Earth", tags=["Space"], tldr="A nanosatellite mission that aims to work out where it is in low Earth orbit from pictures of the Earth.",
    results=[]),
@@ -310,7 +310,7 @@ META = {
    stamp="46 simulated orbits", results=[("Simulated orbits to target", "46"), ("Error at episode end, in training", "8.4 km"), ("Training", "1.1M steps")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether, no propellant", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, designed to pull down their own orbit without propellant, as a demonstration for clearing debris.",
    results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
- "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Controls", "Robotics"], tldr="A physics-based quadrotor model with four unknown coefficients, which I fitted from hover and sinusoidal-rotation tests.",
+ "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Robotics", "Controls"], tldr="A physics-based quadrotor model with four unknown coefficients, which I fitted from hover and sinusoidal-rotation tests.",
    row="I fitted a physics-based quadrotor model from hover and sinusoidal-rotation tests.",
    results=[]),
  "assistive-tricycle": dict(teaser="For riders with one working leg", tags=["Build"], tldr="A tricycle for riders with one working leg. The pedals follow an elliptical four-bar path so the knee stays within its range of motion.",
@@ -823,12 +823,12 @@ h3{font-size:1.3rem}
 
 /* about */
 .section.about .timeline,.section.about>h2{max-width:760px}
-/* wide screens: rules run the full width like Home's, and each date sits in the portrait's column (same template as .about-top) */
+/* wide screens: rules run the full width like Home's, and each date has its own column just left of its title */
 @media screen and (min-width:861px){
   .section.about .timeline,.section.about>h2,.section.about .skill-cols{max-width:none}
-  .about .tl-item{display:grid;grid-template-columns:minmax(0,38em) 280px;column-gap:56px;align-items:baseline}
-  .about .tl-item>*{grid-column:1}
-  .about .tl-item>.when{grid-column:2;grid-row:1}
+  .about .tl-item{display:grid;grid-template-columns:7.5rem minmax(0,38em);column-gap:28px;align-items:baseline}
+  .about .tl-item>*{grid-column:2}
+  .about .tl-item>.when{grid-column:1;grid-row:1}
 }
 .section.about>h2{border-top:1px solid var(--line);padding-top:.6em;position:relative}
 .about-top{display:grid;grid-template-columns:minmax(0,38em) 280px;gap:24px 56px;align-items:start}
@@ -1008,10 +1008,16 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .home{grid-template-columns:minmax(0,1fr)}
   .intro-text,.home>.ledger,.home>.section{grid-column:1;grid-row:auto}
   .home>.ledger{margin-bottom:8px}
+  .skill-cols{grid-template-columns:1fr}
+}
+/* tablets keep the portrait beside the text; phones stack it, centred so it reads as placed rather than left over */
+@media (min-width:621px) and (max-width:860px){
+  .about-top,.about-top.no-portrait{grid-template-columns:minmax(0,1fr) 220px;column-gap:32px}
+}
+@media (max-width:620px){
   .about-top,.about-top.no-portrait{grid-template-columns:1fr}
   .about-top.no-portrait .toc{display:none}
-  .about-top .portrait{max-width:240px}
-  .skill-cols{grid-template-columns:1fr}
+  .about-top .portrait{max-width:240px;justify-self:center}
 }
 /* tablet has the width for the ledger as a strip of columns under the intro; phones keep it below the list */
 @media (min-width:621px) and (max-width:860px){

@@ -4135,3 +4135,19 @@ Beyond the critique: nothing further without owner input. tools/check.py now fai
 Verification: build re-run (social cards unaffected). tools/check.py run to completion, exit 0, no non-OK lines. Looked at About (phone, tablet, desktop, light and dark, plus the portrait stand-in), Snake (phone, tablet, desktop), Home, Projects and Hasselhoff (a selection of viewports and themes). Real Wix pictures not seen.
 Owner questions: unchanged from cycle 308.
 Next attack: owner blockers; thin ARGUS and Snake pages. A real picture smaller than its column (outside `.narrow`) could still have a wider caption; check once the originals are in the repo.
+
+## 2026-12-14: cycle 315 response (designer)
+Fixed (numbers are this cycle's critique):
+- 10 Snake pager: "Compliant gaits on modular snake robots" replaces the line that stated a capability.
+- 11 About dates (wide screens): from 861px each date has a 7.5rem column just left of its title and employer, instead of sitting about 400px away. Section rules still span the container. tools/check.py now fails a date more than 100px from its title or off its line.
+- 12 Phone portrait: centred under the text up to 620px. Floating it beside the first paragraph was not used: at 390px it would leave roughly 200px for the text. No caption added (it would only repeat the page).
+- 13 Sysid tags now read "Robotics / Controls" like the other rows.
+Declined:
+- 1 Current status, 3 languages and software stack, 4 role, team and year per project, 5 aerobraking comparison numbers and training time, 6 thin ARGUS, Snake and Raftar pages, 9 conditions behind results (and the Tricycle "fatigue"/"static" mismatch): owner facts; nothing invented or guessed.
+- 2 Video, 7 resume and media off Wix, 8 alt text, captions and equation source: need the files, links or a view of the pictures. The sandbox proxy refuses static.wixstatic.com. One WebFetch of the site's own resume PDF (to look for a software list) was not permitted (approval request unanswered); not retried.
+- 14 Favicon and robots.txt at the host root: needs a kmkar31.github.io root repo or a custom domain. Reuse permission for the Tethered pictures: owner.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: from 621 to 860px the portrait now sits beside the intro text (220px column) instead of alone below it.
+Verification: build re-run (social cards unaffected). tools/check.py run to completion, exit 0, no non-OK lines. Looked at About with a grey stand-in portrait at 390 (dark), 621, 861 and 1366px (light); no horizontal overflow at 320 to 1366px. Real Wix pictures not seen.
+Owner questions, in the critic's order: current status; languages and tools you use; video files or links for the quadrotor, snake robot and submarine; role and year on each project; aerobraking comparison figures and your training time; resume PDF and original images. Plus cycle 308's remaining ones.
+Next attack: owner blockers; thin ARGUS and Snake pages.

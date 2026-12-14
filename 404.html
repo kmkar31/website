@@ -205,12 +205,12 @@ h3{font-size:1.3rem}
 
 /* about */
 .section.about .timeline,.section.about>h2{max-width:760px}
-/* wide screens: rules run the full width like Home's, and each date sits in the portrait's column (same template as .about-top) */
+/* wide screens: rules run the full width like Home's, and each date has its own column just left of its title */
 @media screen and (min-width:861px){
   .section.about .timeline,.section.about>h2,.section.about .skill-cols{max-width:none}
-  .about .tl-item{display:grid;grid-template-columns:minmax(0,38em) 280px;column-gap:56px;align-items:baseline}
-  .about .tl-item>*{grid-column:1}
-  .about .tl-item>.when{grid-column:2;grid-row:1}
+  .about .tl-item{display:grid;grid-template-columns:7.5rem minmax(0,38em);column-gap:28px;align-items:baseline}
+  .about .tl-item>*{grid-column:2}
+  .about .tl-item>.when{grid-column:1;grid-row:1}
 }
 .section.about>h2{border-top:1px solid var(--line);padding-top:.6em;position:relative}
 .about-top{display:grid;grid-template-columns:minmax(0,38em) 280px;gap:24px 56px;align-items:start}
@@ -390,10 +390,16 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .home{grid-template-columns:minmax(0,1fr)}
   .intro-text,.home>.ledger,.home>.section{grid-column:1;grid-row:auto}
   .home>.ledger{margin-bottom:8px}
+  .skill-cols{grid-template-columns:1fr}
+}
+/* tablets keep the portrait beside the text; phones stack it, centred so it reads as placed rather than left over */
+@media (min-width:621px) and (max-width:860px){
+  .about-top,.about-top.no-portrait{grid-template-columns:minmax(0,1fr) 220px;column-gap:32px}
+}
+@media (max-width:620px){
   .about-top,.about-top.no-portrait{grid-template-columns:1fr}
   .about-top.no-portrait .toc{display:none}
-  .about-top .portrait{max-width:240px}
-  .skill-cols{grid-template-columns:1fr}
+  .about-top .portrait{max-width:240px;justify-self:center}
 }
 /* tablet has the width for the ledger as a strip of columns under the intro; phones keep it below the list */
 @media (min-width:621px) and (max-width:860px){

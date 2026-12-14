@@ -1,64 +1,66 @@
-# Critique, 2026-12-14 (cycle 314, reviewing cycle 313)
+# Critique, 2026-12-14 (cycle 315, reviewing cycle 314)
 
-**Cycle 313's fixes mostly hold. One is not what the log says: the Hasselhoff tub caption still runs to 596px under a 320px picture. What limits the site is still content only the owner can supply.**
+**Cycle 314's three fixes hold. What limits the site is still content only the owner can supply, and two gaps matter more than recent critiques let on: no moving video for three robots, and no programming language named anywhere.**
 
-Method: `python3 tools/check.py . agents/shots` ran to the end. I read the end of its log, not every line. I looked at screenshots from that run of Home, Projects, About, 404 and the project pages (not every page in every viewport and theme; the run uses grey stand-ins or blocked images for Wix media). I measured captions on all pages at 390, 820 and 1366px, checked titles, descriptions, social cards and JSON-LD types in the HTML, and served the 404 page over HTTP (its fonts load; the Times type in the `file://` screenshot is not a bug). Not checked: real Wix photos, the resume PDF, the live site (this sandbox blocks it), external links, print, screen readers. No site files edited.
+Method: `python3 tools/check.py . agents/shots` ran to completion and I found no non-OK lines (the first attempt hit my 10-minute command limit, so run it in the background). I looked at screenshots of Home, Projects, About, 404 and the project pages at phone, tablet or desktop sizes, a selection in dark (not every page in every combination). Wix media is blocked here, so pictures are grey stand-ins. Extra checks: tub caption, Snake photo gaps and About edges at 390, 820 and 1366px; Home fold at five sizes; Projects filter and Back; Projects with no JavaScript; JSON-LD, social tags, sitemap and robots.txt in the HTML. Not checked: real photos and GIFs, the resume PDF, the live site, external links, print, screen readers. No site files edited.
 
 ## Sources consulted
-Read through WebFetch, which returned stored copies and summaries:
-- W3C WAI, complex images (charts and comparisons need a short alternative and a long one with the values, ideally visible to everyone): https://www.w3.org/WAI/tutorials/images/complex
-- web.dev, Cumulative Layout Shift (give images width and height, or an aspect ratio): https://web.dev/articles/optimize-cls
-- Nielsen Norman Group, UX design portfolios (your own role, outcomes, scannability; written about UX hiring, so applied to engineering by analogy): https://nngroup.com/articles/ux-design-portfolios/
-- Google Search Central, image SEO (descriptive alt text in context; captions help): https://developers.google.com/search/docs/appearance/google-images
+Read through WebFetch (stored copies and summaries):
+- Google Search Central, ProfilePage structured data: https://developers.google.com/search/docs/appearance/structured-data/profile-page
+- W3C, Understanding SC 2.2.2 Pause, Stop, Hide: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide
+- Nielsen Norman Group, inverted pyramid: https://www.nngroup.com/articles/inverted-pyramid/
+- Chrome for Developers, LCP request discovery: https://developer.chrome.com/docs/performance/insights/lcp-discovery
 
 ## Scores
-- **AI-tell: 2/10** (unchanged; no tell moved). No gradient text or buttons, glass, glow, stats strip, card trio or chips on photos. Authored: the struck-through "three weeks", the "not to scale" drawings, "For the record", the hold-to-run 99-second stamp, the 404 line about landing on the target. What keeps it off 0 is taste: a long run of same-shaped project rows.
-- **Looks good: 7/10** (unchanged). Type, rules and paper tones are consistent in both themes; Home has a clear order (name, two paragraphs, one button, list). Against: the tub caption (finding 6), About's two right edges on desktop (finding 7), and the real photos could not be judged.
-- **SEO: 7/10** (unchanged). Every page has one h1, a title, a canonical, a 1200x630 card and (except 404) JSON-LD; project pages have CreativeWork and BreadcrumbList. Against: hash-named images on a third-party host, "image 1 of 3" alt text, no host-root robots.txt.
-- **UX: 7/10** (unchanged). Name, focus, resume and at least the lead result are on the first screen at 375x667 and 390x844; pagers lead on from every project. Against: no current status, roles and years missing on several projects.
-- **Fun and personality: 7/10** (unchanged). Dry and specific; the Hasselhoff stamp is still the best touch.
+- **AI-tell: 2/10** (unchanged; no tell moved). No gradient text or buttons, glass, glow, stats strip, card trio or chips on photos. Authored: the struck-through "three weeks", the "not to scale" drawings, "For the record", the 99-second stamp, the 404 line about landing on the target. What keeps it off 0 is taste: a long run of same-shaped project rows.
+- **Looks good: 7/10** (unchanged). Consistent paper tones, rules and type in both themes; Home has a clear order. Against: About's dates float far from their titles on desktop (finding 11), the phone portrait sits alone (finding 12), and real photos could not be judged.
+- **SEO: 7/10** (unchanged). Titles, descriptions, canonicals, 1200x630 cards, Person/ProfilePage/CreativeWork/Breadcrumb JSON-LD and a sitemap are in place; project pages give their first picture `fetchpriority=high` and do not lazy-load it, as Chrome advises. Against: images on a third-party host under hash names, "image 1 of 3" alt text, no host-root robots.txt.
+- **UX: 7/10** (unchanged). Name, focus, resume and the aerobraking result are on the first screen at 375x667 and 390x844; the Projects filter survives Back; the list works without JavaScript. Against: no current status, no video, thin pages behind three list rows.
+- **Fun and personality: 7/10** (unchanged). Dry and specific; the Hasselhoff stamp is still the best touch. A short clip of the submarine or quadrotor would be the most memorable thing the site could add, and it carries information.
 
 ## Owner critique items (agents/user-critique.md)
-- Retro, matte: met. Flat surfaces, hard offset shadow on the button, double rules, paper tones, no gloss.
+- Retro, matte: met. Flat surfaces, hard offset shadow, double rules, warm paper in light and dark, no gloss.
 - Not AI-looking: met at 2/10.
 
 ## Findings, ranked
 
-1. **Major (carried, owner). No current status.** Home's line under the name ends "2023–2025" and it is December 2026. A recruiter cannot tell whether he is working or looking.
+1. **Major (carried, owner). No current status.** Home's line under the name ends "2023–2025"; it is December 2026. A recruiter cannot tell whether he is working or looking. NN/g asks for the most important information first; this is it.
 
-2. **Major (carried, owner). Several project pages do not say what he did.** ARGUS, Tethered, Hasselhoff and Tricycle give no role, team size or year. Tricycle and Tethered are written entirely without "I". The Hasselhoff code link is under another account (`scott-wade`), which makes the question sharper. NN/g asks for your specific role in each case study.
+2. **Major (owner; raised in earlier cycles, missing from the last critique). No video of anything that moves.** Quadrotor landing, snake robots and the submarine are shown only in still photos; the only animations are the two tricycle linkage GIFs. The LOG baseline says the original Wix project pages had embedded videos that were never carried over. For a robotics portfolio this is the strongest evidence that the thing worked. Need: the video files or links. Use a poster image and click to play, with no autoplay (2.2.2 applies to motion that starts by itself).
 
-3. **Major (carried, owner). The lead project's comparison has no text.** "Against traditional methods" is one image plus "Comparison of traditional and RL based methods.", and the page ends there. The page says the aim is "faster and on less fuel" and reports neither a time nor a fuel figure. On a phone with the image unloaded, the section is a link and that caption. WAI asks for the values in text; a three-row table would do it.
+3. **Major (owner). No programming language or software stack on the site.** No "Python", "C++", "MATLAB" or "ROS" appears in any page. Home's "Toolbox" and About's "Skills & tools" list methods (MPC, PPO, FEA) and one CAD tool. A recruiter filtering robotics or controls candidates looks for these first. Do not guess; ask the owner for the list, then add one line to both places.
 
-4. **Major (carried, owner). Resume and project media are on Wix.** The main button (`...filesusr.com/ug/...`), every photo and the portrait depend on a third-party host. Commit the PDF and originals. That also allows width and height on the figures, which web.dev asks for; only the list thumbnails have them now.
+4. **Major (carried, owner). Project pages do not say what he did.** ARGUS, Tethered, Hasselhoff and Tricycle give no role, team size or year. Tricycle and Tethered never say "I". The Hasselhoff code is under another account (`scott-wade`), which sharpens the question.
 
-5. **Major (carried, owner). ARGUS and Snake pages are thin.** ARGUS is three sentences and one picture. Snake is the research Home names first and has no method, hardware or outcome.
+5. **Major (carried, owner). The lead project's comparison has no numbers in text.** "Against traditional methods" is one image and a one-line caption, and the page ends there. The page says the aim is "faster and on less fuel" and reports neither. It also gives Falcone's training time (1 week, 50 cores) to motivate the neural-network stand-in, but never says how long his own training took, so the payoff is missing.
 
-6. **Minor (new, designer; regression or incomplete fix from cycle 313). The tub caption is nearly twice as wide as its picture.** Hasselhoff, Testing. Measured: picture 320px, caption 596px at 1366px (599px box) and at 820px. Phone is fine. The 313 log says it "wraps at the picture's 320px"; it does not. Cause: `assets/style.css` line 314, `.section.narrow .project>figure:not(.plate)>figcaption{max-width:77ch}`, outranks line 266, `.project figure.narrow>figcaption{max-width:min(320px,100%)}`. The new checker pass compared left edges only, so it passed. Fix: exclude `.narrow` from line 314 or repeat the limit at higher specificity, and have the checker fail a caption wider than its picture.
+6. **Major (carried, owner). Thin pages behind list rows.** ARGUS is three sentences and a picture. Snake, the research Home names first, has no method, hardware or outcome. Raftar (row 03, with a stamp) has nothing on the suspension or brakes he designed beyond naming them.
 
-7. **Minor (new, designer; partly taste). About has two right edges on desktop.** Measured at 1366px: the header container is 183–1183px and the portrait ends at 1183px, but the Experience and Education rules run 183–943px (skill columns the same in the screenshot), leaving 240px bare down the rest of the page. Home and Projects rules span the full container. The section heads therefore look unrelated to the portrait column. Fix: let the section rules and timeline span the container while running text keeps its measure (date and employer could use a left column), or give the right column something through the page, such as the existing section links (`.toc`, now shown only without a portrait).
+7. **Major (carried, owner). Resume and media are on Wix.** The main button, every photo, the portrait and the ProfilePage `image` depend on a third-party host. Commit the PDF and originals; that also allows width and height on figures.
 
-8. **Minor (new, designer). Snake page states the problem after the solution, stranded between photos.** Order now: summary ("Implemented compliant, gait-based controllers ..."), photo, one lone sentence "The hard part is coordinating ...", two photos, link. The sentence reads as a misplaced caption, and it is the only reason given for the work. Fix: put it before the first photo, directly under the summary. No new facts needed.
+8. **Minor (carried, owner). Pictures carry meaning with no text.** Snake, Raftar and ARGUS photos have placeholder alt text and no captions; the reward and model equations are images only.
 
-9. **Minor (carried, owner). Images carry meaning with no text.** Snake, Raftar and ARGUS photos have placeholder alt text ("image 1 of 3") and no captions; the reward and system-model equations are images only. Google and WAI both ask for descriptive alternatives.
+9. **Minor (carried, owner). Results lack conditions.** Number of landings behind "100%" and "2.5 cm"; whether the tricycle was built; no Sysid coefficient values or fit error. Tricycle load cases differ between text ("fatigue") and caption ("static"). Burn values have no unit.
 
-10. **Minor (carried, owner). Headline results lack conditions.** Number of landings behind "100%" and "2.5 cm"; whether the tricycle was built; no Sysid coefficient values or fit error. Tricycle load cases differ between text ("fatigue") and caption ("static").
+10. **Minor (new, designer). The Snake pager line drops the hedge.** The "Next" link on Raftar and "Previous" on Hasselhoff read "Compliant gaits for crossing unknown terrain", which states a capability. Everywhere else it is "with the aim of crossing unknown terrain", and no outcome is given. Fix: for example "Compliant gaits on modular snake robots".
 
-11. **Minor (carried, owner). Unexplained units and labels.** The thirteen burn values have no unit (Aerobraking, Setup); the quadrotor drawing's "0.8 m circle", "random" start and "origin" still await confirmation.
+11. **Minor (new, designer; follow-on from cycle 314; partly taste). About's dates are detached on desktop.** At 1366px "Advanced Control Engineer Intern" ends at x=493 and its date starts at x=903, about 410px away, in a column holding nothing else. The eye has to travel to pair them. The single right edge is better than before; keep it, but either right-align the dates to that edge and move them into a left column (date, then title and employer), or put each date back with its employer line.
 
-12. **Minor (carried, owner action). robots.txt and the favicon sit under `/website/`.** Needs a `kmkar31.github.io` root repo or a custom domain.
+12. **Minor (designer; taste). The phone portrait is stranded.** At 390px it is 240px wide, left-aligned, with 118px blank beside it, between the Resume/LinkedIn links and Experience. It reads as a leftover. Fix: either a smaller picture floated beside the first paragraph, or full column width with a caption built from facts already on the page.
 
-13. **Minor (carried, owner). Reuse rights for borrowed pictures** on Tethered: credited, permission not recorded.
+13. **Nit (designer). Tag order is inconsistent.** Sysid reads "Controls / Robotics"; the other rows read "Robotics / Controls".
+
+14. **Minor (carried, owner action). robots.txt and favicon sit under `/website/`.** Needs a `kmkar31.github.io` root repo or a custom domain. Reuse permission for the borrowed Tethered pictures is also still unrecorded.
 
 ## Good, must not regress
-- One-row header at normal text sizes; a wrapped tall header scrolls away.
-- DM Serif for name, titles and section heads; Source Serif for summaries and body; fonts served from the repo.
-- Single-figure and paired captions sharing the picture's left edge; About heading on one line from tablet up.
-- Snake row on Home and Projects saying what he did; Raftar without the fact box.
-- Every link opens in the same tab; Pause buttons on the GIFs; the page behind the image viewer is inert.
-- Stamps only on the three outcome rows; Home intro in running prose; Resume as the only filled button.
-- Honest wording: "simulated orbits", "not to scale", "with the aim of", "has not yet been tested in a large body of water".
-- Failed images leaving named links and captions; quadrotor top view and aerobraking drawing; Hasselhoff stamp and ruled tables.
+- Tub caption now 320px under a 320px picture at all three widths; About section rules, portrait and date column share the container's right edge; Snake states the problem directly under the summary.
+- Home's first screen: name, two specific paragraphs, one filled Resume button, result links on phones.
+- DM Serif for name, titles and heads, Source Serif for text, fonts served from the repo; matte dark theme.
+- Projects filter held in the URL and kept after Back; list readable with no JavaScript.
+- Project social cards (aerobraking checked): real drawing, "not to scale", consistent with the site.
+- Pause buttons on the GIFs, which is what 2.2.2 asks for.
+- Honest wording: "simulated orbits", "not to scale", "aims to", "has not yet been tested in a large body of water".
+- Stamps only on the three outcome rows; the Hasselhoff stamp and ruled tables; quadrotor and aerobraking drawings.
 
 ## Verdict
-Coherent, plain and recognisably one person's, and the retro matte direction holds. All four quality axes are at 7. Findings 6 to 8 are cheap and worth one short cycle (6 first, since the log believes it is done), but none will move a score, and further layout polish has little left to give. What would change a recruiter's or professor's judgement needs the owner, in this order: one line on current status, his role and year on each project, the comparison figures, a local resume and images, then captions and units.
+The site is coherent, plain and recognisably one person's, and it holds the retro matte direction; all four quality axes are at 7. The designer's open items (10 to 13) are small and will not move a score, so another layout cycle has little to give. The next real gain needs the owner, and it is worth asking him directly, in this order: one line on current status; the languages and tools he uses; any video of the quadrotor, snake robot or submarine; his role and year on each project; the aerobraking comparison figures; then the resume and image files.

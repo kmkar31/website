@@ -570,15 +570,15 @@ def link_pass(b):
         lines = p2.evaluate("(() => { const h = document.querySelector('.page-head h1'); return Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)) })()")
         if lines != 1: flags.append(w)
     print("[heading] About title on one line, 621 to 1920px: " + ("OK" if not flags else f"WRAPS at {len(flags)} widths, {flags[0]} to {flags[-1]}")); p2.close()
-    # About on wide screens: section rules span the header's width and dates share the portrait's left edge
+    # About on wide screens: section rules span the header's width and each date sits just left of its title
     flags = []
     for w in (861, 1024, 1366, 1920):
         pg.set_viewport_size({"width": w, "height": 900}); pg.goto("file://" + os.path.join(SITE, "about.html"), wait_until="domcontentloaded")
-        bad = pg.evaluate("""() => { const box = e => e.getBoundingClientRect(), s = document.querySelector('.section.about'), right = box(s).right - parseFloat(getComputedStyle(s).paddingRight), left = box(document.querySelector('.portrait')).left;
+        bad = pg.evaluate("""() => { const box = e => e.getBoundingClientRect(), s = document.querySelector('.section.about'), right = box(s).right - parseFloat(getComputedStyle(s).paddingRight);
             return [...[...s.querySelectorAll(':scope>h2,.timeline,.skill-cols')].filter(e => Math.abs(box(e).right - right) > 1).map(e => 'short rule: ' + e.textContent.trim().slice(0, 20)),
-                    ...[...s.querySelectorAll('.when')].filter(e => Math.abs(box(e).left - left) > 1).map(e => 'date off the portrait edge: ' + e.textContent)] }""")
+                    ...[...s.querySelectorAll('.when')].filter(e => { const t = box(e.parentNode.querySelector('h3')), r = document.createRange(); r.selectNodeContents(e); const w = r.getBoundingClientRect(), gap = t.left - w.right; return gap < 8 || gap > 100 || w.top >= t.bottom || w.bottom <= t.top || w.height > 1.6 * parseFloat(getComputedStyle(e).lineHeight) }).map(e => 'date detached from its title: ' + e.textContent)] }""")
         if bad: flags.append(f"{w}px: {bad[:3]}")
-    print("[about] rules span the page, dates under the portrait: " + ("OK" if not flags else " || ".join(flags)))
+    print("[about] rules span the page, dates beside their titles: " + ("OK" if not flags else " || ".join(flags)))
     gif = anim_gif(); flags = []
     ctx.route("**/*.gif", lambda r: r.fulfill(status=200, content_type="image/gif", body=gif))
     for w in (768, 900, 1366):
