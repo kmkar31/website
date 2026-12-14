@@ -241,14 +241,12 @@ def plate_pass(b):
                 if (st) { const r = st.getBoundingClientRect(); if (r.top >= no.bottom || r.bottom <= no.top) bad.push('stamp not beside its number: ' + name); }
                 if (Math.abs(p.left - th.left) > 1 || no.top < p.bottom - 1) bad.push('row text or number not full width below: ' + name); });
               return bad; }""", n)
-        # rows: the summary is never narrower than on a 390px phone, and the lead picture's box has its own shape
+        # rows: the summary is never narrower than on a 390px phone
         for n in ("index.html", "projects.html"):
             pg.goto("file://" + os.path.join(SITE, n), wait_until="domcontentloaded")
             pg.wait_for_function("[...document.images].filter(i => i.getAttribute('src') && i.loading !== 'lazy').every(i => i.complete)")
             flags += pg.evaluate("""() => { const bad = [];
               if (innerWidth >= 390) document.querySelectorAll('.row p').forEach(p => { const q = p.getBoundingClientRect().width; if (q < 349) bad.push('row summary only ' + Math.round(q) + 'px wide'); });
-              const i = document.querySelector('.plate-thumb img');
-              if (i && innerWidth > 620 && innerWidth <= 979) { const r = i.getBoundingClientRect(); if (Math.abs(r.width / r.height - i.naturalWidth / i.naturalHeight) > .03) bad.push('lead picture box does not hug the picture'); }
               // row 01's subjects follow its stamp, not the foot of the tall column
               const st = document.querySelector('.row.plate-row .tags .stamp'), k = document.querySelector('.row.plate-row .tags .kinds');
               if (st && k && innerWidth > 620 && k.getBoundingClientRect().top - st.getBoundingClientRect().bottom > 40) bad.push('lead row subjects stranded from the stamp');
@@ -388,7 +386,7 @@ def fallback_pass(b):
 
 def blocked_pass(b):
     # with every picture blocked, explanations and source links must still be on the page
-    keep = {"tethered-nanosatellite": ["Kessler syndrome", "IEEE Spectrum", "solenoids", "CubeSatShop"], "assistive-tricycle": ["brake rotor"],
+    keep = {"tethered-nanosatellite": ["Kessler syndrome", "IEEE Spectrum", "solenoids"], "assistive-tricycle": ["brake rotor"],
             "aerobraking-drl": ["200,000 steps"], "quadrotor-sysid": ["thrust balances", "accelerations"]}
     ctx = b.new_context(viewport={"width": 390, "height": 844}); ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else r.abort()); pg = ctx.new_page()
     for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
@@ -527,6 +525,15 @@ def stamp_pass(b):
             pg.wait_for_timeout(200); pg.keyboard.up("Space")
             if not idle(): flags.append("releasing held Space does not reset")
         print(f"[stamp/{motion}] hasselhoff-submarine: " + ("OK" if not flags else " || ".join(flags))); ctx.close()
+
+def subtitle_pass(b):
+    # phones: the line under Home's name is two deliberate lines (degree and GPA, then school and years), GPA 4.0 shown once
+    for w in (320, 360, 375, 390, 620):
+        ctx = b.new_context(viewport={"width": w, "height": 844}, has_touch=True, is_mobile=True); ctx.route("**/*", stub_route); pg = ctx.new_page()
+        pg.goto("file://" + os.path.join(SITE, "index.html")); pg.evaluate("document.fonts.ready.then(() => 1)")
+        r = pg.evaluate("""() => { const p = document.querySelector('.subhead'); return [p.innerText.split('\\n').length,
+            Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)), document.querySelector('main').innerText.split(/4\\.0 ?\\/ ?4\\.0/).length - 1] }""")
+        print(f"[subtitle/{w}] two lines, GPA once: " + ("OK" if r == [2, 2, 1] else f"NO, {r[0]} parts, {r[1]} lines, GPA {r[2]} times")); ctx.close()
 
 def nested_404_pass():
     # GitHub Pages serves 404.html at any missing URL, however deep, so a relative link there is another 404
@@ -687,6 +694,7 @@ with sync_playwright() as p:
     theme_pass(b)
     pager_pass(b)
     identity_pass(b)
+    subtitle_pass(b)
     stamp_pass(b)
     header_pass(b)
     typeset_pass(b)

@@ -133,10 +133,10 @@ PROJECTS = [
 {fig("84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png", "An aerobraking maneuver: one insertion burn, then repeated drag passes.", "Aerobraking maneuver definition")}
 """,
   body=f"""
-<h2>The problem</h2>
+<h2>Aerobraking at Mars</h2>
 <p>An insertion burn first captures the spacecraft from its hyperbolic arrival path into a large ellipse. Aerobraking then shrinks that ellipse using the planet&rsquo;s atmosphere, one drag pass through periapsis (the orbit&rsquo;s near point) at a time, until the apoapsis (the far point) reaches the target; further burns then lift the periapsis back out of the atmosphere.</p>
 <p>Current methods rely on human decisions and continuous ground station monitoring, both slowed by interplanetary distances. This project uses a Proximal Policy Optimization (PPO) agent for lightweight control onboard, aiming to aerobrake faster and on less fuel.</p>
-<h2>Setup</h2>
+<h2>Thirteen possible burns</h2>
 <p>Building on <a href="https://doi.org/10.2514/6.2022-2497">Falcone et al.</a>, the agent flies a simulation of the Mars Odyssey orbit insertion mission. The spacecraft&rsquo;s state is given by the orbital elements of its current orbit: apoapsis radius, periapsis altitude, inclination, AOP (argument of periapsis) and RAAN (right ascension of the ascending node). The action space is a set of thirteen &Delta;Vs that can be applied at each apoapsis: negative ones lower the periapsis, positive ones raise it.</p>
 <div class="notches" role="group" aria-label="Action space: the thirteen burns the agent can pick"><div><p>Lower periapsis, more drag</p><ul><li>&minus;1.0</li><li>&minus;0.5</li><li>&minus;0.3</li><li>&minus;0.2</li><li>&minus;0.1</li><li>&minus;0.05</li></ul></div><div class="zero"><b>0</b> <span>no burn</span></div><div><p>Raise periapsis, less drag</p><ul><li>0.05</li><li>0.1</li><li>0.2</li><li>0.3</li><li>0.5</li><li>1.0</li></ul></div></div>
 <p>Every episode starts at an apoapsis radius of 10038 km and ends on one of three conditions:</p>
@@ -145,19 +145,19 @@ PROJECTS = [
 <li>The periapsis altitude falls below 85 km, below which it is bound to crash into the planet&rsquo;s surface.</li>
 <li>The periapsis altitude exceeds 135 km, beyond which atmospheric drag is negligible.</li>
 </ol>
-<h2>Method</h2>
-<h3>A faster stand-in for the physics</h3>
+<h2>A neural-network stand-in for the physics</h2>
 <p>Falcone et al. simulated their agent on a high-fidelity physics-based simulator. Due to the complex physics involved, the authors required a training time of 1 week on a 50 core cluster. To reduce training time, a neural-network-based system model was trained on the results of the physics-based simulator. The trained model was accurate to within 1 km of the physics-based results.</p>
 {fig("84da68_145f9899d7964da680e9f15253708b4f~mv2.png", "The neural-network model of the spacecraft physics. The red lines represent the physics-based model and the green lines represent the NN model.", "Neural-network-based state-space model")}
+<h2>The PPO agent</h2>
 <h3>Reward</h3>
 <p>The reward combines a continuous term, given at every step, with a terminal one, given when the episode ends. The agent is penalized on the normalized distance to the target and the magnitude of the action used.</p>
-{row(fig("84da68_5c0cf947947a4c6ba2791e7929a9c20f~mv2.png", alt="Equation for the continuous reward, given at every step: a penalty on the normalized distance to the target apoapsis and on the magnitude of the action used", cls="plain"), fig("84da68_01116cd2a7d14a4fa1a629570e846f90~mv2.png", alt="Equation for the terminal reward, given when the episode ends (the three termination conditions listed under Setup)", cls="plain"))}
+{row(fig("84da68_5c0cf947947a4c6ba2791e7929a9c20f~mv2.png", alt="Equation for the continuous reward, given at every step: a penalty on the normalized distance to the target apoapsis and on the magnitude of the action used", cls="plain"), fig("84da68_01116cd2a7d14a4fa1a629570e846f90~mv2.png", alt="Equation for the terminal reward, given when the episode ends (the three termination conditions listed above)", cls="plain"))}
 <h3>Policy</h3>
 <p>The policy was represented by a neural network with 4 hidden layers and 512 hidden neurons per layer. The policy took the current state as input and gave the softmax-probabilities of each action in the action space. An action was randomly sampled weighted by these probabilities and applied on the system. Policy updates were clipped to 0.2 to maintain the sampling assumptions.</p>
-<h3>Training</h3>
+<h3>Training run</h3>
 <p>The PPO agent trained for 1.1 million steps, with a batch size of 512 steps. One step is an action at the apoapsis, a drag pass and the return to the new apoapsis. The average episodic return levels off around +5 after 200,000 steps, and the trained agent&rsquo;s terminal error was 8.4 km.</p>
 {row(fig("84da68_65c1b9f82d1540bc88334b9aa0353d12~mv2.png", cap="Average episode length (number of propulsive maneuvers) over training steps.", alt="PPO agent episode length over training steps"), fig("84da68_2b92e643d56c4d3b9b831220e5c674b5~mv2.png", cap="Average episodic return over training steps.", alt="PPO agent average episodic return over training steps"))}
-<h2>Result</h2>
+<h2>Target reached in 46 simulated orbits</h2>
 <p class="result-line">On the physics-based simulator, the burns the agent chose bring the spacecraft from a 10038 km apoapsis to its 4906 km target within <strong>46 orbits</strong>.</p>
 <!--result-plate-->
 {fig("84da68_510b1aad89ee43d491ea928d05b0d143~mv2.png", "The burns chosen by the PPO agent, replayed on the physics-based simulator.", "PPO agent validation over physics-based simulator")}
@@ -181,7 +181,6 @@ PROJECTS = [
 <p>Prior to launch, the 1U “daughter” satellite is housed within the 3U “mother” satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
 <h2>Libration, power and heat</h2>
 <p>Gravity pulls slightly harder on the lower satellite, which tends to hold the tether upright. When disturbed, the tether swings about that line (libration). B-dot control, acting through magnetorquers, damped the swing. A magnetorquer board passes current through solenoids, whose magnetic fields interact with the Earth&rsquo;s field to create torques.</p>
-{fig("84da68_4399a65e25f947b095b6952a01397297~mv2.png", 'A commercial magnetorquer board; picture: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/">CubeSatShop</a>.', "Magnetorquer board", "narrow")}
 <p>A simulation of the satellite in orbit estimated the solar power reaching its panels, for the design of the satellite and its electronics. The thermal profile was calculated too, to protect those electronics from failure.</p>
 """),
  dict(slug="quadrotor-sysid", title="Grey-box System Identification of Quadrotors", doc_title="Grey-box system identification of quadrotors",
@@ -282,9 +281,8 @@ PLATES["aerobraking-result"] = (_result_orbits(),
 VIEWBOX = {"aerobraking-result": "0 -28 480 228",
            "quadrotor-landing": "0 -12 480 200"}  # equal margins above the label and below the circle; others are 480 by 200
 def feature_thumb(p):
-    """Home's first row: the project's real lead image; the line drawing takes over if it cannot load."""
-    src = re.search(r'<a class="zoom" href="([^"]+)"', p["lead"]).group(1)[len(M):]
-    return f'<span class="thumb plate-thumb plate has-photo" data-cap="Orbits shrinking around Mars &middot; not to scale"><img {srcs(src, "fit", 960, 960)} alt="" decoding="async"><svg viewBox="0 0 480 200" aria-hidden="true">{PLATES[p["slug"]][0]}</svg></span>'
+    """Home's first row: the authored drawing. Its page's lead picture explains a term and is not his result, and a drawing needs no request."""
+    return f'<span class="thumb plate-thumb plate" data-cap="Orbits shrinking around Mars &middot; not to scale"><svg viewBox="92 -2 298 204" aria-hidden="true">{PLATES[p["slug"]][0]}</svg></span>'
 
 def plate(slug):
     svg, cap, label = PLATES[slug]
@@ -306,7 +304,7 @@ META = {
    row="You get 99\u00a0seconds to steer a four-thruster mini submarine onto an infrared target. It is named for David Hasselhoff’s cameo in the 2004 SpongeBob Movie.",
    results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
  "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a reinforcement-learning (PPO) agent to pick the burns for aerobraking at Mars. It learned on a neural-network model of the physics. Replayed on the physics-based simulator, the burns it chose still reached the target.",
-   stamp="46 simulated orbits", results=[("Simulated orbits to target", "46"), ("Error in training (target 4906 km)", "8.4 km"), ("Training", "1.1M steps")]),
+   stamp="46 simulated orbits", results=[("Simulated orbits to target", "46"), ("Error in training (target 4906 km)", "8.4 km")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether, no propellant", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, designed to pull down their own orbit without propellant, as a demonstration for clearing debris.",
    results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
  "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Robotics", "Controls"], tldr="A physics-based quadrotor model with four unknown coefficients, which I fitted from hover and sinusoidal-rotation tests.",
@@ -479,7 +477,7 @@ home = f"""
 <div class="home">
 <div class="home-head">
   <h1>Karthik Karu&shy;manchi</h1>
-  <p class="subhead">MS Mechanical Engineering, Carnegie Mellon University, 2023&ndash;2025<span class="phone-gpa">GPA 4.0 / 4.0</span></p>
+  <p class="subhead">MS Mechanical Engineering<span class="phone-gpa">, GPA 4.0/4.0</span><span class="sub-sep">, </span><span class="sub-school">Carnegie Mellon University, 2023&ndash;2025</span></p>
 </div>
 <div class="intro-text">
   <p class="lede">I work on control of robots and spacecraft. My research at CMU, in Prof. Howie Choset&rsquo;s Biorobotics Lab, was on compliant control of <a href="snake-robots.html">snake robots</a>. Before CMU I <a href="raftar-formula-racing.html">captained the Formula SAE team at IIT Madras</a>, which finished on the podium at Formula Bharat 2023.</p>
@@ -496,7 +494,7 @@ home = f"""
 </section>
 <!-- after the list in source so phones reach the projects first; the grid sets it beside the intro on wide screens -->
 <aside class="ledger" aria-label="Quick facts"><p class="ledger-h">For the record</p>
-<dl>{f'<div><dt>Status</dt><dd>{STATUS}</dd></div>' if STATUS else ''}<div><dt>GPA</dt><dd>4.0 / 4.0, CMU<br>9.3 / 10, IIT Madras</dd></div><div><dt>Toolbox</dt><dd>MPC, PPO, system ID, STM32, ANSYS</dd></div></dl></aside>
+<dl>{f'<div><dt>Status</dt><dd>{STATUS}</dd></div>' if STATUS else ''}<div><dt>GPA</dt><dd><span class="gpa-cmu">4.0 / 4.0, CMU<br></span>9.3 / 10, IIT Madras</dd></div><div><dt>Toolbox</dt><dd>MPC, PPO, system ID, STM32, ANSYS</dd></div></dl></aside>
 </div>
 """
 page("index.html", "Karthik Karumanchi | Control of robots and spacecraft",
@@ -738,9 +736,10 @@ h3{font-size:1.3rem}
 .home>.section{grid-column:1/-1;grid-row:3;width:100%;padding-left:0;padding-right:0}
 .nw{white-space:nowrap}
 .subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:0 0 26px}
-/* phones keep the quick facts under the project list, so the GPA also rides on the line under the name */
+/* phones keep the quick facts under the project list, so the CMU GPA moves up to the line under the name,
+   which breaks into degree and GPA, then school and years */
 .phone-gpa{display:none}
-@media screen and (max-width:620px){.phone-gpa{display:block}}
+@media screen and (max-width:620px){.phone-gpa{display:inline}.sub-sep,.gpa-cmu{display:none}.sub-school{display:block}}
 .lede{font-size:1.2rem;max-width:34em;margin:0 0 1em}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
 
@@ -795,9 +794,8 @@ h3{font-size:1.3rem}
 .row .thumb.plate-thumb{display:block;width:220px;height:auto;margin-top:4px;background-color:var(--card);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
 .plate-thumb svg{display:block;width:100%;height:auto;padding:8px 10px;fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .plate-thumb svg *{vector-effect:non-scaling-stroke}
+.plate-thumb svg{max-height:176px}
 .plate-thumb text{display:none}
-.row .thumb.plate-thumb img{display:block;width:100%;height:auto;aspect-ratio:auto 4/3;max-height:360px;object-fit:contain;background:#fff;filter:none}
-.plate-thumb.has-photo svg,.plate-thumb.has-photo::after{display:none}
 .plate-thumb::after{content:attr(data-cap);display:block;padding:5px 8px;border-top:1px solid var(--ink);background:var(--bg);font:500 .75rem var(--mono);letter-spacing:.04em;color:var(--fg)}
 .plate-thumb .paper{fill:var(--card)}.plate-thumb .thick{stroke-width:3}.plate-thumb .acc{stroke:var(--a1)}.plate-thumb .fill{fill:var(--fg)}.plate-thumb .dash{stroke-dasharray:4 4;stroke-width:1.5}
 .header-tools{margin-left:6px;padding-left:10px;border-left:1px solid var(--line)}
@@ -945,8 +943,6 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 @media (max-width:620px){.parts div{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:19em){.ruled div{grid-template-columns:minmax(0,1fr)}}
 .project ol.ends li{margin:.35em 0}
-/* a failed picture whose caption carries a link keeps the caption */
-.project figure.lost-img>a.zoom{display:none}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px;border-top:3px double var(--ink);padding-top:8px}
 .pager a{display:block;padding:12px 8px;text-decoration:none;color:var(--fg);min-height:44px}
 .pager a:hover{background:var(--card);box-shadow:inset 0 -3px 0 var(--a1)}
@@ -1034,9 +1030,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.plate-row .thumb{grid-area:2/1}
   .row.plate-row .tags{grid-area:1/2/3/3;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start}
   .row .thumb.plate-thumb{width:100%}
-  .row .thumb.plate-thumb img,.plate-thumb svg{height:144px}
-  /* the image box takes the picture's own shape, so no white bars sit beside it on the plate */
-  .row .thumb.plate-thumb img{width:auto;max-width:100%;margin:0 auto}
+  .plate-thumb svg{height:144px}
 }
 /* narrow tablets, landscape phones, zoomed laptops: a 240px label column left the summary under 200px at 621px,
    so number, stamp and subjects move to a line under it */
@@ -1045,7 +1039,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.plate-row,.row.has-thumb.no-thumb{grid-template-columns:minmax(0,1fr)}
   .row.plate-row .txt,.row.plate-row .thumb,.row.plate-row .tags{grid-area:auto}
   .row.plate-row .thumb{order:1}
-  .row .thumb.plate-thumb img,.plate-thumb svg{height:200px}
+  .plate-thumb svg{height:200px}
   .row p{max-width:34em}
   .row .tags,.row.plate-row .tags{order:2;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}
   .row.has-thumb .tags{grid-column:-2/-1}
@@ -1084,6 +1078,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .header-tools a.icon-btn,.hdr-resume{display:none}
   .home{padding:36px 16px 0}
   .lede{font-size:1.08rem}
+  .subhead{font-size:.875rem}
   .section{padding:32px 16px}
   .home>.section{padding:32px 0}
   .section.about>h2{margin-top:1.3em}
@@ -1133,7 +1128,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .lede{font-size:1rem;line-height:1.5;margin-bottom:.7em}
   .actions{margin-top:12px}
 }
-@media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
+@media (max-width:359px){.subhead{font-size:.775rem}.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
 /* site.js sets this when the header has wrapped anyway (very large or widely spaced reader text): a tall one scrolls away */
 .site-header.tall{position:static}
 /* em query: a large default font makes the wrapped header tall, so let it scroll away */
@@ -1258,8 +1253,6 @@ js = r"""
   function gone(i){var f=i.closest('figure');
     // equations and tables carry the argument: leave a link in their place so no heading or lead-in is left empty
     if(f&&f.classList.contains('plain')){var a=i.closest('a');if(a&&!a.classList.contains('open-img')){a.className='open-img';a.removeAttribute('tabindex');a.removeAttribute('aria-hidden');a.appendChild(d.createTextNode(i.alt+' (open image)'));}return;}
-    // a caption with a link outlives its picture
-    if(f&&f.querySelector('figcaption a')){f.classList.add('lost-img');return;}
     if(f){f.classList.add('broken-fig');var q=f.previousElementSibling;if(q&&q.tagName==='P'&&/:\s*$/.test(q.textContent)){q.hidden=true;}var r=f.parentNode;if(r&&r.classList.contains('fig-row')&&!r.querySelector('figure:not(.broken-fig)')){r.style.display='none';}}}
   d.querySelectorAll('.about-top .portrait').forEach(function(i){
     function nop(){
@@ -1270,7 +1263,7 @@ js = r"""
     watch(i,nop);
   });
   d.querySelectorAll('.row .thumb img').forEach(function(i){
-    function nt(){var t=i.parentNode;if(t.classList.contains('plate-thumb')){t.classList.remove('has-photo');i.remove();return;}var a=i.closest('.row');if(a){a.classList.add('no-thumb');}}
+    function nt(){var t=i.parentNode;var a=i.closest('.row');if(a){a.classList.add('no-thumb');}}
     watch(i,nt);
   });
   d.querySelectorAll('.project figure img').forEach(function(i){

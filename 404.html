@@ -121,9 +121,10 @@ h3{font-size:1.3rem}
 .home>.section{grid-column:1/-1;grid-row:3;width:100%;padding-left:0;padding-right:0}
 .nw{white-space:nowrap}
 .subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:0 0 26px}
-/* phones keep the quick facts under the project list, so the GPA also rides on the line under the name */
+/* phones keep the quick facts under the project list, so the CMU GPA moves up to the line under the name,
+   which breaks into degree and GPA, then school and years */
 .phone-gpa{display:none}
-@media screen and (max-width:620px){.phone-gpa{display:block}}
+@media screen and (max-width:620px){.phone-gpa{display:inline}.sub-sep,.gpa-cmu{display:none}.sub-school{display:block}}
 .lede{font-size:1.2rem;max-width:34em;margin:0 0 1em}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
 
@@ -178,9 +179,8 @@ h3{font-size:1.3rem}
 .row .thumb.plate-thumb{display:block;width:220px;height:auto;margin-top:4px;background-color:var(--card);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
 .plate-thumb svg{display:block;width:100%;height:auto;padding:8px 10px;fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .plate-thumb svg *{vector-effect:non-scaling-stroke}
+.plate-thumb svg{max-height:176px}
 .plate-thumb text{display:none}
-.row .thumb.plate-thumb img{display:block;width:100%;height:auto;aspect-ratio:auto 4/3;max-height:360px;object-fit:contain;background:#fff;filter:none}
-.plate-thumb.has-photo svg,.plate-thumb.has-photo::after{display:none}
 .plate-thumb::after{content:attr(data-cap);display:block;padding:5px 8px;border-top:1px solid var(--ink);background:var(--bg);font:500 .75rem var(--mono);letter-spacing:.04em;color:var(--fg)}
 .plate-thumb .paper{fill:var(--card)}.plate-thumb .thick{stroke-width:3}.plate-thumb .acc{stroke:var(--a1)}.plate-thumb .fill{fill:var(--fg)}.plate-thumb .dash{stroke-dasharray:4 4;stroke-width:1.5}
 .header-tools{margin-left:6px;padding-left:10px;border-left:1px solid var(--line)}
@@ -328,8 +328,6 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 @media (max-width:620px){.parts div{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:19em){.ruled div{grid-template-columns:minmax(0,1fr)}}
 .project ol.ends li{margin:.35em 0}
-/* a failed picture whose caption carries a link keeps the caption */
-.project figure.lost-img>a.zoom{display:none}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px;border-top:3px double var(--ink);padding-top:8px}
 .pager a{display:block;padding:12px 8px;text-decoration:none;color:var(--fg);min-height:44px}
 .pager a:hover{background:var(--card);box-shadow:inset 0 -3px 0 var(--a1)}
@@ -417,9 +415,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.plate-row .thumb{grid-area:2/1}
   .row.plate-row .tags{grid-area:1/2/3/3;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start}
   .row .thumb.plate-thumb{width:100%}
-  .row .thumb.plate-thumb img,.plate-thumb svg{height:144px}
-  /* the image box takes the picture's own shape, so no white bars sit beside it on the plate */
-  .row .thumb.plate-thumb img{width:auto;max-width:100%;margin:0 auto}
+  .plate-thumb svg{height:144px}
 }
 /* narrow tablets, landscape phones, zoomed laptops: a 240px label column left the summary under 200px at 621px,
    so number, stamp and subjects move to a line under it */
@@ -428,7 +424,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.plate-row,.row.has-thumb.no-thumb{grid-template-columns:minmax(0,1fr)}
   .row.plate-row .txt,.row.plate-row .thumb,.row.plate-row .tags{grid-area:auto}
   .row.plate-row .thumb{order:1}
-  .row .thumb.plate-thumb img,.plate-thumb svg{height:200px}
+  .plate-thumb svg{height:200px}
   .row p{max-width:34em}
   .row .tags,.row.plate-row .tags{order:2;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}
   .row.has-thumb .tags{grid-column:-2/-1}
@@ -467,6 +463,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .header-tools a.icon-btn,.hdr-resume{display:none}
   .home{padding:36px 16px 0}
   .lede{font-size:1.08rem}
+  .subhead{font-size:.875rem}
   .section{padding:32px 16px}
   .home>.section{padding:32px 0}
   .section.about>h2{margin-top:1.3em}
@@ -516,7 +513,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .lede{font-size:1rem;line-height:1.5;margin-bottom:.7em}
   .actions{margin-top:12px}
 }
-@media (max-width:359px){.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
+@media (max-width:359px){.subhead{font-size:.775rem}.site-header{padding:4px 8px}.site-header nav a{padding:0 6px}.filters{gap:4px}.filter{padding:0 3px}}
 /* site.js sets this when the header has wrapped anyway (very large or widely spaced reader text): a tall one scrolls away */
 .site-header.tall{position:static}
 /* em query: a large default font makes the wrapped header tall, so let it scroll away */

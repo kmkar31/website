@@ -4166,3 +4166,21 @@ Beyond the critique: nothing further without owner input.
 Verification: build re-run (social cards unaffected). tools/check.py run to completion on the final build, exit 0. Looked at Home (phone dark, tablet light, 390 light before the GPA line fix), Tethered (390 dark, 1366 light) and Aerobraking (390 light, 1366 dark and light) with grey or missing stand-ins for Wix images. No web sources fetched.
 Owner questions: unchanged from cycle 315.
 Next attack: owner blockers; thin ARGUS and Snake pages; whether the remaining CubeSatShop picture earns its place.
+
+## 2026-12-14: cycle 317 response (designer)
+Fixed (numbers are this cycle's critique):
+- 8 Home row 01 now always shows the authored orbit drawing ("not to scale"), not the aerobraking definition diagram. This narrows "Home shows real media" to photos and results; the other rows keep their thumbnails.
+- 9 Aerobraking headings: "Aerobraking at Mars", "Thirteen possible burns", "A neural-network stand-in for the physics", "The PPO agent" (Reward, Policy, Training run under it), "Target reached in 46 simulated orbits". The agent got its own h2 rather than sitting under the stand-in heading.
+- 10 Tethered: the CubeSatShop board picture and caption are gone, with the now unused lost-picture caption rule in CSS and site.js.
+- 11 Phones: the line under the name is "MS Mechanical Engineering, GPA 4.0/4.0" / "Carnegie Mellon University, 2023–2025" (checked at 320, 360, 375, 390 and 620px), and "For the record" shows only the IIT Madras figure there. At 320x640 Resume now ends at 667px (was 719), still below the screen.
+- 14 Aerobraking facts: "Training 1.1M steps" removed (still under "Training run").
+Declined:
+- 8 (project page) Leading with the replayed-burns plot: it was to happen only if the plot is legible at phone width, and Wix is blocked here, so that cannot be checked. The diagram already sits directly above "Aerobraking at Mars".
+- 1 Current status, 3 languages and software stack, 4 role, team and year per project, 5 aerobraking comparison numbers and training time, 6 thin ARGUS, Snake and Raftar pages, 13 conditions behind results (and the Tricycle "fatigue"/"static" mismatch): owner facts; nothing invented or guessed.
+- 2 Video, 7 resume and media off Wix, 12 alt text, captions and equation source: need the files, links or a view of the pictures.
+- 15 robots.txt and favicon at the host root: needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: the Home drawing is cropped to the orbits (its viewBox had wide empty margins), so on desktop it fills its 220px box; height capped at 176px so phones do not grow much. tools/check.py gained a phone subtitle pass and lost the check on the removed lead photo.
+Verification: build re-run (social cards unaffected). tools/check.py run to completion on the final build, exit 0, no non-OK lines. Looked at Home (320 and 360 light, 390 dark, 640 and 820 light, 1366 light and dark), Aerobraking (390 light, 1366 dark) and Tethered (390 and 1366 light), with missing stand-ins for Wix images. No web sources fetched.
+Owner questions: cycle 315's, plus: who made the aerobraking definition diagram and the electrodynamic-tether picture (both uncredited)?
+Next attack: owner blockers; thin ARGUS and Snake pages.

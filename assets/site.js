@@ -59,8 +59,6 @@
   function gone(i){var f=i.closest('figure');
     // equations and tables carry the argument: leave a link in their place so no heading or lead-in is left empty
     if(f&&f.classList.contains('plain')){var a=i.closest('a');if(a&&!a.classList.contains('open-img')){a.className='open-img';a.removeAttribute('tabindex');a.removeAttribute('aria-hidden');a.appendChild(d.createTextNode(i.alt+' (open image)'));}return;}
-    // a caption with a link outlives its picture
-    if(f&&f.querySelector('figcaption a')){f.classList.add('lost-img');return;}
     if(f){f.classList.add('broken-fig');var q=f.previousElementSibling;if(q&&q.tagName==='P'&&/:\s*$/.test(q.textContent)){q.hidden=true;}var r=f.parentNode;if(r&&r.classList.contains('fig-row')&&!r.querySelector('figure:not(.broken-fig)')){r.style.display='none';}}}
   d.querySelectorAll('.about-top .portrait').forEach(function(i){
     function nop(){
@@ -71,7 +69,7 @@
     watch(i,nop);
   });
   d.querySelectorAll('.row .thumb img').forEach(function(i){
-    function nt(){var t=i.parentNode;if(t.classList.contains('plate-thumb')){t.classList.remove('has-photo');i.remove();return;}var a=i.closest('.row');if(a){a.classList.add('no-thumb');}}
+    function nt(){var t=i.parentNode;var a=i.closest('.row');if(a){a.classList.add('no-thumb');}}
     watch(i,nt);
   });
   d.querySelectorAll('.project figure img').forEach(function(i){
