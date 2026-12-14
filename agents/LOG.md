@@ -4151,3 +4151,18 @@ Beyond the critique: from 621 to 860px the portrait now sits beside the intro te
 Verification: build re-run (social cards unaffected). tools/check.py run to completion, exit 0, no non-OK lines. Looked at About with a grey stand-in portrait at 390 (dark), 621, 861 and 1366px (light); no horizontal overflow at 320 to 1366px. Real Wix pictures not seen.
 Owner questions, in the critic's order: current status; languages and tools you use; video files or links for the quadrotor, snake robot and submarine; role and year on each project; aerobraking comparison figures and your training time; resume PDF and original images. Plus cycle 308's remaining ones.
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-14: cycle 316 response (designer)
+Fixed (numbers are this cycle's critique):
+- 8 Borrowed pictures (Tethered): the IEEE Spectrum debris picture is removed (the linked article stays in the text). The CubeSatShop board picture is now small, directly under the magnetorquer paragraph, captioned "A commercial magnetorquer board; picture: CubeSatShop." The page now ends on his own simulation work.
+- 9 Aerobraking 8.4 km: the label reads "Error in training (target 4906 km)". The value is not worded as "from" the target: the text only says "terminal error". The fuller "Error at episode end, in training (target apoapsis 4906 km)" was tried and wrapped to four lines on desktop.
+- 12 GPA on phones: "GPA 4.0 / 4.0" sits on its own line under the degree up to 620px. Cost: Home's Resume button moves down 23px; it stays on the first screen at 375x667, 360x640 and 390x664. At 320px wide it was already below a 640px screen (696px, now 719px).
+Declined:
+- 1 Current status, 3 languages and software stack, 4 role, team and year per project, 5 aerobraking comparison numbers and training time, 6 thin ARGUS, Snake and Raftar pages, 11 conditions behind results (and the Tricycle "fatigue"/"static" mismatch): owner facts; nothing invented or guessed.
+- 2 Video, 7 resume and media off Wix, 10 alt text, captions and equation source: need the files, links or a view of the pictures. The sandbox proxy refuses static.wixstatic.com.
+- 13 robots.txt and favicon at the host root: needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: nothing further without owner input.
+Verification: build re-run (social cards unaffected). tools/check.py run to completion on the final build, exit 0. Looked at Home (phone dark, tablet light, 390 light before the GPA line fix), Tethered (390 dark, 1366 light) and Aerobraking (390 light, 1366 dark and light) with grey or missing stand-ins for Wix images. No web sources fetched.
+Owner questions: unchanged from cycle 315.
+Next attack: owner blockers; thin ARGUS and Snake pages; whether the remaining CubeSatShop picture earns its place.

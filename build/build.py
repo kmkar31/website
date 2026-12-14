@@ -181,9 +181,8 @@ PROJECTS = [
 <p>Prior to launch, the 1U “daughter” satellite is housed within the 3U “mother” satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
 <h2>Libration, power and heat</h2>
 <p>Gravity pulls slightly harder on the lower satellite, which tends to hold the tether upright. When disturbed, the tether swings about that line (libration). B-dot control, acting through magnetorquers, damped the swing. A magnetorquer board passes current through solenoids, whose magnetic fields interact with the Earth&rsquo;s field to create torques.</p>
+{fig("84da68_4399a65e25f947b095b6952a01397297~mv2.png", 'A commercial magnetorquer board; picture: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/">CubeSatShop</a>.', "Magnetorquer board", "narrow")}
 <p>A simulation of the satellite in orbit estimated the solar power reaching its panels, for the design of the satellite and its electronics. The thermal profile was calculated too, to protect those electronics from failure.</p>
-{fig("84da68_4399a65e25f947b095b6952a01397297~mv2.png", 'Magnetorquer board picture: <a href="https://www.cubesatshop.com/product/isis-magnetorquer-board/">CubeSatShop</a>.', "Magnetorquer board")}
-{fig("84da68_683f6cd5ca99486abd282f55566bb60b~mv2.jpg", "Orbital debris, from the IEEE Spectrum article linked above.", "Depiction of orbital debris")}
 """),
  dict(slug="quadrotor-sysid", title="Grey-box System Identification of Quadrotors", doc_title="Grey-box system identification of quadrotors",
   thumb="84da68_723a55c38d2b4c018aaa96108c047e1b~mv2.png", page_title="Grey-box System Identification",
@@ -307,7 +306,7 @@ META = {
    row="You get 99\u00a0seconds to steer a four-thruster mini submarine onto an infrared target. It is named for David Hasselhoff’s cameo in the 2004 SpongeBob Movie.",
    results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
  "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a reinforcement-learning (PPO) agent to pick the burns for aerobraking at Mars. It learned on a neural-network model of the physics. Replayed on the physics-based simulator, the burns it chose still reached the target.",
-   stamp="46 simulated orbits", results=[("Simulated orbits to target", "46"), ("Error at episode end, in training", "8.4 km"), ("Training", "1.1M steps")]),
+   stamp="46 simulated orbits", results=[("Simulated orbits to target", "46"), ("Error in training (target 4906 km)", "8.4 km"), ("Training", "1.1M steps")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether, no propellant", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, designed to pull down their own orbit without propellant, as a demonstration for clearing debris.",
    results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
  "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Robotics", "Controls"], tldr="A physics-based quadrotor model with four unknown coefficients, which I fitted from hover and sinusoidal-rotation tests.",
@@ -480,7 +479,7 @@ home = f"""
 <div class="home">
 <div class="home-head">
   <h1>Karthik Karu&shy;manchi</h1>
-  <p class="subhead">MS Mechanical Engineering, Carnegie Mellon University, 2023&ndash;2025</p>
+  <p class="subhead">MS Mechanical Engineering, Carnegie Mellon University, 2023&ndash;2025<span class="phone-gpa">GPA 4.0 / 4.0</span></p>
 </div>
 <div class="intro-text">
   <p class="lede">I work on control of robots and spacecraft. My research at CMU, in Prof. Howie Choset&rsquo;s Biorobotics Lab, was on compliant control of <a href="snake-robots.html">snake robots</a>. Before CMU I <a href="raftar-formula-racing.html">captained the Formula SAE team at IIT Madras</a>, which finished on the podium at Formula Bharat 2023.</p>
@@ -739,6 +738,9 @@ h3{font-size:1.3rem}
 .home>.section{grid-column:1/-1;grid-row:3;width:100%;padding-left:0;padding-right:0}
 .nw{white-space:nowrap}
 .subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:0 0 26px}
+/* phones keep the quick facts under the project list, so the GPA also rides on the line under the name */
+.phone-gpa{display:none}
+@media screen and (max-width:620px){.phone-gpa{display:block}}
 .lede{font-size:1.2rem;max-width:34em;margin:0 0 1em}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
 
