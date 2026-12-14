@@ -4105,3 +4105,18 @@ Beyond the critique: nothing further without owner input; added tools/check.py p
 Verification: build and make_og re-run. tools/check.py run to completion, exit 0, no non-OK lines. Looked at Home phone (light), tablet (dark) and desktop (dark), About tablet, Tricycle desktop and phone dark, Aerobraking desktop dark, Snake phone and tablet dark, Hasselhoff tablet (grey stand-ins for Wix images), and the Snake card. No web sources fetched.
 Owner questions: unchanged from cycle 308.
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-14: cycle 313 response (designer)
+Fixed (numbers are this cycle's critique):
+- 7 Caption edges: single-figure captions drop their auto side margins, so they start at the figure edge. Captioned pictures now sit flush left, so a picture smaller than its column still shares that edge; the tub (narrow) and tether (portrait) figures no longer break out of the text column, and the tub caption wraps at the picture's 320px.
+- 8 About heading: `.page-head h1` limit 22ch to 26ch; one line from 621 to 1920px, phone wrap unchanged.
+- 9 Snake row on Home and Projects now says what he did ("I implemented compliant, gait-based controllers on modular snake robots, with the aim of crossing unknown terrain."). "The hard part is ..." is now on the Snake page only (also cut from About).
+- 14 Raftar: the fact box (Team, B.Tech dates) is gone; "40+ students" is in the sentence about the team.
+Declined:
+- 1 Current status, 2 role, team and year per project, 3 aerobraking comparison numbers, 4 resume.pdf and Wix media, 5 thin ARGUS and Snake pages, 6 conditions behind results (and the Tricycle "fatigue"/"static" mismatch), 10 alt text and equation source (Wix is blocked here, so the pictures cannot be seen), 11 unit of the burn values and the quadrotor drawing's labels, 13 reuse rights: owner facts, files or decisions; nothing invented or guessed.
+- 12 Favicon and robots.txt at the host root: needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: the small and portrait picture alignment above (also true on phones and tablets for the tub figure). tools/check.py now compares every captioned picture's edge with its caption, at two picture shapes, and checks the About heading; all three new passes fail on the previous commit.
+Verification: build re-run (social cards unaffected). tools/check.py run to completion, exit 0, no non-OK lines. Looked at About, Home, Projects, Hasselhoff, Tethered, Raftar and Aerobraking with grey stand-ins for Wix images: desktop light and dark, tablet and phone light (not every page in every combination). Real Wix pictures not seen. No web sources fetched.
+Owner questions: unchanged from cycle 308.
+Next attack: owner blockers; thin ARGUS and Snake pages.

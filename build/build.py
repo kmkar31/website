@@ -87,7 +87,7 @@ PROJECTS = [
 {row(fig("84da68_6dc1a48fd9e240f18c13004eedbfb4b1~mv2.webp", alt="Raftar Formula Racing, image 1 of 2"), fig("84da68_601857af9385447db7042112e16c3e30~mv2.png", alt="Raftar Formula Racing, image 2 of 2"))}
 """,
   body=f"""
-<p>The team designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
+<p>The team of 40+ students designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
 <p>Read more on the <a href="https://www.raftariitm.com/">Raftar Formula Racing website</a>.</p>
 """),
  dict(slug="hasselhoff-submarine", title="Hasselhoff Submarine", doc_title="Hasselhoff Submarine: joystick-controlled mini submarine",
@@ -293,7 +293,7 @@ def plate(slug):
 
 # ---------------------------------------------------------------- redesign layout
 META = {
- "snake-robots": dict(teaser="Compliant gaits for crossing unknown terrain", tags=["Robotics", "Controls"], row="Research with Prof. Howie Choset at CMU. A snake robot moves many joints at once, and the hard part is coordinating them without heavy computation.", tldr="Implemented compliant, gait-based controllers on modular snake robots in Prof. Howie Choset’s Biorobotics Lab at CMU, with the aim of crossing unknown terrain.",
+ "snake-robots": dict(teaser="Compliant gaits for crossing unknown terrain", tags=["Robotics", "Controls"], row="I implemented compliant, gait-based controllers on modular snake robots, with the aim of crossing unknown terrain.", tldr="Implemented compliant, gait-based controllers on modular snake robots in Prof. Howie Choset’s Biorobotics Lab at CMU, with the aim of crossing unknown terrain.",
    results=[]),
  "argus-mission": dict(teaser="Aims to find its position from pictures of the Earth", tags=["Space"], tldr="A nanosatellite mission that aims to work out where it is in low Earth orbit from pictures of the Earth.",
    results=[]),
@@ -302,7 +302,7 @@ META = {
    results=[("Landing success, small pad", "100% with the platform stable and under 0.25 m/s"), ("At 0.38 m/s (top speed)", "5.6 s, 2.5 cm error")]),
  "raftar-formula-racing": dict(teaser="Podium, Formula Bharat 2023", tags=["Build"], tldr="The RFR23, IIT Madras’s first electric Formula SAE car, which took a podium at Formula Bharat 2023.",
    row="My part on IIT Madras’s first electric Formula SAE car: suspension and brakes. I captained the team in my senior year.",
-   stamp="Podium, Formula Bharat 2023", results=[("Team", "40+ students"), ("B.Tech, IIT Madras", "2019&ndash;2023")]),
+   stamp="Podium, Formula Bharat 2023", results=[]),
  "hasselhoff-submarine": dict(teaser="You get 99 seconds to land on the target", tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote, to find an infrared target at the bottom of the tank and land on it.",
    row="You get 99\u00a0seconds to steer a four-thruster mini submarine onto an infrared target. It is named for David Hasselhoff’s cameo in the 2004 SpongeBob Movie.",
    results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
@@ -518,7 +518,7 @@ about = f"""
 <section class="section about">
   <div class="about-top">
     <div class="prose">
-      <p>I did my Master&rsquo;s in Mechanical Engineering at Carnegie Mellon University (2023&ndash;2025), with a focus on robotics and adaptive control. In the Biorobotics Lab, under <a href="https://www.ri.cmu.edu/ri-faculty/howie-choset/">Prof. Howie Choset</a>, I implemented compliant, gait-based controllers on <a href="snake-robots.html">modular snake robots</a>, where the hard part is coordinating many joints without heavy computation.</p>
+      <p>I did my Master&rsquo;s in Mechanical Engineering at Carnegie Mellon University (2023&ndash;2025), with a focus on robotics and adaptive control. In the Biorobotics Lab, under <a href="https://www.ri.cmu.edu/ri-faculty/howie-choset/">Prof. Howie Choset</a>, I implemented compliant, gait-based controllers on <a href="snake-robots.html">modular snake robots</a>.</p>
       <p>I earned my Bachelor&rsquo;s in Mechanical Engineering at the Indian Institute of Technology Madras. There I contributed to Raftar Formula Racing, modeling, designing and manufacturing the suspension and brakes for IIT Madras&rsquo;s first electric Formula SAE car, the RFR23. In my senior year, I captained the team to a <a href="raftar-formula-racing.html">podium finish</a> at Formula Bharat 2023.</p>
       <p class="contact"><a class="textlink" href="{RESUME}">Resume (PDF)</a> <a class="textlink" href="{LINKEDIN}">LinkedIn</a></p>
     </div>
@@ -764,7 +764,7 @@ h3{font-size:1.3rem}
 .section-head h2{margin:0}
 .page-head{padding:48px 20px 12px;max-width:var(--maxw);margin:0 auto}
 .page-head.narrow{max-width:760px}
-.page-head h1{max-width:22ch;margin-bottom:0}
+.page-head h1{max-width:26ch;margin-bottom:0}
 .page-head:has(.filters)+.section{padding-top:20px}
 .filters{display:none;flex-wrap:wrap;gap:8px;margin-top:24px}
 .js .filters{display:flex}
@@ -906,6 +906,9 @@ h3{font-size:1.3rem}
 .gif-toggle:hover{background:var(--hi);color:#2b2118}
 .project figure.narrow img{max-width:min(320px,100%)}
 .project figure.tall img{max-height:520px;width:auto}
+/* a captioned picture sits flush left, so picture and caption share one edge however small it is */
+.project figure:not(.plate):has(>figcaption) :is(img,canvas.still){margin-left:0}
+.project figure.narrow>figcaption{max-width:min(320px,100%)}
 figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.7em;line-height:1.5}
 .fig-row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:center;margin:1.8em 0}
 .fig-row figure{flex:1 1 220px;margin:0}
@@ -953,7 +956,9 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .proj-hero,.section.narrow{font-size:1.25rem;max-width:calc(57ch + 40px)}
   .proj-hero h1{font-size:3.1rem}
   .section.narrow .project>figure,.section.narrow .project>.fig-row,.section.narrow .pager{width:max(100%,720px);margin-left:min(0px,calc(50% - 360px))}
-  .section.narrow .project>figure:not(.plate)>figcaption{max-width:77ch;margin-left:auto;margin-right:auto}
+  .section.narrow .project>figure:not(.plate)>figcaption{max-width:77ch}
+  /* small and portrait pictures need no break-out: flush with the text */
+  .section.narrow .project>figure:is(.narrow,.tall){width:auto;margin-left:0}
   /* a failed equation becomes a text link: back into the text column */
   .section.narrow .project>.fig-row:has(a.open-img),.section.narrow .project>figure.plain:has(a.open-img){width:auto;margin-left:0;flex-direction:column;align-items:flex-start;gap:0}
   .section.narrow .project>.fig-row:has(a.open-img){gap:20px}

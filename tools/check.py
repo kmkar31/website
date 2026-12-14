@@ -546,6 +546,27 @@ def link_pass(b):
             off = pg.evaluate("[...document.querySelectorAll('.project .cap')].filter(c => { const r = c.closest('.fig-row'); return !r || Math.abs(c.getBoundingClientRect().left - r.querySelector('figure').getBoundingClientRect().left) > 1 }).length")
             if off: flags.append(f"{name} {w}px: {off} shared caption(s) off the row's edge")
     print("[links/captions] same tab, captions aligned: " + ("OK" if not flags else " || ".join(flags)))
+    # every captioned picture shares its caption's left edge, whether it is large, small or portrait
+    for iw, ih in ((1600, 900), (260, 400)):
+        c2 = b.new_context(); body = grey_png(iw, ih)
+        c2.route("**/*", lambda r: r.fulfill(status=200, content_type="image/png", body=body) if "wixstatic" in r.request.url else (r.continue_() if r.request.url.startswith("file:") else r.abort()))
+        p2 = c2.new_page(); flags = []
+        for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
+            for w in (390, 768, 1366):
+                p2.set_viewport_size({"width": w, "height": 900}); p2.goto("file://" + f, wait_until="domcontentloaded")
+                p2.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')")
+                p2.wait_for_function("[...document.querySelectorAll('.project figure img')].every(i => i.complete)")
+                p2.wait_for_timeout(100)
+                off = p2.evaluate("""[...document.querySelectorAll('.project figure:not(.plate)')].map(g => { const c = g.querySelector(':scope>figcaption'), i = g.querySelector('canvas.still:not([hidden])') || g.querySelector('img'); if (!c || !i || !i.getBoundingClientRect().width) return 0; return Math.round(c.getBoundingClientRect().left - i.getBoundingClientRect().left) }).filter(d => Math.abs(d) > 1)""")
+                if off: flags.append(f"{os.path.basename(f)[:-5]} {w}px: {off}")
+        print(f"[captions/{iw}x{ih}] picture and caption share an edge: " + ("OK" if not flags else " || ".join(flags))); c2.close()
+    p2 = ctx.new_page(); flags = []
+    p2.goto("file://" + os.path.join(SITE, "about.html"), wait_until="domcontentloaded"); p2.evaluate("document.fonts.ready")
+    for w in range(621, 1921, 13):
+        p2.set_viewport_size({"width": w, "height": 900})
+        lines = p2.evaluate("(() => { const h = document.querySelector('.page-head h1'); return Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)) })()")
+        if lines != 1: flags.append(w)
+    print("[heading] About title on one line, 621 to 1920px: " + ("OK" if not flags else f"WRAPS at {len(flags)} widths, {flags[0]} to {flags[-1]}")); p2.close()
     gif = anim_gif(); flags = []
     ctx.route("**/*.gif", lambda r: r.fulfill(status=200, content_type="image/gif", body=gif))
     for w in (768, 900, 1366):
