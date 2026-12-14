@@ -4184,3 +4184,18 @@ Beyond the critique: the Home drawing is cropped to the orbits (its viewBox had 
 Verification: build re-run (social cards unaffected). tools/check.py run to completion on the final build, exit 0, no non-OK lines. Looked at Home (320 and 360 light, 390 dark, 640 and 820 light, 1366 light and dark), Aerobraking (390 light, 1366 dark) and Tethered (390 and 1366 light), with missing stand-ins for Wix images. No web sources fetched.
 Owner questions: cycle 315's, plus: who made the aerobraking definition diagram and the electrodynamic-tether picture (both uncredited)?
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-14: cycle 318 response (designer)
+Fixed (numbers are this cycle's critique):
+- 8 About, 621 to 860px (reproduced in the stylesheet: a 760px cap on sections only): the cap is gone, so section rules, timeline and skills end on the same edge as the intro's right column. Timeline text keeps a 38em measure. tools/check.py's About edge pass now covers 621, 768, 801, 820, 834 and 860px as well as the wide sizes, including the intro's right column.
+- 9 Home row 01, 621 to 979px: the drawing's box is capped at 360px, left-aligned under the summary (was the full column, up to 580px). Not the critic's 320px: there the caption wrapped, leaving "scale" alone on a second line. tools/check.py fails a wider box.
+- 12 Raftar title: "IIT Madras" dropped from the `<title>` (79 to 68 characters). The school stays in the description and on the page.
+Declined:
+- 1 Current status, 2 role, team and year per project (a subjectless "Trained" is not rewritten as "I trained": that would assert solo work), 3 languages and software stack, 5 thin ARGUS, Snake and Raftar pages, 11 conditions behind results (and the Tricycle "fatigue"/"static" mismatch): owner facts; nothing invented or guessed.
+- 4 Video, 6 resume and media off Wix, 7 aerobraking comparison figures and training time, 10 alt text, captions and picture sources: need the owner, the files or a view of the pictures. Wix has been unreachable from the sandbox in earlier cycles; not retried.
+- 13 robots.txt and favicon at the host root: needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: nothing further without owner input.
+Verification: build re-run (social cards unaffected). tools/check.py run to completion on the final build, exit 0, no non-OK lines. Looked at About (820px light; tablet dark, phone light, desktop light) and Home (621, 820 and 900px row 01; tablet dark, phone light, desktop dark), with Wix images blocked, so About showed its no-portrait layout. No web sources fetched. The live site was not checked.
+Owner questions: cycle 317's, unchanged.
+Next attack: owner blockers; thin ARGUS and Snake pages.

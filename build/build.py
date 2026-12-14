@@ -79,7 +79,7 @@ PROJECTS = [
 {fig("84da68_c0b0953450704f3ab136ef72e2d63fad~mv2.jpg", "Smaller landing pad (left) and the larger landing pad (right)", "Two landing pads to compare the effect of instability")}
 <p>For quadrotor modeling rather than landing, see <a href="quadrotor-sysid.html">grey-box system identification</a>.</p>
 """),
- dict(slug="raftar-formula-racing", title="Raftar Formula Racing", doc_title="Raftar Formula Racing: IIT Madras electric Formula SAE car",
+ dict(slug="raftar-formula-racing", title="Raftar Formula Racing", doc_title="Raftar Formula Racing: electric Formula SAE car",
   thumb="84da68_2f4866a7d377424f8b71ef3d12529617~mv2.jpg", page_title="Raftar Formula Racing",
   desc="Raftar Formula Racing, IIT Madras: 40+ students built and raced an electric Formula SAE car; podium at Formula Bharat 2023.",
   lead=f"""
@@ -822,10 +822,10 @@ h3{font-size:1.3rem}
 .plate svg{max-width:600px;margin:0 auto}
 
 /* about */
-.section.about .timeline,.section.about>h2{max-width:760px}
-/* wide screens: rules run the full width like Home's, and each date has its own column just left of its title */
+/* section rules run the full width like Home's at every size; running text keeps its measure */
+.about .tl-item>*{max-width:38em}
+/* wide screens: each date has its own column just left of its title */
 @media screen and (min-width:861px){
-  .section.about .timeline,.section.about>h2,.section.about .skill-cols{max-width:none}
   .about .tl-item{display:grid;grid-template-columns:7.5rem minmax(0,38em);column-gap:28px;align-items:baseline}
   .about .tl-item>*{grid-column:2}
   .about .tl-item>.when{grid-column:1;grid-row:1}
@@ -842,7 +842,7 @@ h3{font-size:1.3rem}
 .toc dt a{display:flex;align-items:center;min-height:44px;color:var(--fg);text-decoration:none;font-size:.9rem}
 .toc dt a:hover{color:var(--a1);text-decoration:underline}
 .about-top .portrait{width:100%;height:auto;aspect-ratio:auto 2/3;max-width:280px;margin-top:.4em;border:1px solid var(--ink)}
-.skill-cols{max-width:760px;margin-top:6px;border-top:3px solid var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.skill-cols{margin-top:6px;border-top:3px solid var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
 .skill-cols .skill-group{margin-top:1em}
 .stamp{display:inline-block;margin:0 0 6px;padding:2px 6px;border:2px solid var(--a1);color:var(--a1);font:700 .75rem var(--mono);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-1.5deg)}
 .stamp.s-raftar{transform:none}
@@ -1029,7 +1029,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row.plate-row .txt{grid-area:1/1}
   .row.plate-row .thumb{grid-area:2/1}
   .row.plate-row .tags{grid-area:1/2/3/3;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start}
-  .row .thumb.plate-thumb{width:100%}
+  .row .thumb.plate-thumb{width:min(100%,360px)} /* near the drawing's own shape, not a wide empty box; wide enough for a one-line caption */
   .plate-thumb svg{height:144px}
 }
 /* narrow tablets, landscape phones, zoomed laptops: a 240px label column left the summary under 200px at 621px,
