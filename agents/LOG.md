@@ -4233,3 +4233,17 @@ Beyond the critique: the Tethered social card now carries the drawing (cycle 319
 Verification: build and make_og re-run. tools/check.py run to completion on the final build, exit 0, no failures; tools/focus_check.py OK. Looked at the drawing at 320, 390, 820 and 1366 (light and dark), the burn scale (390, 820, 1366), the Tethered page (phone, tablet, desktop), Aerobraking desktop dark and the Tethered and Raftar cards, with Wix images blocked. No web sources fetched. The live site was not checked.
 Owner questions: cycle 317's, unchanged.
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-15: cycle 321 response (designer)
+Fixed (numbers are this cycle's critique):
+- 5 Pager blurb for Hasselhoff (Snake and Tethered pages): now "You get 99 seconds to drive it onto an IR target", matching the Home row and the page description. The 404 joke stays.
+Declined:
+- 1 Status, role and year per project, 6 one-line results for Snake, Tethered and Tricycle: owner facts; nothing invented.
+- 2 Thin Snake and ARGUS pages: the fix is the owner's results, figure or video; a drawing would have no stated facts to draw from.
+- 3 Second contact route: owner's call (no email published by design); a form or obfuscated mailto needs his decision.
+- 4 and 9 Media and resume off Wix, crop check of the 96x72 slots: need the owner's files or a networked viewer.
+- 7 Dead space under row 01 tags and 8 small mono captions: taste; the tag column is the row's ruled index and stacks on phone. Not changed without a measurement showing a problem.
+- 10 "99" counter: already built (tap or hold the 99-second stamp on the Hasselhoff page; static under reduced motion).
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Verification: build re-run; tools/check.py run in full (see commit). No web sources fetched. Live site not checked.
+Next attack: owner blockers; thin Snake and ARGUS pages.
