@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Screenshot + automated checks for the portfolio.
 
-Usage: python3 tools/check.py [site_dir] [out_dir]
+Usage: python3 tools/check.py [site_dir] [out_dir] [--quick]
+--quick runs the renders (all pages, 3 sizes, 2 themes) and the fonts, stub, theme, pager, identity, header and link passes only.
 Defaults: site_dir=. , out_dir=agents/shots
 
 Renders every page at phone / tablet / desktop in light and dark themes, saves
@@ -33,6 +34,8 @@ Another pass sets a 32px browser default font size and checks for overflow. Plac
 import glob, os, re, struct, sys, zlib
 from playwright.sync_api import sync_playwright
 
+QUICK = "--quick" in sys.argv  # renders, core checks, fonts, stub, theme, pager, identity; skips the exhaustive passes
+sys.argv = [a for a in sys.argv if a != "--quick"]
 SITE = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
 OUT = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else "agents/shots")
 os.makedirs(OUT, exist_ok=True)
@@ -687,23 +690,27 @@ with sync_playwright() as p:
                 print(f"[{vp}/{theme}] {name}: " + ("OK" if not flags else " || ".join(flags)) + (f"  (note: {r['brokenImages']} images not loaded, likely sandbox network)" if r["brokenImages"] else ""))
             ctx.close()
     stub_pass(b)
-    big_font_pass(b)
-    transparent_pass(b)
-    gif_pass(b)
-    plate_pass(b)
-    word_break_pass(b)
-    measure_pass(b)
-    fallback_pass(b)
-    blocked_pass(b)
+    if not QUICK:
+        big_font_pass(b)
+        transparent_pass(b)
+        gif_pass(b)
+        plate_pass(b)
+        word_break_pass(b)
+        measure_pass(b)
+        fallback_pass(b)
+        blocked_pass(b)
     theme_pass(b)
     pager_pass(b)
     identity_pass(b)
-    subtitle_pass(b)
-    stamp_pass(b)
+    if not QUICK:
+        subtitle_pass(b)
+        stamp_pass(b)
     header_pass(b)
-    typeset_pass(b)
+    if not QUICK:
+        typeset_pass(b)
     nested_404_pass()
     link_pass(b)
-    print_pass(b)
+    if not QUICK:
+        print_pass(b)
     b.close()
 print("screenshots in", OUT)

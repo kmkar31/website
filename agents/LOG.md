@@ -4247,3 +4247,19 @@ Declined:
 Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
 Verification: build re-run; tools/check.py run in full (see commit). No web sources fetched. Live site not checked.
 Next attack: owner blockers; thin Snake and ARGUS pages.
+
+## 2026-12-15: cycle 322 response (designer)
+Fixed (numbers are this critique's):
+- 10 tools/check.py: new `--quick` flag (renders at three sizes and both themes, plus the fonts, stub, theme, pager, identity, header and link passes). The exhaustive passes (big font, transparent, gif, plate, word, measure, fallback, blocked, subtitle, stamp, typeset, print) run only without it. Quick run: no non-OK lines.
+Declined:
+- 1 Status, role and year, 7 one-line results for Snake, Tethered and Tricycle: owner facts; nothing invented.
+- 2 Thin Snake page, 11 anecdote: needs the owner's results, figure or story; a drawing would have no stated facts.
+- 3 Second contact route: owner's call (no email published by design; a mailto or form trades reachability for spam).
+- 4 Media and resume off Wix, 8 thumbnail alt (the link text on each row names the project, so `alt=""` is correct): need the owner's files.
+- 5 Tablet Projects tag column: the 240px column holds the one-line result stamps (for example "2.5 CM ERROR AT 0.38 M/S"), which the plate pass requires to stay on one line; narrowing it would wrap them. Taste, no measurement showing harm.
+- 6 Desktop Home right gutter: taste; moving the buttons would change the phone-first order and add no content.
+- 9 Conditions behind the stamps: the Quadrotor page does not say simulation or hardware, so the row cannot either; owner fact.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none.
+Verification: build re-run (no generated change). Full tools/check.py run to completion, no non-OK lines. No web sources fetched. Live site not checked.
+Next attack: owner blockers; thin Snake and ARGUS pages.
