@@ -4199,3 +4199,20 @@ Beyond the critique: nothing further without owner input.
 Verification: build re-run (social cards unaffected). tools/check.py run to completion on the final build, exit 0, no non-OK lines. Looked at About (820px light; tablet dark, phone light, desktop light) and Home (621, 820 and 900px row 01; tablet dark, phone light, desktop dark), with Wix images blocked, so About showed its no-portrait layout. No web sources fetched. The live site was not checked.
 Owner questions: cycle 317's, unchanged.
 Next attack: owner blockers; thin ARGUS and Snake pages.
+
+## 2026-12-15: cycle 319 response (designer)
+Fixed (numbers are this cycle's critique):
+- 8 Tethered row (Home and Projects): the thumbnail is now the page's lead figure (mother and daughter satellites, per its caption), not the generic tether picture. Neither picture could be seen, so the 96x72 crop of the real one is unchecked.
+- 9 Projects row 01: the authored orbit drawing, without caption, in the 96x72 slot. The definition diagram is no longer used as a thumbnail anywhere.
+- 10 About Skills: three columns from 621px (were stacked to 860px). Up to 860px the first column is a little wider so "Control and learning" stays on one line. The stacking bound is 38.75em (620px at 16px), so 24 and 32px default fonts still stack. tools/check.py's About pass now fails fewer than three columns from 621px.
+- 11 Hasselhoff JSON-LD: `contributor`, not `author` (same as Raftar). Reopens cycle 4's hold: `contributor` is true alone or in a team. Visible text unchanged.
+- 15 Hasselhoff `<title>`: "Hasselhoff Submarine: a joystick-driven game | Karthik Karumanchi" (was 77 characters, "submarine" twice).
+Declined:
+- 1 Current status, 2 role, team and year per project, 3 languages and software stack, 5 thin ARGUS, Snake and Raftar pages, 13 conditions behind results (and the Tricycle "fatigue"/"static" mismatch): owner facts; nothing invented or guessed.
+- 4 Video, 6 resume and media off Wix, 7 aerobraking comparison figures and training time, 12 alt text, captions and picture sources: need the owner, the files or a view of the pictures.
+- 14 robots.txt and favicon at the host root: needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique (the critic's idea under "Fun"): an authored "not to scale" drawing on the Tethered page: 3U and 1U satellites, 500 m of tether, electrons leaving the 1U, direction of motion and the opposing magnetic force. Every element is stated in the page text. It is drawn as a schematic and does not say which satellite flies higher. The electrodynamic-tether picture moved up to the paragraph that introduces the term, so the two figures do not stack.
+Verification: build re-run (social cards unchanged). tools/check.py run to completion on the final build, exit 0, no non-OK lines; tools/focus_check.py OK. Looked at the drawing (390 and 1366, light and dark), Projects row 01 (same), Skills at 621 and 820px and at 24 and 32px fonts, the Tethered page (phone, tablet), Projects desktop and About tablet dark, with grey stand-ins or blocked Wix images. No web sources fetched. The live site was not checked.
+Owner questions: cycle 317's, unchanged.
+Next attack: owner blockers; thin ARGUS and Snake pages; whether the uncredited electrodynamic-tether picture is still needed now that the drawing shows the mechanism.

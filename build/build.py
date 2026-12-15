@@ -34,6 +34,7 @@ def row(*figs, cap=""):
     c = f'<p class="cap">{cap}</p>' if cap else ""
     return '<div class="fig-row">' + "".join(figs) + c + "</div>"
 
+TEAM_OR_UNSTATED = {"raftar-formula-racing", "hasselhoff-submarine"}  # JSON-LD: contributor, not sole author
 START_HERE = "aerobraking-drl"  # listed first and marked "Start here": the page with the most substance (46 orbits, 1 km, method, result)
 
 PROJECTS = [
@@ -90,7 +91,7 @@ PROJECTS = [
 <p>The team of 40+ students designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
 <p>Read more on the <a href="https://www.raftariitm.com/">Raftar Formula Racing website</a>.</p>
 """),
- dict(slug="hasselhoff-submarine", title="Hasselhoff Submarine", doc_title="Hasselhoff Submarine: joystick-controlled mini submarine",
+ dict(slug="hasselhoff-submarine", title="Hasselhoff Submarine", doc_title="Hasselhoff Submarine: a joystick-driven game",
   thumb="84da68_c24e062c23de44129b5ec12fadd6e607~mv2.webp", page_title="Hasselhoff Submarine",
   desc="A mini submarine with four BLDC thrusters and a joystick remote: the player has 99 seconds to drive it onto an IR target.",
   lead=f"""
@@ -127,7 +128,7 @@ PROJECTS = [
 """),
  dict(slug="aerobraking-drl", title="Deep Reinforcement Learning for Aerobraking Maneuvers",
   doc_title="Mars aerobraking with deep reinforcement learning",
-  thumb="84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png", page_title="Aerobraking",
+  page_title="Aerobraking",
   desc="A PPO agent picks the burns during aerobraking at Mars and brings the apoapsis to its 4906 km target within 46 orbits in simulation.",
   lead=f"""
 {fig("84da68_fcee06d18ae44b0d83cb16d7137cc758~mv2.png", "An aerobraking maneuver: one insertion burn, then repeated drag passes.", "Aerobraking maneuver definition")}
@@ -167,7 +168,7 @@ PROJECTS = [
 {fig("84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png", "Comparison of traditional and RL based methods.", "Methods comparison, full image", "plain")}
 """),
  dict(slug="tethered-nanosatellite", title="Dynamics and Control of Tethered Nanosatellites", doc_title="Dynamics and control of tethered nanosatellites",
-  thumb="84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", page_title="Tethered Nanosatellite",
+  thumb="84da68_2cd876c1e7e74e7a8fb302ba48d8acb0~mv2.png", page_title="Tethered Nanosatellite",
   desc="Two CubeSats on a 500 m electrodynamic tether, designed to lower their own orbit without propellant, as a demonstration for clearing space debris.",
   lead=f"""
 {fig("84da68_2cd876c1e7e74e7a8fb302ba48d8acb0~mv2.png", "3U mother satellite (left) and the 1U daughter satellite (right).", "Mother and daughter nanosatellites")}
@@ -176,8 +177,9 @@ PROJECTS = [
 <h2>The tethered pair</h2>
 <p>The motive is debris. In Kessler syndrome, collisions make debris that causes more collisions, until orbits become unusable (IEEE Spectrum: <a href="https://spectrum.ieee.org/weve-already-passed-the-tipping-point-for-orbital-debris">We&rsquo;ve Already Passed the Tipping Point for Orbital Debris</a>).</p>
 <p>Clearing debris with rockets is expensive, because all the propellant has to be carried up from Earth. An electrodynamic tether (EDT) uses the Earth&rsquo;s magnetic field and its outer atmosphere instead. This pair is a demonstration and lowers only its own orbit.</p>
-<p>A thin aluminum tether joins the two CubeSats. As the tether moves through the Earth&rsquo;s magnetic field, a voltage builds up along it. A Spindt array on the 1U satellite emits electrons and the ionosphere closes the circuit, so a current flows. The magnetic field then puts a Lorentz force on that current-carrying tether. The force opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up in the atmosphere.</p>
 {fig("84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", "An electrodynamic tether.", "Electrodynamic tethers", "tall")}
+<p>A thin aluminum tether joins the two CubeSats. As the tether moves through the Earth&rsquo;s magnetic field, a voltage builds up along it. A Spindt array on the 1U satellite emits electrons and the ionosphere closes the circuit, so a current flows. The magnetic field then puts a Lorentz force on that current-carrying tether. The force opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up in the atmosphere.</p>
+<!--pair-plate-->
 <p>Prior to launch, the 1U “daughter” satellite is housed within the 3U “mother” satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
 <h2>Libration, power and heat</h2>
 <p>Gravity pulls slightly harder on the lower satellite, which tends to hold the tether upright. When disturbed, the tether swings about that line (libration). B-dot control, acting through magnetorquers, damped the swing. A magnetorquer board passes current through solenoids, whose magnetic fields interact with the Earth&rsquo;s field to create torques.</p>
@@ -280,6 +282,17 @@ PLATES["aerobraking-result"] = (_result_orbits(),
   "Two ellipses around Mars sharing a low point in its atmosphere: the starting orbit, apoapsis 10038 km, and the smaller target orbit, apoapsis 4906 km")
 VIEWBOX = {"aerobraking-result": "0 -28 480 228",
            "quadrotor-landing": "0 -12 480 200"}  # equal margins above the label and below the circle; others are 480 by 200
+PLATES["tether-pair"] = (
+  '<path d="M126 100H226M254 100H378" class="thick"/><path d="M220 112l12-24M248 112l12-24"/>'
+  '<rect x="36" y="85" width="90" height="30" class="paper"/><path d="M66 85v30M96 85v30" class="dash"/><rect x="378" y="85" width="30" height="30" class="paper"/>'
+  '<path d="M408 100h44" class="dash"/><path d="M444 94l8 6-8 6"/>'
+  '<path d="M170 92V46M162 56l8-10 8 10"/><path d="M310 108v46M302 144l8 10 8-10" class="acc"/>'
+  '<path d="M36 170v16M408 170v16M36 178H190M290 178H408"/>'
+  '<text x="170" y="34" text-anchor="middle">motion</text><text x="310" y="142" text-anchor="end" dx="-14">magnetic force</text>'
+  '<text x="81" y="140" text-anchor="middle">3U mother</text><text x="414" y="140" text-anchor="middle">1U daughter</text>'
+  '<text x="472" y="76" text-anchor="end">electrons</text><text x="240" y="184" text-anchor="middle">500 m</text>',
+  "The current in the tether meets the Earth\u2019s magnetic field, and the force that results points against the motion. Not to scale.",
+  "A 3U satellite and a 1U satellite joined by a 500 m tether. The 1U emits electrons; the magnetic force on the tether points opposite to the direction of motion")
 def feature_thumb(p):
     """Home's first row: the authored drawing. Its page's lead picture explains a term and is not his result, and a drawing needs no request."""
     return f'<span class="thumb plate-thumb plate" data-cap="Orbits shrinking around Mars &middot; not to scale"><svg viewBox="92 -2 298 204" aria-hidden="true">{PLATES[p["slug"]][0]}</svg></span>'
@@ -458,6 +471,8 @@ def row_item(p, first=False, eager=False, feature=False):
     n = PROJECTS.index(p) + 1
     stamp = f'<span class="stamp s-{p["slug"].split("-")[0]}">{m["stamp"]}</span>' if m.get("stamp") else ""
     if feature: t = feature_thumb(p)
+    elif p["slug"] == START_HERE:  # the same drawing as Home, at thumbnail size: the page's definition diagram cannot be read at 96x72
+        t = f'<span class="thumb mini"><svg viewBox="92 -2 298 204" aria-hidden="true">{PLATES[p["slug"]][0]}</svg></span>'
     else: t = f'<span class="thumb"><img {srcs(p["thumb"], "fill", 288, 216)} alt="" width="96" height="72"{"" if eager else " loading=\"lazy\""}></span>'
     return f"""<li data-tags="{' '.join(x.lower() for x in m['tags'])}"><a class="row{' plate-row' if feature else ' has-thumb'}{' start' if first else ''}" href="{p['slug']}.html" aria-labelledby="rt-{p['slug']}" aria-describedby="rd-{p['slug']}">{t}<span class="txt"><h3 id="rt-{p['slug']}">{soft(p['title'])}</h3><p>{html.escape(m.get('row', m['tldr']))}</p></span><span class="tags" id="rd-{p['slug']}"><b class="no" aria-hidden="true">{n:02d}</b>{'<span class="here">Start here</span>' if first else ''}{stamp}<span class="kinds">{' / '.join(m['tags'])}</span></span></a></li>"""
 
@@ -603,7 +618,7 @@ for i, p in enumerate(PROJECTS):
         pager_next = '<a href="projects.html" class="next"><span>End of the list &rarr;</span><strong>All projects</strong></a>'
     lead = p["lead"].strip().replace(' loading="lazy"', "").replace(' decoding="async"', ' fetchpriority="high" decoding="async"', 1)
     assert ("<!--plate-->" in p["body"]) == (p["slug"] in PLATES and p["slug"] != START_HERE), p["slug"]
-    rest = p["body"].replace("<!--plate-->", plate(p["slug"]) if p["slug"] in PLATES else "").replace("<!--result-plate-->", plate("aerobraking-result"))
+    rest = p["body"].replace("<!--plate-->", plate(p["slug"]) if p["slug"] in PLATES else "").replace("<!--result-plate-->", plate("aerobraking-result")).replace("<!--pair-plate-->", plate("tether-pair"))
     if not lead:  # no lead picture: the first figure can land in the first screen, so load it eagerly
         rest = rest.replace(' loading="lazy"', "", 1)
     body = f"""
@@ -631,8 +646,8 @@ for i, p in enumerate(PROJECTS):
          og=(card, f"{p['title']}, a project by {SITE} ({art})"),
          ld={"@context": "https://schema.org", "@graph": [
              {"@type": "CreativeWork", "name": p["title"], "description": p["desc"],
-              # team work, as the page itself says, is credited as a contribution, not sole authorship
-              "url": BASE + p["slug"] + ".html", "contributor" if p["slug"] == "raftar-formula-racing" else "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": BASE}},
+              # team work (Raftar) and work the page does not call solo (Hasselhoff: its code is under another account) are contributions
+              "url": BASE + p["slug"] + ".html", "contributor" if p["slug"] in TEAM_OR_UNSTATED else "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": BASE}},
              {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": t, "item": u} for n, (t, u) in
               enumerate([("Home", BASE), ("Projects", BASE + "projects.html"), (p["title"], BASE + p["slug"] + ".html")])]}]})
 
@@ -795,6 +810,10 @@ h3{font-size:1.3rem}
 .plate-thumb svg{display:block;width:100%;height:auto;padding:8px 10px;fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .plate-thumb svg *{vector-effect:non-scaling-stroke}
 .plate-thumb svg{max-height:176px}
+.row .thumb.mini{background:var(--card)}
+.thumb.mini svg{display:block;width:100%;height:100%;padding:3px;fill:none;stroke:var(--fg);stroke-width:1.3;stroke-linejoin:round}
+.thumb.mini svg *{vector-effect:non-scaling-stroke}
+.thumb.mini .paper{fill:var(--card)}.thumb.mini .acc{stroke:var(--a1)}.thumb.mini .dash{stroke-dasharray:3 3;stroke-width:1}
 .plate-thumb text{display:none}
 .plate-thumb::after{content:attr(data-cap);display:block;padding:5px 8px;border-top:1px solid var(--ink);background:var(--bg);font:500 .75rem var(--mono);letter-spacing:.04em;color:var(--fg)}
 .plate-thumb .paper{fill:var(--card)}.plate-thumb .thick{stroke-width:3}.plate-thumb .acc{stroke:var(--a1)}.plate-thumb .fill{fill:var(--fg)}.plate-thumb .dash{stroke-dasharray:4 4;stroke-width:1.5}
@@ -1006,6 +1025,12 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .home{grid-template-columns:minmax(0,1fr)}
   .intro-text,.home>.ledger,.home>.section{grid-column:1;grid-row:auto}
   .home>.ledger{margin-bottom:8px}
+}
+/* skills keep three columns on tablets; 38.75em is 620px at the default font size */
+@media (min-width:621px) and (max-width:860px){
+  .skill-cols{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);column-gap:24px} /* room for the longest group name on one line */
+}
+@media (max-width:38.75em){
   .skill-cols{grid-template-columns:1fr}
 }
 /* tablets keep the portrait beside the text; phones stack it, centred so it reads as placed rather than left over */

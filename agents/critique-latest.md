@@ -1,77 +1,88 @@
-# Critique, 2026-12-14 (reviewing cycle 317)
+# Critique, 2026-12-15 (reviewing cycle 318)
 
-**Cycle 317's changes landed and caused no failures. What still limits the site is content only Karthik can supply: status, role on each project, languages, video. The designer has one alignment fault (About on tablets) and two small polish items.**
+**Cycle 318's three fixes landed and caused no check failures. The biggest limits are still facts only Karthik can supply. The designer has real work this cycle: two list thumbnails show the wrong picture, About stacks its skills in one thin column on tablets, and one JSON-LD claim goes further than the page.**
 
-Method: `python3 tools/check.py . agents/shots` ran to completion (exit 0, no failing lines). I looked at a sample of screenshots: Home (phone, tablet, desktop, both themes), About, Projects, Sysid, and the grey stand-in renders of most project pages. Not every page in every combination. I measured About and the Home drawing in Chromium at several widths and checked headings, canonical, Open Graph, JSON-LD types and relative links in the built HTML. Not checked: real Wix photos and GIFs, the resume PDF, external links, print sheets by eye, screen readers. **The live site was not checked:** the fetch needed an approval that was not answered. No site files edited.
+Method: `python3 tools/check.py . agents/shots` ran to completion (exit 0, no failing lines); `tools/focus_check.py` OK. I looked at my own renders with grey stand-ins for Wix images, at 390x844, 820x1180 and 1366x900: Home, Projects, About and project pages (a sample of pages and themes, not every combination). I read `build/build.py`, `site.js` and parts of `style.css`. Not checked: real Wix photos and GIFs, the resume PDF, external links, print sheets by eye, screen readers. **The live site was not checked:** the fetch needed an approval that was not answered. No site files edited.
 
 ## Sources consulted
-- MIT EECS/MechE Communication Lab, portfolio criteria: https://mitcommlab.mit.edu/meche/commkit/portfolio/ (stored copy)
-- W3C WAI, Complex images: https://www.w3.org/WAI/tutorials/images/complex (stored copy)
-- Google Search Central, image SEO: https://developers.google.com/search/docs/appearance/google-images (stored copy)
+- W3C, Understanding SC 1.4.11 Non-text Contrast: https://w3.org/WAI/WCAG22/Understanding/non-text-contrast (stored copy)
+- Google Search Central, title links: https://developers.google.com/search/docs/appearance/title-link (stored copy)
+- Google Search Central, general structured data guidelines: https://developers.google.com/search/docs/appearance/structured-data/sd-policies (stored copy)
+- Not read: NN/g on information scent (fetch service rate limit) and Google's favicon page (refused by robots rules). No finding rests on either.
 
 ## Scores
-- **AI-tell: 2/10** (unchanged). No gradients, glass, glow, stats strip, card trio or chips on photos; no em dashes in any built page. Moved since last cycle: the generic "Problem / Setup / Method / Result" headings are gone, and the borrowed debris and shop pictures are gone. What keeps it off 0 is taste: eight same-shaped list rows under the lead one.
-- **Looks good: 7/10** (unchanged). Warm paper, rules, serif pairing and both themes hold together. Against: About's right edge breaks on common tablet widths (finding 8), thin pages end on bare pictures, real photo quality is unjudged.
-- **SEO: 7/10** (unchanged). One h1 per page, canonical and Open Graph tags, authored social cards, Person/ProfilePage/CreativeWork/breadcrumb JSON-LD, sitemap. Against: images and resume on a third-party host, "image 1 of 3" alt text, no dimensions on project figures, no host-root robots.txt.
-- **UX: 7/10** (unchanged). Name, focus, resume and two results are reachable fast on a phone; breadcrumbs and pagers avoid dead ends. Against: no current status, no video, contribution unstated on project pages.
-- **Fun and personality: 7/10** (unchanged). Dry and specific: the struck "three weeks", the 99-second stamp, "not to scale". A clip of anything moving would add the most.
+- **AI-tell: 2/10** (unchanged). No gradients, glass, glow, stats strip, card trio or chips on photos. Copy is plain and specific. No tells moved this cycle. What keeps it off 0 is taste: eight same-shaped list rows under the lead one.
+- **Looks good: 7/10** (unchanged). Warm paper, ruled lines, serif pairing and both themes hold together. Against: tablet Skills is a long thin stack (finding 10), thin pages end on bare pictures, real photo quality is unjudged.
+- **SEO: 7/10** (unchanged). One h1 per page, canonical, Open Graph, authored social cards, JSON-LD, sitemap. Against: images and resume on a third-party host, "image 1 of 3" alt text, no dimensions on project figures, no host-root robots.txt.
+- **UX: 7/10** (unchanged). On a 390x844 phone the name, focus, resume (bottom at 692px) and two result links are all on the first screen; breadcrumbs and pagers avoid dead ends. Against: no current status, no video, contribution unstated.
+- **Fun and personality: 7/10** (unchanged). The struck "three weeks", the 99-second stamp, "failed to land on the target" on the 404 page. A moving clip would add the most. An idea that needs no new facts: an authored "not to scale" drawing of the tethered pair (3U, 1U, 500 m), in the style of the other plates (see finding 8).
 
 ## Owner critique items (agents/user-critique.md)
-- Retro, matte: met in both themes. Flat surfaces, hard offset shadow, double rules, faint grain, no gloss.
+- Retro, matte: met in both themes. Flat surfaces, hard offset shadow, double rules, faint grain, no gloss. Thin dividers are decorative, so their low contrast is not a 1.4.11 failure.
 - Not AI-looking: met at 2/10.
 
-## Cycle 317 check
-- Home row 01 shows the authored orbit drawing. Good choice; see finding 9 for its framing.
-- Aerobraking headings now describe their sections. Good.
-- Shop picture removed; Tethered reads cleanly.
-- Two-line phone subtitle holds at 320 and 390px. Good.
-- "Training 1.1M steps" removed from the fact strip. Good.
+## Cycle 318 check
+- About: section rules now end on the intro's right edge at 820px. Good. It also made the stacked Skills rules longer (finding 10).
+- Home row 01 drawing capped at 360px, caption on one line at 820px. Good.
+- Raftar title shortened. Good. Hasselhoff's is now the long one (finding 15).
 
 ## Findings, ranked
 
 1. **Major (carried, owner). No current status.** Home's line under the name ends "2023–2025"; it is December 2026. A recruiter cannot tell whether he is working, looking or studying. The slot exists: `STATUS = ""` in `build/build.py`.
 
-2. **Major (carried, owner; new measurement). Most project pages never say what he did.** Counting "I" or "my" in each built page's main text: zero on Aerobraking, Quadrotor landing, Snake, Hasselhoff, Tethered, Tricycle and ARGUS. Some open with a subjectless "Trained", "Landed" or "Implemented", which does not say solo or team; Tethered, ARGUS, Hasselhoff and Tricycle give no contribution, team size or year at all. MIT's criteria ask for your specific technical contribution and, for group work, your role ("I was responsible for…"). Fix: ask one line per project: solo or team of N, what was yours, when. Include whether Tethered is the York 2022 internship.
+2. **Major (carried, owner). Most project pages never say what he did.** Aerobraking, Quadrotor landing, Tethered, Tricycle, ARGUS and Hasselhoff do not say solo or team, or which part was his; several give no year. "Trained" and "Landed" with no subject do not settle it. Ask for one line per project: solo or team of N, what was yours, when.
 
-3. **Major (carried, owner). No programming language or software framework anywhere in Toolbox or Skills.** Methods, hardware and CAD/FEA only. For a controls and robotics applicant this is a first-pass filter. Ask; do not guess.
+3. **Major (carried, owner). No programming language or software framework in Toolbox or Skills.** Methods, hardware and CAD/FEA only. This is a first-pass filter for controls and robotics roles. Ask; do not guess.
 
-4. **Major (carried, owner). No video of anything that moves.** Quadrotor, snake robots and submarine are stills. The LOG baseline says the original pages had videos. Need files or links; poster image, click to play.
+4. **Major (carried, owner). No video of anything that moves.** Quadrotor, snake robots and submarine are stills. Need files or links; poster image, click to play.
 
-5. **Major (carried, owner). Thin pages behind list rows.** ARGUS is three sentences and one picture. Snake, the research Home names first, is a two-sentence text with no method, hardware or outcome. Raftar names suspension and brakes and says nothing about either. MIT asks each project for objective, visuals, contribution and result against the objective.
+5. **Major (carried, owner). Thin pages behind list rows.** ARGUS is two sentences under its summary plus one picture. Snake, the research Home names first, has one sentence of difficulty, three uncaptioned pictures and a lab link: no method, hardware or result. Raftar names suspension and brakes and says nothing about either.
 
-6. **Major (carried, owner files). Resume and every photo are on Wix.** The main button and the job-application path depend on a third-party host under hash names; project figures have no `width`/`height`. Google advises short descriptive filenames. Need `Karthik-Karumanchi-Resume.pdf` and the originals committed.
+6. **Major (carried, owner files). Resume and every photo are on Wix.** The main button and the job-application path depend on a third-party host under hash names; project figures have no `width`/`height`. Need the resume PDF and originals committed.
 
-7. **Major (carried, owner). The lead project ends without its payoff.** "Against traditional methods" is a heading, one image and the caption "Comparison of traditional and RL based methods". No number or sentence says which did better. W3C's guidance for complex images is a short alternative plus the essential information as text, ideally visible to everyone. The page also quotes Falcone's training time (1 week, 50 cores) and never his own. Fix: two sentences with the comparison figures and training time, from him or read from the original image.
+7. **Major (carried, owner). The lead project ends without its payoff.** "Against traditional methods" is a heading, one image and the caption "Comparison of traditional and RL based methods". No text says which did better or by how much, and his own training time is never given next to Falcone's "1 week on a 50 core cluster". Need two sentences with his figures.
 
-8. **Minor (designer; new). About's contents column overhangs every section rule from 801 to 860px.**
-   - Where: About, tablet, including 820px (and by the same rule 834px).
-   - What: Experience, Education and Skills stop at x=780 while "On this page" runs on to the gutter. Measured: 1px over at 801px, 20px at 820px, 60px at 860px; aligned again at 861px and at 800px and below. Visible in `agents/shots/about-tablet-light.png`.
-   - Why: two different right edges within one screen reads as a mistake; the 861px rework (cycle 314) left this band behind.
-   - Fix: let the sections span the container from 621px (drop the 760px cap there; keep the 38em text measure), or cap the whole page at 760px. Add 820 and 834px to the About edge pass in `tools/check.py`.
+8. **Minor (designer; new). The Tethered row shows the generic tether illustration, not his satellites.**
+   - Where: Home row 06 and Projects row 06, all viewports.
+   - What: the row's `thumb` is `84da68_68cf50c4…png`, the figure the page captions "An electrodynamic tether." (uncredited). The page's lead figure, `84da68_2cd876c1…png`, is captioned "3U mother satellite (left) and the 1U daughter satellite (right)". I could not see either image; this rests on the captions and file IDs.
+   - Why: a list picture should preview his work. A stock-looking concept picture reads as filler and raises the reuse question again at the most visible spot.
+   - Fix: set `thumb` to the lead figure's ID.
 
-9. **Minor (designer; from cycle 317; partly taste). The lead drawing sits small in a wide empty box below desktop width.**
-   - Where: Home row 01, 621 to 979px.
-   - What: at 621px the orbits are 221px wide in a 565px box; at 820px, 177px in 500px; at 900px, 177px in 580px. The rest is bare grid. At 390px (221 of 350) and desktop (188 of 220) it is fine.
-   - Why: the showcase item looks unfinished on tablet.
-   - Fix: cap the box near the drawing's own proportions (about 320px wide) and left-align it under the summary, or place it beside the text as on desktop.
+9. **Minor (designer; new in this form since cycle 317). Aerobraking has two different pictures on Home and Projects, and the Projects one is a diagram at 96x72.**
+   - Where: Projects row 01, all viewports.
+   - What: Home shows the authored orbit drawing. Projects still requests the uncredited definition diagram (`84da68_fcee06d1…png`), cover-cropped to a 96x72 thumbnail. A labelled diagram cannot be read at that size, and the crop can cut it.
+   - Why: the same "Start here" project should be recognised between the two lists. The older reason for declining (it would change row layout) need not apply.
+   - Fix: put the orbit drawing, without its caption, in the ordinary 96x72 thumbnail slot.
 
-10. **Minor (carried, owner). Pictures carry meaning with no text.** Snake and Raftar alt text is "image N of M" with no captions; the Tricycle FEA images share one caption; the electrodynamic-tether picture and the aerobraking definition diagram are uncredited. Needs someone who can see them, and their sources.
+10. **Minor (designer; new). About's Skills stack in one column from 621 to 860px.**
+    - Where: About, tablet (seen at 820px, light).
+    - What: `.skill-cols{grid-template-columns:1fr}` applies up to 860px. Eleven short items, such as "FEA (ANSYS)", each get a hairline about 780px long, longer since cycle 318 widened the section.
+    - Why: it looks like an unfinished table, costs about two thirds more height than needed, and hides the three-group comparison.
+    - Fix: keep three columns from 621px (stack only up to 620px); check 621px and large-font passes.
 
-11. **Minor (carried, owner). Results lack conditions.** Number of landings behind "100%" and "2.5 cm"; whether the tricycle was built; Sysid fit error; Tricycle text says "fatigue" where the caption says "static"; burn values have no unit.
+11. **Minor (designer; reopens cycle 4's "owner" hold). Hasselhoff's JSON-LD claims sole authorship.**
+    - Where: `hasselhoff-submarine.html`, `CreativeWork.author`.
+    - What: it names Karthik as `author`, while the page's own code link is under another account (scott-wade/hasselhoff-bot) and the page never says he worked alone.
+    - Why: Google's guidelines require structured data to be "a true representation of the page content". `contributor` is true whether he worked alone or in a team, so it need not wait for the owner; `author` is true only if alone.
+    - Fix: use `contributor` here, as for Raftar, until he says otherwise. Visible text stays as is.
 
-12. **Nit (designer). Raftar's `<title>` is 79 characters**, longer than search results usually show, so the name at the end is likely cut. Drop "IIT Madras" or "electric Formula SAE car" to bring it near the others (53 to 70).
+12. **Minor (carried, owner). Pictures carry meaning with no text.** Snake and Raftar alt text is "image N of M" with no captions; the Tricycle FEA images share one caption; the tether picture and aerobraking definition diagram are uncredited.
 
-13. **Minor (carried, owner action). robots.txt and favicon sit under `/website/`.** Needs a `kmkar31.github.io` root repo or a custom domain.
+13. **Minor (carried, owner). Results lack conditions.** Number of landings behind "100%" and "2.5 cm"; whether the tricycle was built; Sysid fit error; Tricycle text says "fatigue" where the caption says "static"; burn values have no unit.
+
+14. **Minor (carried, owner action). robots.txt and favicon sit under `/website/`.** Needs a `kmkar31.github.io` root repo or a custom domain.
+
+15. **Nit (designer; new). Hasselhoff's `<title>` is 77 characters and says "submarine" twice.** The others run 53 to 71. Google truncates long title links and advises against verbose text. Try "Hasselhoff Submarine: joystick-driven underwater game | Karthik Karumanchi" or shorter.
 
 ## Good, must not regress
 - Home's first screen: name, two specific paragraphs, one filled Resume button, LinkedIn; two result links on phones.
-- Two-line phone subtitle with the university's name unbroken.
-- The authored confocal orbit drawing, the quadrotor top view and the aerobraking apoapsis drawing and social card, all marked not to scale.
-- Aerobraking's specific headings and ruled burn scale.
+- The authored orbit drawing, quadrotor top view and aerobraking apoapsis drawing, all marked not to scale.
+- Aerobraking's specific headings, ruled burn scale and pulled-out result line.
 - Hasselhoff: stamp countdown, "How a round goes" and "Design" tables.
-- About: dates beside titles and aligned edges at 861px and up.
+- About: shared right edge at tablet and desktop; dates beside titles from 861px.
+- Projects filters: 44px targets on one line at 390px, state kept in the URL.
 - Matte dark theme; fonts served from the repo; comfortable line length.
 - Honest wording: "simulated orbits", "with the aim of", "aims to".
 
 ## Verdict
-The site is coherent, plain and recognisably one person's, and it holds the retro matte direction; every quality axis is at 7. Findings 8, 9 and 12 are a short tidy cycle and will not move a score much. The next real gain needs the owner, asked directly and in this order: current status; role and year on each project; languages and tools; video of the quadrotor, snake robot or submarine; aerobraking comparison figures and training time; then the resume and image files.
+The site is coherent, plain and recognisably one person's, and it holds the retro matte direction; every quality axis is at 7. Findings 8 to 11 and 15 are small, concrete designer work and will not move a score much. The next real gain needs the owner, asked directly and in this order: current status; role and year on each project; languages and tools; video of the quadrotor, snake robot or submarine; aerobraking comparison figures and training time; then the resume and image files.
