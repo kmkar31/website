@@ -34,7 +34,7 @@ def row(*figs, cap=""):
     c = f'<p class="cap">{cap}</p>' if cap else ""
     return '<div class="fig-row">' + "".join(figs) + c + "</div>"
 
-TEAM_OR_UNSTATED = {"raftar-formula-racing", "hasselhoff-submarine"}  # JSON-LD: contributor, not sole author
+TEAM_OR_UNSTATED = {"raftar-formula-racing", "hasselhoff-submarine", "argus-mission", "tethered-nanosatellite"}  # JSON-LD: contributor, not sole author
 START_HERE = "aerobraking-drl"  # listed first and marked "Start here": the page with the most substance (46 orbits, 1 km, method, result)
 
 PROJECTS = [
@@ -177,7 +177,6 @@ PROJECTS = [
 <h2>The tethered pair</h2>
 <p>The motive is debris. In Kessler syndrome, collisions make debris that causes more collisions, until orbits become unusable (IEEE Spectrum: <a href="https://spectrum.ieee.org/weve-already-passed-the-tipping-point-for-orbital-debris">We&rsquo;ve Already Passed the Tipping Point for Orbital Debris</a>).</p>
 <p>Clearing debris with rockets is expensive, because all the propellant has to be carried up from Earth. An electrodynamic tether (EDT) uses the Earth&rsquo;s magnetic field and its outer atmosphere instead. This pair is a demonstration and lowers only its own orbit.</p>
-{fig("84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png", "An electrodynamic tether.", "Electrodynamic tethers", "tall")}
 <p>A thin aluminum tether joins the two CubeSats. As the tether moves through the Earth&rsquo;s magnetic field, a voltage builds up along it. A Spindt array on the 1U satellite emits electrons and the ionosphere closes the circuit, so a current flows. The magnetic field then puts a Lorentz force on that current-carrying tether. The force opposes the motion and takes energy out of the orbit, so the orbit keeps shrinking until the satellites burn up in the atmosphere.</p>
 <!--pair-plate-->
 <p>Prior to launch, the 1U “daughter” satellite is housed within the 3U “mother” satellite. Once in orbit, a pin-puller mechanism generates an impulse, separates the two satellites and extends the tether.</p>
@@ -258,7 +257,7 @@ PLATES = {
  "quadrotor-landing": ('<circle cx="240" cy="100" r="70" class="dash"/><circle cx="240" cy="100" r="3" class="fill"/><text x="240" y="130" text-anchor="middle">origin</text><rect x="283" y="46" width="30" height="30" class="paper acc" transform="rotate(35 298 61)"/><path d="M80 40l70 38 80 20" class="dash"/><path d="M70 40h20M80 30v20" class="thick"/><text x="14" y="18">CrazyFlie start (random)</text><text x="318" y="104">0.8 m circle</text><text x="326" y="58">Tumbller</text>',
    "Top view of the test: the Tumbller drives a 0.8 m circle at 0.38 m/s while the CrazyFlie flies from a random start to the origin and then tracks the Tumbller.", "Circular platform path with a quadrotor approaching from a random start"),
  "aerobraking-drl": (_orbits(),
-   "Each pass through the upper atmosphere shrinks the orbit. The agent picks the burns that bring it to the target in 46 orbits.", "Elliptical orbits around an off-centre planet, sharing one low point in the atmosphere while the far side shrinks"),
+   "Each pass through the upper atmosphere shrinks the orbit. The agent picks the burns that bring it to the target in 46 orbits.", "Elliptical orbits around an off-center planet, sharing one low point in the atmosphere while the far side shrinks"),
 }
 def _result_orbits():
     """Start and target ellipse. Focus is the planet's centre and the two apoapsis distances keep the 10038 : 4906 ratio;
@@ -278,7 +277,7 @@ def _result_orbits():
             '<text x="276" y="56">start: apoapsis</text><text x="276" y="78">10038 km</text>'
             '<text x="276" y="152">target: apoapsis</text><text x="276" y="174">4906 km</text>')
 PLATES["aerobraking-result"] = (_result_orbits(),
-  "Not to scale, except that the two apoapsis distances from the planet\u2019s centre are in proportion.",
+  "Not to scale, except that the two apoapsis distances from the planet\u2019s center are in proportion.",
   "Two ellipses around Mars sharing a low point in its atmosphere: the starting orbit, apoapsis 10038 km, and the smaller target orbit, apoapsis 4906 km")
 VIEWBOX = {"aerobraking-result": "0 -28 480 228",
            "quadrotor-landing": "0 -12 480 200"}  # equal margins above the label and below the circle; others are 480 by 200
@@ -288,11 +287,15 @@ PLATES["tether-pair"] = (
   '<path d="M408 100h44" class="dash"/><path d="M444 94l8 6-8 6"/>'
   '<path d="M170 92V46M162 56l8-10 8 10"/><path d="M310 108v46M302 144l8 10 8-10" class="acc"/>'
   '<path d="M36 170v16M408 170v16M36 178H190M290 178H408"/>'
+  # current runs from the 1U to the 3U (electrons leave at the 1U); field into the page, so I x B points against the motion
+  '<path d="M356 82H280M290 75l-10 7 10 7"/><circle cx="232" cy="36" r="10"/><path d="M225 29l14 14M239 29l-14 14"/>'
+  '<text x="318" y="68" text-anchor="middle">current</text><text x="250" y="41">Earth\u2019s field</text>'
   '<text x="170" y="34" text-anchor="middle">motion</text><text x="310" y="142" text-anchor="end" dx="-14">magnetic force</text>'
   '<text x="81" y="140" text-anchor="middle">3U mother</text><text x="414" y="140" text-anchor="middle">1U daughter</text>'
   '<text x="472" y="76" text-anchor="end">electrons</text><text x="240" y="184" text-anchor="middle">500 m</text>',
-  "The current in the tether meets the Earth\u2019s magnetic field, and the force that results points against the motion. Not to scale.",
-  "A 3U satellite and a 1U satellite joined by a 500 m tether. The 1U emits electrons; the magnetic force on the tether points opposite to the direction of motion")
+  "The current in the tether meets the Earth\u2019s magnetic field, here pointing into the page, and the force that results points against the motion. "
+  "Not to scale. Gravity tends to hold the real tether upright; which satellite flies lower is not shown.",
+  "A 3U satellite and a 1U satellite joined by a 500 m tether. The 1U emits electrons and current flows along the tether toward the 3U. With the Earth\u2019s magnetic field into the page, the force on the tether points opposite to the direction of motion")
 def feature_thumb(p):
     """Home's first row: the authored drawing. Its page's lead picture explains a term and is not his result, and a drawing needs no request."""
     return f'<span class="thumb plate-thumb plate" data-cap="Orbits shrinking around Mars &middot; not to scale"><svg viewBox="92 -2 298 204" aria-hidden="true">{PLATES[p["slug"]][0]}</svg></span>'
@@ -359,7 +362,7 @@ def soft(title):
 def chips(tags): return "".join(f'<span class="chip">{t}</span>' for t in tags)
 
 BASE = "https://kmkar31.github.io/website/"
-OG_V = 312
+OG_V = 320
 OG = (BASE + f"assets/og.png?v={OG_V}", "Karthik Karumanchi: control of robots and spacecraft. MS Mechanical Engineering, Carnegie Mellon University, 2023 to 2025.")
 PAGES = []
 # pages whose line drawing appears only on the social card (tools/make_og.py holds it)
@@ -641,12 +644,12 @@ for i, p in enumerate(PROJECTS):
 </section>
 """
     card = f'{BASE}assets/og-{p["slug"]}.png?v={OG_V}'
-    art = "with a line drawing, not to scale" if p["slug"] in PLATES or p["slug"] in CARD_DRAWINGS else "title card"
+    art = "with a line drawing, not to scale" if 'class="plate ' in body or p["slug"] in CARD_DRAWINGS else "title card"
     page(p["slug"] + ".html", f"{p.get('doc_title', p['title'])} | {SITE}", p["desc"], body, "projects",
          og=(card, f"{p['title']}, a project by {SITE} ({art})"),
          ld={"@context": "https://schema.org", "@graph": [
              {"@type": "CreativeWork", "name": p["title"], "description": p["desc"],
-              # team work (Raftar) and work the page does not call solo (Hasselhoff: its code is under another account) are contributions
+              # team work (Raftar) and work the page does not call solo are contributions
               "url": BASE + p["slug"] + ".html", "contributor" if p["slug"] in TEAM_OR_UNSTATED else "author": {"@type": "Person", "name": "Karthik Karumanchi", "url": BASE}},
              {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": t, "item": u} for n, (t, u) in
               enumerate([("Home", BASE), ("Projects", BASE + "projects.html"), (p["title"], BASE + p["slug"] + ".html")])]}]})
@@ -895,7 +898,7 @@ h3{font-size:1.3rem}
 .notches .zero{text-align:center;border:2px solid var(--a1);color:var(--a1);padding:2px 8px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .notches .zero b{display:block;font-size:1.3rem}
 @media (max-width:779px){.notches{grid-template-columns:minmax(0,1fr);gap:14px}.notches>div:last-child p{text-align:left}.notches .zero{justify-self:center}.notches .zero b{display:inline;margin-right:6px}}
-@media screen and (min-width:780px){.section.narrow .project>.notches{width:max(100%,720px);margin-left:min(0px,calc(50% - 360px));font-size:.72rem}}
+@media screen and (min-width:780px){.section.narrow .project>.notches{width:max(100%,720px);margin-left:min(0px,calc(50% - 360px))}}
 
 /* project page: running head, then plain facts */
 .proj-hero{max-width:760px;margin:0 auto;padding:28px 20px 8px}

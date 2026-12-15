@@ -27,6 +27,9 @@ NOTES = {"quadrotor-landing": "TOP VIEW OF THE TEST"}
 # a ruled strip for a card with neither drawing nor facts: symbols and tests as listed on the page
 STRIPS = {"quadrotor-sysid": [("t", "hover test"), ("roll", "rotation test"), ("pitch", "rotation test"), ("yaw", "rotation test")]}
 
+# facts stated in a page's prose rather than in a facts list, stamped on its card
+CARD_FACTS = {"raftar-formula-racing": [("Team", "40+ students")]}
+
 def project_card(title, summary, svg, slug, facts):
     size = 64 if len(title) > 34 else 80
     head = FRAME % "40px 80px" + f"""<div style="font:600 24px monospace;letter-spacing:.08em;color:#9c3a22">KARTHIK KARUMANCHI &middot; PROJECT</div>
@@ -67,6 +70,7 @@ with sync_playwright() as p:
         summary = html.unescape(re.search(r'<p class="tldr">(.*?)</p>', src).group(1))
         m = re.search(r'<figure class="plate[^"]*">(<svg.*?</svg>)', src, re.S)
         facts = [(html.unescape(k), html.unescape(v)) for k, v in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", re.sub(r"</?span[^>]*>", "", "".join(re.findall(r'<dl class="facts">(.*?)</dl>', src, re.S))))]
+        facts = facts or CARD_FACTS.get(slug, [])
         if len(facts) > 3: facts = [x for x in facts if x[0] != "Team"]  # four stamps squeeze each other
         shot(project_card(title, summary, m.group(1) if m else CARD_ONLY.get(slug, ""), slug, facts), f"og-{slug}.png")
     b.close()

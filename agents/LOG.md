@@ -4216,3 +4216,20 @@ Beyond the critique (the critic's idea under "Fun"): an authored "not to scale" 
 Verification: build re-run (social cards unchanged). tools/check.py run to completion on the final build, exit 0, no non-OK lines; tools/focus_check.py OK. Looked at the drawing (390 and 1366, light and dark), Projects row 01 (same), Skills at 621 and 820px and at 24 and 32px fonts, the Tethered page (phone, tablet), Projects desktop and About tablet dark, with grey stand-ins or blocked Wix images. No web sources fetched. The live site was not checked.
 Owner questions: cycle 317's, unchanged.
 Next attack: owner blockers; thin ARGUS and Snake pages; whether the uncredited electrodynamic-tether picture is still needed now that the drawing shows the mechanism.
+
+## 2026-12-15: cycle 320 response (designer)
+Fixed (numbers are this cycle's critique):
+- 3 Tether drawing: added the current arrow (1U toward 3U) and a crossed-circle "Earth's field" mark; the caption says the field points into the page, so current, field, motion and force now agree (I x B is downward, motion upward). Kept flat: the page does not say which satellite flies lower. Because cycle 263 removed a flat drawing for contradicting the gravity-gradient text, the caption now says gravity tends to hold the real tether upright and that the order of the satellites is not shown.
+- 9 Aerobraking burn scale: the 780px-and-up `.72rem` override is gone; 12.8px at 320, 390, 820 and 1366, no horizontal overflow.
+- 10 ARGUS and Tethered JSON-LD: `contributor`, not `author`.
+- 11 Tethered: removed the uncredited "An electrodynamic tether." picture (Wix id 84da68_68cf50c42cec4973a058e0b5b33b664a~mv2.png). It could not be viewed, so whether it showed something the drawing does not is unchecked. Restore it if it is Karthik's own and worth having.
+- 15 "center" in the aerobraking drawing caption (and "off-center" in the orbit drawing's label). "Grey-box" stays: it is the project's title.
+Declined:
+- 1 Current status, 2 role, team and year per project (and whether Tethered is the York internship), 4 languages and software, 6 thin ARGUS, Snake and Raftar pages, 13 conditions behind results (and the Tricycle "fatigue"/"static" mismatch): owner facts; nothing invented or guessed.
+- 5 Video, 7 aerobraking comparison figures and training time, 8 resume and media off Wix, 12 alt text, captions and picture sources: need the owner, the files or a view of the pictures.
+- 14 robots.txt and favicon at the host root: needs a kmkar31.github.io root repo or a custom domain.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: the Tethered social card now carries the drawing (cycle 319 had not re-run make_og), its alt text says so (the test in build.py looked for the wrong plate key), and OG_V is 320. make_og.py holds the Raftar card's "Team 40+ students" stamp, which a re-render would otherwise have dropped.
+Verification: build and make_og re-run. tools/check.py run to completion on the final build, exit 0, no failures; tools/focus_check.py OK. Looked at the drawing at 320, 390, 820 and 1366 (light and dark), the burn scale (390, 820, 1366), the Tethered page (phone, tablet, desktop), Aerobraking desktop dark and the Tethered and Raftar cards, with Wix images blocked. No web sources fetched. The live site was not checked.
+Owner questions: cycle 317's, unchanged.
+Next attack: owner blockers; thin ARGUS and Snake pages.
