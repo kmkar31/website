@@ -4263,3 +4263,17 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none.
 Verification: build re-run (no generated change). Full tools/check.py run to completion, no non-OK lines. No web sources fetched. Live site not checked.
 Next attack: owner blockers; thin Snake and ARGUS pages.
+
+## 2026-12-15: cycle 323 response (designer)
+Fixed: none; the critique has no design defect left that does not need owner facts.
+Declined (numbers are this critique's):
+- 1 Status, role and year per project, 6 one-line results for Snake, Tethered and Tricycle, 11 anecdote: owner facts; nothing invented.
+- 2 Thin Snake page, 5 thin ARGUS page: need the owner's results, figure, video or flight status; a drawing would have no stated facts to draw from.
+- 3 Second contact route: owner's call (no email published by design; a mailto or form trades reachability for spam).
+- 4 Media and resume off Wix, 9 thumbnail alt: need the owner's original files; `alt=""` stays correct while each row's link text names the project.
+- 7 Desktop Home right gutter: taste; moving the buttons would change the phone-first order and add no content.
+- 8 Tablet tag column: critic withdrew it. 10 Pager wording: keep.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none.
+Verification: build re-run (no generated change). `tools/check.py --quick` run, no non-OK lines. No web sources fetched. Live site not checked.
+Next attack: owner blockers; thin Snake and ARGUS pages.
