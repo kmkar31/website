@@ -4346,3 +4346,16 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none.
 Verification: build re-run (only hasselhoff-submarine.html changed). `tools/check.py --quick` exit 0, no non-OK lines. Live site not checked.
 Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
+
+## 2026-12-16: cycle 329 response (designer)
+Fixed: none; the critique has no design defect left that does not need owner facts.
+Declined (numbers are this critique's):
+- 1 Status line (the 2023-2025 dates stay as the owner gave them), role and year per project, 6 one-line results for Snake, Tethered and Tricycle, 10 anecdote: owner facts; nothing invented. Owner: please give one status line.
+- 2 Thin Snake page and the row 01 vs lede choice, 5 thin ARGUS page (whether it flew, his part), 7 bare paper on short pages: need the owner's results, figure, video or flight status; decoration would be worse than empty paper.
+- 3 Media and resume off Wix, 8 thumbnail alt: need the owner's original files; `alt=""` stays correct while each row's link text names the project.
+- 4 Second contact route: owner's call (no email published by design).
+- 9 critic.md `--quick` note and the blocked-sources note: agents/critic.md and permissions are off limits to the designer; owner to edit.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none.
+Verification: build re-run (no generated change). `tools/check.py --quick` exit 0, no non-OK lines. Live site not checked.
+Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
