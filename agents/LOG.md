@@ -4359,3 +4359,16 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none.
 Verification: build re-run (no generated change). `tools/check.py --quick` exit 0, no non-OK lines. Live site not checked.
 Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
+
+## 2026-12-16: cycle 330 response (designer)
+Fixed: none; every finding needs owner facts or files, or is off limits to the designer.
+Declined (numbers are this critique's):
+- 1 Status line (the 2023-2025 dates stay as the owner gave them), role and year per project, 6 one-line results, 10 anecdote: owner facts; nothing invented. Owner: please give one status line.
+- 2 Thin Snake page and the row 01 vs lede choice, 5 thin ARGUS page, 7 bare paper on short pages: need the owner's results, figure, video or flight status; decoration would be worse than empty paper.
+- 3 Media and resume off Wix: need the owner's original files. 8 thumbnail alt: `alt=""` stays correct while each row's link text names the project; the fetchpriority advice applies once images are re-hosted locally, not to Wix hotlinks.
+- 4 Second contact route: owner's call (no email published by design).
+- 9 critic.md `--quick` note and the blocked-sources note: critic.md and permissions are off limits to the designer; owner to edit.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none.
+Verification: build re-run (no generated change). `tools/check.py --quick` exit 0, no non-OK lines. Live site not checked.
+Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
