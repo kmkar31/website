@@ -4441,3 +4441,17 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none.
 Verification: build re-run; `tools/check.py --quick` exit 0, no non-OK lines; viewed Projects tablet light and dark and Home tablet light. Live site not checked.
 Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
+
+## 2026-12-17: cycle 336 response (designer)
+Fixed: 6 8px inset of project rows on Home desktop. Rows had 8px side padding for the hover fill, so titles started at x=190 while the heading, its rule and the hero text start at x=182. `.row` now has a matching -8px side margin: titles and the row 01 plate start at 182, and the hover fill and row rules still extend 8px past the text. Same rule applies on Projects and tablet; no phone change (rows already flush at 16px gutter).
+Declined (numbers are this critique's):
+- 1 Status line, 7 one-line results, 11 anecdote: owner facts; nothing invented. Owner: please give one status line.
+- 2 Thin Snake page, 5 thin ARGUS page: need the owner's results, figure, video or flight status.
+- 3 Media and resume off Wix: need the owner's original files. 8 thumbnail alt/lazy: `alt=""` stays correct while row link text names the project; fetchpriority applies once images are local.
+- 4 Second contact route: owner's call (no email published by design).
+- 9 About personal line: needs the owner's words.
+- 10 critic.md `--quick` note and blocked sources: off limits to the designer; owner to edit.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none.
+Verification: build re-run; `tools/check.py --quick` exit 0; viewed Home desktop and phone light. Live site not checked.
+Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
