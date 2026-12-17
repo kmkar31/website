@@ -4427,3 +4427,17 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none.
 Verification: build re-run (no generated change). `tools/check.py --quick` exit 0, no non-OK lines. Live site not checked.
 Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
+
+## 2026-12-17: cycle 335 response (designer)
+Fixed: 6 ragged left edge on Projects at tablet width. Row 01's small picture no longer sits in a 96px left column; from 621 to 979px it moves under the labels (number, stamp, subjects) in the right column, and from 621 to 819px it sits under the labels line. Every title now starts at the left margin. Home tablet unchanged (row 01 there uses the wide plate).
+Declined (numbers are this critique's):
+- 1 Status line, 7 one-line results, 11 anecdote: owner facts; nothing invented. Owner: please give one status line.
+- 2 Thin Snake page, 5 thin ARGUS page: need the owner's results, figure, video or flight status.
+- 3 Media and resume off Wix: need the owner's original files. 8 thumbnail alt/lazy: `alt=""` stays correct while row link text names the project; fetchpriority applies once images are local.
+- 4 Second contact route: owner's call (no email published by design).
+- 9 About personal line: needs the owner's words.
+- 10 critic.md `--quick` note and blocked sources: off limits to the designer; owner to edit.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none.
+Verification: build re-run; `tools/check.py --quick` exit 0, no non-OK lines; viewed Projects tablet light and dark and Home tablet light. Live site not checked.
+Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).

@@ -393,6 +393,11 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 }
 /* tablet: row 01 stacks its picture, as a shallow plate, under the summary; the labels keep the right-hand column (up to 979px: three columns leave the summary only about 300px at 861px) */
 @media (min-width:621px) and (max-width:979px){
+  /* small picture goes under the labels, so every title on the list starts at the same left edge */
+  .row.has-thumb:not(.no-thumb){grid-template-columns:minmax(0,1fr) 240px}
+  .row.has-thumb:not(.no-thumb) .txt{grid-area:1/1/3/2}
+  .row.has-thumb:not(.no-thumb) .tags{grid-area:1/2}
+  .row.has-thumb:not(.no-thumb) .thumb{grid-area:2/2;margin-top:8px}
   .row.plate-row{grid-template-columns:minmax(0,1fr) 240px;row-gap:12px}
   .row.plate-row .txt{grid-area:1/1}
   .row.plate-row .thumb{grid-area:2/1}
@@ -403,14 +408,16 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
 /* narrow tablets, landscape phones, zoomed laptops: a 240px label column left the summary under 200px at 621px,
    so number, stamp and subjects move to a line under it */
 @media (min-width:621px) and (max-width:819px){
-  .row.has-thumb{grid-template-columns:96px minmax(0,1fr)}
+  .row.has-thumb:not(.no-thumb){grid-template-columns:minmax(0,1fr)}
+  .row.has-thumb:not(.no-thumb) .txt,.row.has-thumb:not(.no-thumb) .tags,.row.has-thumb:not(.no-thumb) .thumb{grid-area:auto}
+  .row.has-thumb:not(.no-thumb) .tags{order:2}
+  .row.has-thumb:not(.no-thumb) .thumb{order:3;margin-top:4px}
   .row.plate-row,.row.has-thumb.no-thumb{grid-template-columns:minmax(0,1fr)}
   .row.plate-row .txt,.row.plate-row .thumb,.row.plate-row .tags{grid-area:auto}
   .row.plate-row .thumb{order:1}
   .plate-thumb svg{height:200px}
   .row p{max-width:34em}
   .row .tags,.row.plate-row .tags{order:2;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}
-  .row.has-thumb .tags{grid-column:-2/-1}
   .row .tags .no,.row .tags .here,.row .tags .stamp{margin:0}
 }
 /* tablets: tighten the masthead so it stays on one row (a wrapped sticky header covers linked headings).
