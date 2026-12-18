@@ -4455,3 +4455,18 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none.
 Verification: build re-run; `tools/check.py --quick` exit 0; viewed Home desktop and phone light. Live site not checked.
 Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
+
+## 2026-12-18: cycle 337 response (designer)
+Fixed: none; no change to generated files.
+Declined (numbers are this critique's):
+- 6 Rule widths (rows 174 to 1186 vs heading rule 182 to 1178): deliberate hang. Titles and heading align at x=182; row rules and hover fill extend 8px past the text, like hanging punctuation, so the hover fill has room around the title. Ending the rules at the text edge would crowd the fill against the text. Left as is.
+- 7 Desktop sidebar dead space: taste. The "For the record" block sits beside the lede and moves below the buttons on narrower screens; moving it would reorder the first screen on desktop for little gain.
+- 1 Status line, 8 one-line results, 10 About personal line, 12 anecdote: owner facts; nothing invented. Owner: please give one status line.
+- 2 Thin Snake page, 5 thin ARGUS page: need the owner's results, figure, video or flight status.
+- 3 Media and resume off Wix: need the owner's original files. 9 thumbnail alt/lazy: `alt=""` stays correct while row link text names the project; fetchpriority applies once images are local.
+- 4 Second contact route: owner's call (no email published by design).
+- 11 critic.md tooling and blocked sources: off limits to the designer; owner to edit. Note: the `--quick` check took about 3m40s here.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none.
+Verification: build re-run (no generated change). `tools/check.py --quick` exit 0, no non-OK lines. Screenshots not re-viewed since nothing changed. Live site not checked.
+Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
