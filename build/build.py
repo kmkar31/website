@@ -498,7 +498,7 @@ home = f"""
   <p class="subhead">MS Mechanical Engineering<span class="phone-gpa">, GPA 4.0/4.0</span><span class="sub-sep">, </span><span class="sub-school">Carnegie Mellon University, 2023&ndash;2025</span></p>
 </div>
 <div class="intro-text">
-  <p class="lede">I work on control of robots and spacecraft. My research at CMU, in Prof. Howie Choset&rsquo;s Biorobotics Lab, was on compliant control of <a href="snake-robots.html">snake robots</a>. Before CMU I <a href="raftar-formula-racing.html">captained the Formula SAE team at IIT Madras</a>, which finished on the podium at Formula Bharat 2023.</p>
+  <p class="lede">I work on control of robots and spacecraft; the <a href="aerobraking-drl.html">Mars aerobraking project</a> is the one to start with. My research at CMU, in Prof. Howie Choset&rsquo;s Biorobotics Lab, was on compliant control of <a href="snake-robots.html">snake robots</a>. Before CMU I <a href="raftar-formula-racing.html">captained the Formula SAE team at IIT Madras</a>, which finished on the podium at Formula Bharat 2023.</p>
   <p class="lede">As an <a href="about.html#experience">intern at Seagate</a> I built a simulation tool that cut controller design iteration on a batch of 30 drives from <span class="hl"><span class="strike">three weeks</span> to 15 minutes.</span> Earlier: a CubeSat pin-puller at York University (2022) and a three-wheeler axle check at Tube Investments (2021).</p>
   <div class="actions">
     <a class="btn" href="{RESUME}">Resume (PDF)</a>
@@ -510,7 +510,7 @@ home = f"""
   <div class="section-head"><h2>Projects</h2></div>
   <ul class="index">{"".join(row_item(p, first=(i == 0), feature=(i == 0)) for i, p in enumerate(PROJECTS))}</ul>
 </section>
-<!-- after the list in source so phones reach the projects first; the grid sets it beside the intro on wide screens -->
+<!-- after the list in source; the grid places it beside the intro on desktop and above the list on tablet and phone -->
 <aside class="ledger" aria-label="Quick facts"><p class="ledger-h">For the record</p>
 <dl>{f'<div><dt>Status</dt><dd>{STATUS}</dd></div>' if STATUS else ''}<div><dt>GPA</dt><dd><span class="gpa-cmu">4.0 / 4.0, CMU<br></span>9.3 / 10, IIT Madras</dd></div><div><dt>Toolbox</dt><dd>MPC, PPO, system ID, STM32, ANSYS</dd></div></dl></aside>
 </div>
@@ -754,7 +754,7 @@ h3{font-size:1.3rem}
 .home>.section{grid-column:1/-1;grid-row:3;width:100%;padding-left:0;padding-right:0}
 .nw{white-space:nowrap}
 .subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:0 0 26px}
-/* phones keep the quick facts under the project list, so the CMU GPA moves up to the line under the name,
+/* phones show the quick facts above the project list; the CMU GPA still sits up to the line under the name,
    which breaks into degree and GPA, then school and years */
 .phone-gpa{display:none}
 @media screen and (max-width:620px){.phone-gpa{display:inline}.sub-sep,.gpa-cmu{display:none}.sub-school{display:block}}
@@ -1045,7 +1045,12 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .about-top.no-portrait .toc{display:none}
   .about-top .portrait{max-width:240px;justify-self:center}
 }
-/* tablet has the width for the ledger as a strip of columns under the intro; phones keep it below the list */
+/* phones: the facts a reader scans for (toolbox, IIT Madras GPA) sit between the intro and the list, not after nine rows */
+@media (max-width:620px){
+  .home>.ledger{grid-row:3;margin-top:8px;margin-bottom:20px}
+  .home>.section{grid-row:4}
+}
+/* tablet has the width for the ledger as a strip of columns under the intro; phones place it above the list (rule above) */
 @media (min-width:621px) and (max-width:860px){
   .home>.ledger{grid-row:3;margin-top:24px}
   .home>.section{grid-row:4}

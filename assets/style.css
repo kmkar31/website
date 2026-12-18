@@ -94,7 +94,7 @@ h3{font-size:1.3rem}
 .home>.section{grid-column:1/-1;grid-row:3;width:100%;padding-left:0;padding-right:0}
 .nw{white-space:nowrap}
 .subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:0 0 26px}
-/* phones keep the quick facts under the project list, so the CMU GPA moves up to the line under the name,
+/* phones show the quick facts above the project list; the CMU GPA still sits up to the line under the name,
    which breaks into degree and GPA, then school and years */
 .phone-gpa{display:none}
 @media screen and (max-width:620px){.phone-gpa{display:inline}.sub-sep,.gpa-cmu{display:none}.sub-school{display:block}}
@@ -385,7 +385,12 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .about-top.no-portrait .toc{display:none}
   .about-top .portrait{max-width:240px;justify-self:center}
 }
-/* tablet has the width for the ledger as a strip of columns under the intro; phones keep it below the list */
+/* phones: the facts a reader scans for (toolbox, IIT Madras GPA) sit between the intro and the list, not after nine rows */
+@media (max-width:620px){
+  .home>.ledger{grid-row:3;margin-top:8px;margin-bottom:20px}
+  .home>.section{grid-row:4}
+}
+/* tablet has the width for the ledger as a strip of columns under the intro; phones place it above the list (rule above) */
 @media (min-width:621px) and (max-width:860px){
   .home>.ledger{grid-row:3;margin-top:24px}
   .home>.section{grid-row:4}

@@ -4470,3 +4470,19 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none.
 Verification: build re-run (no generated change). `tools/check.py --quick` exit 0, no non-OK lines. Screenshots not re-viewed since nothing changed. Live site not checked.
 Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
+
+## 2026-12-18: cycle 338 response (designer)
+Fixed:
+- 6 Lede vs START HERE: the first lede sentence now reads "I work on control of robots and spacecraft; the Mars aerobraking project is the one to start with", linking to the aerobraking page, so the lede and the row 01 "Start here" mark agree. Snake robots stay named as the CMU research.
+- 7 Phone "For the record": on phones (up to 620px) the block now sits between the intro and the Projects list instead of after row 09. CSS grid-row only; DOM order unchanged. Viewed Home phone light; tablet and desktop layout untouched.
+Declined (numbers are this critique's):
+- 8 Desktop sidebar dead space: taste; declined in 337 with reasoning the critic accepted.
+- 1 Status line, 9 one-line results, 11 About personal line, 13 anecdote: owner facts; nothing invented. Owner: please give one status line.
+- 2 Thin Snake page, 5 thin ARGUS page: need the owner's results, figure, video or flight status.
+- 3 Media and resume off Wix: need the owner's original files. 10 thumbnail alt/lazy: `alt=""` stays correct while row link text names the project; fetchpriority applies once images are local.
+- 4 Second contact route: owner's call (no email published by design).
+- 12 critic.md tooling and blocked sources: off limits to the designer; owner to edit.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none.
+Verification: build re-run; `tools/check.py --quick` exit 0, no non-OK lines (only sandbox image-load notes); viewed Home phone light. Live site not checked.
+Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
