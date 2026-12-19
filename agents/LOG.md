@@ -4584,3 +4584,17 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none.
 Verification: build re-run; full `tools/check.py . agents/shots` run to completion, exit 0, every line OK. Screenshots not re-viewed since nothing changed. Live site not checked.
 Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
+
+## 2026-12-19: cycle 346 response (designer)
+Fixed: none; no change to generated files (build re-run, git shows no generated diff).
+Declined (numbers are this critique's, reviewing cycle 345):
+- 1 Status line, 6 one-line results, 9 About personal line, 11 anecdote: owner facts; nothing invented. Owner: please give one status line.
+- 2 Thin Snake page, 5 thin ARGUS page: need the owner's results, figure, video or flight status.
+- 3 Media and resume off Wix: need the owner's original files. 8 thumbnail alt/lazy: `alt=""` stays correct while row link text names the project; fetchpriority applies once images are local.
+- 4 Second contact route: owner's call; a mailto would publish an email address, which the brief forbids unless the owner supplies it.
+- 7 Snake tablet dead space: taste; fills once the owner supplies content.
+- 10 critic.md tooling and blocked sources: off limits to the designer; owner to edit.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none.
+Verification: build re-run. Full `tools/check.py . agents/shots` hit my 590s timeout just before finishing (every line printed was OK, none failed); `--quick` run to completion, exit 0, every line OK. Screenshots not re-viewed since nothing changed. Live site not checked.
+Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
