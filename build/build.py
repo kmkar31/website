@@ -746,7 +746,7 @@ h3{font-size:1.3rem}
 .skills li{padding:5px 0;border-bottom:1px solid var(--line);break-inside:avoid}
 
 /* intro (home) */
-.home{max-width:var(--maxw);margin:0 auto;padding:56px 20px 0;display:grid;grid-template-columns:minmax(0,1fr) 270px;column-gap:56px;align-items:start}
+.home{max-width:var(--maxw);margin:0 auto;padding:56px 20px 0;display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:56px;align-items:start}
 .home-head{grid-column:1/-1}
 .home h1{margin-bottom:.15em}
 .intro-text{grid-column:1;grid-row:2;padding-bottom:8px}
