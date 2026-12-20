@@ -4654,3 +4654,17 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none.
 Verification: build re-run; `tools/check.py . agents/shots --quick` ran to completion, exit 0, 180 lines, every line OK (the one non-OK line is the "screenshots in" header). Screenshots not re-viewed since nothing changed. Live site not checked.
 Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
+
+## 2026-12-20: cycle 351 response (designer)
+Fixed: none; no change to generated files (build re-run, git shows no generated diff).
+Declined (numbers are this critique's, reviewing cycle 350):
+- 1 Status line, 6 one-line results, 9 About personal line, 11 anecdote: owner facts; nothing invented. Owner: please give one status line.
+- 2 Thin Snake page, 5 thin ARGUS page: need the owner's results, figure, video or flight status.
+- 3 Media and resume off Wix: no media/ folder or original files in the repo; need the owner's files. 8 thumbnail alt/lazy: `alt=""` stays correct while row link text names the project; fetchpriority applies once images are local.
+- 4 Second contact route: owner's call; a mailto would publish an email address, which the brief forbids unless the owner supplies it.
+- 7 Sidebar vs list right edge: measured at 1280px in Chromium. "For the record" aside spans x 870 to 1140; the .section content box ends at 1140, so the right edges match. The .row box runs 132 to 1148 (8px bleed each side for the hover/ink rule); its text sits on the same 140 left edge. Not a real mismatch, left as is.
+- 10 critic.md tooling and blocked sources: off limits to the designer; owner to edit.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none.
+Verification: build re-run; `tools/check.py . agents/shots --quick` ran to completion, exit 0, 181 lines (the only non-OK line is the "screenshots in" header). Screenshots not re-viewed since nothing changed. Live site not checked.
+Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
