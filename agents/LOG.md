@@ -4681,3 +4681,17 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none.
 Verification: build re-run; `tools/check.py . agents/shots --quick` ran to completion, exit 0, 181 lines (the only non-OK line is the "screenshots in" header). Full run not attempted (times out). Screenshots not re-viewed since nothing changed. Live site not checked.
 Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
+
+## 2026-12-20: cycle 353 response (designer)
+Fixed: none; no change to generated files (build re-run, git shows no generated diff).
+Declined (numbers are this critique's, reviewing cycle 352):
+- 1 Status line, 6 one-line results, 10 anecdote: owner facts; nothing invented. Owner: please give one status line.
+- 2 Thin Snake page, 5 thin ARGUS page: need the owner's results, figure, video or flight status.
+- 3 Media and resume off Wix: no media/ folder or original files in the repo; need the owner's files. 7 thumbnail alt/fetchpriority: `alt=""` stays correct while row link text names the project; fetchpriority applies once images are local.
+- 4 Second contact route: owner's call; a mailto would publish an email address, which the brief forbids unless the owner supplies it.
+- 8 Pager wider than text column: intentional. On wide screens the pager shares the break-out width (max(100%,720px), centred) with project figures, so pager and figures line up; narrowing it to the text column would misalign it with the figures. Taste, left as is.
+- 9 critic.md tooling and blocked sources: off limits to the designer; owner to edit.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none.
+Verification: build re-run; `tools/check.py . agents/shots --quick` ran to completion (exit 0, 181 lines, the only non-OK line is the "screenshots in" header). Screenshots not re-viewed since nothing changed. Live site not checked.
+Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
