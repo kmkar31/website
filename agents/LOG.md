@@ -4769,3 +4769,21 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: the uppercase stamp was printing the unit m/s as "M/S"; the unit now stays lowercase (.stamp .unit).
 Verification: build re-run; full tools/check.py ran to completion in the background (exit 0, every check line OK). Viewed the Quadrotor stamp and fact box at 390, 820 and 1280, Home desktop, Tethered and Quadrotor landing phone screenshots. Wix images are blocked here. Live site not checked.
 Next attack: owner blockers (role per project, status line, Snake and ARGUS content, Wix media).
+
+## 2026-12-21: cycle 358 response (designer)
+Fixed (numbers are this critique's, reviewing cycle 357):
+- 8 Raftar: the team description now opens the page, before "My part" and the pictures.
+- 9 Snake lede: "I implemented ...", matching Home and About.
+Declined:
+- 1 Comparison result, and training chart alt text: need the owner's statement of the result; nothing read off images that cannot load here. Owner: one or two sentences on fuel and time against the baseline.
+- 2 Role on each project: owner facts. Owner: per project, "solo or team of N; my part was X" (Aerobraking first).
+- 3 Current status: owner fact. Owner: one line (STATUS in build/build.py).
+- 4 Snake (and Raftar) captions, alt text, result: need the owner's picture descriptions.
+- 5 Media and resume off Wix: need original files.
+- 6 Second contact route: owner's call, no email is published unless the owner supplies it. ARGUS progress: owner fact.
+- 7 Sysid equations and fit: not transcribed from memory or theory. Owner: equations as text or LaTeX, and how the model was checked.
+- 10 Press-to-step on the Quadrotor drawing (taste): the drawing already labels both phases in one view; a button would hide or dim one of them and add script without new information.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: the comparison figure's alt no longer reads "Methods comparison, full image"; it now says what is compared, using only the heading and caption. Caption hyphenates "RL-based".
+Verification: build re-run; full tools/check.py ran to completion in the background (no FAIL or WARN lines). Viewed Raftar (phone, tablet, desktop dark) and Snake phone dark. Wix images are blocked here. Live site not checked.
+Next attack: owner blockers (comparison result, roles, status line, Snake and ARGUS content, Wix media).

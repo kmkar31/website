@@ -84,11 +84,11 @@ PROJECTS = [
   thumb="84da68_2f4866a7d377424f8b71ef3d12529617~mv2.jpg", page_title="Raftar Formula Racing",
   desc="Raftar Formula Racing, IIT Madras: 40+ students built and raced an electric Formula SAE car; podium at Formula Bharat 2023.",
   lead=f"""
+<p>Raftar Formula Racing is a team of 40+ students that designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
 <p>My part was modeling, designing and manufacturing the RFR23&rsquo;s suspension and brakes, and I captained the team in my senior year.</p>
 {row(fig("84da68_6dc1a48fd9e240f18c13004eedbfb4b1~mv2.webp", alt="Raftar Formula Racing, image 1 of 2"), fig("84da68_601857af9385447db7042112e16c3e30~mv2.png", alt="Raftar Formula Racing, image 2 of 2"))}
 """,
   body=f"""
-<p>The team of 40+ students designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
 <p>Read more on the <a href="https://www.raftariitm.com/">Raftar Formula Racing website</a>.</p>
 """),
  dict(slug="hasselhoff-submarine", title="Hasselhoff Submarine", doc_title="Hasselhoff Submarine: four thrusters and a joystick",
@@ -165,7 +165,7 @@ PROJECTS = [
 <p>Once trained, the agent mostly picks actions at or near 0, meaning little or no burn, in line with the goal of saving fuel.</p>
 {fig("84da68_2993bc0429fb432699aadf033f971d08~mv2.png", "Action-use space: the average number of times an action is used across a maneuver.", "PPO agent action selection frequency")}
 <h3>Against traditional methods</h3>
-{fig("84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png", "Comparison of traditional and RL based methods.", "Methods comparison, full image", "plain")}
+{fig("84da68_601bc70e80684a3b8e8979739a3a03c8~mv2.png", "Comparison of traditional and RL-based methods.", "Figure comparing traditional aerobraking methods with the reinforcement-learning approach", "plain")}
 """),
  dict(slug="tethered-nanosatellite", title="Dynamics and Control of Tethered Nanosatellites", doc_title="Dynamics and control of tethered nanosatellites",
   thumb="84da68_2cd876c1e7e74e7a8fb302ba48d8acb0~mv2.png", page_title="Tethered Nanosatellite",
@@ -306,7 +306,7 @@ def plate(slug):
 
 # ---------------------------------------------------------------- redesign layout
 META = {
- "snake-robots": dict(teaser="Compliant gaits on modular snake robots", tags=["Robotics", "Controls"], row="I implemented compliant, gait-based controllers on modular snake robots, with the aim of crossing unknown terrain.", tldr="Implemented compliant, gait-based controllers on modular snake robots in Prof. Howie Choset’s Biorobotics Lab at CMU, with the aim of crossing unknown terrain.",
+ "snake-robots": dict(teaser="Compliant gaits on modular snake robots", tags=["Robotics", "Controls"], row="I implemented compliant, gait-based controllers on modular snake robots, with the aim of crossing unknown terrain.", tldr="I implemented compliant, gait-based controllers on modular snake robots in Prof. Howie Choset’s Biorobotics Lab at CMU, with the aim of crossing unknown terrain.",
    results=[]),
  "argus-mission": dict(teaser="Aims to find its position from pictures of the Earth", tags=["Space"], tldr="A nanosatellite mission that aims to work out where it is in low Earth orbit from pictures of the Earth.",
    results=[]),
