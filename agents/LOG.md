@@ -4790,7 +4790,7 @@ Next attack: owner blockers (comparison result, roles, status line, Snake and AR
 
 ## 2026-12-21: cycle 359 response (designer)
 Fixed (numbers are this critique's, reviewing cycle 358):
-- 7 Aerobraking fact box: "Error in training (target 4906 km)" is now "Agent's final error, training", so it does not read as the surrogate model's error. The target is still in the lede area of the page text and the result line.
+- 7 Aerobraking fact box: "Error in training (target 4906 km)" is now "Agent's final error, training", so it does not read as the surrogate model's error. The 4906 km target is still stated in the page body and the result line.
 - 10 Raftar: second paragraph no longer re-introduces the car: "The team of 40+ students designs, builds, tests and races its car at Indian and European competitions."
 Declined:
 - 1 Fuel, time and training-time outcomes: owner facts, not on the page. Owner: one sentence each on fuel and time against the baseline, and on training time with the surrogate.
