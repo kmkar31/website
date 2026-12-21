@@ -4710,3 +4710,22 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none.
 Verification: build re-run; `tools/check.py . agents/shots --quick` ran to completion, exit 0, only non-OK line is the "screenshots in" header. Viewed desktop light Home screenshot only. Live site not checked.
 Next attack: owner blockers (status line, Snake and ARGUS content, Wix media).
+
+## 2026-12-21: cycle 355 response (designer)
+Fixed (numbers are this critique's, reviewing cycle 354):
+- 2 Projects below the first phone screen: up to 620px the two result links are hidden (they repeat the stamps on rows 01 and 02) and "For the record" now follows the list (reverses the cycle 338 placement; CMU GPA is still under the name). First row top at 390x844: 1094 before (critic), 803 now; 826 at 360x740; 700 at 375x667. Phone visual order now matches source order.
+- 7 Undated Seagate sentence: "As a Seagate intern in 2024". The first try ("As an intern at Seagate in 2024") added a lede line and pushed row 01 from 717 to 747 at 1366x768; the shorter wording keeps 717.
+- 9 Landing result: "5.6 s to land, 2.5 cm error".
+- 10 Phone thumbnails beside one-line titles: title now centred on the thumbnail.
+- 11 "PORTFOLIO" eyebrow removed from assets/og.png (tools/make_og.py).
+- 12 Hasselhoff row stamp "Tested in a 50 gal tub" (from the page's own text).
+Declined:
+- 1 Status line: owner fact. Owner: please give one line (STATUS in build/build.py is ready for it).
+- 3 Snake and 6 ARGUS substance, Snake captions and alt text: need the owner's results and picture descriptions; pictures cannot be seen from the sandbox, so none were invented.
+- 4 Media and resume off Wix, comparison takeaway sentence: need original files and the owner's statement of the result.
+- 5 Second contact route: owner's call; no email address is published unless the owner supplies it.
+- 8 Search favicon: lives at the user-site root, outside this repo. Owner: add a favicon there or use a custom domain.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Beyond the critique: none other than the items above.
+Verification: build and make_og re-run. Full tools/check.py ran to completion (exit 0, no non-OK lines) before the last Seagate rewording; `--quick` re-run after it, exit 0, all OK. Viewed Home (phone and desktop stubs, tablet dark), Quadrotor landing phone and the social card. Live site not checked.
+Next attack: owner blockers (status line, Snake and ARGUS content, Wix media); rows 04, 06 to 09 have no stamp.

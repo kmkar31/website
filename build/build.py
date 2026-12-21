@@ -312,12 +312,13 @@ META = {
    results=[]),
  "quadrotor-landing": dict(teaser="Landing a drone on a robot driving in a circle", tags=["Robotics", "Controls"], tldr="Landed a CrazyFlie on a Tumbller balancing robot driving in a circle, with model predictive control and a state machine.",
    stamp="2.5 cm error at 0.38 m/s",
-   results=[("Landing success, small pad", "100% with the platform stable and under 0.25 m/s"), ("At 0.38 m/s (top speed)", "5.6 s, 2.5 cm error")]),
+   results=[("Landing success, small pad", "100% with the platform stable and under 0.25 m/s"), ("At 0.38 m/s (top speed)", "5.6 s to land, 2.5 cm error")]),
  "raftar-formula-racing": dict(teaser="Podium, Formula Bharat 2023", tags=["Build"], tldr="The RFR23, IIT Madras’s first electric Formula SAE car, which took a podium at Formula Bharat 2023.",
    row="My part on IIT Madras’s first electric Formula SAE car: suspension and brakes. I captained the team in my senior year.",
    stamp="Podium, Formula Bharat 2023", results=[]),
  "hasselhoff-submarine": dict(teaser="You get 99 seconds to drive it onto an IR target", tags=["Robotics", "Build"], tldr="A mini submarine you steer with a joystick remote, to find an infrared target at the bottom of the tank and land on it.",
    row="You get 99\u00a0seconds to steer a four-thruster mini submarine onto an infrared target. It is named for David Hasselhoff’s cameo in the 2004 SpongeBob Movie.",
+   stamp="Tested in a 50 gal tub",
    results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
  "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a reinforcement-learning (PPO) agent to pick the burns for aerobraking at Mars. It learned on a neural-network model of the physics. Replayed on the physics-based simulator, the burns it chose still reached the target.",
    stamp="46 simulated orbits", results=[("Simulated orbits to target", "46"), ("Error in training (target 4906 km)", "8.4 km")]),
@@ -499,7 +500,7 @@ home = f"""
 </div>
 <div class="intro-text">
   <p class="lede">I work on control of robots and spacecraft; the <a href="aerobraking-drl.html">Mars aerobraking project</a> is the one to start with. My research at CMU, in Prof. Howie Choset&rsquo;s Biorobotics Lab, was on compliant control of <a href="snake-robots.html">snake robots</a>. Before CMU I <a href="raftar-formula-racing.html">captained the Formula SAE team at IIT Madras</a>, which finished on the podium at Formula Bharat 2023.</p>
-  <p class="lede">As an <a href="about.html#experience">intern at Seagate</a> I built a simulation tool that cut controller design iteration on a batch of 30 drives from <span class="hl"><span class="strike">three weeks</span> to 15 minutes.</span> Earlier: a CubeSat pin-puller at York University (2022) and a three-wheeler axle check at Tube Investments (2021).</p>
+  <p class="lede">As a <a href="about.html#experience">Seagate intern</a> in 2024 I built a simulation tool that cut controller design iteration on a batch of 30 drives from <span class="hl"><span class="strike">three weeks</span> to 15 minutes.</span> Earlier: a CubeSat pin-puller at York University (2022) and a three-wheeler axle check at Tube Investments (2021).</p>
   <div class="actions">
     <a class="btn" href="{RESUME}">Resume (PDF)</a>
     <a class="textlink" href="{LINKEDIN}">LinkedIn</a>
@@ -510,7 +511,7 @@ home = f"""
   <div class="section-head"><h2>Projects</h2></div>
   <ul class="index">{"".join(row_item(p, first=(i == 0), feature=(i == 0)) for i, p in enumerate(PROJECTS))}</ul>
 </section>
-<!-- after the list in source; the grid places it beside the intro on desktop and above the list on tablet and phone -->
+<!-- after the list in source; the grid places it beside the intro on desktop and above the list on tablet, after it on phones -->
 <aside class="ledger" aria-label="Quick facts"><p class="ledger-h">For the record</p>
 <dl>{f'<div><dt>Status</dt><dd>{STATUS}</dd></div>' if STATUS else ''}<div><dt>GPA</dt><dd><span class="gpa-cmu">4.0 / 4.0, CMU<br></span>9.3 / 10, IIT Madras</dd></div><div><dt>Toolbox</dt><dd>MPC, PPO, system ID, STM32, ANSYS</dd></div></dl></aside>
 </div>
@@ -754,7 +755,7 @@ h3{font-size:1.3rem}
 .home>.section{grid-column:1/-1;grid-row:3;width:100%;padding-left:0;padding-right:0}
 .nw{white-space:nowrap}
 .subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:0 0 26px}
-/* phones show the quick facts above the project list; the CMU GPA still sits up to the line under the name,
+/* on phones the CMU GPA sits up in the line under the name,
    which breaks into degree and GPA, then school and years */
 .phone-gpa{display:none}
 @media screen and (max-width:620px){.phone-gpa{display:inline}.sub-sep,.gpa-cmu{display:none}.sub-school{display:block}}
@@ -1045,12 +1046,13 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .about-top.no-portrait .toc{display:none}
   .about-top .portrait{max-width:240px;justify-self:center}
 }
-/* phones: the facts a reader scans for (toolbox, IIT Madras GPA) sit between the intro and the list, not after nine rows */
-@media (max-width:620px){
-  .home>.ledger{grid-row:3;margin-top:8px;margin-bottom:20px}
-  .home>.section{grid-row:4}
+/* phones: the list comes straight after the intro. The two result links only repeat the stamps on rows 01 and 02,
+   and the quick facts follow the list (the CMU GPA is already under the name) */
+@media screen and (max-width:620px){
+  .pointer{display:none}
+  .home>.ledger{margin:0 0 32px}
 }
-/* tablet has the width for the ledger as a strip of columns under the intro; phones place it above the list (rule above) */
+/* tablet has the width for the ledger as a strip of columns under the intro */
 @media (min-width:621px) and (max-width:860px){
   .home>.ledger{grid-row:3;margin-top:24px}
   .home>.section{grid-row:4}
@@ -1127,6 +1129,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row,.row.has-thumb{grid-template-columns:minmax(0,1fr);padding:16px 4px}
   .row.has-thumb{grid-template-columns:80px minmax(0,1fr);column-gap:14px;align-items:start}
   .row.has-thumb .thumb{width:80px;height:60px;margin-top:3px}
+  .row.has-thumb:not(.no-thumb)>.txt>h3{align-self:center}
   /* thumbnail beside the title only; text, number, stamp and subjects get the full row */
   .row.has-thumb:not(.no-thumb)>.txt{display:contents}
   .row.has-thumb:not(.no-thumb)>.txt>p,.row.has-thumb:not(.no-thumb)>.tags{grid-column:1/-1}

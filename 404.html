@@ -121,7 +121,7 @@ h3{font-size:1.3rem}
 .home>.section{grid-column:1/-1;grid-row:3;width:100%;padding-left:0;padding-right:0}
 .nw{white-space:nowrap}
 .subhead{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:0 0 26px}
-/* phones show the quick facts above the project list; the CMU GPA still sits up to the line under the name,
+/* on phones the CMU GPA sits up in the line under the name,
    which breaks into degree and GPA, then school and years */
 .phone-gpa{display:none}
 @media screen and (max-width:620px){.phone-gpa{display:inline}.sub-sep,.gpa-cmu{display:none}.sub-school{display:block}}
@@ -412,12 +412,13 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .about-top.no-portrait .toc{display:none}
   .about-top .portrait{max-width:240px;justify-self:center}
 }
-/* phones: the facts a reader scans for (toolbox, IIT Madras GPA) sit between the intro and the list, not after nine rows */
-@media (max-width:620px){
-  .home>.ledger{grid-row:3;margin-top:8px;margin-bottom:20px}
-  .home>.section{grid-row:4}
+/* phones: the list comes straight after the intro. The two result links only repeat the stamps on rows 01 and 02,
+   and the quick facts follow the list (the CMU GPA is already under the name) */
+@media screen and (max-width:620px){
+  .pointer{display:none}
+  .home>.ledger{margin:0 0 32px}
 }
-/* tablet has the width for the ledger as a strip of columns under the intro; phones place it above the list (rule above) */
+/* tablet has the width for the ledger as a strip of columns under the intro */
 @media (min-width:621px) and (max-width:860px){
   .home>.ledger{grid-row:3;margin-top:24px}
   .home>.section{grid-row:4}
@@ -494,6 +495,7 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .row,.row.has-thumb{grid-template-columns:minmax(0,1fr);padding:16px 4px}
   .row.has-thumb{grid-template-columns:80px minmax(0,1fr);column-gap:14px;align-items:start}
   .row.has-thumb .thumb{width:80px;height:60px;margin-top:3px}
+  .row.has-thumb:not(.no-thumb)>.txt>h3{align-self:center}
   /* thumbnail beside the title only; text, number, stamp and subjects get the full row */
   .row.has-thumb:not(.no-thumb)>.txt{display:contents}
   .row.has-thumb:not(.no-thumb)>.txt>p,.row.has-thumb:not(.no-thumb)>.tags{grid-column:1/-1}
