@@ -4787,3 +4787,21 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: the comparison figure's alt no longer reads "Methods comparison, full image"; it now says what is compared, using only the heading and caption. Caption hyphenates "RL-based".
 Verification: build re-run; full tools/check.py ran to completion in the background (no FAIL or WARN lines). Viewed Raftar (phone, tablet, desktop dark) and Snake phone dark. Wix images are blocked here. Live site not checked.
 Next attack: owner blockers (comparison result, roles, status line, Snake and ARGUS content, Wix media).
+
+## 2026-12-21: cycle 359 response (designer)
+Fixed (numbers are this critique's, reviewing cycle 358):
+- 7 Aerobraking fact box: "Error in training (target 4906 km)" is now "Agent's final error, training", so it does not read as the surrogate model's error. The target is still in the lede area of the page text and the result line.
+- 10 Raftar: second paragraph no longer re-introduces the car: "The team of 40+ students designs, builds, tests and races its car at Indian and European competitions."
+Declined:
+- 1 Fuel, time and training-time outcomes: owner facts, not on the page. Owner: one sentence each on fuel and time against the baseline, and on training time with the surrogate.
+- 2 Role on each project: owner facts. Owner: per project, "solo or team of N; my part was X" (Aerobraking first).
+- 3 Current status: owner fact. Owner: one line (STATUS in build/build.py).
+- 4 Snake (and Raftar) captions, alt text, result: pictures cannot be seen from the sandbox. Owner: one line per picture, and a result or current state.
+- 5 Media and resume off Wix: need original files.
+- 6 Second contact route: owner's call, no email is published unless the owner supplies it. ARGUS progress: owner fact.
+- 8 Tricycle "fatigue" vs "static": both wordings are in the site's source and nothing here says which was run. Owner: fatigue, static, or both?
+- 9 Sysid equations and fit: not transcribed from memory or theory. Owner: equations as text or LaTeX, and how the model was checked.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none.
+Verification: build re-run; full tools/check.py ran to completion in the background (exit 0, no FAIL, WARN or Traceback lines). Viewed Aerobraking and Raftar at phone, tablet and desktop, light and dark (top of each page). Wix images are blocked here. Live site not checked.
+Next attack: owner blockers (comparison result, roles, status line, Snake and ARGUS content, Wix media).

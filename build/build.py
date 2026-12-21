@@ -84,7 +84,7 @@ PROJECTS = [
   thumb="84da68_2f4866a7d377424f8b71ef3d12529617~mv2.jpg", page_title="Raftar Formula Racing",
   desc="Raftar Formula Racing, IIT Madras: 40+ students built and raced an electric Formula SAE car; podium at Formula Bharat 2023.",
   lead=f"""
-<p>Raftar Formula Racing is a team of 40+ students that designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
+<p>The team of 40+ students designs, builds, tests and races its car at Indian and European competitions.</p>
 <p>My part was modeling, designing and manufacturing the RFR23&rsquo;s suspension and brakes, and I captained the team in my senior year.</p>
 {row(fig("84da68_6dc1a48fd9e240f18c13004eedbfb4b1~mv2.webp", alt="Raftar Formula Racing, image 1 of 2"), fig("84da68_601857af9385447db7042112e16c3e30~mv2.png", alt="Raftar Formula Racing, image 2 of 2"))}
 """,
@@ -321,7 +321,7 @@ META = {
    stamp="Tested in a 50 gal tub",
    results=[("Thrusters", "4 BLDC"), ("Time allowed", "99 seconds")]),
  "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a reinforcement-learning (PPO) agent to pick the burns for aerobraking at Mars. It learned on a neural-network model of the physics. Replayed on the physics-based simulator, the burns it chose still reached the target.",
-   stamp="46 simulated orbits", results=[("Simulated orbits to target", "46"), ("Error in training (target 4906 km)", "8.4 km")]),
+   stamp="46 simulated orbits", results=[("Simulated orbits to target", "46"), ("Agent’s final error, training", "8.4 km")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether, no propellant", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, designed to pull down their own orbit without propellant, as a demonstration for clearing debris.",
    facts_head="Design", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
  "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Robotics", "Controls"], tldr="A physics-based quadrotor model with four unknown coefficients, which I fitted from hover and sinusoidal-rotation tests.",
