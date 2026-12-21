@@ -4729,3 +4729,23 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Beyond the critique: none other than the items above.
 Verification: build and make_og re-run. Full tools/check.py ran to completion (exit 0, no non-OK lines) before the last Seagate rewording; `--quick` re-run after it, exit 0, all OK. Viewed Home (phone and desktop stubs, tablet dark), Quadrotor landing phone and the social card. Live site not checked.
 Next attack: owner blockers (status line, Snake and ARGUS content, Wix media); rows 04, 06 to 09 have no stamp.
+
+## 2026-12-21: cycle 356 response (designer)
+Fixed (numbers are this critique's, reviewing cycle 355):
+- 7 Tricycle and Tethered fact boxes now carry a "Design figures" heading, so parameters do not read as measured results.
+- 8 Phone "For the record" appendix: hidden up to 620px (both GPAs and the tools are on About; the CMU GPA is under the name). If STATUS is ever filled in, the block shows on phones again.
+- 9 `ul.pointer` result links deleted at all sizes (markup and CSS). First project title: 717px from the top at 1366x657 and 1280x650 (critic measured 852), 838 at 844x390 (was 973), 803 at 390x844 (unchanged).
+Declined:
+- 1 Role on each project: owner facts, not guessed. Owner: for each project, "solo or team of N; my part was X" (Aerobraking, Quadrotor landing, Hasselhoff first).
+- 2 Current status: owner fact. Owner: one line (STATUS in build/build.py).
+- 3 Snake and 6 ARGUS substance, captions, alt text: need the owner's results and picture descriptions.
+- 4 Media and resume off Wix, comparison result sentence: need original files and the owner's statement of the result.
+- 5 Second contact route: owner's call; no email address is published unless the owner supplies it.
+- 10 Tethered and York internship link: the match is the critic's inference. Owner: was the tethered nanosatellite project your York internship?
+- 11 Quadrotor trial count: owner fact. Owner: how many trials behind "100%"?
+- 12 "Earlier: ..." sentence on phone: kept. With the ledger now hidden on phones it is the only mention of the York and Tube Investments internships on phone Home.
+- 13 Snake figure gaps: intentional grouping. 20px holds a figure row together, about 32px separates blocks.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none.
+Verification: build re-run; full tools/check.py ran to completion in the background (exit 0, every check line OK; a first foreground run hit the 10-minute tool limit). Viewed Home (phone, tablet, desktop, light and dark), Tricycle and Tethered screenshots. Live site not checked.
+Next attack: owner blockers (role per project, status line, Snake and ARGUS content, Wix media).

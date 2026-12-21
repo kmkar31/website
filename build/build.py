@@ -323,12 +323,12 @@ META = {
  "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a reinforcement-learning (PPO) agent to pick the burns for aerobraking at Mars. It learned on a neural-network model of the physics. Replayed on the physics-based simulator, the burns it chose still reached the target.",
    stamp="46 simulated orbits", results=[("Simulated orbits to target", "46"), ("Error in training (target 4906 km)", "8.4 km")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether, no propellant", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, designed to pull down their own orbit without propellant, as a demonstration for clearing debris.",
-   results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
+   facts_head="Design figures", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
  "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Robotics", "Controls"], tldr="A physics-based quadrotor model with four unknown coefficients, which I fitted from hover and sinusoidal-rotation tests.",
    row="I fitted a physics-based quadrotor model from hover and sinusoidal-rotation tests.",
    results=[]),
  "assistive-tricycle": dict(teaser="For riders with one working leg", tags=["Build"], tldr="A tricycle for riders with one working leg. The pedals follow an elliptical four-bar path so the knee stays within its range of motion.",
-   results=[("Target speed", "12 km/h"), ("Sprocket ratio", "2"), ("Checked with", "ANSYS FEA")]),
+   facts_head="Design figures", results=[("Target speed", "12 km/h"), ("Sprocket ratio", "2"), ("Checked with", "ANSYS FEA")]),
 }
 FILTERS = ["Robotics", "Controls", "Space", "Build"]
 
@@ -505,14 +505,13 @@ home = f"""
     <a class="btn" href="{RESUME}">Resume (PDF)</a>
     <a class="textlink" href="{LINKEDIN}">LinkedIn</a>
   </div>
-  <ul class="pointer" aria-label="Two results"><li><a href="aerobraking-drl.html">Mars aerobraking: target in 46 simulated orbits</a></li><li><a href="quadrotor-landing.html">Quadrotor landing: 2.5&nbsp;cm error at 0.38&nbsp;m/s</a></li></ul>
 </div>
 <section class="section">
   <div class="section-head"><h2>Projects</h2></div>
   <ul class="index">{"".join(row_item(p, first=(i == 0), feature=(i == 0)) for i, p in enumerate(PROJECTS))}</ul>
 </section>
-<!-- after the list in source; the grid places it beside the intro on desktop and above the list on tablet, after it on phones -->
-<aside class="ledger" aria-label="Quick facts"><p class="ledger-h">For the record</p>
+<!-- after the list in source; the grid places it beside the intro on desktop and above the list on tablet; hidden on phones unless STATUS is set -->
+<aside class="ledger{' has-status' if STATUS else ''}" aria-label="Quick facts"><p class="ledger-h">For the record</p>
 <dl>{f'<div><dt>Status</dt><dd>{STATUS}</dd></div>' if STATUS else ''}<div><dt>GPA</dt><dd><span class="gpa-cmu">4.0 / 4.0, CMU<br></span>9.3 / 10, IIT Madras</dd></div><div><dt>Toolbox</dt><dd>MPC, PPO, system ID, STM32, ANSYS</dd></div></dl></aside>
 </div>
 """
@@ -633,6 +632,7 @@ for i, p in enumerate(PROJECTS):
   <p class="tldr">{html.escape(m['tldr'])}</p>
 </section>
 <section class="section narrow" style="padding-top:0">
+  {f'<p class="facts-h">{m["facts_head"]}</p>' if "facts_head" in m else ""}
   {f'<dl class="facts">{res}</dl>' if res else ""}
   <article class="prose project">
   {lead}
@@ -762,11 +762,6 @@ h3{font-size:1.3rem}
 .lede{font-size:1.2rem;max-width:34em;margin:0 0 1em}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
 
-.pointer{list-style:none;max-width:34em;margin:20px 0 0;padding:0;border-top:3px solid var(--ink)}
-.pointer li{border-bottom:1px solid var(--line)}
-.pointer a{display:flex;align-items:center;min-height:44px;padding:6px 0;font-size:1rem;line-height:1.35}
-/* wide, tall screens already show both rows under the intro */
-@media (min-width:621px) and (min-height:700px){.pointer{display:none}}
 .strike{text-decoration:line-through;text-decoration-thickness:2px}
 .ledger{border-top:3px solid var(--ink);padding-top:8px;font-family:var(--mono);font-size:.85rem}
 .ledger .ledger-h{margin:0 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
@@ -915,6 +910,8 @@ h3{font-size:1.3rem}
 .proj-hero .tags{margin:0 0 10px}
 .tldr{font-family:var(--text);font-size:1.3rem;line-height:1.45;margin:.2em 0 .9em;max-width:30em}
 .section.narrow>.prose.project:first-child{margin-top:22px}
+.facts-h{margin:22px 0 4px;color:var(--muted);font:500 .75rem var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.facts-h+.facts{margin-top:0}
 .facts{display:flex;flex-wrap:wrap;margin:22px 0 28px;padding:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
 .facts div{flex:0 1 auto;min-width:160px;padding:10px 44px 10px 0}
 .facts dt{color:var(--muted);font:500 .8rem var(--mono)}
@@ -1046,11 +1043,11 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .about-top.no-portrait .toc{display:none}
   .about-top .portrait{max-width:240px;justify-self:center}
 }
-/* phones: the list comes straight after the intro. The two result links only repeat the stamps on rows 01 and 02,
-   and the quick facts follow the list (the CMU GPA is already under the name) */
+/* phones: the list comes straight after the intro and the quick facts are dropped (both GPAs and the tools are on About,
+   the CMU GPA is under the name). A status line, once set, keeps the block, after the list */
 @media screen and (max-width:620px){
-  .pointer{display:none}
-  .home>.ledger{margin:0 0 32px}
+  .home>.ledger{display:none}
+  .home>.ledger.has-status{display:block;margin:0 0 32px}
 }
 /* tablet has the width for the ledger as a strip of columns under the intro */
 @media (min-width:621px) and (max-width:860px){
@@ -1160,6 +1157,8 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .proj-hero h1{font-size:clamp(1.85rem,8.4vw,2.4rem);margin-bottom:.35em}
   .tldr{font-size:1.2rem;line-height:1.42;margin-bottom:.4em}
   .facts{margin:12px 0 20px}
+  .facts-h{margin-top:12px}
+  .facts-h+.facts{margin-top:0}
   .section-head{flex-wrap:wrap}
   .footer-inner{flex-direction:column;align-items:flex-start}
 }

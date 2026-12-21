@@ -128,11 +128,6 @@ h3{font-size:1.3rem}
 .lede{font-size:1.2rem;max-width:34em;margin:0 0 1em}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:26px}
 
-.pointer{list-style:none;max-width:34em;margin:20px 0 0;padding:0;border-top:3px solid var(--ink)}
-.pointer li{border-bottom:1px solid var(--line)}
-.pointer a{display:flex;align-items:center;min-height:44px;padding:6px 0;font-size:1rem;line-height:1.35}
-/* wide, tall screens already show both rows under the intro */
-@media (min-width:621px) and (min-height:700px){.pointer{display:none}}
 .strike{text-decoration:line-through;text-decoration-thickness:2px}
 .ledger{border-top:3px solid var(--ink);padding-top:8px;font-family:var(--mono);font-size:.85rem}
 .ledger .ledger-h{margin:0 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
@@ -281,6 +276,8 @@ h3{font-size:1.3rem}
 .proj-hero .tags{margin:0 0 10px}
 .tldr{font-family:var(--text);font-size:1.3rem;line-height:1.45;margin:.2em 0 .9em;max-width:30em}
 .section.narrow>.prose.project:first-child{margin-top:22px}
+.facts-h{margin:22px 0 4px;color:var(--muted);font:500 .75rem var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.facts-h+.facts{margin-top:0}
 .facts{display:flex;flex-wrap:wrap;margin:22px 0 28px;padding:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
 .facts div{flex:0 1 auto;min-width:160px;padding:10px 44px 10px 0}
 .facts dt{color:var(--muted);font:500 .8rem var(--mono)}
@@ -412,11 +409,11 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .about-top.no-portrait .toc{display:none}
   .about-top .portrait{max-width:240px;justify-self:center}
 }
-/* phones: the list comes straight after the intro. The two result links only repeat the stamps on rows 01 and 02,
-   and the quick facts follow the list (the CMU GPA is already under the name) */
+/* phones: the list comes straight after the intro and the quick facts are dropped (both GPAs and the tools are on About,
+   the CMU GPA is under the name). A status line, once set, keeps the block, after the list */
 @media screen and (max-width:620px){
-  .pointer{display:none}
-  .home>.ledger{margin:0 0 32px}
+  .home>.ledger{display:none}
+  .home>.ledger.has-status{display:block;margin:0 0 32px}
 }
 /* tablet has the width for the ledger as a strip of columns under the intro */
 @media (min-width:621px) and (max-width:860px){
@@ -526,6 +523,8 @@ figcaption,.cap{color:var(--muted);font-size:.92rem;text-align:left;margin-top:.
   .proj-hero h1{font-size:clamp(1.85rem,8.4vw,2.4rem);margin-bottom:.35em}
   .tldr{font-size:1.2rem;line-height:1.42;margin-bottom:.4em}
   .facts{margin:12px 0 20px}
+  .facts-h{margin-top:12px}
+  .facts-h+.facts{margin-top:0}
   .section-head{flex-wrap:wrap}
   .footer-inner{flex-direction:column;align-items:flex-start}
 }
