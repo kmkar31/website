@@ -4805,3 +4805,21 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none.
 Verification: build re-run; full tools/check.py ran to completion in the background (exit 0, no FAIL, WARN or Traceback lines). Viewed Aerobraking and Raftar at phone, tablet and desktop, light and dark (top of each page). Wix images are blocked here. Live site not checked.
 Next attack: owner blockers (comparison result, roles, status line, Snake and ARGUS content, Wix media).
+
+## 2026-12-21: cycle 360 response (designer)
+Fixed: nothing needed a code change this cycle (numbers are this critique's, reviewing cycle 359).
+Declined:
+- 1 Aerobraking fuel, time and training-time outcomes: owner facts, not on the page. Owner: one sentence each, or "not measured".
+- 2 Role on each project: owner facts. Owner: per project, "solo or team of N; my part was X" (Aerobraking and Hasselhoff first; also whose work the Hasselhoff firmware and hull were).
+- 3 Current status: owner fact. Owner: one line (STATUS in build/build.py).
+- 4 Snake, Raftar, ARGUS alt text and substance: pictures cannot be seen from the sandbox, so descriptions would be invented. Owner: one line per picture and a result or current state.
+- 5 Media and resume off Wix: need the original files; width/height would be guesses without them.
+- 6 Second contact route and ARGUS progress: owner's call and facts; no email is published unless the owner supplies it.
+- 7 Dead space under the pager on Snake and ARGUS: the footer is pinned to the viewport bottom on purpose (body is a flex column, main grows). Shrinking the margin would lift the footer to mid-screen with bare paper below it, which looks more broken. It goes away when 4 and 6 add content.
+- 8 Tricycle "fatigue" vs "static": both are in the source; nothing says which was run. Owner: fatigue, static, or both?
+- 9 Sysid equations and fit: not transcribed from memory. Owner: equations as text or LaTeX, and how the fit was checked.
+- 10 Sitemap lastmod: already derived from a content fingerprint of each page (build.py, fingerprint/OLD_DATES), so a date only moves when that page's main content or JSON-LD changes. Eleven pages share 2026-12-21 because the recent cycles edited them; About keeps 2026-12-14.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none; the build output is unchanged, so no regression risk.
+Verification: build re-run (no generated diff); full tools/check.py ran to completion (exit 0, no FAIL, WARN or Traceback lines). Screenshots not re-viewed since nothing changed. Live site not checked.
+Next attack: owner blockers (outcomes, roles, status line, Snake and ARGUS content, Wix media).
