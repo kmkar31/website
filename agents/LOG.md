@@ -4749,3 +4749,23 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none.
 Verification: build re-run; full tools/check.py ran to completion in the background (exit 0, every check line OK; a first foreground run hit the 10-minute tool limit). Viewed Home (phone, tablet, desktop, light and dark), Tricycle and Tethered screenshots. Live site not checked.
 Next attack: owner blockers (role per project, status line, Snake and ARGUS content, Wix media).
+
+## 2026-12-21: cycle 357 response (designer)
+Fixed (numbers are this critique's, reviewing cycle 356):
+- 6 Quadrotor headline: stamp is now "Landed at 0.38 m/s"; fact box reads "A successful landing: 5.6 s, 2.5 cm error"; meta description says "One landing at the 0.38 m/s top speed".
+- 7 Hasselhoff title: "Hasselhoff Submarine: four thrusters and a joystick" (72 characters with the name, was 89).
+- 11 "Design figures" is now "Design" on Tricycle and Tethered. Not "Design targets": the Tricycle box also lists a sprocket ratio and an FEA check, which are not targets.
+Declined:
+- 1 Role on each project: owner facts, not guessed. Owner: per project, "solo or team of N; my part was X" (Aerobraking, Quadrotor landing, Hasselhoff first).
+- 2 Current status: owner fact. Owner: one line (STATUS in build/build.py).
+- 3 Snake (and Raftar) picture captions and alt text, Snake result: pictures cannot be seen from the sandbox; need the owner's descriptions.
+- 4 Media and resume off Wix, figure width/height, comparison result sentence: need original files and the owner's statement of the result.
+- 5 Second contact route: owner's call, no email is published unless the owner supplies it. ARGUS progress: owner fact.
+- 6 (second half) Trial count, also for the "100%": owner fact. Owner: how many landings were flown?
+- 8 Sysid model accuracy: owner fact. Owner: how was the model checked, if at all?
+- 9 Aerobraking burn unit: not stated on the page; not guessed. Owner: what unit are the burns in?
+- 10 Tethered and York internship link: the match is the critic's inference. Owner: was it the same work?
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: the uppercase stamp was printing the unit m/s as "M/S"; the unit now stays lowercase (.stamp .unit).
+Verification: build re-run; full tools/check.py ran to completion in the background (exit 0, every check line OK). Viewed the Quadrotor stamp and fact box at 390, 820 and 1280, Home desktop, Tethered and Quadrotor landing phone screenshots. Wix images are blocked here. Live site not checked.
+Next attack: owner blockers (role per project, status line, Snake and ARGUS content, Wix media).

@@ -62,7 +62,7 @@ PROJECTS = [
  dict(slug="quadrotor-landing", title="Quadrotor Landing on an Unstable Mobile Platform",
   doc_title="Quadrotor landing on a moving platform",
   thumb="84da68_3767353ce606470db6978bad6b77b7f3~mv2.jpg", page_title="Quadrotor Landing",
-  desc="A CrazyFlie quadrotor lands on a moving Tumbller robot with model predictive control: 5.6 s and 2.5 cm error at the 0.38 m/s top speed.",
+  desc="A CrazyFlie quadrotor lands on a moving Tumbller robot with model predictive control. One landing at the 0.38 m/s top speed: 5.6 s, 2.5 cm error.",
   lead=f"""
 {fig("84da68_3767353ce606470db6978bad6b77b7f3~mv2.jpg", "Tumbller with the small landing pad (left) and the CrazyFlie (right)", "Project hardware: CrazyFlie drone and Tumbller landing platform")}
 """,
@@ -91,7 +91,7 @@ PROJECTS = [
 <p>The team of 40+ students designs, builds, tests and races an electric formula-style car at Indian and European competitions.</p>
 <p>Read more on the <a href="https://www.raftariitm.com/">Raftar Formula Racing website</a>.</p>
 """),
- dict(slug="hasselhoff-submarine", title="Hasselhoff Submarine", doc_title="Hasselhoff Submarine: a four-thruster mini submarine with a joystick",
+ dict(slug="hasselhoff-submarine", title="Hasselhoff Submarine", doc_title="Hasselhoff Submarine: four thrusters and a joystick",
   thumb="84da68_c24e062c23de44129b5ec12fadd6e607~mv2.webp", page_title="Hasselhoff Submarine",
   desc="A mini submarine with four BLDC thrusters and a joystick remote: the player has 99 seconds to drive it onto an IR target.",
   lead=f"""
@@ -311,8 +311,8 @@ META = {
  "argus-mission": dict(teaser="Aims to find its position from pictures of the Earth", tags=["Space"], tldr="A nanosatellite mission that aims to work out where it is in low Earth orbit from pictures of the Earth.",
    results=[]),
  "quadrotor-landing": dict(teaser="Landing a drone on a robot driving in a circle", tags=["Robotics", "Controls"], tldr="Landed a CrazyFlie on a Tumbller balancing robot driving in a circle, with model predictive control and a state machine.",
-   stamp="2.5 cm error at 0.38 m/s",
-   results=[("Landing success, small pad", "100% with the platform stable and under 0.25 m/s"), ("At 0.38 m/s (top speed)", "5.6 s to land, 2.5 cm error")]),
+   stamp='Landed at 0.38 <span class="unit">m/s</span>',
+   results=[("Landing success, small pad", "100% with the platform stable and under 0.25 m/s"), ("At 0.38 m/s (top speed)", "A successful landing: 5.6 s, 2.5 cm error")]),
  "raftar-formula-racing": dict(teaser="Podium, Formula Bharat 2023", tags=["Build"], tldr="The RFR23, IIT Madras’s first electric Formula SAE car, which took a podium at Formula Bharat 2023.",
    row="My part on IIT Madras’s first electric Formula SAE car: suspension and brakes. I captained the team in my senior year.",
    stamp="Podium, Formula Bharat 2023", results=[]),
@@ -323,12 +323,12 @@ META = {
  "aerobraking-drl": dict(teaser="Reaches its target in 46 simulated orbits", tags=["Space", "Controls"], tldr="Trained a reinforcement-learning (PPO) agent to pick the burns for aerobraking at Mars. It learned on a neural-network model of the physics. Replayed on the physics-based simulator, the burns it chose still reached the target.",
    stamp="46 simulated orbits", results=[("Simulated orbits to target", "46"), ("Error in training (target 4906 km)", "8.4 km")]),
  "tethered-nanosatellite": dict(teaser="500 m of tether, no propellant", tags=["Space", "Controls"], tldr="Two CubeSats on a 500 m tether, designed to pull down their own orbit without propellant, as a demonstration for clearing debris.",
-   facts_head="Design figures", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
+   facts_head="Design", results=[("Tether", "500 m"), ("Satellites", "3U + 1U CubeSat")]),
  "quadrotor-sysid": dict(teaser="Four coefficients, fitted from hover and rotation tests", tags=["Robotics", "Controls"], tldr="A physics-based quadrotor model with four unknown coefficients, which I fitted from hover and sinusoidal-rotation tests.",
    row="I fitted a physics-based quadrotor model from hover and sinusoidal-rotation tests.",
    results=[]),
  "assistive-tricycle": dict(teaser="For riders with one working leg", tags=["Build"], tldr="A tricycle for riders with one working leg. The pedals follow an elliptical four-bar path so the knee stays within its range of motion.",
-   facts_head="Design figures", results=[("Target speed", "12 km/h"), ("Sprocket ratio", "2"), ("Checked with", "ANSYS FEA")]),
+   facts_head="Design", results=[("Target speed", "12 km/h"), ("Sprocket ratio", "2"), ("Checked with", "ANSYS FEA")]),
 }
 FILTERS = ["Robotics", "Controls", "Space", "Build"]
 
@@ -864,6 +864,7 @@ h3{font-size:1.3rem}
 .skill-cols .skill-group{margin-top:1em}
 .stamp{display:inline-block;margin:0 0 6px;padding:2px 6px;border:2px solid var(--a1);color:var(--a1);font:700 .75rem var(--mono);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-1.5deg)}
 .stamp.s-raftar{transform:none}
+.stamp .unit{text-transform:none} /* capitals would turn m/s into M/S */
 .tags .stamp{display:block;width:fit-content;max-width:100%}
 .facts div.stamped dd button{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .facts div.stamped dd{display:inline-block;border:2px solid var(--a1);color:var(--a1);padding:0 8px;transform:rotate(-1.5deg);font-family:var(--mono);font-size:1rem;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
