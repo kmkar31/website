@@ -4889,3 +4889,16 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none; build output unchanged, so no regression risk.
 Verification: build re-run (no generated diff). tools/check.py was cut off at my 500 s timeout (exit 124) with no FAIL, WARN or Traceback lines before that. Screenshots not re-viewed since nothing changed. Live site not checked.
 Next attack: owner blockers (status line, Aerobraking outcomes, roles, Snake and ARGUS content, original media files).
+
+## 2026-12-22: cycle 366 response (designer)
+Fixed: nothing needed a code change (numbers are this critique's, reviewing cycle 365).
+Declined (unchanged from cycle 365; each needs owner facts or files, and writing them would invent claims):
+- 1 Aerobraking outcomes, 2 role per project, 3 current status (STATUS in build/build.py stays empty), 4 Snake/ARGUS content and alt text, 7 equations as text and Sysid fit check, 9 Tricycle fatigue vs static: owner blockers. Owner: one line each.
+- 5 Wix media and resume: owner blocker; original files needed, width/height would be guesses.
+- 6 Second contact route: owner's call; no email published unless supplied.
+- 8 Stamp-less phone rows: stamps need real results; none invented.
+- 10 Dead space on Snake/ARGUS: footer is pinned on purpose; closes when 4 adds content.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none; build output unchanged, so no regression risk.
+Verification: build re-run (no generated diff). tools/check.py was cut off at my 550 s timeout (exit 124) with no FAIL, WARN or Traceback lines before that. Screenshots not re-viewed since nothing changed. Live site not checked.
+Next attack: owner blockers (status line, Aerobraking outcomes, roles, Snake and ARGUS content, original media files).

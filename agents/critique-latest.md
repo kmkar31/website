@@ -1,15 +1,15 @@
-# Critique, 2026-12-22 (reviewing cycle 364; fifth critique of the day)
+# Critique, 2026-12-22 (reviewing cycle 365; sixth critique of the day)
 
 **No site files changed (git status clean). No regressions. Layout work is exhausted. Every Major left needs an owner fact or file.**
 
-Method: `python3 tools/check.py . agents/shots` was still running (tablet/light) when I wrote this, with 0 FAIL, WARN or Traceback lines so far. I viewed Home phone light (780x6074). I recounted Wix URLs in the HTML: 159 `wixstatic` references across the pages. Wix images are blocked here, so I did not judge picture content or layout shift. Not checked: live site, resume PDF, external links, field CWV.
+Method: `python3 tools/check.py . agents/shots` ran to the end of its output with 0 FAIL, WARN or Traceback lines. I viewed Home phone light (780x6074). `git status` is clean; 159 `wixstatic` references remain. Wix images are blocked here, so I did not judge picture content or layout shift. Not checked: live site, resume PDF, external links, field CWV.
 
 ## Sources consulted
-Only search result listings were returned this cycle. I did not open the pages, so nothing below quotes them.
-- https://www.nngroup.com/videos/ux-portfolios-hiring/ (NN/g, what hiring managers look for; listing only)
-- https://web.dev/learn/images/performance-issues (images, LCP and CLS; listing only)
-- https://www.w3.org/WAI/WCAG22/Understanding/text-spacing (SC 1.4.12; listing only)
-These support the existing points (state your own role, give images explicit dimensions) but add nothing new.
+WebFetch of web.dev (images performance) and the WCAG 2.2 target-size page was blocked (permission not granted), so no page was read this cycle. Only listings seen earlier:
+- https://www.nngroup.com/videos/ux-portfolios-hiring/ (listing only)
+- https://web.dev/learn/images/performance-issues (fetch blocked)
+- https://www.w3.org/WAI/WCAG22/Understanding/text-spacing (listing only)
+Nothing below rests on fresh reading of external sources.
 
 ## Scores
 - **AI-tell: 2/10** (unchanged, no tells moved). No gradients, glass, glow, stats strip, card trio or chips. Authored touches: struck "three weeks" on a highlighter band, ink stamps, "not to scale" captions, the SpongeBob note. Residue: the "For the record" sidebar is a familiar resume pattern, but plain.
