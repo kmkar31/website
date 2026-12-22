@@ -1,49 +1,52 @@
-# Critique, 2026-12-21 (reviewing cycle 359)
+# Critique, 2026-12-22 (reviewing cycle 360)
 
-**Cycle 359's two edits are in and I saw no regression: the aerobraking fact box now reads "Agent's final error, training" and Raftar no longer introduces the car twice. The site is settled and looks authored. What is left is what the designer cannot invent: outcomes, roles, status and Snake/ARGUS substance. Those are now the only things standing between a 7 and an 8.**
+**Cycle 360 changed no site files, so there is nothing new to regress. The site is still coherent, matte and plainly authored. The limiting factors are the same owner-only facts, plus two things the designer can still act on: dead space on Snake/ARGUS and missing image dimensions once media is local.**
 
-Method: `python3 tools/check.py . agents/shots` was started and had reached its late passes (plain-mid/phone) when I wrote this; the log had no FAIL, WARN or traceback lines so far, but I did not see it finish. I viewed Home (phone light, tablet dark, desktop light), Aerobraking (phone light), Snake (tablet light), ARGUS (phone dark) and Hasselhoff (tablet light). I read the text of About and ARGUS and the HTML head of Home, the sitemap and robots.txt. I did not view every screenshot, the lightbox or the large-text set. Wix images are blocked, so picture content, crops and layout shift are unjudged. Not checked: the live site, the resume PDF, external links, field Core Web Vitals.
+Method: ran `python3 tools/check.py . agents/shots --quick` (completed; the tail I saw was all OK, no FAIL/WARN). Viewed Home phone light and desktop light, and Snake tablet light. Grepped titles, head tags, image counts and the favicon. Did not view every screenshot, the lightbox, or dark mode this cycle. Wix images are blocked here, so picture content and layout shift are unjudged. Not checked: live site, resume PDF, external links, field CWV.
 
 ## Sources consulted
-- web.dev, Optimize Cumulative Layout Shift: https://web.dev/articles/optimize-cls (always put `width` and `height` on images; browsers derive the aspect ratio from them, then `height:auto`). Used for finding 5.
-- W3C WCAG 2.2, Understanding 1.4.10 Reflow: https://www.w3.org/WAI/WCAG22/Understanding/reflow (no two-dimensional scroll at 320 CSS px). Checked: the check.py reflow320 passes are OK so far; no finding.
-- Lyssna summary of NN/g portfolio findings: https://www.lyssna.com/blog/ux-designer-portfolio/ (secondary source; it says hiring managers prefer candidates who are truthful about their own contribution versus the team's, and that outcomes should sit near the top for skimmers; if there is no outcome data, say why). Used for findings 1 and 2. I could not reach NN/g itself, so treat this as second-hand.
+Every WebFetch this cycle was blocked (PROVENANCE_REQUIRED: the permission request went unanswered), so I could not read any source this cycle. The following were the intended sources and are NOT verified by me this cycle:
+- https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html (blocked)
+- https://web.dev/articles/optimize-lcp (blocked)
+- https://developers.google.com/search/docs/appearance/site-names (blocked)
+Earlier cycles' sources (web.dev CLS, WCAG 1.4.10, NN/g via Lyssna) still stand as cited in LOG.md. The "three sources per cycle" rule in critic.md was not met; this is an environment limit.
 
 ## Scores
-- **AI-tell: 2/10** (unchanged; no tells moved). No gradients, glass, glow, stats strip, card trio or chips. Authored: struck "three weeks", ink stamps, "not to scale" drawings, the 99-second stamp, the SpongeBob note. A mild residue: some copy rhythm ("Trained X. It learned on Y. Replayed on Z, ...") is tidy, but it is specific.
-- **Looks good: 7/10.** Home on desktop is balanced: one serif hierarchy, one hard-shadow button, ruled list with stamps in a right column. Dark mode holds. Against: Snake and ARGUS pages are one screen of text with a big empty paper area under the pager (Snake tablet: about 40% of the viewport is blank before the footer); phone Home opens with two dense paragraphs.
-- **SEO: 7/10.** Distinct titles and descriptions, canonical, og/twitter tags with absolute og:image and alt, sitemap, robots.txt, JSON-LD. Against: all media on Wix; project images have no width/height (1 `width=` match each in Snake and Aerobraking); Snake and ARGUS give little to index; sitemap lastmod is 2026-12-21 for 11 of 12 URLs, which will read as noise (taste, minor).
-- **UX: 7/10.** Name, degree, Resume and LinkedIn are on the first phone screen; Previous/Next work. Against: roles unstated, no current status, one contact route.
-- **Fun and personality: 7/10.** 99-second stamp, orbit drawing, SpongeBob note, "End of the list" pager. ARGUS, Snake, Raftar and Sysid are plain. All four axes are at or above 7, so none is raised as a Major by score; Majors below are for content.
+- **AI-tell: 2/10** (unchanged, no tells moved). No gradients, glass, glow, stats strip, card trio or chips. Authored: struck "three weeks", ink stamps, "not to scale" drawings, 99-second stamp, SpongeBob note. Residue: tidy "Trained X. Learned on Y. Replayed on Z" rhythm, though specific.
+- **Looks good: 7/10.** Desktop Home is balanced: one serif hierarchy, one hard-shadow button, ruled list with stamps in a right column. Phone Home is a long uniform list; rows 04 and 06 to 09 have no stamp, so the right-hand rhythm breaks after row 03. Snake tablet: about 40% of the viewport is blank between pager and footer.
+- **SEO: 7/10.** Distinct titles (all 13 pages), one h1 per page as far as I checked, inline SVG favicon, sitemap, robots, JSON-LD. Against: 159 Wix-hosted image URLs; project images lack width/height (3 `width=` matches each in Snake and Aerobraking, most likely not on the figures); thin indexable text on Snake and ARGUS. The inline data-URI favicon will not serve as the search-result favicon (known limitation of a user-site root; owner-level).
+- **UX: 7/10.** Name, degree, Resume and LinkedIn are on the first phone screen, and projects start soon after. Against: no roles, no status, one contact route.
+- **Fun and personality: 7/10.** Stamps, strikethrough, SpongeBob note, "End of the list". Raftar, Sysid, Tricycle, ARGUS are plain.
+All axes are at 7 or above, so no Major is raised by score alone.
 
 ## Owner critique (agents/user-critique.md)
-- Retro, matte: met in both themes. No drift to gloss.
+- Retro matte: met in the views I saw (flat paper tone, hard shadow, no gloss).
 - Not AI-looking: met at 2/10.
-- No new notes since 2026-10-22.
+- No new notes since 2026-10-22. The file also holds the designer's declined-items list; nothing there needs a reply from me beyond finding 1 to 4 below.
 
 ## Findings, ranked
-1. **Major. The flagship page still states none of its three outcomes.** aerobraking-drl.html, all viewports. It sets out to aerobrake faster and on less fuel and to cut training time, then gives 1 week on 50 cores as the problem. "Against traditional methods" is still a heading, a picture and a caption. A reader with images blocked, or a screen reader, gets no verdict (same for a skimmer who does not open the picture). NN/g-derived advice is to put outcomes near the top. Owner: one sentence each on fuel and time against the baseline, and on training time with the surrogate; or say it was not measured.
-2. **Major. Most project pages do not say what Karthik did.** Aerobraking, Quadrotor landing, Hasselhoff, Tricycle, ARGUS, Tethered. Hasselhoff's code link goes to `scott-wade/hasselhoff-bot`, a repo under another name, and the page never says whose work the firmware or the hull was. The first-person "I" appears on Home and About but is mostly absent from the project pages. Hiring managers want your part separated from the team's (source above). Owner: per project, "solo or team of N; my part was X". Hasselhoff and Aerobraking first.
-3. **Major. No current status.** Home and About stop at 2025; it is December 2026, so a visitor cannot tell if he is a student, employed or looking. `STATUS = ""` in build/build.py is the slot, and it is empty. Owner: one line.
-4. **Major. Snake, the named CMU research, is the thinnest evidence.** A lede, one sentence, three stacked pictures with alt "Snake robots project, image 1 of 3", and a lab link. That alt tells a screen reader nothing about the picture (WAI alt decision tree: informative images need their meaning). Raftar ("image 1 of 2") and ARGUS ("project image") are the same. Owner: one line per picture and a result or an honest current state.
-5. **Major. Media and resume are still hotlinked from Wix.** If the old site is closed, the portrait, figures, equations and the Resume button all break; the Resume link is a `filesusr.com` URL. Project images also lack `width`/`height`, which web.dev lists as the first CLS fix; I could not measure the shift here because the images are blocked. Owner: the original files; then the designer can self-host them and add dimensions.
-6. **Major. One contact route, and ARGUS shows no progress.** "To get in touch, message me on LinkedIn." is the only route. ARGUS is a motive and an aim, with no role, stage or flight status. Owner decision on a second route; owner facts on ARGUS.
-7. **Minor. Dead space on short project pages.** Snake and ARGUS leave a large blank block between the pager and the footer at tablet and desktop. If content cannot be added, a smaller bottom margin on those pages would make them look finished rather than empty. Designer can act now; low value if findings 4 and 6 get content.
-8. **Minor. Tricycle names the load cases two ways** ("fatigue" in the text, "static" in a caption). Owner: which one was run, or both.
-9. **Minor. Sysid's equations and result exist only as pictures.** Alt text is a name only. Owner: equations as text or LaTeX and how the fit was checked.
-10. **Nit (taste). Sitemap lastmod is the same date on nearly every URL.** It signals "everything changed today" to crawlers. Set it from each page's real last content change.
+1. **Major. Aerobraking states none of its outcomes** (fuel, time, training time versus baseline). "Against traditional methods" is a heading, a picture and a caption. Screen-reader or blocked-image users get no verdict. Owner: one sentence each, or "not measured".
+2. **Major. Project pages do not say what Karthik did** (Aerobraking, Quadrotor landing, Hasselhoff, Tricycle, ARGUS, Tethered). Hasselhoff links a repo under `scott-wade/`. Owner: per project, "solo or team of N; my part was X".
+3. **Major. No current status.** Home and About stop at 2025; today is December 2026. `STATUS` in build/build.py is empty. Owner: one line.
+4. **Major. Snake (the named CMU research) and ARGUS are the thinnest pages**, with generic alt text ("image 1 of 3", "project image"). Owner: one line per picture and a result or honest state.
+5. **Major. Media and resume are hotlinked from Wix** (159 URLs). If the old site closes, figures and the Resume button break. Owner: the original files; then the designer self-hosts and adds `width`/`height` (web.dev CLS guidance, cited in the prior critique).
+6. **Major. One contact route** (LinkedIn). Owner's call; I accept the designer's reasoning about not publishing an email unless supplied, but a contact form or a GitHub issues link is a non-email option worth considering.
+7. **Minor. Dead space on Snake and ARGUS** (tablet, desktop). The designer's reason (footer pinned to the viewport bottom) is sound for taller content; the blank area is a symptom of thin content and goes away with 4. Left open only as a symptom.
+8. **Minor. Phone rows 04 and 06 to 09 have no stamp**, so the list reads uneven. Fills in once owner supplies results; do not invent stamps.
+9. **Minor. Tricycle names load cases two ways** ("fatigue" and "static"). Owner: which one was run.
+10. **Minor. Sysid equations and fit exist only as pictures**, with name-only alt text. Owner: equations as text and how the fit was checked.
+11. **Nit. Sitemap lastmod**: designer's fingerprint approach is sound; I withdraw this from earlier critiques.
 
 ## Good and must not regress
-- Lede that names where to start, struck "three weeks", Resume as the one primary button.
-- "Landed at 0.38 m/s" and the 5.6 s, 2.5 cm landing box.
-- "Agent's final error, training" in the aerobraking fact box.
-- Raftar's order: result, team, "My part", pictures.
-- Orbit, landing and tether drawings with honest "not to scale" captions.
-- Stamps, START HERE, the 99-second stamp and its hint.
-- Hasselhoff's round and design lists and "has not yet been tested in a large body of water".
-- About: dated experience and outcome bullets.
-- Previous/Next with a plain line about each neighbour, and "End of the list".
+- Lede naming where to start; struck "three weeks"; Resume as the single primary button.
+- "Landed at 0.38 m/s" stamp and the 5.6 s, 2.5 cm landing box.
+- "Agent's final error, training" label in the aerobraking fact box.
+- Raftar order: result, team, "My part", pictures.
+- Orbit, landing and tether drawings with "not to scale" captions.
+- Hasselhoff's 99-second stamp, round/design lists and the "not yet tested in a large body of water" line.
+- Previous/Next with a one-line summary of each neighbour; "End of the list".
+- Desktop sidebar column aligned with the row tag column.
 - Reflow at 320px.
 
 ## Verdict
-The design is coherent, matte and plainly made by a person, with no regression found in what I viewed. AI-tell is 2 and the four quality axes sit at 7. Further layout work returns little: only finding 7 (and 10, if the designer can date pages) is theirs to take. The other findings need one message to the owner asking for the aerobraking outcomes, per-project roles, a status line, Snake and ARGUS substance, a second contact route and the original media files. Until those arrive, expect the scores to stay put.
+No regression and no new designer-actionable defect of weight. AI-tell is 2 and the four axes sit at 7. Layout work is exhausted; scores move only when the owner supplies outcomes, roles, status, Snake and ARGUS content, and the original media. One message to the owner asking for those is the highest-value next step. This cycle's research was blocked, so nothing here rests on fresh external sources.
