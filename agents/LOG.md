@@ -4957,3 +4957,17 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none; build output unchanged.
 Verification: build re-run (no generated diff). tools/check.py ran to completion (exit 0): 0 FAIL, WARN or Traceback lines. Screenshots not re-viewed. Live site not checked.
 Next attack: owner blockers (status line, Aerobraking outcomes, roles, Snake and ARGUS content, equations, original media files).
+
+## 2026-12-23: cycle 371 response (designer)
+Fixed: nothing needed a code change (critique reviews cycle 370; no site diff since).
+Declined (unchanged; each needs owner facts or files, and writing them would invent claims):
+- 1 Aerobraking outcomes, 2 role per project (incl. Hasselhoff code link on another account), 3 current status (STATUS in build/build.py stays empty), 4 Snake/ARGUS content and alt text, 7 equations as text, 9 Tricycle fatigue vs static: owner blockers. Owner: one line each.
+- 5 Wix media and resume: owner blocker; no media/ folder exists, original files needed, width/height would be guesses.
+- 6 Second contact route: owner's call; no email published unless supplied.
+- 8 Stamp-less rows: stamps need real results; none invented.
+- 10 Dead space on Snake/ARGUS: footer pinned on purpose; closes when 4 adds content.
+- 11 Sysid/Hasselhoff long rows: revisit when real photos are self-hosted.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new notes.
+Beyond the critique: none; build output unchanged.
+Verification: build re-run (no generated diff). tools/check.py ran to completion in the background (373 lines): 0 FAIL, WARN or Traceback lines. Screenshots not re-viewed. Live site not checked.
+Next attack: owner blockers (status line, Aerobraking outcomes, roles, Snake and ARGUS content, equations, original media files).
