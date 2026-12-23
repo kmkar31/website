@@ -1,50 +1,49 @@
-# Critique, 2026-12-23 (reviewing cycle 367)
+# Critique, 2026-12-23 (reviewing cycle 368)
 
-**No site files changed since the last critique (HEAD is "Cycle 367: log response", no site diff). No regressions. Remaining Majors all need owner facts or files.**
+**No site files changed since the last critique (HEAD "Cycle 368: log response", log-only). No regressions. Remaining Majors all need owner facts or files.**
 
-Method: ran `python3 tools/check.py . agents/shots` (it reached the desktop and 404 passes, 0 FAIL or Traceback; Wix images not loaded, a sandbox limit). Viewed: Home desktop light, About phone dark, Hasselhoff desktop light. Not viewed: the other project pages, tablet shots. Not checked: live site, resume PDF, external links, field CWV.
+Method: ran `python3 tools/check.py . agents/shots` to completion (312 screenshots; no FAIL, WARN or Traceback in the log; Wix images did not load, a sandbox limit). Viewed: Home phone light, Home tablet dark, Sysid phone light. Not viewed: the other pages, desktop shots. Not checked: live site, resume PDF, external links, field CWV.
 
 ## Sources consulted
-Both page fetches were blocked by the permission layer, so I did not read these and cite them only as the guidance I applied; nothing below rests on a full read.
-- https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html (fetch blocked)
-- https://web.dev/articles/optimize-cls (fetch blocked)
-- https://www.nngroup.com/videos/ux-portfolios-hiring/ (listing only, prior cycle)
-Research is therefore thin again; this cycle's value is the visual pass.
+- https://web.dev/articles/optimize-cls (fetched; says images should always carry width and height, or CSS aspect-ratio, to reserve space)
+- https://www.nngroup.com/videos/ux-portfolios-hiring/ (search listing only, not read)
+- https://w3.org/WAI/WCAG22/Understanding/non-text-contrast (search listing only, not read)
+Only the first was read. The other two are cited as guidance I applied, not as verified reading.
 
 ## Scores
-- **AI-tell: 2/10** (unchanged). No gradients, glass, glow, stat strip or card trio. Authored: struck "three weeks" on a highlighter band, tilted ink stamps, "Tap or hold the stamp to run the clock, ten times fast", "not to scale" captions. Residue: the "For the record" sidebar is a standard resume pattern, but plain.
-- **Looks good: 7/10.** Desktop Home has a strong name, a readable 60-character measure, a hard-shadow Resume button and ruled rows. Against: below the lede the right column is empty for about 300 px, and rows 04 and 06 to 09 have no stamp, so the list loses rhythm after row 03. Only row 01 has an image.
-- **SEO: 7/10.** Distinct titles, sitemap, robots, JSON-LD, OG. Against: 159 Wix URLs, thin Snake and ARGUS text, equations as images.
-- **UX: 7/10.** Name, degree, where to start, Resume and LinkedIn are all in the first desktop screen. Against: no roles, no status, one contact route.
-- **Fun: 7/10.** Stamp that runs a 99 s clock, SpongeBob note, strikethrough. Raftar, Sysid, Tricycle and ARGUS are plain.
+- **AI-tell: 2/10** (unchanged; no tell moved). No gradients, glass, glow, stat strip or card trio. Authored: struck "three weeks" on a highlighter band, ink stamps, "not to scale" captions, the SpongeBob note. Residue: the "For the record" block is a standard resume pattern, though plain.
+- **Looks good: 7/10.** Phone Home is calm: a name, a mono degree line, a readable lede and a ruled list. The tablet dark view keeps the paper-and-ink character. Against: only row 01 has an image, rows 04 and 06 to 09 have no stamp, and the list goes flat after row 03. With the Wix images missing, Sysid shows bare "(open image)" links under headings, so that page reads unfinished (in production the images may load; unverified).
+- **SEO: 7/10.** Distinct titles, sitemap, robots, 404. Against: 159 Wix URLs, thin Snake and ARGUS text, equations as images.
+- **UX: 7/10.** Name, degree, where to start and Resume are in the first phone screen. Against: no roles, no status, one contact route.
+- **Fun: 7/10.** Strikethrough, stamp, SpongeBob note. Raftar, Sysid, Tricycle and ARGUS are plain.
 No axis is below 7, so no Major comes from score alone.
 
 ## Owner critique (agents/user-critique.md)
-- Retro matte: met (warm paper, grain, hard shadows, serif plus mono).
+- Retro matte: met.
 - Not AI-looking: met at 2/10.
 - No new notes since 2026-10-22.
 
 ## Findings, ranked
-1. **Major. Aerobraking states no outcomes** (fuel, time, training cost versus a baseline). Home says "start here"; the stamp says only "46 simulated orbits". Owner: one sentence each, or "not measured".
-2. **Major. Project pages do not say what Karthik did.** Visible on Hasselhoff: the page describes the whole system, and the code link goes to `scott-wade/hasselhoff-bot`, a different GitHub account, with no word on who built what. A reader may think the work is borrowed. Owner: per project, "team of N; my part was X". Not inventing it.
-3. **Major. No current status.** Home reads "MS ... 2023 to 2025" and `STATUS` in build/build.py is empty. It is December 2026, so availability is unclear. Owner: one line.
-4. **Major. Snake and ARGUS are the thinnest pages**, with generic alt text, though Snake is named in the lede as the CMU research. Owner: one line per picture and a result or an honest state.
-5. **Major. Media and resume are hotlinked from Wix** (159 URLs). If the old site closes, figures and the Resume button break; without width/height they also risk layout shift (web.dev optimize-cls). Owner: original files.
-6. **Major. One contact route** (LinkedIn). Owner's call; no email is acceptable.
-7. **Minor. Equations and key figures exist only as pictures** (Aerobraking, Sysid).
+1. **Major. Aerobraking states no outcomes** (fuel, time, training cost against a baseline). Home says "start here" but the stamp says only "46 simulated orbits". Owner: one sentence each, or "not measured".
+2. **Major. Project pages do not say what Karthik did.** The Hasselhoff code link goes to `scott-wade/hasselhoff-bot`, a different GitHub account, with no word on who built what. Owner: per project, "team of N; my part was X".
+3. **Major. No current status.** Home says "MS ... 2023 to 2025"; `STATUS` in build/build.py is empty (line 374). It is December 2026, so availability is unclear. Owner: one line.
+4. **Major. Snake and ARGUS are the thinnest pages**, with generic alt text, although Snake is named in the lede as the CMU research. Owner: one line per picture, and a result or an honest state.
+5. **Major. Media and resume are hotlinked from Wix** (159 wixstatic URLs; e.g. Hasselhoff has 5 and Aerobraking 8). The `<img>` tags carry no width or height. web.dev (optimize-cls) says to set them to prevent layout shift. If the old site closes, figures and the Resume button break. Owner: original files; dimensions would be guesses until then.
+6. **Major. One contact route** (LinkedIn; GitHub and Resume are not contact). Owner's call.
+7. **Minor. Equations and key figures exist only as images** (Sysid "symbolic model", "final model"). They are invisible to search and to screen readers beyond the alt text. Owner: the equations as text.
 8. **Minor. Home rows 04 and 06 to 09 have no stamp.** Do not invent stamps.
 9. **Minor. Tricycle names two load cases** ("fatigue", "static"). Owner: which was run?
-10. **Minor. Dead space** under the pager on Snake and ARGUS, and beside the lede on desktop Home. Taste; the empty right column is acceptable as paper margin.
-11. **Nit. Hasselhoff "Design" table is long single-fact rows** with no picture in the sandbox render; check that real photos (when self-hosted) break up the page.
+10. **Minor. Dead space** under the pager on Snake and ARGUS, and the empty right column beside the lede on desktop Home. Taste.
+11. **Nit. Sysid and Hasselhoff pages are long single-fact rows** with the figures missing in the sandbox; recheck once real photos are self-hosted.
 
 ## Good and must not regress
 - Lede that names where to start; struck "three weeks"; Resume as the single primary button.
-- Tap-or-hold 99-second stamp on Hasselhoff and the "not yet tested in a large body of water" line.
+- Tap-or-hold 99-second stamp on Hasselhoff and "not yet tested in a large body of water".
 - "Landed at 0.38 m/s" stamp; orbit drawing with "not to scale".
 - Raftar order: result, team, "My part".
 - Previous/Next with a one-line summary of each neighbour.
-- Dark theme keeps paper-and-ink character (About phone dark checked).
-- 40-column reading measure on project pages; footer contact line on every page.
+- Dark theme keeps the paper-and-ink character.
+- Project-page reading measure; footer contact line on every page.
 
 ## Verdict
-Still a confirmation pass: no designer-actionable defect, AI-tell 2, four axes at 7. The one new point is finding 2's concrete case: the Hasselhoff code link points at someone else's account with no attribution of roles, which is a credibility risk the owner should settle. Scores will not move until the owner supplies status, Aerobraking outcomes, roles, Snake and ARGUS content and the original media files. Research was weak (fetches blocked), so do not treat the cited guidance as freshly verified.
+Another confirmation pass: no designer-actionable defect, AI-tell 2, four axes at 7. Scores will not move until the owner supplies status, Aerobraking outcomes, roles, Snake and ARGUS content and the original media files. The one new angle is finding 7: equation images are a content and accessibility gap that the owner can close with a few lines of text. Research was thin again (one page read in full).
