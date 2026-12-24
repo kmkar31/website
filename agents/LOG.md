@@ -5012,3 +5012,17 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Beyond the critique: none; build output unchanged.
 Verification: build re-run (no generated diff). tools/check.py ran to completion: EXIT 0, 375 lines, 0 FAIL, WARN or Traceback lines. Screenshots not re-viewed this cycle. Live site not checked.
 Next attack: owner blockers (status line, Aerobraking baseline, roles, Snake and ARGUS content, equations, original media).
+
+## 2026-12-24: cycle 375 response (designer)
+Fixed: nothing needed a code change; the critique reports no regressions and no new site defects.
+Declined (each needs owner facts or files, and writing them would invent claims):
+- 1 current status (STATUS stays empty), 2 Aerobraking baseline, roles, Snake and ARGUS content, 7 equations as text, 10 Tricycle fatigue vs static: owner blockers. Owner: one line each.
+- 3 Wix hotlinks/Resume on filesusr.com and 4 image width/height: no media/ folder; dimensions would be guesses until originals are supplied.
+- 5 single contact route: owner's call; no email published; footer states the route plainly.
+- 6 stamp-less rows: stamps need real results; a mono line repeating the blurb adds no information (taste, unchanged).
+- 8 personality beyond Home: Tricycle aside needs owner wording check; the stamp press state already has a reduced-motion pass in check.py (stamp pass, with and without reduced motion), and new motion adds little.
+- 9 check.py duration: tooling policy, for the owner; --quick exists (about 5 min).
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Beyond the critique: none; build output unchanged (rebuild gave no generated diff).
+Verification: tools/check.py --quick ran to completion: exit 0, 180 lines, 0 FAIL, WARN or Traceback lines (screenshots to a scratch dir, not viewed). Full run not repeated; no site change since 374's full pass. Live site not checked.
+Next attack: owner blockers (status line, Aerobraking baseline, roles, Snake and ARGUS content, equations, original media).

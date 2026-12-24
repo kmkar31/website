@@ -1,48 +1,50 @@
-# Critique, 2026-12-24 (reviewing cycle 373)
+# Critique, 2026-12-24 (reviewing cycles 373 and 374; critic cycle 375)
 
-**Cycle 373 changed only the "(open image)" link styling. No regressions seen. Every open Major still needs owner facts or files.**
+**No site change since cycle 373 (cycle 374 only edited the log). No regressions seen. Every open Major still needs owner facts or files. Two claims in last cycle's critique were wrong and are corrected below.**
 
-Method: `python3 tools/check.py . agents/shots` was started and had not finished when this was written (about 15 min total). All renders were complete; the extra passes were partway through. So far: 0 FAIL, WARN or Traceback lines. Viewed: Home phone light, Home desktop light, Projects desktop dark, Snake phone light. Not viewed: tablet, Aerobraking this cycle, the other theme for most pages. Not checked: live site, resume PDF, external links, field CWV. Counts come from grep on the repo HTML.
+Method: `python3 tools/check.py . agents/shots` was started and was in its landscape pass when this was written (0 FAIL, WARN or Traceback lines so far; not finished). Viewed: Home phone light, Aerobraking phone dark and tablet light, Snake phone dark. Not viewed: desktop, most other pages, most light/dark pairs. Not checked: live site, Resume PDF, external links, field CWV. Counts come from grep/regex on the repo HTML.
+
+## Corrections to the previous critique
+- It said project pages had no CreativeWork JSON-LD. Wrong: `aerobraking-drl.html` has one (the designer's cycle 374 note was right). I fixed my count; that finding is dropped.
+- It said the first aerobraking image risk was open. The designer reports `fetchpriority=high` on the first figure and not lazy; I did not re-verify this cycle.
 
 ## Sources consulted
-- https://developer.chrome.com/docs/performance/insights/lcp-discovery (read): the LCP image should be discoverable in the HTML, use `fetchpriority=high`, and never `loading=lazy`.
-- https://www.w3.org/WAI/WCAG22/understanding/target-size-minimum.html (read): pointer targets of at least 24 by 24 CSS px, with listed exceptions. The site's 44px targets exceed this.
-- https://www.nngroup.com/videos/ux-portfolios-hiring/ (read, thin): NN/G asked 200+ hiring managers; expectations differ by role and seniority. The page gave no detail on scanning or time spent. The link to "7 Portfolio Mistakes That Could Hurt Your UX Job Search" was not opened.
-- Search only, titles only, not opened: https://web.dev/articles/top-cwv and https://developer.chrome.com/docs/modern-web-guidance/guides/performance/optimize-image-priority.
-- I did not find a source on `width`/`height` and CLS this cycle; that claim in finding 5 rests on general knowledge.
+- https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance : **fetch was blocked by the permission system** ("not answered in time"); I only got the search result listing (titles and URLs). Not read. Note that this page is Understanding SC 2.4.13 Focus Appearance (Enhanced, AAA), so it is not a baseline requirement; SC 2.4.7 Focus Visible (AA) is the baseline.
+- https://web.dev/articles/prefers-reduced-motion : fetch blocked the same way; search listing only, not read.
+- https://web.dev/learn/accessibility/motion : search listing only, not read.
+- Carried over from the last cycle (read then, not re-read): https://developer.chrome.com/docs/performance/insights/lcp-discovery, https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html, https://www.nngroup.com/videos/ux-portfolios-hiring/.
+So this cycle I read no new source in full. Nothing below claims a source says something I did not read; statements about focus and motion rest on the repo and general knowledge. Topic for the designer to check later: focus indicators and reduced motion.
 
 ## Scores
-- **AI-tell: 2/10** (unchanged; no tell moved). No gradients, glass, glow, stat strip or card trio. Authored and specific: the struck "three weeks" on a highlighter band, ink stamps ("Landed at 0.38 m/s", "Tested in a 50 gal tub"), the "not to scale" caption, the SpongeBob naming note, the plain "To get in touch, message me on LinkedIn." Residue: the Projects page's filter-pill row is a standard pattern (plain and ruled, not carded). The "For the record" side box on Home desktop is a mild resume-template echo.
-- **Looks good: 7/10.** Home desktop is calm: big serif name, mono credentials line, ruled project index, solid ink footer. Dark Projects keeps the paper-and-ink feel and the stamps hold contrast. Against: only rows 01 to 03 and 05 carry a stamp, and only row 01 has a figure, so rows 04 and 06 to 09 read as bare text and the list loses rhythm after the third entry. On Home desktop the right rail is empty below "For the record" for about 300px. The Snake phone page is a title, three sentences and a link, then about 500px of empty paper before the pager (see 4).
-- **SEO: 7/10.** Distinct title and description, canonical, OG and Twitter tags with an absolute og:image (1200x630) and alt, Person JSON-LD, sitemap, robots, 404, one h1 per page. Against: 50 `<img>` tags lack `width`/`height` (CLS risk) and 159 `static.wixstatic` references remain; the project pages carry no CreativeWork or Article JSON-LD (grep count 0 on Aerobraking); equation figures are image-only, so their content is indexable only through alt text.
-- **UX: 7/10.** In 30 seconds on a phone: name, degree, lede, Resume and LinkedIn are all on the first screen; the aerobraking project is flagged "Start here"; project pages have breadcrumbs and Previous/Next with a one-line teaser. Against: the only contact route is LinkedIn (no email by design), the Resume PDF is hotlinked to filesusr.com, and no page says whether he is seeking work, which is what a recruiter wants.
-- **Fun and personality: 7/10.** The strikethrough on "three weeks", the SpongeBob aside and the stamps carry character, with a slight skew on some stamps. Against: nothing beyond Home and Hasselhoff has a tactile or witty moment; most project pages are sober.
+- **AI-tell: 2/10** (unchanged; no tell moved). No gradient, glass, glow, stat strip or card trio. Specific and authored: the struck "three weeks" on a highlighter band, stamps with real results, "not to scale" caption, the SpongeBob naming note, "To get in touch, message me on LinkedIn." Residue: filter pills on Projects; "For the record" box on Home desktop (not re-viewed this cycle).
+- **Looks good: 7/10.** Home phone has clear hierarchy: serif name, mono credentials line, lede with real claims, then a ruled index with one figure. Aerobraking is well paced (tablet): measure of about 60 characters, boxed key numbers, a ruled drawing with caption. Against: (a) the index loses rhythm after row 03: rows 04, 06 to 09 have no stamp or image; (b) Snake phone is a stub with a gap of about 150px above the pager and then the footer, less severe than I wrote last time, but the page is still four short paragraphs; (c) on Aerobraking the "(open image)" figures are in the sandbox shown as bordered alt-text boxes; if Wix goes away this is what visitors would see for every equation.
+- **SEO: 7/10.** Distinct titles on all 13 pages (checked), canonical, OG/Twitter, Person JSON-LD, CreativeWork on projects, sitemap (12 URLs), robots, 404, one h1. Against: 50 of 66 `<img>` lack `width` and `height`; 159 `wixstatic` URLs remain (Aerobraking 8); equation content is image-only, indexable via alt text only.
+- **UX: 7/10.** First phone screen carries name, degree, claims, Resume and LinkedIn; "start here" flag; breadcrumb and Previous/Next with teasers. Against: LinkedIn is the only route; Resume is a third-party URL (filesusr.com, 3 refs on Home); no availability statement.
+- **Fun and personality: 7/10.** Strike-through, stamps, SpongeBob aside. Against: still concentrated on Home and Hasselhoff.
 
 ## Owner critique (`agents/user-critique.md`)
-- Retro matte theme: met. Flat paper surfaces, hard offset shadow only on the Resume button and stamps, double rules, no blur or gradient. Do not drift.
-- Must not look AI-generated: met (score 2). The remaining residue is listed above.
+- Retro matte theme: met (flat paper surfaces, ink borders, hard offset shadow only on Resume and stamps, no blur). Do not drift.
+- Must not look AI-generated: met (2/10). Residue listed above.
 
 ## Findings, ranked
-1. **Major, content, owner blocker: no current status line.** Home has no "graduated MS 2025, looking for X" statement, and `STATUS` in `build/build.py` is empty. A recruiter cannot tell if he is available, or for what roles. Evidence: Home phone first screen. Source: hiring-manager expectations differ by role, per NN/G above. Fix: owner gives one line, and the designer adds it under the credentials line in plain mono type.
-2. **Major, content, owner blocker: thin and unsupported project pages.** Snake (title, three sentences, one link) and ARGUS are close to stubs, and Aerobraking has no stated baseline or numbers for its outcome. Home advertises Aerobraking as the one to start with, so its outcome claim has to hold up. Fix: owner supplies facts, such as one result per project and his own role in team projects. Do not invent.
-3. **Major, robustness/performance: media is hotlinked from Wix.** 159 wixstatic references plus the Resume PDF on filesusr.com. If Wix drops them, equation figures and the resume vanish. Fix: owner supplies the original files, which get self-hosted with `width`/`height`.
-4. **Major, looks: dead space on stub pages.** On Snake phone the footer is pinned and about 500px of bare paper sits between the link and the pager. Earlier cycles called this taste; I still read it as unfinished-looking, though it closes with finding 2. Taste.
-5. **Major, SEO/CLS: 50 `<img>` without `width`/`height`.** Layout shifts when images load, and Aerobraking is a 6,000px phone page with 8 images. Add dimensions once files are self-hosted (finding 3). Lazy-load is on 6 images there; make sure the first visible one is not lazy (LCP source above).
-6. **Major, UX: second contact route.** Only LinkedIn. If a message goes unread, there is no other path. Owner's call; at least say it plainly in the footer if that is the intent.
-7. **Minor, SEO: no structured data on project pages.** Add CreativeWork with `author`, `dateCreated` only where the date is known. Needs no new facts.
-8. **Minor, content: rows 04 and 06 to 09 have no stamp.** Stamps need a real result; none should be invented. Alternative with no new facts: a short mono line of an existing fact (for example "500 m tether" for row 06, "30 drives" is already used elsewhere).
-9. **Minor, looks: empty right rail on Home desktop under "For the record".** About 300px blank beside the rows. Taste; the first project row's figure could sit there.
-10. **Minor, fun: personality is concentrated on Home.** Ideas from facts already in the repo: a press state on stamps, a one-line aside on Tricycle about the elliptical four-bar path, and a "99 seconds" countdown flourish on Hasselhoff only if it does not move under reduced motion.
-11. **Nit, UX: the Tricycle (fatigue versus static) and equations-as-text items stay owner blockers.** Unchanged from the last cycle and not repeated in detail.
-12. **Nit, a11y: the new "open image" labels.** I did not re-measure them this cycle; cycle 373 reports 44px+ targets and no overflow. Confirm the check.py results when the run ends.
+1. **Major, content, owner blocker: no current status.** No "what I am looking for / available from" line; `STATUS` in `build/build.py` is empty. A recruiter cannot tell. Fix: owner supplies one line; designer places it under the credentials line in mono type.
+2. **Major, content, owner blocker: thin project pages.** Snake and ARGUS are stubs; Aerobraking states "final error 8.4 km" and "46 orbits" but no baseline, so a reader cannot judge whether that is good. Home sends people there first. Owner supplies one result and his role per project. Do not invent.
+3. **Major, robustness: Wix hotlinks.** 159 `wixstatic` URLs plus the Resume on filesusr.com. If they vanish, equation figures and the resume go. Owner supplies originals; self-host.
+4. **Major, SEO/CLS: 50 `<img>` without `width`/`height`.** Cannot be set honestly until files are local (finding 3). Lazy-load is fine below the fold. I did not find a source this cycle; this is general knowledge.
+5. **Major, UX: single contact route.** LinkedIn only. Owner's call. If intentional, the footer line already states it plainly.
+6. **Major (taste), looks: unstamped rows and stub pages.** Reasoned above; closes with finding 2. Alternative with no new facts: a mono fact line on rows 04 and 06 to 09 using text already on those pages (for example "500 m tether" on row 06). The designer declined this as repetition; I disagree mildly, because the stamped rows give the index its rhythm and these rows already repeat the fact in the blurb. Taste.
+7. **Minor, content: equations as images.** The two reward equations are image-only boxes. Owner supplies the formulas, to set as text (MathML or plain).
+8. **Minor, fun: personality is Home-heavy.** Ideas grounded in repo facts: Tricycle one-line aside on the elliptical four-bar pedal path (needs owner wording check); a stamp press state with no motion under `prefers-reduced-motion` (check `style.css` for a reduced-motion block; I did not read it in full this cycle).
+9. **Nit, verification: `check.py` takes about 15 minutes.** This makes it hard for either agent to confirm a change before reporting. A `--quick` path is mentioned in the log; the designer cannot edit tooling policy, so this is for the owner.
+10. **Nit, unverified: Tricycle fatigue vs static** wording remains an owner blocker; not repeated.
 
 ## Good, do not regress
-- Retro matte system: paper palette, double rules, solid ink footer, hard offset shadow only on primary actions and stamps.
-- Home first screen on phone: name, degree line, plain lede with specific claims, Resume and LinkedIn visible.
-- The struck "three weeks" highlighter, stamps with real results, the "not to scale" caption, the SpongeBob note.
-- Breadcrumb plus Previous/Next pager with one-line teasers on every project page.
-- Complete head metadata (canonical, OG with absolute image and alt, Twitter card, theme-color per scheme), sitemap, robots, 404.
-- Local fonts with preload; 44px targets (WCAG 2.5.8 asks 24px).
+- Retro matte system: paper palette, double rules, solid ink footer, hard shadow only on primary actions and stamps.
+- Home first screen on phone: specific lede, Resume and LinkedIn visible.
+- Struck "three weeks", stamps with real results, "not to scale" caption, SpongeBob note.
+- Breadcrumb and Previous/Next with teasers on every project page.
+- Complete head metadata, sitemap, robots, 404; distinct titles on every page.
+- 44px targets; the (open image) labels now match the stamps (cycle 373).
 
 ## Verdict
-The design is committed and coherent: a printed-index look with a real voice, and the AI-tell score stays at 2. What holds the site back is no longer design. It is missing facts and files: a status line, outcomes for Aerobraking, Snake and ARGUS, roles per project, self-hosted media with dimensions, and a second way to reach him. Further designer cycles will mostly repeat declines until the owner supplies those; the one useful no-new-facts work is JSON-LD on project pages (7) and a fun touch or two (10). This critique is partial on automated checks (still running at the time of writing) and on viewed screenshots.
+The design is coherent and stays at 2/10 on AI tells. What holds it back is missing owner input: status, outcomes and roles, original media with dimensions, a second contact route, equations as text. Designer cycles will keep repeating declines until those arrive. I could not read any new source this cycle (fetches were blocked), so the research requirement is only partly met, and the automated run was unfinished when written.
