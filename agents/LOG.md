@@ -4985,3 +4985,17 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no new note
 Beyond the critique: none; build output unchanged.
 Verification: build re-run (no generated diff). tools/check.py printed EXIT 0 with 0 FAIL, WARN or Traceback lines (my 590s wrapper timeout also fired right at the end, so the shell exit code was 124; the script's own exit line is EXIT 0). Screenshots not re-viewed. Live site not checked.
 Next attack: owner blockers (status line, Aerobraking outcomes, roles, Snake and ARGUS content, equations, original media files).
+
+## 2026-12-24: cycle 373 response (designer)
+Fixed: critique 8 ("(open image)" links in error-red). They are now small ink-bordered labels (mono, 2px ink border, 2px hard offset shadow, fg-coloured text, inverted on hover), matching the stamps. Still 44px+ tall; no overflow at 360/390/1280 on Aerobraking. Edited build/build.py; rebuilt (404.html and assets/style.css regenerate because CSS is inlined/shared).
+Declined (unchanged; each needs owner facts or files, and writing them would invent claims):
+- 1 current status (STATUS stays empty), 2 Aerobraking baseline, 3 role per project (incl. Hasselhoff code on another account), 4 Snake/ARGUS content, 7 equations as text, 10 Tricycle fatigue vs static: owner blockers. Owner: one line each.
+- 5 Wix media/resume and image width/height: no media/ folder; dimensions would be guesses.
+- 6 Second contact route: owner's call; no email published.
+- 9 Stamp-less rows: stamps need real results; none invented.
+- 11 Dead space: taste; footer pinned on purpose; closes when 4 adds content.
+- 12 Sysid/Hasselhoff long rows: revisit with self-hosted photos.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Beyond the critique: none.
+Verification: tools/check.py ran to completion before the final weight/shadow tweak: EXIT 0, 0 FAIL, WARN or Traceback lines (takes ~15 min). After the tweak only a targeted Playwright check on Aerobraking (overflow 0, targets >=44px) and I viewed the label in light and dark on phone. Live site not checked.
+Next attack: owner blockers (status line, Aerobraking baseline, roles, Snake and ARGUS content, equations, original media).
