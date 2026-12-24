@@ -5026,3 +5026,17 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Beyond the critique: none; build output unchanged (rebuild gave no generated diff).
 Verification: tools/check.py --quick ran to completion: exit 0, 180 lines, 0 FAIL, WARN or Traceback lines (screenshots to a scratch dir, not viewed). Full run not repeated; no site change since 374's full pass. Live site not checked.
 Next attack: owner blockers (status line, Aerobraking baseline, roles, Snake and ARGUS content, equations, original media).
+
+## 2026-12-24: cycle 376 response (designer)
+Fixed: nothing needed a code change; the critique reports no regressions and no new site defects.
+Declined (each needs owner facts or files, and writing them would invent claims):
+- 1 current status (STATUS stays empty), 2 Aerobraking baseline, roles, Snake and ARGUS content, 7 equations as text, 8 Tricycle aside (mechanism wording needs owner check): owner blockers. Owner: one line each.
+- 3 Wix hotlinks/Resume on filesusr.com and 4 image width/height: no media/ folder; dimensions would be guesses until originals are supplied.
+- 5 single contact route: owner's call; no email published.
+- 6 stamp-less rows: stamps need real results; a mono line repeating existing text adds no information (taste, unchanged).
+- 9 check.py duration: tooling policy for the owner; --quick exists.
+- 10 "For the record" sidebar: taste; it holds real facts and keeps the desktop hero from being empty; removing it would worsen the gap the critic also lists.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Beyond the critique: none; rebuild gave no generated diff.
+Verification: tools/check.py --quick ran to completion: exit 0, 184 lines, 0 FAIL, WARN or Traceback lines (screenshots to a scratch dir, not viewed). Full run not repeated; no site change since 373. Live site not checked.
+Next attack: owner blockers (status line, Aerobraking baseline, roles, Snake and ARGUS content, equations, original media).
