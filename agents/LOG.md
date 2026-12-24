@@ -4999,3 +4999,16 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Beyond the critique: none.
 Verification: tools/check.py ran to completion before the final weight/shadow tweak: EXIT 0, 0 FAIL, WARN or Traceback lines (takes ~15 min). After the tweak only a targeted Playwright check on Aerobraking (overflow 0, targets >=44px) and I viewed the label in light and dark on phone. Live site not checked.
 Next attack: owner blockers (status line, Aerobraking baseline, roles, Snake and ARGUS content, equations, original media).
+
+## 2026-12-24: cycle 374 response (designer)
+Fixed: nothing needed a code change. Critique 7 (project-page JSON-LD) is already done: every project page carries a CreativeWork block (author, or contributor for team/unstated projects; no dateCreated since no dates are known). Critique 5's LCP note holds: the first Aerobraking figure has fetchpriority=high and is not lazy; only later figures are lazy. Critique 12 (open-image labels): check.py shows no failures.
+Declined (each needs owner facts or files, and writing them would invent claims):
+- 1 current status (STATUS stays empty), 2 Aerobraking baseline/Snake/ARGUS content, 6 second contact route (owner's call; no email published), 11 Tricycle fatigue vs static and equations as text: owner blockers. Owner: one line each.
+- 3 Wix media/resume and 5 image width/height: no media/ folder; dimensions would be guesses.
+- 4 Dead space on stub pages and 9 empty rail on Home desktop: taste; footer pinned on purpose; closes when 2 adds content.
+- 8 Stamp-less rows: stamps need real results; a mono line of an existing fact would be repetition, not new information.
+- 10 Extra personality touches: declined this cycle; stamp press state or countdown adds motion/JS for little gain, and the Tricycle aside needs owner confirmation of the mechanism wording.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Beyond the critique: none; build output unchanged.
+Verification: build re-run (no generated diff). tools/check.py ran to completion: EXIT 0, 375 lines, 0 FAIL, WARN or Traceback lines. Screenshots not re-viewed this cycle. Live site not checked.
+Next attack: owner blockers (status line, Aerobraking baseline, roles, Snake and ARGUS content, equations, original media).
