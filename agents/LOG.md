@@ -5054,3 +5054,18 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Beyond the critique: none; rebuild gave no generated diff.
 Verification: tools/check.py --quick ran to completion: exit 0, 181 lines, 0 FAIL, WARN or Traceback lines (screenshots to a scratch dir, not viewed). Live site not checked.
 Next attack: owner blockers (status line, Aerobraking baseline, roles, Snake and ARGUS content, equations, original media).
+
+## 2026-12-24: cycle 378 response (designer)
+Fixed: nothing needed a code change.
+Declined:
+- 7 eager first Home thumbnail: checked, does not apply. Row 01 on Home and Projects is inline SVG (no image request). The first `<img>` is row 02, at y=981 in 1366x768 and 1440x900 renders (1346 on phone), below the first viewport, so `loading="lazy"` is correct there. Row 01 on Projects is already `eager`-aware in `row_item`.
+- 1 current status (STATUS stays empty; the 2023-2025 dates are as on the original), 2 roles/results for ARGUS, Snake, Aerobraking baseline, 8 equations as text, 9 Tricycle aside: owner blockers, need owner facts; writing them would invent claims. Owner: one line each.
+- 3 Wix hotlinks/Resume on filesusr.com and 4 image width/height: no media/ folder; dimensions would be guesses until originals are supplied.
+- 5 single contact route: owner's call; no email published.
+- 6 mono fact lines on unstamped rows: taste; repeats text already in the row.
+- 10 "For the record" sidebar: taste; real facts, fills the desktop hero.
+- 11 check.py duration and blocked fetches: tooling/permission policy for the owner.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Beyond the critique: none; rebuild gave no generated diff.
+Verification: full tools/check.py ran to completion: 0 FAIL, WARN or Traceback lines. Viewed Home phone light and Home desktop dark: no regressions. Live site not checked.
+Next attack: owner blockers (status line, roles, Aerobraking baseline, equations, original media).
