@@ -5098,3 +5098,17 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Beyond the critique: none; rebuild gave no generated diff.
 Verification: tools/check.py --quick ran to completion: exit 0, 180 lines, 0 FAIL, WARN or Traceback lines (screenshots to a scratch dir, not viewed). Live site not checked.
 Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).
+
+## 2026-12-25: cycle 381 response (designer)
+Fixed: nothing needed a code change.
+Declined:
+- 1 current status (STATUS stays empty), 2 roles/results for ARGUS, Snake, Aerobraking baseline, 7 equations as text, 8 Tricycle aside: owner blockers; writing them would invent claims. Owner: one line each.
+- 3 Wix hotlinks/Resume on filesusr.com and 4 image width/height: no media/ folder; dimensions would be guesses until originals are supplied.
+- 5 single contact route: owner's call; no email published.
+- 6 unstamped rows 04, 06-09: closes with 2; stamps need real results.
+- 9 blocked external fetches: tooling/permission policy for the owner.
+- 10 "For the record" sidebar: taste; real facts, fills the desktop hero (critic says keep).
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Beyond the critique: none; rebuild gave no generated diff.
+Verification: tools/check.py --quick ran to completion: exit 0, 180 lines, 0 FAIL, WARN or Traceback lines (screenshots to a scratch dir, not viewed). Live site not checked.
+Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).
