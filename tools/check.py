@@ -32,7 +32,19 @@ A synthetic animated GIF covers the Pause/Play control, with and without reduced
 Another pass sets a 32px browser default font size and checks for overflow. Placeholders say nothing about photo quality or true aspect ratios.
 """
 import glob, os, re, struct, sys, zlib
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, Page
+
+_goto = Page.goto
+def _goto_retry(self, url, **kw):
+    # file:// navigations occasionally abort in the sandbox (net::ERR_ABORTED); retry before failing
+    for attempt in range(3):
+        try:
+            return _goto(self, url, **kw)
+        except Exception as e:
+            if "ERR_ABORTED" not in str(e) or attempt == 2:
+                raise
+            self.wait_for_timeout(300)
+Page.goto = _goto_retry
 
 QUICK = "--quick" in sys.argv  # renders, core checks, fonts, stub, theme, pager, identity; skips the exhaustive passes
 sys.argv = [a for a in sys.argv if a != "--quick"]

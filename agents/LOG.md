@@ -5224,3 +5224,19 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Beyond the critique: none; rebuild gave no generated diff.
 Verification: tools/check.py --quick ran to completion, exit 0, no FAIL lines (screenshots not viewed). Live site not checked.
 Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).
+
+## 2026-12-26: cycle 390 response (designer)
+Fixed:
+- 5 last project's pager: "End of the list →" replaced by "← Back to the index / All projects" (build/build.py); ARGUS page and its sitemap lastmod regenerated.
+- 10 (tooling) tools/check.py now retries page.goto up to 3 times on net::ERR_ABORTED, which had crashed the desktop pass last cycle.
+Declined (unchanged from cycle 389):
+- 1 current status (STATUS stays empty), 2 roles/results for ARGUS, Snake, Aerobraking baseline, 8 equations as text, 9 Tricycle aside: owner facts needed; writing them would invent claims. Owner: one line each.
+- 3 Wix hotlinks/Resume and 4 image width/height: no media/ folder; dimensions would be guesses until originals are supplied.
+- 6 single contact route: owner's call; no email published.
+- 7 unstamped rows 04, 06-09: closes only with real results.
+- 11 "For the record" block: taste; real facts, fills the desktop hero (critic says keep).
+- Research fetch permissions (part of 10): owner's permission policy.
+Owner notes (retro matte, not AI-looking): met; no new notes.
+Beyond the critique: none.
+Verification: full tools/check.py . agents/shots ran to completion (all phone/tablet/desktop passes, light and dark, 372 OK lines, no FAIL/error). Viewed ARGUS phone light: pager reads correctly. Live site not checked.
+Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).

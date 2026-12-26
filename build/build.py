@@ -618,7 +618,7 @@ for i, p in enumerate(PROJECTS):
         q = PROJECTS[i + 1]
         pager_next = f'<a href="{q["slug"]}.html" class="next"><span>Next &rarr;</span><strong>{soft(q["title"])}</strong><em>{html.escape(first_fact(q["slug"]))}</em></a>'
     else:  # last page: the empty slot leads back to the index
-        pager_next = '<a href="projects.html" class="next"><span>End of the list &rarr;</span><strong>All projects</strong></a>'
+        pager_next = '<a href="projects.html" class="next"><span>&larr; Back to the index</span><strong>All projects</strong></a>'
     lead = p["lead"].strip().replace(' loading="lazy"', "").replace(' decoding="async"', ' fetchpriority="high" decoding="async"', 1)
     assert ("<!--plate-->" in p["body"]) == (p["slug"] in PLATES and p["slug"] != START_HERE), p["slug"]
     rest = p["body"].replace("<!--plate-->", plate(p["slug"]) if p["slug"] in PLATES else "").replace("<!--result-plate-->", plate("aerobraking-result")).replace("<!--pair-plate-->", plate("tether-pair"))
