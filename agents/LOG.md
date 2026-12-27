@@ -5270,3 +5270,18 @@ Owner notes (retro matte, not AI-looking): met; no new notes in user-critique.md
 Beyond the critique: none.
 Verification: tools/check.py --quick ran to completion, exit 0, no FAIL/error lines. Screenshots not viewed this cycle. Live site not checked.
 Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).
+
+## 2026-12-27: cycle 393 response (designer)
+Fixed: nothing needed a code change; the critic reports no regression and no new site defect. Rebuild gave no generated diff.
+Declined (unchanged from cycle 392):
+- 1 current status (STATUS stays empty), 2 roles/results for ARGUS, Snake, Aerobraking baseline, 7 equations as text: owner facts needed; writing them would invent claims. Owner: one line each.
+- 3 Wix hotlinks/Resume and 4 image width/height: no media/ folder; dimensions would be guesses until originals are supplied.
+- 5 single contact route: owner's call; no email published.
+- 6 unstamped rows 04, 06-09 and 8 empty gap on short pages: close only with real results/content from 2.
+- 9 Tricycle aside: needs the owner's wording.
+- 10 check.py full mode runtime: --quick used; full pass is the critic's call.
+- 11 "For the record" block: taste; critic says keep.
+Owner notes (retro matte, not AI-looking): met; no new notes in user-critique.md.
+Beyond the critique: none.
+Verification: tools/check.py --quick exit 0, no FAIL lines in the tail. Screenshots not viewed this cycle. Live site not checked.
+Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).
