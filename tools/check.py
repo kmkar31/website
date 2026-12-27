@@ -668,61 +668,74 @@ def font_pass(b):
         bottom = pg.evaluate("document.querySelector('.actions .btn').getBoundingClientRect().bottom")
         print(f"[fonts/{w}x{h}] Resume button on first screen: " + ("OK" if bottom <= h else f"NO, ends at {bottom:.0f}")); ctx.close()
 
+def render_pass(b, vp, w, h, theme):
+    ctx = b.new_context(viewport={"width": w, "height": h}, color_scheme=theme, has_touch=(vp == "phone"), is_mobile=(vp == "phone"), device_scale_factor=2 if vp == "phone" else 1)
+    # Fail external requests fast (fonts/Wix images) so the run stays quick and deterministic.
+    ctx.route("**/*", lambda route: route.continue_() if route.request.url.startswith("file:") else route.abort())
+    pg = ctx.new_page()
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)))
+    for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
+        name = os.path.basename(f)[:-5]
+        pg.goto("file://" + f, wait_until="domcontentloaded")
+        # Smooth scrolling would interrupt the scripted scroll below and leave sections unrevealed.
+        pg.add_style_tag(content="html{scroll-behavior:auto!important}")
+        pg.wait_for_timeout(300)
+        H = pg.evaluate("document.documentElement.scrollHeight"); y = 0
+        while y < H:  # scroll like a user so reveal-on-scroll fires
+            pg.evaluate(f"scrollTo(0,{y})"); pg.wait_for_timeout(90); y += 400
+        pg.evaluate("document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'))")  # deterministic screenshots
+        pg.evaluate("scrollTo(0,0)"); pg.wait_for_timeout(700)
+        pg.screenshot(path=os.path.join(OUT, f"{name}-{vp}-{theme}.png"), full_page=True)
+        r = pg.evaluate(JS_CHECKS)
+        flags = []
+        if r["overflow"] > 0: flags.append(f"HORIZONTAL OVERFLOW {r['overflow']}px")
+        if r["small"] and vp == "phone": flags.append("small tap targets: " + "; ".join(sorted(set(r["small"]))[:6]))
+        if r["contrast"]: flags.append("low contrast: " + " | ".join(r["contrast"][:4]))
+        if r["noAlt"]: flags.append(f"{len(r['noAlt'])} img without alt")
+        if r["h1"] != 1: flags.append(f"{r['h1']} h1 elements")
+        if errs: flags.append("JS errors: " + "; ".join(errs[:2]))
+        print(f"[{vp}/{theme}] {name}: " + ("OK" if not flags else " || ".join(flags)) + (f"  (note: {r['brokenImages']} images not loaded, likely sandbox network)" if r["brokenImages"] else ""))
+    ctx.close()
+
+CRASHES = []  # passes that died (browser/driver errors such as Node EPIPE); the run continues and exits 1 at the end
+
 with sync_playwright() as p:
-    b = p.chromium.launch(args=["--allow-file-access-from-files"])  # lets file: pages load the preloaded fonts
-    font_pass(b)
+    def launch():
+        return p.chromium.launch(args=["--allow-file-access-from-files"])  # lets file: pages load the preloaded fonts
+    B = [launch()]
+    def safe(fn, *a):
+        """Run one pass; on any error (incl. a dead Playwright driver) log it, relaunch the browser and carry on."""
+        name = getattr(fn, "__name__", "pass") + (" " + "/".join(map(str, a[:1] + a[3:])) if fn is render_pass else "")
+        try:
+            return fn(B[0], *a) if fn is not nested_404_pass else fn()
+        except Exception as e:
+            CRASHES.append(name); msg = (str(e).splitlines() or [""])[0][:160]
+            print(f"[{name}] FAIL: pass crashed ({type(e).__name__}: {msg}); relaunching browser", flush=True)
+            try: B[0].close()
+            except Exception: pass
+            B[0] = launch()
+    safe(font_pass)
     for vp, (w, h) in VIEWPORTS.items():
         for theme in ("light", "dark"):
-            ctx = b.new_context(viewport={"width": w, "height": h}, color_scheme=theme, has_touch=(vp == "phone"), is_mobile=(vp == "phone"), device_scale_factor=2 if vp == "phone" else 1)
-            # Fail external requests fast (fonts/Wix images) so the run stays quick and deterministic.
-            ctx.route("**/*", lambda route: route.continue_() if route.request.url.startswith("file:") else route.abort())
-            pg = ctx.new_page()
-            errs = []
-            pg.on("pageerror", lambda e: errs.append(str(e)))
-            for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
-                name = os.path.basename(f)[:-5]
-                pg.goto("file://" + f, wait_until="domcontentloaded")
-                # Smooth scrolling would interrupt the scripted scroll below and leave sections unrevealed.
-                pg.add_style_tag(content="html{scroll-behavior:auto!important}")
-                pg.wait_for_timeout(300)
-                H = pg.evaluate("document.documentElement.scrollHeight"); y = 0
-                while y < H:  # scroll like a user so reveal-on-scroll fires
-                    pg.evaluate(f"scrollTo(0,{y})"); pg.wait_for_timeout(90); y += 400
-                pg.evaluate("document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'))")  # deterministic screenshots
-                pg.evaluate("scrollTo(0,0)"); pg.wait_for_timeout(700)
-                pg.screenshot(path=os.path.join(OUT, f"{name}-{vp}-{theme}.png"), full_page=True)
-                r = pg.evaluate(JS_CHECKS)
-                flags = []
-                if r["overflow"] > 0: flags.append(f"HORIZONTAL OVERFLOW {r['overflow']}px")
-                if r["small"] and vp == "phone": flags.append("small tap targets: " + "; ".join(sorted(set(r["small"]))[:6]))
-                if r["contrast"]: flags.append("low contrast: " + " | ".join(r["contrast"][:4]))
-                if r["noAlt"]: flags.append(f"{len(r['noAlt'])} img without alt")
-                if r["h1"] != 1: flags.append(f"{r['h1']} h1 elements")
-                if errs: flags.append("JS errors: " + "; ".join(errs[:2]))
-                print(f"[{vp}/{theme}] {name}: " + ("OK" if not flags else " || ".join(flags)) + (f"  (note: {r['brokenImages']} images not loaded, likely sandbox network)" if r["brokenImages"] else ""))
-            ctx.close()
-    stub_pass(b)
+            safe(render_pass, vp, w, h, theme)
+    safe(stub_pass)
     if not QUICK:
-        big_font_pass(b)
-        transparent_pass(b)
-        gif_pass(b)
-        plate_pass(b)
-        word_break_pass(b)
-        measure_pass(b)
-        fallback_pass(b)
-        blocked_pass(b)
-    theme_pass(b)
-    pager_pass(b)
-    identity_pass(b)
+        for fn in (big_font_pass, transparent_pass, gif_pass, plate_pass, word_break_pass, measure_pass, fallback_pass, blocked_pass):
+            safe(fn)
+    for fn in (theme_pass, pager_pass, identity_pass):
+        safe(fn)
     if not QUICK:
-        subtitle_pass(b)
-        stamp_pass(b)
-    header_pass(b)
+        safe(subtitle_pass); safe(stamp_pass)
+    safe(header_pass)
     if not QUICK:
-        typeset_pass(b)
-    nested_404_pass()
-    link_pass(b)
+        safe(typeset_pass)
+    safe(nested_404_pass)
+    safe(link_pass)
     if not QUICK:
-        print_pass(b)
-    b.close()
+        safe(print_pass)
+    try: B[0].close()
+    except Exception: pass
 print("screenshots in", OUT)
+if CRASHES:
+    print("FAIL: passes crashed: " + ", ".join(CRASHES)); sys.exit(1)

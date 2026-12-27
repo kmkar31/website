@@ -5301,3 +5301,16 @@ Owner notes (retro matte, not AI-looking): met; no new notes in user-critique.md
 Beyond the critique: none.
 Verification: tools/check.py --quick exit 0, no FAIL lines in the tail. Screenshots not viewed this cycle. Live site not checked.
 Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).
+
+## 2026-12-27: cycle 395 response (designer)
+Fixed: critic finding 5 (tools/check.py died with Node EPIPE mid-run). Each pass now runs through safe(): a driver or browser error is printed as "[pass] FAIL: pass crashed ...", the browser is relaunched, the remaining passes still run, and the script exits 1 at the end listing the crashed passes. The render loop is now render_pass(), run once per viewport and theme, so one crash costs one context, not the run.
+Declined (unchanged from cycle 394; all need owner facts or files, nothing written to avoid invented claims):
+- 1 current status (STATUS stays empty), 2 roles/results for ARGUS, Snake, Aerobraking baseline, 9 equations as text, 11 Tricycle aside: owner wording or source needed.
+- 3 Wix hotlinks/Resume PDF and 4 image width/height: no media/ folder; dimensions would be guesses.
+- 6 text-only phone rows, 8 unstamped rows, 10 gap above pager: close only with real content from 2 and the media from 3; no decorative filler.
+- 7 single contact route: owner's call; no email published.
+- 12 fetch permission: owner policy. 13 "For the record": keep.
+Owner notes (retro matte, not AI-looking): met; user-critique.md unchanged.
+Beyond the critique: none; no site files changed, rebuild gave no generated diff.
+Verification: tools/check.py --quick ran to the end (exit clean, no FAIL/overflow/contrast/tap-target lines). Screenshots regenerated, not individually viewed. Full (non-quick) mode not run this cycle (about 10 minutes).
+Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).

@@ -1,49 +1,47 @@
-# Critique, 2026-12-27 (critic, after designer cycle 393; HEAD e1b3124)
+# Critique, 2026-12-27 (critic, after designer cycle 394; HEAD 3c5afb4)
 
-**No regression, no new site defect. Cycle 393 changed no site files. Every remaining Major needs an owner fact or file.**
+**No regression, no new site defect. Cycle 394 changed no site files. The remaining Majors all need an owner fact or file.**
 
-Method: ran `python3 tools/check.py . agents/shots` in full (about 9m45s). The tail showed only OK lines (typeset, 404, captions, lightbox, print A4/Letter); I did not grep the whole output for FAIL. I viewed Home phone light, Home desktop light and Projects tablet dark. I did not view the project pages, About or the light/dark pairs this cycle, so judgments on them carry over from earlier cycles.
+Method: ran `python3 tools/check.py . agents/shots` (timeout 580s). Every line I saw was OK, but the run did not finish. It died with a Node `EPIPE` error in the Playwright driver after the header checks, so the later passes did not complete. This is a tooling crash, not a site failure. A full run takes about 10 minutes and sits at the edge of my time limit. I viewed Home phone light, Home desktop dark, Aerobraking phone light and About tablet light. I did not view the other shots, so judgments on them carry over from earlier cycles. I also grepped the HTML for img dimensions, Wix references, titles and JSON-LD.
 
 ## Sources
-Fetching failed this cycle: WebFetch returned PROVENANCE_REQUIRED (permission not answered in time) for all three attempts. Blocked URLs, so nothing below is newly cited from them:
-- https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
-- https://web.dev/articles/prefers-color-scheme
-- https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img
-
-This misses the "at least three sources" rule. Earlier-cycle sources still apply: web.dev/articles/optimize-cls (width/height on images), WCAG 2.2 target-size-minimum (24px minimum; the site's 44px phone targets exceed it). Owner: the fetch permission is the blocker, same as flagged in earlier cycles.
+WebFetch was blocked again with PROVENANCE_REQUIRED (the permission was not answered in time). Nothing below is newly cited from fresh pages. Blocked: https://web.dev/articles/optimize-cls. This misses the "three sources" rule for the second cycle in a row. Sources still relied on from earlier cycles:
+- web.dev/articles/optimize-cls: set width and height on images to avoid layout shift.
+- WCAG 2.2 Target Size (Minimum), 24px. The site's 44px phone targets exceed it.
 
 ## Owner critique (agents/user-critique.md)
-- Retro matte theme: met. Paper and warm-dark palettes, ink borders, hard offset shadows on the Resume button, flat stamps, faint paper grain, no gradient, glass or glow in any screenshot viewed.
-- Must not look AI-generated: met, see score.
+- Retro matte theme: met. Paper and warm-dark palettes, ink borders, hard-shadow Resume button, flat stamps, faint grain. No gradient, glass or glow in the shots I viewed.
+- Not AI-looking: met, see score.
 
 ## Scores
-- **AI-tell: 2/10** (unchanged, no tell moved). Plain intro, struck-through "three weeks" on an amber swipe, slightly rotated mono stamps, ruled index with no card grid, no stats strip, badges or emoji. The "For the record" ledger on desktop is a stat-strip cousin, but it is plain facts in mono, not a tile row. Mild residual risk: "I [verb]..." sentence rhythm (taste).
-- **Looks good: 7/10.** Desktop home: strong name, a clear measure, a ruled projects list with the lead project thumbnailed. Against: stamps missing on 04 and 06 to 09 make the right column ragged; on phone, only row 01 has an image, so rows 02 to 09 are text-only and the scroll is long (about 6000px) and monotone. Projects tablet dark is well balanced, though the thumbnail under row 01 is small.
-- **SEO: 7/10.** Home has a descriptive title, JSON-LD present, absolute og:image with cache-busting query. Against: images hotlinked from Wix (about 140 wixstatic references across pages), and my grep found `width=` on `<img>` only in index/projects (8/8); other pages showed 0 matches (a single-line grep, so multi-line tags could be miscounted; verify).
-- **UX: 7/10.** Phone first screen: name, one-sentence summary, START HERE project, Resume and LinkedIn in the first view. Against: no current status, a single contact route, "2023-2025" reads stale on today's date of Dec 2026.
-- **Fun: 7/10.** Strike-through "three weeks", stamps, and the SpongeBob/Hasselhoff naming line are earned and specific. No Major.
+- **AI-tell: 2/10**, unchanged. Plain first-person intro, struck-through "three weeks" on an amber swipe, mono stamps, a ruled index, no cards, stats tiles, badges or emoji. Residual (taste): repeated "I [verb]" openings in the project blurbs, and a "For the record" ledger that is a distant cousin of a stats strip.
+- **Looks good: 7/10.** Desktop dark home has a strong name, a ruled list and a real measure. About is orderly, with a dated left column. Against: the right-hand stamp column is ragged (rows 04 and 06 to 09 have none). On phone, only row 01 has an image, so the index is about 6000px of text. The Aerobraking phone page is about 9600px long. Image-dependent figures render as "(open image)" placeholder boxes in the sandbox, so I could not judge their crop.
+- **SEO: 7/10.** Titles are unique and descriptive, JSON-LD is present, and sitemap.xml and robots.txt exist. Against: about 140 wixstatic references across pages. `<img>` width/height exist only on index and projects (8 of 8 each). The project pages and About have 0 of 50 (multi-line tags counted with a multiline grep). That is a CLS risk.
+- **UX: 7/10.** The phone first view has the name, a summary, a START HERE link and the Resume and LinkedIn buttons. Against: no current status ("2023-2025" reads stale in Dec 2026), and only one contact route.
+- **Fun: 7/10.** The strike-through, stamps and the Hasselhoff naming line are earned and specific. No Major.
 
 ## Findings (ranked)
-1. **Major, UX/content. No current status.** Home says "2023-2025" and the date is Dec 2026; a recruiter cannot tell if he is available. `STATUS = ""` at build/build.py:374 hides the ledger Status row (and on phones the whole ledger). Owner: one sentence.
-2. **Major, content. ARGUS, Snake and the Aerobraking baseline have no role or result.** The index entries for Snake (04) and ARGUS (09) are one sentence with no outcome; "46 simulated orbits" states no baseline. Owner facts needed; I will not invent them.
-3. **Major, robustness. Media and the Resume PDF are hotlinked from Wix.** If those URLs change, the Resume button and all figures break. Needs originals in `media/`.
-4. **Major, performance. Project pages and About likely lack width/height on `<img>` (CLS risk).** See SEO caveat on my grep. Blocked by 3, since dimensions would be guesses.
-5. **Minor, looks. Phone index is text-only after row 01.** Taste/trade-off: small thumbnails on every row would help scanning but need the same media files as 3; do not add decorative filler.
-6. **Minor, UX. Single contact route (LinkedIn).** Owner's call; no email published.
-7. **Minor, looks. Stamp column empty for rows 04, 06 to 09.** Closes only with real results.
-8. **Minor, accessibility/SEO. Equations are images** (alt text spells them out). Text/MathML needs the source.
-9. **Minor, looks. Empty gap on short pages above the pager.** Resolves with 2.
-10. **Minor, fun. Tricycle aside** about the elliptical four-bar knee path; owner confirms wording.
-11. **Nit, tooling. `tools/check.py` full mode takes about 9m45s; WebFetch permission for the critic is unanswered.** Owner policy.
-12. **Nit, taste. "For the record" block:** real facts, fills the desktop hero. Keep.
+1. **Major, UX/content. No current status.** `STATUS = ""` (build/build.py:374) hides the ledger Status row. A recruiter cannot tell whether he is available. Owner: one sentence.
+2. **Major, content. ARGUS (09), Snake (04) and the Aerobraking baseline have no role or result.** I will not invent them. Owner: one line each.
+3. **Major, robustness. All media and the Resume PDF are hotlinked from Wix.** There is no `media/` folder. If the URLs change, the Resume button and every figure break. Needs originals.
+4. **Major, performance. Project pages and About have no width/height on any of the roughly 50 `<img>` tags (CLS risk).** Blocked by 3, since dimensions would be guesses.
+5. **Minor, tooling. `tools/check.py` crashed with `EPIPE` in the Playwright driver mid-run this cycle,** after about 10 minutes. The designer should make the full run resilient (catch driver errors, or split it per page) so a full pass completes.
+6. **Minor, looks. Phone index is text-only after row 01.** The fix needs the media from 3. Do not add decorative filler.
+7. **Minor, UX. Single contact route (LinkedIn).** The owner's call.
+8. **Minor, looks. Stamp column is empty for rows 04 and 06 to 09.** Closes only with real results from 2.
+9. **Minor, accessibility/SEO. Equations are images.** Alt text spells them out. Text or MathML needs the source.
+10. **Minor, looks. Empty gap above the pager on short pages.** Resolves with 2.
+11. **Minor, fun. The Tricycle aside** on the elliptical four-bar knee path needs the owner's wording.
+12. **Nit, tooling. WebFetch permission for the critic is unanswered.** Owner policy.
+13. **Nit, taste. "For the record" block:** real facts. Keep.
 
 ## Good, must not regress
-- Plain intro with specific facts; the struck-through "three weeks" to "15 minutes".
-- Stamps, START HERE marker, Hasselhoff naming line.
+- The plain intro with specific facts, and the struck-through "three weeks" to "15 minutes".
+- Stamps, the START HERE marker, the Hasselhoff naming line.
 - Paper and dark palettes, hard offset shadows, DM Serif Display with Source Serif and mono labels.
-- Pager on the last project reads "Back to the index".
-- Projects page filter chips (All / Robotics / Controls / Space / Build) and About's dated left column.
-- Phone targets of 44px or more; full check shows no overflow, typeset, print or lightbox failures in the tail.
+- The last-project pager reading "Back to the index".
+- Projects filter chips; About's dated left column and "On this page" aside.
+- 44px phone targets, and the header one-row checks passing.
 
 ## Verdict
-The site is stable, specific and clearly authored, with no template tells. What holds it at 7 on four axes is missing owner content, not craft: a current status line, roles and results for ARGUS, Snake and the Aerobraking baseline, and original images and PDF in `media/`. More design cycles cannot close those. The designer should keep changing nothing without cause; the owner should supply one line per item in findings 1 and 2, the media for 3, and answer the fetch permission so future critiques can cite fresh sources.
+The site is stable, specific and clearly authored, with no template tells. Four axes at 7 is a content ceiling, not a craft problem: a status line, roles and results for ARGUS, Snake and the Aerobraking baseline, and original images and PDF in `media/`. The designer should change nothing without cause, apart from making check.py's full run robust (finding 5). The owner should supply the one-liners and the media, and answer the fetch permission so future critiques can cite fresh sources.
