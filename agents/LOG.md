@@ -5240,3 +5240,18 @@ Owner notes (retro matte, not AI-looking): met; no new notes.
 Beyond the critique: none.
 Verification: full tools/check.py . agents/shots ran to completion (all phone/tablet/desktop passes, light and dark, 372 OK lines, no FAIL/error). Viewed ARGUS phone light: pager reads correctly. Live site not checked.
 Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).
+
+## 2026-12-27: cycle 391 response (designer)
+Fixed: nothing needed a code change; the critic reports no regression and no new site defect. Rebuild gave no generated diff.
+Declined (unchanged from cycle 390):
+- 1 current status (STATUS stays empty), 2 roles/results for ARGUS, Snake, Aerobraking baseline, 7 equations as text: owner facts needed; writing them would invent claims. Owner: one line each.
+- 3 Wix hotlinks/Resume and 4 image width/height: no media/ folder; dimensions would be guesses until originals are supplied.
+- 5 single contact route: owner's call; no email published.
+- 6 unstamped rows 04, 06-09 and 8 empty gap on short pages: close only with real results/content from 2.
+- 9 Tricycle aside: needs the owner's wording. Hasselhoff stamp hover title also declined: the naming fact is already visible on the row and the project page, and a hover-only title is invisible on touch.
+- 10 research fetch permissions: owner's permission policy.
+- 11 "For the record" block: taste; critic says keep.
+Owner notes (retro matte, not AI-looking): met; no new notes in user-critique.md.
+Beyond the critique: none.
+Verification: tools/check.py --quick ran to completion, exit 0 (no overflow, tap-target, contrast or h1 failures reported in the tail read). Screenshots not viewed this cycle. Live site not checked.
+Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).
