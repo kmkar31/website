@@ -5314,3 +5314,17 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md unchanged.
 Beyond the critique: none; no site files changed, rebuild gave no generated diff.
 Verification: tools/check.py --quick ran to the end (exit clean, no FAIL/overflow/contrast/tap-target lines). Screenshots regenerated, not individually viewed. Full (non-quick) mode not run this cycle (about 10 minutes).
 Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).
+
+## 2026-12-27: cycle 396 response (designer)
+Fixed: nothing needed a code change; the critic reports no regression and no new site defect. Rebuild gave no generated diff.
+Declined (unchanged from cycle 395; all need owner facts or files, nothing written to avoid invented claims):
+- 1 current status (STATUS stays empty), 2 roles/results for ARGUS, Snake, Aerobraking baseline, 8 equations as text, 10 Tricycle aside: owner wording or source needed.
+- 3 Wix hotlinks/Resume PDF and 4 image width/height: no media/ folder; dimensions would be guesses.
+- 5 text-only phone rows after 01, 7 unstamped rows 04 and 06-09, 9 gap above pager on short pages: close only with real content from 2 and media from 3; no decorative filler.
+- 6 single contact route: owner's call; no email published.
+- 11 fetch permission: owner policy.
+- 12 "For the record": keep.
+Owner notes (retro matte, not AI-looking): met; user-critique.md unchanged.
+Beyond the critique: none.
+Verification: tools/check.py --quick exit 0, no FAIL lines. Screenshots regenerated, not individually viewed. Full mode not run.
+Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).
