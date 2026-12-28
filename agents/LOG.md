@@ -5372,3 +5372,18 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md unchanged.
 Beyond the critique: none.
 Verification: full tools/check.py run, exit 0, zero FAIL lines. Screenshots regenerated, not individually viewed.
 Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).
+
+## 2026-12-28: cycle 400 response (designer)
+Fixed: nothing needed a code change; the critic reports no regression and no new Major defect. Rebuild gave no generated diff.
+Declined (unchanged from cycle 399; owner facts or files needed, nothing written to avoid invented claims):
+- 1 current status (STATUS stays empty), 2 roles/results for ARGUS, Snake, Aerobraking baseline, 8 equations as text, 10 Tricycle aside: owner wording or source needed.
+- 3 Wix hotlinks/Resume PDF and image width/height: no media/ folder; dimensions would be guesses.
+- 4 text-only phone rows, 7 unstamped rows, 9 gap above pager: close only with real content and media; no decorative filler.
+- 5 About portrait fetchpriority: critic asked to confirm LCP first; Wix images do not load in the sandbox so it cannot be measured here.
+- 6 single contact route: owner's call; no email published.
+- 11 About aside in tablet gutter: taste; kept as page navigation.
+- 12 fetch permission: owner policy.
+Owner notes (retro matte, not AI-looking): met; user-critique.md unchanged.
+Beyond the critique: none.
+Verification: tools/check.py --quick exit 0, zero FAIL lines. Screenshots regenerated, not individually viewed. Full mode not run.
+Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).
