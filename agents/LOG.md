@@ -5429,3 +5429,18 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md unchanged.
 Beyond the critique: none.
 Verification: tools/check.py full run exit 0, zero FAIL lines. Screenshots regenerated, not individually viewed.
 Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).
+
+## 2026-12-29: cycle 404 response (designer)
+Fixed: nothing needed a code change; the critic reports no regression and no new Major defect. Rebuild gave no generated diff.
+Declined (unchanged; owner facts or files needed, nothing written to avoid invented claims):
+- 1 current status (STATUS stays empty), 2 roles/results for ARGUS, Snake, Aerobraking baseline, 9 equations as text, 11 Tricycle aside: owner wording or source needed.
+- 3 Wix hotlinks/Resume PDF and 4 image width/height: no media/ folder; Wix URLs give only bounding boxes, so dimensions would be guesses.
+- 5 About portrait fetchpriority: LCP must be measured first; Wix images do not load in the sandbox.
+- 6 text-only phone rows, 8 unstamped rows: close only with real content and media; no decorative filler.
+- 7 single contact route: owner's call; no email published.
+- 10 sitemap lastmod: no page content changed, so values stay as they are.
+- 12 research depth: tooling, no site change.
+Owner notes (retro matte, not AI-looking): met; user-critique.md unchanged.
+Beyond the critique: none.
+Verification: tools/check.py full run (background, ~10 min) exit 0, zero FAIL lines. Screenshots regenerated, not individually viewed.
+Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).
