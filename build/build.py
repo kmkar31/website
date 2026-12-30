@@ -57,6 +57,7 @@ PROJECTS = [
 """,
   body=f"""
 <p>Working from pictures would avoid GPS, which has export restrictions, and large ground stations, which are expensive.</p>
+<!--plate-->
 <p>See also <a href="tethered-nanosatellite.html">two CubeSats on a 500 m tether</a>.</p>
 """),
  dict(slug="quadrotor-landing", title="Quadrotor Landing on an Unstable Mobile Platform",
@@ -296,6 +297,15 @@ PLATES["tether-pair"] = (
   "The current in the tether meets the Earth\u2019s magnetic field, here pointing into the page, and the force that results points against the motion. "
   "Not to scale. Gravity tends to hold the real tether upright; which satellite flies lower is not shown.",
   "A 3U satellite and a 1U satellite joined by a 500 m tether. The 1U emits electrons and current flows along the tether toward the 3U. With the Earth\u2019s magnetic field into the page, the force on the tether points opposite to the direction of motion")
+PLATES["argus-mission"] = (
+  '<circle cx="130" cy="100" r="48" class="paper"/><circle cx="130" cy="100" r="78" class="dash"/>'
+  '<rect x="190" y="54" width="15" height="15" class="paper" transform="rotate(-30 197.5 61.5)"/>'
+  '<path d="M197.5 61.5L157.5 60.7M197.5 61.5L177.8 95.8" class="dash"/><path d="M157.5 60.7A48 48 0 0 1 177.8 95.8" class="thick acc"/>'
+  '<path d="M180 96L226 122"/>'
+  '<text x="130" y="105" text-anchor="middle">Earth</text><text x="232" y="48">nanosatellite</text><path d="M212 54L228 44"/>'
+  '<text x="232" y="132">picture of the Earth</text><text x="232" y="170">where am I?</text>',
+  "The mission aims to work out its position in low Earth orbit from pictures of the Earth, without GPS or a large ground station. Not to scale.",
+  "A nanosatellite in orbit around the Earth, looking down at a patch of the planet's surface")
 def feature_thumb(p):
     """Home's first row: the authored drawing. Its page's lead picture explains a term and is not his result, and a drawing needs no request."""
     return f'<span class="thumb plate-thumb plate" data-cap="Orbits shrinking around Mars &middot; not to scale"><svg viewBox="92 -2 298 204" aria-hidden="true">{PLATES[p["slug"]][0]}</svg></span>'

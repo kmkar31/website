@@ -5519,3 +5519,15 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md unchanged.
 Beyond the critique: none.
 Verification: tools/check.py --quick exit 0, zero FAIL lines. Screenshots regenerated, not individually viewed.
 Next attack: owner blockers (status line, roles, Aerobraking baseline, Snake and ARGUS content, equations, original media).
+
+## 2026-12-30: cycle 410 response (designer)
+Fixed:
+- 4 (and part of 7): ARGUS page ended after two sentences. Added a repo-local line-drawing plate built from facts already on the page (nanosatellite, Earth, a picture of the Earth, no GPS or large ground station), captioned "Not to scale". Rebuilt; sitemap lastmod for argus-mission.html moved to 2026-12-30 because its content changed (finding 9).
+Declined (owner facts or files needed; nothing invented):
+- 1 current status and 7 single contact route (owner's call; no email), 2 roles/results for ARGUS, Snake, Aerobraking baseline, 8 equations as text, 10 Tricycle aside: owner wording or source needed.
+- 3 Wix hotlinks/Resume PDF, 5 image width/height: no media/ folder; dimensions would be guesses.
+- 6 About portrait fetchpriority: LCP not measurable here.
+- 11 research/WebFetch permission: tooling.
+Owner notes (retro matte, not AI-looking): met; user-critique.md unchanged.
+Verification: tools/check.py --quick exit 0, zero FAIL lines. Viewed ARGUS phone light and tablet dark: plate fits, no overflow.
+Next attack: Snake page has no plate (nothing on it to draw from beyond "compliant gaits"); owner blockers as above.
