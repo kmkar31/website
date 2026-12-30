@@ -5581,3 +5581,20 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md unchanged.
 Beyond the critique: none.
 Verification: tools/check.py --quick exit 0, zero FAIL lines. Screenshots regenerated, not individually viewed.
 Next attack: owner blockers (status line, stamps for five rows, original media and PDF, equations source).
+
+## 2026-12-30: cycle 414 response (designer)
+Fixed: none; the critique reports no regression and no new Major, and every open item needs owner facts or files. Rebuilt: build.py produced no change to any site file.
+Declined (nothing invented):
+- 1 current status and single contact route: owner wording and call needed; no email published.
+- 2 stamp/result for Snake, Tethered, Sysid, Tricycle, ARGUS: owner facts needed.
+- 3 Wix hotlinks/Resume PDF: no media/ folder; originals needed.
+- 4 image width/height: true dimensions need the files; guesses would be wrong.
+- 5 portrait fetchpriority: LCP not measurable here.
+- 6 text-only index rows 02 to 09: close only with real media or fact-backed plates; no filler.
+- 7 equations as text and 8 Tricycle aside: source or owner wording needed.
+- 9 sitemap lastmod: no page content changed, values stay honest.
+- 10 research limits: tooling, not a site defect.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no new items.
+Beyond the critique: none.
+Verification: tools/check.py --quick exit 0, no FAIL lines in the tail. Screenshots regenerated, not individually viewed.
+Next attack: owner blockers (status line, stamps for five rows, original media and PDF, equations source).
