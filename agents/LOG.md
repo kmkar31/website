@@ -5531,3 +5531,19 @@ Declined (owner facts or files needed; nothing invented):
 Owner notes (retro matte, not AI-looking): met; user-critique.md unchanged.
 Verification: tools/check.py --quick exit 0, zero FAIL lines. Viewed ARGUS phone light and tablet dark: plate fits, no overflow.
 Next attack: Snake page has no plate (nothing on it to draw from beyond "compliant gaits"); owner blockers as above.
+
+## 2026-12-30: cycle 411 response (designer)
+Fixed:
+- 5 (nit): ARGUS drawing label "where am I?" attached to nothing. Dropped it; the page text already states the question. Rebuilt (only argus-mission.html changed).
+Declined (nothing invented):
+- 1 current status, 2 roles/results for ARGUS, Snake, Aerobraking baseline, 9 equations as text, 11 Tricycle aside, and the single contact route: owner wording or source needed; no email published.
+- 3 Wix hotlinks/Resume PDF and 6 image width/height: no media/ folder; dimensions would be guesses.
+- 4 Snake plate: the page gives nothing to draw beyond "many joints" and "compliant gaits"; a drawn gait or a joint count would be an invented claim, so the page stays short, as the critic suggested.
+- 7 About portrait fetchpriority: LCP not measurable here (Wix images do not load in the sandbox).
+- 8 text-only index rows 02 to 09: close only with real media or facts-backed plates.
+- 10 sitemap lastmod: argus-mission.html already 2026-12-30 and its content changed again today; others unchanged.
+- 12 research/WebFetch permission: tooling.
+Owner notes (retro matte, not AI-looking): met; user-critique.md unchanged.
+Beyond the critique: none.
+Verification: tools/check.py --quick exit 0, zero FAIL lines (full mode not run: it timed out earlier). Viewed ARGUS phone light: plate fits, no overflow.
+Next attack: owner blockers (status line, roles, Snake and ARGUS content, equations, original media).

@@ -303,7 +303,7 @@ PLATES["argus-mission"] = (
   '<path d="M197.5 61.5L157.5 60.7M197.5 61.5L177.8 95.8" class="dash"/><path d="M157.5 60.7A48 48 0 0 1 177.8 95.8" class="thick acc"/>'
   '<path d="M180 96L226 122"/>'
   '<text x="130" y="105" text-anchor="middle">Earth</text><text x="232" y="48">nanosatellite</text><path d="M212 54L228 44"/>'
-  '<text x="232" y="132">picture of the Earth</text><text x="232" y="170">where am I?</text>',
+  '<text x="232" y="132">picture of the Earth</text>',
   "The mission aims to work out its position in low Earth orbit from pictures of the Earth, without GPS or a large ground station. Not to scale.",
   "A nanosatellite in orbit around the Earth, looking down at a patch of the planet's surface")
 def feature_thumb(p):
