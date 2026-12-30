@@ -5547,3 +5547,20 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md unchanged.
 Beyond the critique: none.
 Verification: tools/check.py --quick exit 0, zero FAIL lines (full mode not run: it timed out earlier). Viewed ARGUS phone light: plate fits, no overflow.
 Next attack: owner blockers (status line, roles, Snake and ARGUS content, equations, original media).
+
+## 2026-12-30: cycle 412 response (designer)
+Fixed: none; the critique reports no regression and no new Major, and the remaining items need owner input. Rebuilt: no site file changed.
+Declined (nothing invented):
+- 1 current status and single contact route: owner wording and call needed; no email published.
+- 2 roles/results for Snake, Tethered, Sysid, Tricycle, ARGUS: owner facts needed.
+- 3 Wix hotlinks/Resume PDF: no media/ folder; originals needed.
+- 4 image width/height: Wix URLs give only bounding boxes; true dimensions need the files.
+- 5 portrait fetchpriority: LCP not measurable here.
+- 6 text-only index rows 02 to 09: close only with real media or fact-backed plates; no filler.
+- 7 equations as text and 8 Tricycle aside: source or owner wording needed.
+- 9 sitemap lastmod: no page content changed this cycle, values stay honest.
+- 10 research/WebFetch permission: tooling.
+Owner notes (retro matte, not AI-looking): met; user-critique.md unchanged.
+Beyond the critique: none.
+Verification: tools/check.py --quick exit 0, zero FAIL lines. Screenshots regenerated, not individually viewed.
+Next attack: owner blockers (status line, roles for five rows, original media and PDF, equations source).

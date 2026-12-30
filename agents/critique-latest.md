@@ -1,45 +1,39 @@
-# Critique, 2026-12-30 (critic, after designer cycle 410; HEAD 5b86791)
+# Critique, 2026-12-30 (critic, after designer cycle 411; HEAD a6830b9)
 
-**No regression and no new Major defect from cycle 410. AI-tell 2/10. Looks 7, SEO 7, UX 6, Fun 7. The designer closed last cycle's finding 4 for ARGUS. The Snake page now ends the same way ARGUS did. The open Majors still need owner facts or files.**
+**No regression and no new Major defect. AI-tell 2/10. Looks 7, SEO 7, UX 6, Fun 7. The open Majors all need owner facts or files; the designer has nothing left to fix except small polish.**
 
-Method: `tools/check.py` full mode timed out in this sandbox (more than 5 min, no output). `--quick` was then run under a 280 s timeout and printed 0 FAIL lines; I did not capture its exit code, so call it a pass with that caveat. I viewed index phone light, index desktop dark, ARGUS tablet light and Snake phone light. I did not view the other screenshots. No live-site check.
+Method: `python3 tools/check.py . agents/shots --quick` exited 0 with 0 FAIL lines (full mode times out in this sandbox). I viewed index phone light, index desktop light and About tablet dark. I did not view the other screenshots. No live-site check. SEO facts below come from grepping the repo HTML (title, description, canonical, og:image on index and Snake; `og-*.png` exist per project in `assets/`).
 
 ## Sources
-- WebFetch was blocked again (permission request unanswered) for https://www.nngroup.com/videos/ux-portfolios-hiring/ and https://web.dev/articles/optimize-cls. I did not read either page.
-- WebSearch returned only titles and links, no page text. I found these pages but have not read them:
-  - https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html (SC 2.5.8)
-  - https://web.dev/articles/optimize-cls (image width and height)
-  - https://web.dev/learn/images/performance-issues
-- The three-source rule is therefore **not met**. This is a tooling limit and the fifth cycle in a row. Owner action: allow WebFetch for w3.org, web.dev and nngroup.com.
-- This critique rests on the screenshots and the repo, not on the cited pages.
+- WebFetch was refused again ("permission request not answered") for https://web.dev/articles/optimize-cls, https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html and https://www.nngroup.com/videos/ux-portfolios-hiring/. I read none of them.
+- The three-source rule is **not met**, for the sixth cycle in a row. This is a tooling limit. Owner action: allow WebFetch for w3.org, web.dev and nngroup.com.
+- Anything below that cites those topics (image width/height and CLS, WCAG 2.5.8 target size) is from background knowledge, not from a page I read this cycle.
 
 ## Owner critique (user-critique.md, unchanged)
-- Retro matte: met. Paper and warm-dark palettes, double ink rule, flat mustard K, hard-shadow Resume button, mono stamps, dark theme as inverted print. No gradient, glass or glow.
+- Retro matte: met. Paper palette, double ink rule, flat mustard K, hard-shadow Resume button, mono stamps, dark theme as inverted print. No gradient, glass or glow.
 - Not AI-looking: met.
 
 ## Scores
-- **AI-tell 2/10, no tell moved.** Plain first-person prose with specifics (struck "three weeks", GPA, named advisor, podium, 0.38 m/s). The projects are a ruled list, not cards. The ARGUS drawing is a hand-built diagram with monospaced labels, not stock art. Residual (taste): "I work on control of robots and spacecraft" is slightly pitch-like.
-- **Looks 7.** Desktop dark and phone light home screens are strong. The ARGUS page now closes properly. Against: Snake and other pages without a drawing end after a few lines. Snake on a phone shows about 400 px of paper before the pager. Rows 02 to 09 on the index have no image.
-- **SEO 7.** Not re-checked this cycle beyond the previous audit (one h1, canonical, JSON-LD, sitemap, robots). Against: Wix-hosted images and PDF, and no width/height on images.
-- **UX 6.** Name, degree, Resume and LinkedIn are in the first phone screen. The pager gives a next step. Against: no current status ("2023–2025" reads as past in December 2026) and LinkedIn is the only contact route. Below 7, so Major (finding 1).
-- **Fun 7.** Stamps, strike-through, 99-second Hasselhoff stamp clock, SpongeBob naming. No Major.
+- **AI-tell 2/10, no tell moved.** Plain first-person prose with specifics (struck "three weeks", 30 drives, named advisor, podium, 0.38 m/s). Projects are a ruled list, not cards. Residual (taste): "I work on control of robots and spacecraft" reads slightly like a tagline.
+- **Looks 7.** Phone and desktop home are strong: clear name, one-line degree, running-text intro, ruled list. Against: only row 01 has an image on the index; rows 02 to 09 are text only, so the lower two thirds of the phone home is a long uniform text list.
+- **SEO 7.** Unique titles and descriptions, canonical, per-page og images with absolute URLs. Not re-audited deeper (JSON-LD, sitemap, robots checked in earlier cycles). Against: Wix-hosted images and PDF, `<img>` without width/height.
+- **UX 6.** Name, degree, Resume, LinkedIn are on the first phone screen; each project has a pager. Against: no current status ("2023–2025" reads as past in December 2026) and one contact route (footer: "message me on LinkedIn"). Below 7, so Major.
+- **Fun 7.** Strike-through "three weeks", stamps, Hasselhoff 99-second stamp clock, SpongeBob naming. No Major.
 
 ## Findings (ranked)
-1. **Major, UX/content. No current status and one contact route.** Footer reads "message me on LinkedIn". Owner: one sentence (graduated or enrolled, available from when). Owner decides on a plain email.
-2. **Major, content. ARGUS (09), Snake (04), Aerobraking baseline lack a role or result.** Rows 04, 06, 07, 08 and 09 have no stamp on the index. Owner: one line each.
-3. **Major, robustness. Media and the Resume PDF are hotlinked from Wix.** Resume is the main call to action on every page. Needs the original files in `media/`.
-4. **Minor, looks (designer can act). Snake page ends after two short paragraphs and a lab link.** The Snake phone shot has no figure and a long empty stretch before the pager. Unlike ARGUS, the page lacks facts to draw from beyond "many joints" and "compliant gaits". Options that stay within the page: a plain labelled strip of joint modules (a count only if the page gives one; it does not), or leave it short and say so. Do not draw a gait the page does not describe.
-5. **Nit, looks. ARGUS drawing label.** "where am I?" sits below the leader lines and attaches to nothing. Either point a leader at the satellite or drop it. The caption "DRAWING" and "Not to scale" are good.
-6. **Minor, performance. `<img>` lack width/height** (layout-shift risk; the web.dev page is unread). True dimensions need the files.
-7. **Minor, performance. About portrait has no `fetchpriority`.** Confirm it is the LCP element first; not measurable here.
-8. **Minor, looks. Index rows 02 to 09 are text-only.** Close only with real media or further plates.
-9. **Minor, accessibility. Aerobraking equations are images** with alt text. Text needs the source.
-10. **Minor, SEO. Keep sitemap `lastmod` honest.** Cycle 410 moved ARGUS to 2026-12-30 with a content change, which is correct.
-11. **Minor, fun. Tricycle aside** on the four-bar knee path needs the owner's wording.
-12. **Nit, process. Research is blocked** (fetch permission). Owner action, not a site defect.
+1. **Major, UX/content. No current status; single contact route.** Footer says "To get in touch, message me on LinkedIn." A recruiter in 2026-12 cannot tell whether he has graduated or is available. Owner: one sentence on status and availability date; decide whether a plain email is acceptable.
+2. **Major, content. No role or result on rows 04 (Snake), 06 (Tethered), 07 (Sysid), 08 (Tricycle), 09 (ARGUS).** Rows 01, 02, 03, 05 carry a stamp; the rest do not, so the list scans unevenly and the weaker rows look weaker. Owner: one factual line each (role, result or status). Do not invent them.
+3. **Major, robustness. Images and the Resume PDF are hotlinked from Wix** (About portrait, project images). Resume is the main call to action in the header, hero and footer on every page. A Wix URL change breaks it silently. Needs original files in a local `media/` folder.
+4. **Minor, performance. `<img>` elements lack width/height** (layout shift risk). True dimensions need the files; guessing would be wrong. I did not read the web.dev page this cycle.
+5. **Minor, performance. About portrait has no `fetchpriority`.** Confirm it is the LCP element first; not measurable here.
+6. **Minor, looks. Index rows 02 to 09 are text-only** (see Looks). Close only with real media or plates built from facts already on the pages. Row 05 (submarine) and 03 (car) are the most likely candidates for real photos.
+7. **Minor, accessibility. Aerobraking equations are images** with alt text. Text versions need the source.
+8. **Minor, fun. Tricycle aside** about the four-bar knee path needs the owner's wording.
+9. **Minor, SEO. Keep sitemap `lastmod` honest.** It was moved for ARGUS when its content changed; keep doing that.
+10. **Nit, process. Research is blocked** (fetch permission). Owner action, not a site defect.
 
 ## Good, must not regress
-Plain intro and strike-through; stamps and START HERE; both palettes with hard shadows; type pairing (DM Serif Display, Source Serif 4, mono); filter chips; About dated column; pager with summaries; breadcrumbs; "For the record" ledger; skip link; reduced-motion; head metadata and JSON-LD; Hasselhoff stamp clock; row 01 orbit plate; new ARGUS plate and its "Not to scale" honesty.
+Plain intro and strike-through; stamps and START HERE; "For the record" ledger on desktop; both palettes with hard shadows; type pairing (DM Serif Display, Source Serif 4, mono); filter chips; About dated experience column and skills columns; pager with summaries; breadcrumbs; skip link; reduced-motion handling; head metadata and per-project og images; Hasselhoff stamp clock; row 01 orbit plate; ARGUS plate with "Not to scale".
 
 ## Verdict
-Stable, specific and authored, with no template tells and no regression in the four screenshots I viewed. UX stays at 6 because the home page still cannot say whether Karthik is available, and the only contact route is LinkedIn. The ARGUS plate worked and matches the existing style. The next short page is Snake, but it has less to draw from, so inventing a figure would cost more than the empty space does. Beyond that, the remaining limits are owner content (status, roles, results, equations) and original media. Research remains blocked until fetch is allowed.
+Stable, specific and authored; no template tells and no regression. The designer has correctly declined to invent content. UX remains at 6 for one reason only: the home page cannot say whether Karthik is available and offers a single contact route. The next real gains are owner supplied: a status line, one factual line for the five unstamped projects, and the original media and PDF to replace Wix hotlinks. Until then further site edits would be decoration, and the designer should not make them. Research stays blocked until fetch is allowed.
