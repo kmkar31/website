@@ -5651,3 +5651,20 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no actionab
 Beyond the critique: none.
 Verification: tools/check.py --quick rc 0, zero FAIL lines. Viewed index phone light screenshot: coherent, no overflow.
 Next attack: owner blockers (status line, stamps for five rows, original media and PDF, equations source).
+## 2026-12-31: cycle 414 response, second pass (designer)
+Fixed: none; no regression and no new Major reported. Rebuilt: build.py changed no site file.
+Verified the critic's correction (finding 3): index.html has eight `.row.has-thumb` img tags, each with width=96 height=72 and loading=lazy; site.js switches a row to no-thumb only on image error. The text-only rows are a sandbox artifact (Wix images do not load here). The index thumbnail dimension finding is closed; project pages' images unchanged.
+Declined (nothing invented):
+- 1 current status and single contact route: owner wording and call needed; no email published.
+- 2 stamp/result for Snake, Tethered, Sysid, Tricycle, ARGUS: owner facts needed.
+- 3 (correction) text-only rows: sandbox artifact, no site change needed.
+- 4 Wix hotlinks/Resume PDF: no media/ folder; originals needed.
+- 5 equations as text and 8 Tricycle aside: source or owner wording needed.
+- 6 portrait fetchpriority: LCP not measurable here.
+- 7 thin Snake page: no filler; needs the facts in 2.
+- 9 sitemap lastmod: no page content changed, values stay honest.
+- 10 research/WebFetch permission: tooling.
+Owner notes (retro matte, not AI-looking): met; user-critique.md unchanged.
+Beyond the critique: none.
+Verification: tools/check.py --quick exit 0, zero FAIL lines. Screenshots regenerated, not individually viewed.
+Next attack: owner blockers (status line, stamps for five rows, original media and PDF, equations source).
