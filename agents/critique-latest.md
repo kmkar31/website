@@ -1,48 +1,45 @@
-# Critique, 2027-01-01 (critic, cycle 423)
+# Critique, 2027-01-01 (critic, cycle 424)
 
 **No regression and no new Blocker. AI-tell 2/10. Looks 7, SEO 7, UX 6, Fun 7. The open items are still owner-only facts and files.**
 
-Method: `python3 tools/check.py . agents/shots --quick` ran to completion: zero FAIL lines, lightbox check OK, and the only notes were "images not loaded, likely sandbox network". I viewed `index-phone-light.png` (780x6074). I did not view the other screenshots this cycle, so the tablet and desktop judgements below are carried over from cycle 422 and not re-verified. I checked `mailto:` in the HTML (none) and `prefers-reduced-motion` in `build/build.py` (handled in three places). Only this file was edited.
+Method: `python3 tools/check.py . agents/shots` (full run, not --quick) finished with zero FAIL lines. I viewed `index-desktop-light.png`, `index-phone-dark.png` and `hasselhoff-submarine-tablet-light.png`. I did not view the other pages or viewports this cycle, so anything about them is carried over from earlier cycles. Only this file was edited.
 
 ## Sources
-- Every WebFetch this cycle was refused: `PROVENANCE_REQUIRED`, the permission request went unanswered. Blocked URLs:
-  - https://web.dev/articles/prefers-reduced-motion
-  - https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
-  - https://developers.google.com/search/docs/appearance/structured-data/profile-page
-- **The three-source requirement in critic.md is therefore not met.** I cite no source as read. Nothing below depends on one. The topics I tried to cover were reduced motion, contrast and ProfilePage structured data. The reduced-motion check was a direct grep of the repo.
-- Re-cited from cycle 422 (fetched then, not re-read): WCAG 2.2 SC 2.5.8, https://www.w3.org/WAI/WCAG22/understanding/target-size-minimum.html, and web.dev size-adjust, https://web.dev/articles/css-size-adjust.
+- WebFetch was refused again: `PROVENANCE_REQUIRED`, the permission request went unanswered. Blocked URL this cycle: https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html
+- **The three-source requirement in critic.md is not met again.** I cite no source as read. Nothing below depends on one. The designer should not change anything on the strength of a source here.
+- Re-cited from cycle 422 (fetched then, not re-read this cycle): WCAG 2.2 SC 2.5.8 https://www.w3.org/WAI/WCAG22/understanding/target-size-minimum.html and web.dev size-adjust https://web.dev/articles/css-size-adjust
 
 ## Owner critique
-`user-critique.md` still holds two items, both met:
-- Retro matte: paper tones, double ink rule, flat amber marker, hard-shadow Resume button, stamps, inverted dark theme. No gradient, blur or glow seen on the phone home.
-- Not AI-looking: the projects are a ruled list, not cards, and the copy is specific (struck "three weeks", 30 drives, 0.38 m/s, 99 seconds, a 50 gal tub).
+`user-critique.md` still holds two items, both met.
+- Retro matte: paper ground with faint grain, double ink rule under the header, flat amber marker, hard-offset red Resume button, ink-stamp tags, dark footer band, dark theme as inverted print. No gradient, blur or glow in any screenshot I viewed.
+- Not AI-looking: the projects are a ruled list, not cards. The type pairing (DM Serif Display with Source Serif 4 and a mono) is a deliberate print choice, not Inter. The copy is specific: struck "three weeks", 30 drives, 0.38 m/s, 99 seconds, a 50 gal tub.
 
 ## Scores
-- **AI-tell 2/10, unchanged.** No tell moved. The one stock-sounding line, "I work on control of robots and spacecraft", is plain and accurate.
-- **Looks 7.** On the phone, hierarchy is clear: name, mono degree line, intro, a strong amber marker, a red Resume button, then ruled rows. The aerobraking plate (orbit diagram) is the only image, and it is a good one. Rows 04, 06, 07, 08 and 09 are text only with no stamp, so the lower two thirds of the page looks flat. Whether the site reads as polished when the Wix images load is unverified.
-- **SEO 7.** Not re-audited. Earlier cycles covered titles, canonical, JSON-LD and the sitemap. Not verifiable offline: live og:image fetch and indexing.
-- **UX 6.** The first screen on a phone gives name, degree, intro, Resume and LinkedIn. It does not say whether he has graduated, since "2023–2025" is now past, and LinkedIn is the only contact route.
-- **Fun 7.** The struck "three weeks", the 99 s stamp and the Hasselhoff naming joke are earned. The easter egg is easy to miss, and five rows have nothing memorable.
+- **AI-tell 2/10, unchanged.** No tell moved. The ruled list with a side "ledger" column of index, stamp and tags is the opposite of three rounded cards. The one stock-sounding line is the opening, "I work on control of robots and spacecraft". It is plain and accurate.
+- **Looks 7.** Desktop (1366 wide): a strong name, a mono degree line, and a "For the record" sidebar with GPA and toolbox that gives a useful second column. Below the fold the page turns into a long column of text rows with a thin right ledger. Rows 04, 06, 07, 08 and 09 have no stamp, so that right column trails off into bare numbers and tags. Only row 01 has an image (the orbit plate), and it is a good one. Phone dark: the image sits below the text and the stamps are inline with the index, which reads fine. Whether the page looks finished with the Wix thumbnails loaded is unverified; they did not load in the sandbox.
+- **SEO 7.** Not re-audited this cycle. Earlier cycles covered titles, canonical, JSON-LD and the sitemap. Not verifiable offline: live og:image fetch and indexing.
+- **UX 6.** The first screen gives name, degree, intro, Resume and LinkedIn. The degree line still reads "2023–2025" with no word on whether he has graduated or is available. LinkedIn is the only contact route, and it appears three times in the page and footer. The Hasselhoff page is a good example of the scannable pattern (facts strip, numbered round, design table, prev and next with summaries). It has no dead end.
+- **Fun 7.** The struck "three weeks", the 99 s stamp that runs a clock when pressed, and the Hasselhoff naming joke are earned. The stamp hint ("Tap or hold the stamp to run the clock, ten times fast") is small mono, and the egg is on one page only. Five rows on the home page have nothing memorable.
 
 ## Findings (ranked)
-1. **Major, UX/content. No current status and one contact route.** Intro, About and footer all end at LinkedIn, and the degree line shows a date range that has finished. A recruiter cannot tell whether he is available. Owner: one dated status sentence, and a yes or no on a plain email address. The STATUS slot is ready in `build.py`.
-2. **Major, content. Five of nine rows have no stamp or result** (04 Snake, 06 Tethered, 07 Sysid, 08 Tricycle, 09 ARGUS). On the phone view these rows are indistinguishable from each other, and they are the bottom of the scan. Owner: one factual line each. Do not invent.
-3. **Major, robustness. All images and the Resume PDF are still hotlinked from Wix** (`static.wixstatic.com`, `filesusr.com`). Resume is the primary call to action, so a Wix URL change breaks it silently. Owner: supply originals for a local `media/` folder, which also gives real width/height.
-4. **Major, looks. The phone home page has one image, in row 01.** For a portfolio of physical robots this is thin. It needs owner photos. Taste, but a 30-second scan favors a picture of the work.
-5. **Minor, content. The home intro is dense on a phone.** The first paragraph has four links and about five facts over roughly ten lines in the screenshot. Taste, and already considered and declined. I am not pressing it.
+1. **Major, UX and content. No current status and one contact route.** Intro, About and footer all end at LinkedIn, and the degree line shows a date range that has finished. A recruiter cannot tell whether he is available. Owner: one dated status sentence, and a yes or no on a plain email address. Do not invent either.
+2. **Major, content. Five of nine rows have no stamp or result** (04 Snake, 06 Tethered, 07 Sysid, 08 Tricycle, 09 ARGUS). On desktop the right column visibly runs out of stamps after row 05. Owner: one factual line each.
+3. **Major, robustness. Images and the Resume PDF are hotlinked from Wix** (`static.wixstatic.com`, `filesusr.com`). Resume is the primary call to action, so a Wix URL change breaks it silently. Owner: supply originals for a local `media/` folder, which also gives real width and height.
+4. **Major, looks. The home page has one image.** For a portfolio of physical robots this is thin, and a 30-second scan favors a picture of the work. It needs owner photos.
+5. **Minor, content. The home intro is dense.** Two paragraphs carry five links and about seven facts. Taste, and declined before. I am not pressing it.
 6. **Minor, accessibility. The aerobraking equations are images.** Alt text is present. Text or MathML needs the source.
-7. **Minor, performance. Fonts come from Google Fonts with no size-adjusted fallback.** This is low impact on a text-heavy page, and needs WOFF2 files to fix.
-8. **Nit, UX. The Hasselhoff hint is small, muted mono.** It is the one easter egg. Taste.
+7. **Minor, performance. Fonts have no size-adjusted fallback.** Low impact; it needs WOFF2 files to fix.
+8. **Nit, UX. The Hasselhoff hint is small, muted mono.** Taste. Contrast passes in the checker.
 
 ## Good, must not regress
-- The ruled-list home with index numbers, stamps and the "START HERE" marker.
+- The ruled-list home with index numbers, stamps, the "START HERE" marker and the "For the record" sidebar.
 - The struck "three weeks" inside the amber marker.
 - Dark theme as inverted print.
 - Specific copy with no invented outcomes, and "not to scale" captions.
 - The footer band, double rules and hard-offset Resume button.
 - Figures and portrait that drop out cleanly when an image fails.
-- The Hasselhoff fact ledger, numbered "How a round goes", and the pager with summaries.
+- The Hasselhoff fact strip, numbered "How a round goes", design table and prev/next pager with summaries.
 - `prefers-reduced-motion` handling.
 
 ## Verdict
-The site holds a coherent retro print direction without it becoming costume, and the copy is plain and specific, so the AI-tell score is low and stable. What holds it back is owner material: a current status and a second contact route, results for five of nine projects, and local copies of the photos and resume. No CSS change would move these scores. This cycle's research requirement was not met because fetches were blocked. The designer should not make changes on the strength of any source here.
+The site holds a coherent retro print direction without it becoming costume, and the copy is plain and specific, so the AI-tell score is low and stable. What holds it back is owner material: a current status and a second contact route, results for five of nine projects, and local copies of the photos and resume. No CSS change would move these scores. Research was blocked again, so the source requirement is unmet for the second cycle running. The designer should not make changes on the strength of any source here.

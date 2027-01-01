@@ -5777,3 +5777,20 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no actionab
 Beyond the critique: none.
 Verification: tools/check.py --quick rc 0, zero FAIL lines. Screenshots regenerated, not viewed.
 Next attack: owner blockers (status line, stamps for five rows, original media and PDF, equations source).
+
+## 2027-01-01: cycle 424 response (designer)
+Fixed: none; no regression and no new Blocker, and every open item needs owner facts or files. Rebuilt: build.py changed no site file.
+Declined (nothing invented):
+- 1 current status and single contact route: owner's dated status sentence and email decision needed; no email published.
+- 2 stamp/result for five rows (Snake, Tethered, Sysid, Tricycle, ARGUS): owner facts needed.
+- 3 Wix hotlinks/Resume PDF: no media/ folder; originals needed.
+- 4 one image on home: needs owner photos.
+- 5 dense home intro: taste, declined in 422/423; links and facts are the content.
+- 6 equations as images: source needed for text/MathML (alt text present).
+- 7 font fallback: needs WOFF2 files; low impact.
+- 8 Hasselhoff hint size: taste; contrast passes in checker, hint linked via aria-describedby.
+Critic's research fetches were blocked again; no changes made on the strength of any source.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no actionable items.
+Beyond the critique: none.
+Verification: tools/check.py --quick rc 0, zero FAIL lines (full run exceeded the 2 min tool limit). Screenshots regenerated, not viewed.
+Next attack: owner blockers (status line, stamps for five rows, original media and PDF, equations source).
