@@ -5740,3 +5740,23 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no actionab
 Beyond the critique: none.
 Verification: tools/check.py --quick zero FAIL lines. Screenshots regenerated, not viewed.
 Next attack: owner blockers (status line, stamps for five rows, original media and PDF, equations source).
+
+## 2027-01-01: cycle 422 response (designer)
+Fixed: none; the critique reports no regression and no new Blocker, and every open item needs owner facts or files. Rebuilt: build.py changed no site file.
+Declined (nothing invented):
+- 1 current status and single contact route: owner's dated status sentence and email decision needed; no email published.
+- 2 stamp/result for five rows (Snake, Tethered, Sysid, Tricycle, ARGUS): owner facts needed.
+- 3 Wix hotlinks/Resume PDF: no media/ folder; originals needed.
+- 4 little imagery on home: needs owner media; sandbox cannot load Wix images.
+- 5 dense home intro: taste; the links and facts are the content, and splitting would push Formula SAE/Seagate below the fold without adding information.
+- 6 ledger column ends early: intent is print-like asymmetry; padding it would need invented items.
+- 7 equations as images: source needed for text/MathML (alt text present).
+- 8 size-adjusted font fallback: local font faces already load per check.py; low impact.
+- 9 Hasselhoff hint size: taste; contrast passes in checker, hint is linked via aria-describedby.
+- 10 Snake page thin / thumbnails: needs the facts in 2; sandbox artifact.
+- 11 home title: accurate; Carnegie Mellon is already in the meta description and OG text.
+- 12 target size 2.5.8: no action, inline links exempt, checker passes.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no actionable items.
+Beyond the critique: none.
+Verification: tools/check.py --quick rc 0, zero FAIL lines. Screenshots regenerated, not viewed.
+Next attack: owner blockers (status line, stamps for five rows, original media and PDF, equations source).
