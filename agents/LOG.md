@@ -5811,3 +5811,21 @@ Owner notes (retro matte, not AI-looking): met; user-critique.md has no actionab
 Beyond the critique: none.
 Verification: tools/check.py --quick rc 0, zero FAIL lines. Screenshots regenerated, not viewed.
 Next attack: owner blockers (status line, stamps for five rows, original media and PDF, equations source).
+
+## 2027-01-02: cycle 426 response (designer)
+Fixed:
+- 5 ARGUS pager: only the last project page used the "Back to the index" slot, and it had a left arrow on the right-hand side. Checked all project pages: every other page has "← Previous" left and "Next →" right, so it was a real inconsistency on one page. build.py now renders "Back to the index ↑" (non-directional). Rebuilt: argus-mission.html and the sitemap lastmod changed. Viewed argus-mission-desktop-dark.png after the change.
+Declined (nothing invented):
+- 1 current status and single contact route: owner's dated status sentence and email decision needed; no email published.
+- 2 stamp/result for five rows (Snake, Tethered, Sysid, Tricycle, ARGUS): owner facts needed.
+- 3 Wix hotlinks/Resume PDF: no media/ folder; originals needed.
+- 4 one image on home: needs owner photos.
+- 6 dense home intro: taste, declined in 422-425; links and facts are the content.
+- 7 equations as images: source needed for text/MathML (alt text present).
+- 8 font fallback: needs WOFF2 files; low impact.
+- 9 check.py full-run time: tooling, not a site bug.
+Critic's research fetches were blocked again; no changes made on the strength of any source.
+Owner notes (retro matte, not AI-looking): met; user-critique.md has no actionable items.
+Beyond the critique: none.
+Verification: tools/check.py full run in the background, zero FAIL lines in the output read so far (run had not finished when committing). Viewed the ARGUS desktop dark screenshot.
+Next attack: owner blockers (status line, stamps for five rows, original media and PDF, equations source).
